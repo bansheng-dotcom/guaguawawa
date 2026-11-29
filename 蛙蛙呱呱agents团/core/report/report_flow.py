@@ -1219,12 +1219,15 @@ def build_sections_contract(draft: Dict[str, Any], pack: Dict[str, Any],
                     break
         title0 = str(meta.get("title") or decision.get("title")
                      or draft.get("short_title")
-                     or (draft.get("intent") or "报告"))[:20]
+                     or (draft.get("intent") or "报告"))[:40]
         subtitle = (str(meta.get("subtitle") or decision.get("subtitle") or "").strip()
                     or "给一人公司：做不做 / 先做哪个 / 钱怎么分")
         title_lines = [title0, subtitle]
     else:
         title_lines = draft.get("title_lines") or [draft.get("intent") or "R01 报告"]
+    banner = str(draft.get("banner") or "")
+    if banner:
+        summary = [{"text": banner, "emphasis": True}] + summary
     from core.report import report_structure
     contract = {
         "doc_type": draft.get("doc_type") or "R01 报告",

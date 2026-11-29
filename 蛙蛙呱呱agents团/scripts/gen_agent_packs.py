@@ -724,7 +724,8 @@ def check_drift(out_dir: str, payload: dict) -> list:
             continue
         with open(path, "rb") as fh:
             disk = fh.read()
-        if disk != data:
+        # 行尾归一：Windows autocrlf 检出的 CRLF 不算内容漂移。
+        if disk.replace(b"\r\n", b"\n") != data.replace(b"\r\n", b"\n"):
             drift.append((rel, "内容与源不一致"))
     return drift
 

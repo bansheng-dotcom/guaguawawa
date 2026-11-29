@@ -50,6 +50,12 @@ def _files() -> List[Path]:
 
 
 def _sha(p: Path) -> str:
+    # 行尾归一：Windows autocrlf 检出的 CRLF 不应被当成内容漂移。
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _sha_raw(p: Path) -> str:
+    # 旧台账里混有按 CRLF（未归一）生成的哈希，校验时两种都认。
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
@@ -98,6 +104,7 @@ def census() -> List[dict]:
                 "role": rel.split("/")[0],
                 "path": rel,
                 "sha256": _sha(ROOT / rel),
+                "sha256_raw": _sha_raw(ROOT / rel),
                 "lines": len(text.splitlines()),
                 "status": "shared_adapter" if adapter else "domain_variant",
                 "nearest_similarity": near.get(rel, 0.0),
@@ -154,8 +161,9 @@ def main(argv=None) -> int:
     rows = census()
     if a.write:
         OUT.parent.mkdir(parents=True, exist_ok=True)
+        clean = [{k: v for k, v in r.items() if k != "sha256_raw"} for r in rows]
         OUT.write_text(json.dumps({"generated_by": "scripts/check_engine_variants.py",
-                                   "count": len(rows), "engines": rows},
+                                   "count": len(rows), "engines": clean},
                                   ensure_ascii=False, indent=1), encoding="utf-8")
         DOC.write_text(render(rows), encoding="utf-8")
         print(f"[engine-ledger] 已写入 {OUT} 与 {DOC}（{len(rows)} 条）")
@@ -171,7 +179,8 @@ def main(argv=None) -> int:
     for path in sorted(set(ledger) - set(current)):
         problems.append(f"台账有、磁盘无：{path}")
     for path in sorted(set(current) & set(ledger)):
-        if current[path]["sha256"] != ledger[path]["sha256"]:
+        if (current[path]["sha256"] != ledger[path]["sha256"]
+                and current[path].get("sha256_raw") != ledger[path]["sha256"]):
             problems.append(f"哈希漂移：{path}（改完请运行 --write）")
         if current[path]["status"] == "shared_adapter" and "shared.engines" not in _text(ROOT / path):
             problems.append(f"声明 shared 但未 import：{path}")

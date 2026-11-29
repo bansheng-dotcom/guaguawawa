@@ -256,6 +256,9 @@ def cmd_brief(args) -> int:
                                    "确认后加 --confirm --ack-cards "
                                    "--user-said \"用户原话\" 才会发卡。")
             if args.confirm:
+                # P0/P1：确认发卡即切换 strict 执行策略（前置件不齐会被 issue 拒绝）
+                from core.cards import execution as _exec
+                _exec.ensure_strict(base)
                 # 审完即发：确认映射与发卡是同一次动作，避免"确认了但没发"
                 res = {**res, "issued": pipeline.issue(base)}
                 if not res["issued"].get("ok"):
@@ -359,13 +362,24 @@ def cmd_probe(args) -> int:
 
 
 def cmd_preflight(args) -> int:
-    """拆卡线预检：clarify/plan/issued/claims/nonce/来源/语义层七项。"""
+    """拆卡线预检：clarify/plan/issued/claims/nonce/来源/语义层七项。
+
+    结果落 `plan/preflight.json`——它是 strict 发卡的入场券（P1）。
+    只打印不落盘会让 strict 永远缺这一件，发不出卡。
+    """
     import importlib.util
+    from datetime import datetime
+    from pathlib import Path as _P
     sp = ROOT / "scripts" / "preflight.py"
     spec = importlib.util.spec_from_file_location("dsh_preflight", sp)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)  # type: ignore[union-attr]
-    r = mod.run(args.dir, int(getattr(args, "min_sources", 50) or 50))
+    _ms = getattr(args, "min_sources", 50)
+    r = mod.run(args.dir, int(50 if _ms is None else _ms))
+    r["generated_at"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    pf = _P(args.dir) / "plan" / "preflight.json"
+    pf.parent.mkdir(parents=True, exist_ok=True)
+    pf.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
     for c in r["checks"]:
         print(("[OK]   " if c["ok"] else "[FAIL] ") + f'{c["id"]} {c["msg"]}')
     print("PASS" if r["ok"] else "FAIL")
@@ -388,12 +402,22 @@ def cmd_collect(args) -> int:
     verify = bool(getattr(args, "verify_quotes", True))
     strict = bool(getattr(args, "strict_quotes", True))
     allow_degraded = bool(getattr(args, "allow_degraded", False))
+    waiver_reason = str(getattr(args, "waiver_reason", "") or "").strip()
+    waiver_scope = str(getattr(args, "waiver_scope", "") or "").strip()
     if (not verify or not strict) and not allow_degraded:
         print(json.dumps({
             "ok": False, "stage": "evidence_gate",
             "error": "关闭回抓或关闭严格核验属于降级，必须显式加 --allow-degraded；"
                      "降级会写进 manifest.quotes.degraded，产物会标出来",
             "requested": {"verify_quotes": verify, "strict_quotes": strict}},
+            ensure_ascii=False, indent=1))
+        return 2
+    if allow_degraded and not (waiver_reason and waiver_scope):
+        print(json.dumps({
+            "ok": False, "stage": "waiver",
+            "error": "允许降级必须写 --waiver-reason（为什么降级）与 --waiver-scope（降级范围）",
+            "hint": "例：--waiver-reason \"目标站点反爬，改为人工核验\" "
+                    "--waiver-scope \"仅本次 29 条来源\""},
             ensure_ascii=False, indent=1))
         return 2
     paths.assert_writable(args.out, allow_runtime=True)
@@ -407,7 +431,9 @@ def cmd_collect(args) -> int:
         intent=str(getattr(args, "intent", "") or ""),
         allow_open_needs=bool(getattr(args, "allow_open_needs", False)),
         allow_legacy=bool(getattr(args, "allow_legacy", False)),
-        project=proj)
+        project=proj,
+        waiver_reason=waiver_reason,
+        waiver_scope=waiver_scope)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     cov = merged.get("coverage") or {}
@@ -543,6 +569,43 @@ def cmd_run_line(args) -> int:
                               "error": f"claims 读不了：{exc}"},
                              ensure_ascii=False))
             return 2
+        # P2/P3：strict 项目要求 R03/R04 已签，且降级必须带 waiver
+        from core.cards import execution as _exec
+        _proj_root = cp.resolve().parent.parent
+        _strict = _exec.is_strict(_proj_root)
+        _waiver_reason = str(getattr(args, "waiver_reason", "") or "").strip()
+        _waiver_scope = str(getattr(args, "waiver_scope", "") or "").strip()
+        if _strict:
+            from core.review import run_reviews
+            _rs = run_reviews(_proj_root, _c)
+            _c["r03"], _c["r04"] = _rs["r03"], _rs["r04"]
+            if not _rs["r03"].get("ok") or not _rs["r04"].get("ok"):
+                print(json.dumps({
+                    "ok": False, "stage": "review_gate",
+                    "error": "strict 项目未通过 R03/R04 独立复核，禁止渲染",
+                    "r03": _rs["r03"].get("failed") or [],
+                    "r04": _rs["r04"].get("failed") or [],
+                    "hint": "修完 claims 后重跑 collect；确需排障加 --waiver-reason"},
+                    ensure_ascii=False, indent=1))
+                return 2
+            if (not bool(getattr(args, "gate_hard", True))
+                    or not bool(getattr(args, "prose_hard", True))) \
+                    and not (_waiver_reason and _waiver_scope):
+                print(json.dumps({
+                    "ok": False, "stage": "waiver",
+                    "error": "strict 项目关闭硬门禁/文笔门禁必须写 --waiver-reason",
+                    "hint": "例：--waiver-reason \"仓库 G0 锁漂移，先交付再修\" "
+                            "--waiver-scope \"仅本次渲染\""},
+                    ensure_ascii=False, indent=1))
+                return 2
+            if _waiver_reason:
+                _c["waiver"] = {"reason": _waiver_reason,
+                                "scope": _waiver_scope,
+                                "flags": {"gate_hard": bool(getattr(args, "gate_hard", True)),
+                                          "prose_hard": bool(getattr(args, "prose_hard", True))}}
+                _c["banner"] = "【非满血】豁免：" + _waiver_reason
+                cp.write_text(json.dumps(_c, ensure_ascii=False, indent=2),
+                              encoding="utf-8")
         # 2026-11-22 起：只有「收卡产物」才能直接渲染。收卡产物带 dispatch
         # （nonce 校验结果）或 coverage（发卡/收卡对账）；手写 claims 没有这两样，
         # 必须显式 --solo-claims --allow-solo，并按唯一 URL 过来源门槛。
@@ -763,6 +826,12 @@ def main(argv=None) -> int:
                     help="流程门禁不过就判失败（默认开）")
     rl.add_argument("--no-gate-hard", dest="gate_hard", action="store_false",
                     help="流程门禁只记录，不判失败（排障用，产物会标 degraded）")
+    rl.add_argument("--debug-no-gate", dest="gate_hard", action="store_false",
+                    help="排障用：等价 --no-gate-hard；strict 项目必须配 --waiver-reason")
+    rl.add_argument("--waiver-reason", default="",
+                    help="降级原因（strict 项目关硬门禁/文笔门禁时必填）")
+    rl.add_argument("--waiver-scope", default="",
+                    help="降级范围（哪些报告/哪些节）")
     rl.add_argument("--pdf", action="store_true")
     rl.add_argument("--quote-mode", choices=("off", "warn", "strict"), default="off")
     rl.add_argument("--min-binding", type=float, default=0.8)
@@ -927,6 +996,10 @@ def main(argv=None) -> int:
                     help="未核过只告警（降级，需同时给 --allow-degraded）")
     cl.add_argument("--allow-degraded", action="store_true",
                     help="显式授权降级；降级会写进 manifest.quotes.degraded")
+    cl.add_argument("--waiver-reason", default="",
+                    help="降级原因（allow-degraded 时必填）")
+    cl.add_argument("--waiver-scope", default="",
+                    help="降级范围（哪些来源/哪些节）")
     cl.add_argument("--allow-open-needs", action="store_true",
                     help="允许卡间协商有未闭环的 need（默认不闭环就拒收）")
     cl.add_argument("--allow-legacy", action="store_true",

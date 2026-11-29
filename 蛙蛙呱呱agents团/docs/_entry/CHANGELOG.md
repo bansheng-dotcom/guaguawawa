@@ -8,6 +8,28 @@
 
 ---
 
+## 2026-11-29（第三十三轮）· 满血运行：执行可验证 / 前置硬门 / 验收独立 / 降级显式 / 覆盖率先行
+
+一句话：**发卡到执行之间补了桥，降级到放行之间装了闸；代写、缺 trace、无 waiver 的降级不再能静默出稿。**
+
+| 件 | 落点 | 说明 |
+|---|---|---|
+| 派活凭证 | `core/cards/execution.py` | 每卡 HMAC token 绑 card/role/nonce/questions；`verify_token` 防串卡与事后改卡 |
+| 执行轨迹 | `core/cards/execution.py` | `run_trace.json` 必填；`agent_id` 不得是编排/作者本身；`producer_id` 同判 |
+| 前置硬门 | `core/cards/pipeline.py` `issue()` | strict 下发卡前查 supply / r18 `data_catalog.json` / `plan/preflight.json`，缺一不发 nonce |
+| 独立验收 | `core/review/` | collect 后自动跑 R03 合规红线 + R04 六项证据评审，落 `r03_signoff.json` / `r04_signoff.json`；未签不渲染 |
+| 降级显式 | `core/report/report_cli.py` | `--allow-degraded` 与关闭硬门/文笔门禁必须同时给 `--waiver-reason` + `--waiver-scope`；`--debug-no-gate` |
+| 覆盖率首屏 | `core/cards/pipeline.py`、`scripts/compile_agent_report.py` | 填充率 ≥60% 全量 / 30–60% 点证据稿 / <30% 缺口清单稿；首屏横幅带降级项与豁免 |
+| 门禁锁 | `scripts/check_gate_lock.py --write` | `G0_gate_lock` 漂移清零（锁与 `check_report_flow.py` 对齐） |
+| 回归 | `tests/test_execution_upgrade.py` | 13 例：token 篡改 / 缺 trace / 自报 producer / 前置三件 / R03 红线 / R04 证伪 / waiver scope |
+
+诚实边界（大人糖 strict E2E 发现并修的三处）：
+- `report preflight` 原先只打印不落盘 → strict 永远缺 `plan/preflight.json`，发不出卡；现落盘。
+- 探源目录真实落点是 `cards/r18/data_catalog.json`（键 `catalog`），前置门原先查 `_probe_r18` + `sources` → 永远判缺；已对齐。
+- `--min-sources 0` 被 `or 50` 吃掉，关不掉来源门槛；已修。
+
+E2E 结果（大人糖项目副本，strict）：preflight P1–P9 PASS → `brief --confirm` 发 4 张采集卡 + 探源卡 → `collect` 拒收全部旧 claims（nonce 不匹配）、标注 r18 缺卡、R04 无 A/B 级来源。旧 claims 是自报产出，闸按设计拦下；要出稿必须由真实执行者按新 nonce 交 claims + run_trace。
+
 ## 2026-11-27（第三十二轮）· Tier A/Tier B/Tier C 全面补厚：五条生产线 + 设计契约 + 图表审计
 
 一句话：**r05/r11/r07/r12/r09 各有一条可端到端跑通的生产链；20 角色黄金/误用补齐，

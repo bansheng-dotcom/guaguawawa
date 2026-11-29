@@ -37,7 +37,7 @@ _RE_COMPETITOR = re.compile(r"(竞品|对标|竞争对手|头部|对比)")
 _RE_DATA = re.compile(r"(已有|手上有|现有|数据|报告|结论|报表)")
 _RE_BUDGET = re.compile(r"(预算|\d+(?:万|亿|万元|亿元))")
 _RE_CANDIDATE = re.compile(r"(候选|备选|必须包含|必选)")
-_RE_CHANNEL = re.compile(r"(线上|线下|渠道|门店|电商|平台)")
+_RE_CHANNEL = re.compile(r"(线上|线下|渠道|实体|电商|平台)")
 
 # 4 个决策锚点：永远出现，且是拆卡/问题树的前置
 DECISION_QUESTIONS = [
@@ -68,9 +68,9 @@ CONTEXT_PACKS = {
     "data": [
         {"group": "上下文", "text": "数据覆盖哪个时间段？能否做趋势？",
          "changes_decisions": True, "why": "决定期次与可比性", "skip_if": _RE_TIME},
-        {"group": "上下文", "text": "金额是 GMV 还是零售额？含税否？单位量级是什么？",
+        {"group": "上下文", "text": "金额是 GMV 还是销售额？含税否？单位量级是什么？",
          "changes_decisions": True, "why": "决定口径与可复算"},
-        {"group": "上下文", "text": "每行代表什么（订单/门店/天）？",
+        {"group": "上下文", "text": "每行代表什么（订单/主体/天）？",
          "changes_decisions": True, "why": "决定粒度与聚合方式"},
         {"group": "上下文", "text": "这份数据最想回答哪 3 个问题？",
          "changes_decisions": True, "why": "决定分析主线"},
@@ -107,7 +107,7 @@ CONTEXT_PACKS = {
 DELIVERY_QUESTIONS = [
     {"group": "交付", "text": "口径有偏好吗（平台/统计、含税/不含）？",
      "changes_decisions": False, "why": "只影响口径标注"},
-    {"group": "交付", "text": "结论落到什么颗粒度（品类/品牌/单品/门店）？",
+    {"group": "交付", "text": "结论落到什么颗粒度（品类/品牌/单品/主体）？",
      "changes_decisions": True, "why": "决定拆卡粒度"},
     {"group": "交付", "text": "报告给谁看？他习惯什么格式（一页纸/长报告/PPT）？",
      "changes_decisions": False, "why": "只影响交付形态"},

@@ -1349,6 +1349,18 @@ def issue(base: str, only: Optional[List[str]] = None) -> Dict[str, Any]:
     c = report_clarify.load(base)
     asks = {a["id"]: a for a in c.get("asks") or []}
 
+    # P0/P1：strict 模式下，发卡前先确认「执行策略 + 前置三件」
+    from core.cards import execution as _exec
+    policy = _exec.load_policy(root)
+    if _exec.is_strict(root):
+        missing = _exec.missing_prereqs(root)
+        if missing:
+            return {"ok": False, "stage": "prereq",
+                    "error": "strict 执行模式的前置件未齐，拒绝发卡",
+                    "missing": missing,
+                    "hint": "先跑 report probe --issue → 回填 data_catalog.json → "
+                            "report probe → report preflight；或把 execution_policy.yaml "
+                            "改成 mode: warn 显式降级（会记 degraded）"}
     # v1.5：发卡前先过拆卡 SOP 门禁（S7）。不过门禁就不发卡。
     gate = pre_issue_gates(root)
     if not gate.get("ok"):
@@ -1404,6 +1416,7 @@ def issue(base: str, only: Optional[List[str]] = None) -> Dict[str, Any]:
         ct = card.get("contract") or contracts.get(rid) or {}
         nonce = secrets.token_hex(8)
         sig = sign(rid, nonce, qids)
+        token = _exec.issue_token(root, rid, nonce, qids)
         d = root / "cards" / rid
         d.mkdir(parents=True, exist_ok=True)
         dims = {str(c.get("dim") or "") for c in my_cells}
@@ -1477,6 +1490,8 @@ def issue(base: str, only: Optional[List[str]] = None) -> Dict[str, Any]:
                              ensure_ascii=False, indent=2),
                   "```", "",
                   "- `by` 写真正执行这张卡的智能体 id；填 `r01` / `solo` 视为代写，直接拒收",
+                  "- 交 claims 时必须附 `run_trace.json`（agent_id / model / steps）；"
+                  "claims 顶层写 `producer_id`，且与 trace.agent_id 一致",
                   "- `questions` 必须和上面分配的一致", "",
                   _TASK_TAIL]
         (d / "TASK.md").write_text("\n".join(lines), encoding="utf-8")
@@ -1498,6 +1513,9 @@ def issue(base: str, only: Optional[List[str]] = None) -> Dict[str, Any]:
             encoding="utf-8")
         (d / "answers.json").write_text(json.dumps(
             {"answers": []}, ensure_ascii=False, indent=2), encoding="utf-8")
+        (d / "run_trace.template.json").write_text(json.dumps(
+            _exec.trace_template(rid), ensure_ascii=False, indent=2),
+            encoding="utf-8")
         (d / "claims.template.json").write_text(json.dumps({
             "schema": _claim_contract.SCHEMA,
             "contract": _claim_contract.CONTRACT,
@@ -1540,6 +1558,8 @@ def issue(base: str, only: Optional[List[str]] = None) -> Dict[str, Any]:
             "unanswered": [],
         }, ensure_ascii=False, indent=2), encoding="utf-8")
         issued[rid] = {"nonce": nonce, "sig": sig, "questions": qids,
+                       "token_id": token.get("token_id"),
+                       "execution_policy": policy.get("mode"),
                        "name": card.get("name"),
                        "contract": ct.get("task_id"),
                        "cells": len(my_cells),
@@ -1552,6 +1572,7 @@ def issue(base: str, only: Optional[List[str]] = None) -> Dict[str, Any]:
         "intent": plan.get("intent") or c.get("intent"),
         "issued_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
         "plan_sha": hashlib.sha256(pp.read_bytes()).hexdigest()[:16],
+        "execution_policy": policy,
         "card_spec": {
             "schema": gate.get("schema"),
             "passed": gate.get("passed"),
@@ -1606,6 +1627,10 @@ def verify_claims(claims: Dict[str, Any], role: str,
         return False, f"{role}: 缺 dispatch.by（谁执行的）"
     if by.lower() in SELF_WORKERS:
         return False, (f"{role}: 执行者填的是 {by}（编排/作者自己），"
+                       "视为代写，拒收")
+    prod = str(claims.get("producer_id") or "").strip()
+    if prod and prod.lower() in SELF_WORKERS:
+        return False, (f"{role}: producer_id={prod}（编排/作者自己），"
                        "视为代写，拒收")
     return True, ""
 
@@ -2081,7 +2106,8 @@ def collect(out_dir: str, require_all: bool = False,
             min_sources: int = 0, verify_quotes: bool = False,
             strict_verify: bool = False, fetch=None,
             intent: str = "", allow_open_needs: bool = False,
-            allow_legacy: bool = False, project=None
+            allow_legacy: bool = False, project=None,
+            waiver_reason: str = "", waiver_scope: str = ""
             ) -> Tuple[Dict[str, Any], List[str]]:
     """收到各角色的 claims，验完整性后合并成一份。
 
@@ -2098,6 +2124,9 @@ def collect(out_dir: str, require_all: bool = False,
     - 缺口清单写进 `merged["gaps"]`：缺单元×维度、缺地图、页数差、来源缺口。
     """
     base = Path(out_dir) / "cards"
+    from core.cards import execution as _exec
+    policy = _exec.load_policy(out_dir)
+    strict_exec = _exec.is_strict(out_dir)
     # 2026-11-23（DoD #2）：读卡前先把已填格子编译成 claims（只补没交卡的角色）
     bridge = _bridge_cells_to_claims(out_dir)
     # FEASIBILITY-SOP v5.0：收卡前做一次可行性测试。
@@ -2130,6 +2159,9 @@ def collect(out_dir: str, require_all: bool = False,
     bad: List[str] = []
     rejected: List[Dict[str, Any]] = []
     got = 0
+    cell_total = 0
+    cell_filled = 0
+    exec_warnings: List[str] = []
     expected = sorted(d.name for d in base.glob("*")
                       if d.is_dir() and (d / "TASK.md").is_file()
                       and not d.name.startswith("_"))
@@ -2203,6 +2235,48 @@ def collect(out_dir: str, require_all: bool = False,
                 rejected.append({"role": d.name, "reasons": [reason]})
                 continue
             verified_cards += 1
+        # P0：strict 模式要求「派活凭证 + 运行轨迹 + producer」三件齐
+        if strict_exec and issued:
+            rec = (issued.get("cards") or {}).get(d.name) or {}
+            okt, why_t = _exec.verify_token(out_dir, d.name, rec)
+            if not okt:
+                bad.append(why_t)
+                dispatch_rejected.append({"role": d.name, "reason": why_t})
+                rejected.append({"role": d.name, "reasons": [why_t]})
+                continue
+            producer = str(c.get("producer_id") or "").strip()
+            if not producer:
+                why_p = f"{d.name}: strict 模式缺 producer_id（无法证明谁写的正文）"
+                bad.append(why_p)
+                dispatch_rejected.append({"role": d.name, "reason": why_p})
+                rejected.append({"role": d.name, "reasons": [why_p]})
+                continue
+            okr, why_r = _exec.verify_trace(out_dir, d.name, producer)
+            if not okr:
+                bad.append(why_r)
+                dispatch_rejected.append({"role": d.name, "reason": why_r})
+                rejected.append({"role": d.name, "reasons": [why_r]})
+                continue
+            bad_pid = [str(s.get("title") or "?") for s in (c.get("sections") or [])
+                       if str(s.get("producer_id") or "").strip()
+                       and str(s.get("producer_id")).strip() != producer]
+            if bad_pid:
+                why_pid = f"{d.name}: 节 producer_id 与 claims 不一致：{bad_pid[:3]}"
+                bad.append(why_pid)
+                dispatch_rejected.append({"role": d.name, "reason": why_pid})
+                rejected.append({"role": d.name, "reasons": [why_pid]})
+                continue
+        elif issued:
+            # warn 模式：缺凭证不阻断，但在产物上留痕
+            if not _exec.token_path(out_dir, d.name).is_file():
+                exec_warnings.append(f"{d.name}: 缺 dispatch_token.json（warn）")
+            if not _exec.trace_path(out_dir, d.name).is_file():
+                exec_warnings.append(f"{d.name}: 缺 run_trace.json（warn）")
+        cells = c.get("cells") or []
+        cell_total += len(cells)
+        cell_filled += sum(1 for x in cells
+                           if isinstance(x, dict)
+                           and str(x.get("status") or "filled") == "filled")
         miss = [] if rows_mode else _need(c)
         if miss:
             bad.append(f"{d.name}: " + "；".join(miss[:3]))
@@ -2442,6 +2516,49 @@ def collect(out_dir: str, require_all: bool = False,
                       "profile": card_meta.get("profile") or "baseline",
                       "metrics": card_meta.get("metrics") or [],
                       "degraded": merged["degraded"]}
+    # ---- P0/P3/P4：执行留痕、降级 waiver、覆盖率先行 --------------------- #
+    merged["execution_policy"] = policy
+    merged["execution_warnings"] = exec_warnings
+    fill_rate = round(cell_filled / cell_total, 3) if cell_total else 0.0
+    merged["coverage_cells"] = {"total": cell_total, "filled": cell_filled,
+                                "unavailable": cell_total - cell_filled,
+                                "rate": fill_rate}
+    waiver = {"reason": str(waiver_reason or "").strip(),
+              "scope": str(waiver_scope or "").strip()}
+    merged["waiver"] = waiver
+    # P2：收卡后独立验收（R03 合规 / R04 证据结构）
+    from core.review import run_reviews
+    reviews = run_reviews(out_dir, merged)
+    merged["r03"] = reviews["r03"]
+    merged["r04"] = reviews["r04"]
+    if strict_exec:
+        if not reviews["r03"].get("ok"):
+            bad.append("R03 合规复核未过："
+                       + "；".join(reviews["r03"].get("failed") or [])[:200])
+        if not reviews["r04"].get("ok"):
+            bad.append("R04 独立评审未过："
+                       + "；".join(reviews["r04"].get("failed") or [])[:200])
+        if (not verify_quotes or not strict_verify) and not (
+                waiver["reason"] and waiver["scope"]):
+            bad.append("strict 模式关闭回抓/严格核验但未给完整的 --waiver-reason + --waiver-scope")
+    label = ("全量分析" if fill_rate >= 0.6 else
+             "点证据稿" if fill_rate >= 0.3 else "缺口清单稿")
+    merged["meta"]["coverage_cells"] = merged["coverage_cells"]
+    merged["meta"]["fill_rate"] = fill_rate
+    merged["meta"]["capability_label"] = label
+    if strict_exec and fill_rate < 0.5:
+        merged["meta"]["title_prefix"] = ("【点证据稿】" if fill_rate >= 0.3
+                                          else "【缺口清单稿】")
+    banner = ""
+    if merged["degraded"] or waiver["reason"]:
+        bits = []
+        if merged["degraded"]:
+            bits.append("降级项：" + "、".join(merged["degraded"]))
+        if waiver["reason"]:
+            bits.append("豁免：" + waiver["reason"])
+        banner = "【非满血】" + "；".join(bits)
+    merged["banner"] = banner
+    merged["meta"]["banner"] = banner
     # 数据层：把合并后的数字归一成 raw（行/度量/冲突/覆盖），并落 raw.xlsx。
     # 这是图表的唯一数据源；没有它，图只能从段落里猜。
     try:

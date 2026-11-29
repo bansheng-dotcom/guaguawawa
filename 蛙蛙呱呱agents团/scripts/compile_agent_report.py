@@ -213,6 +213,20 @@ def build_draft(claims: Dict[str, Any]) -> Dict[str, Any]:
     # 标题：卡里没写就退到 intent。以前退到「研究报告」，被编辑层当成
     # 占位标题替换成「首节结论」，于是报告 H1 变成了半句话（2026-11-20）。
     title0 = meta.get("title") or meta.get("intent") or ""
+    prefix = str(meta.get("title_prefix") or "")
+    if prefix and not str(title0).startswith(prefix):
+        title0 = prefix + str(title0)
+    banner = str(claims.get("banner") or meta.get("banner") or "")
+    cov_cells = claims.get("coverage_cells") or meta.get("coverage_cells") or {}
+    summary = []
+    if banner:
+        summary.append(banner)
+    if cov_cells.get("total"):
+        summary.append("覆盖：格子 %s/%s（%.1f%%）；能力级别：%s"
+                       % (cov_cells.get("filled"), cov_cells.get("total"),
+                          float(cov_cells.get("rate") or 0) * 100,
+                          meta.get("capability_label") or "未标注"))
+    summary += [s["title"] for s in sections[:4]]
     from core import structure_guard as _sg  # noqa: PLC0415
     return {
         "profile": meta.get("profile") or "research",
@@ -226,7 +240,9 @@ def build_draft(claims: Dict[str, Any]) -> Dict[str, Any]:
                                                    f"{meta.get('doc_type') or '研究报告'}"],
         "standfirst": claims.get("standfirst") or "",
         "metrics": metrics,
-        "summary": [s["title"] for s in sections[:4]],
+        "summary": summary,
+        "banner": banner,
+        "coverage_cells": cov_cells,
         "sections": sections,
         "boundaries": list(claims.get("boundaries") or [])[:10],
         # SUPPLY-SOP v7.0：能力级别透传到报告（口径节要写「计划 Lx / 实际 Ly」）
