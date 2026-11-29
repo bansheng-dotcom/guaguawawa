@@ -33,6 +33,19 @@ def role_dirs():
             yield name, path
 
 
+def _kill_tree(proc) -> None:
+    """超时必须杀整棵进程树：角色测试会再起子进程，只杀直接子进程会留下孙子进程占住管道。"""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                       capture_output=True)
+    else:
+        import signal
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except OSError:
+            proc.kill()
+
+
 def run_role(name: str, path: str, timeout: int) -> dict:
     script = os.path.join(path, "run_tests.py")
     if not os.path.isfile(script):
@@ -40,13 +53,23 @@ def run_role(name: str, path: str, timeout: int) -> dict:
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1",
                PYTHONDONTWRITEBYTECODE="1",
                PYTHONPATH=ROOT + os.pathsep + os.environ.get("PYTHONPATH", ""))
+    kwargs = {"cwd": path, "stdout": subprocess.PIPE, "stderr": subprocess.PIPE,
+              "text": True, "encoding": "utf-8", "errors": "replace", "env": env}
+    if os.name == "nt":
+        kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        kwargs["start_new_session"] = True
+    proc = subprocess.Popen([sys.executable, "run_tests.py"], **kwargs)
     try:
-        proc = subprocess.run([sys.executable, "run_tests.py"], cwd=path,
-                              capture_output=True, text=True, encoding="utf-8",
-                              errors="replace", env=env, timeout=timeout)
+        stdout, stderr = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
+        _kill_tree(proc)
+        try:
+            proc.communicate(timeout=10)
+        except Exception:  # noqa: BLE001
+            pass
         return {"role": name, "ok": False, "reason": f"超时 >{timeout}s"}
-    out = (proc.stdout or "") + (proc.stderr or "")
+    out = (stdout or "") + (stderr or "")
     fails = [ln.strip() for ln in out.splitlines() if ln.strip().startswith("FAIL")]
     summary = ""
     for ln in reversed(out.splitlines()):
