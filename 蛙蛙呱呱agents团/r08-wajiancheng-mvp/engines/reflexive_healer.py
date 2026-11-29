@@ -15,9 +15,13 @@ from __future__ import annotations
 import copy
 from typing import Any, Dict, List, Tuple
 
+from shared.engines.reflexive_healer import ReflexiveHealerCore
 
-class PrototypeReflexiveHealer:
+
+class PrototypeReflexiveHealer(ReflexiveHealerCore):
     """R08 L03 自愈反思与红线审判引擎。"""
+
+    ROLE = "r08-wajiancheng-mvp"
 
     VAGUE_WORDS = ["待定", "TODO", "todo", "稍后补充", "视情况而定", "占位", "后续开发", "暂无"]
     PRODUCTION_KEYWORDS = ["分布式", "k8s", "微服务架构", "生产级高可用", "跨机房容灾", "分库分表"]
@@ -97,13 +101,9 @@ class PrototypeReflexiveHealer:
         }
 
     def _check_vague(self, val: Any, prefix: str, violations: List[str]) -> None:
-        if isinstance(val, str):
-            for w in self.VAGUE_WORDS:
-                if w in val:
-                    violations.append(f"字段 '{prefix}' 包含空泛/占位词: '{w}'")
-        elif isinstance(val, dict):
-            for k, v in val.items():
-                self._check_vague(v, f"{prefix}.{k}" if prefix else k, violations)
-        elif isinstance(val, list):
-            for idx, item in enumerate(val):
-                self._check_vague(item, f"{prefix}[{idx}]", violations)
+        for path, value in self._walk(val, prefix):
+            if not isinstance(value, str):
+                continue
+            for word in self.VAGUE_WORDS:
+                if word in value:
+                    violations.append(f"字段 '{path}' 包含空泛/占位词: '{word}'")

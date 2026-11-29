@@ -1,61 +1,36 @@
 # -*- coding: utf-8 -*-
-"""engines/diff_patch_engine.py - [L08] 局部差量层：RFC 6902 JSON Patch 增量热修与恒等校验。
+"""engines/diff_patch_engine.py - R16 薄适配器 → shared.engines.diff_patch_engine。
 
-对标开源标杆：
-- RFC 6902 (JavaScript Object Notation (JSON) Patch)
-- diff-match-patch (Stars > 8k)
-
-核心职责：
-1. 比较旧与新人事工件（如员工信息、薪酬明细、请假单等），生成 RFC 6902 标准 Patch 操作列表（add, replace, remove）；
-2. 执行无损局部 Patch 热修应用（apply_patch）；
-3. 支持局部薪酬明细修改后触发增量净额重算与恒等校验（net = gross - Σdeductions）；
-4. 避免改动一处导致全盘推倒重来。
+[L08] 局部差量层：人事工件的 RFC 6902 Patch、增量净额重算与恒等校验。
+保留原类名 HRDiffPatchEngine / DiffPatchEngine、原方法名 / 构造签名 / 返回结构。
 """
 from __future__ import annotations
 
 import copy
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
+
+from shared.engines.diff_patch_engine import DiffPatchCore
 
 
-class HRDiffPatchEngine:
+class HRDiffPatchEngine(DiffPatchCore):
     """RFC 6902 标准人事工件局部差量热修引擎。"""
+
+    ROLE = "r16-warenshi-hr"
+    ENGINE = "HRDiffPatchEngine"
+    DIFF_STYLE = "shallow"
+    APPLY_STYLE = "flat"
+    PREV_VALUE = False
 
     def __init__(self):
         pass
 
     def create_patch(self, old_doc: Dict[str, Any], new_doc: Dict[str, Any]) -> List[Dict[str, Any]]:
         """计算两个字典间的 RFC 6902 补丁列表。"""
-        patch_ops: List[Dict[str, Any]] = []
-
-        # 检查 replace / add
-        for key, new_val in new_doc.items():
-            path = f"/{key}"
-            if key not in old_doc:
-                patch_ops.append({"op": "add", "path": path, "value": new_val})
-            elif old_doc[key] != new_val:
-                patch_ops.append({"op": "replace", "path": path, "value": new_val})
-
-        # 检查 remove
-        for key in old_doc:
-            if key not in new_doc:
-                patch_ops.append({"op": "remove", "path": f"/{key}"})
-
-        return patch_ops
+        return self._diff_shallow(old_doc, new_doc, prev_value=False)
 
     def apply_patch(self, target_doc: Dict[str, Any], patch_ops: List[Dict[str, Any]]) -> Dict[str, Any]:
         """应用 RFC 6902 补丁并无损更新目标对象。"""
-        res = copy.deepcopy(target_doc)
-
-        for op in patch_ops:
-            op_type = op.get("op")
-            raw_path = op.get("path", "")
-            key = raw_path.lstrip("/")
-
-            if op_type == "add" or op_type == "replace":
-                res[key] = op.get("value")
-            elif op_type == "remove":
-                if key in res:
-                    del res[key]
+        res = self._apply_flat(target_doc, patch_ops)
 
         # 局部热修后触发薪酬净额重算与恒等校验：net = gross - Σdeductions
         if any(k in res for k in ("gross", "gross_salary", "deductions", "tax", "social_security", "housing_fund")):

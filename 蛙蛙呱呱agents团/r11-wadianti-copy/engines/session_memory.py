@@ -1,29 +1,32 @@
 # -*- coding: utf-8 -*-
-"""engines/session_memory.py - L09 会话记忆层 (Persistent Session State & Disambiguation).
+"""engines/session_memory.py - L09 会话记忆层（r11 薄适配器）。
 
-对标标杆: MemGPT (Letta) / LangGraph State Store (Stars > 15k)
-核心功能:
-1. 在 workspace/session_state.json 维护跨会话状态持久化
-2. 细粒度创作槽位记忆 (topic, channel, style, title, target_audience)
-3. 多轮上下文穿透与自然语言代词消歧（“按刚才第二套风格改写”、“把上一版的标题换过来”）
-4. 版本快照树与一键回滚 (Rollback)
+持久化会话状态、创作槽位记忆、代词消歧与版本快照回滚。
+落盘 / 时间戳 / 快照字典等公共机制由 `shared.engines.session_memory.SlotSnapshotMemory`
+承载；本文件只保留原类名 `ContentSessionMemory`、原方法签名与文案领域消歧规则。
 """
 from __future__ import annotations
 
 import copy
-import hashlib
-import json
 import os
-from core.base.workspace import role_workspace  # noqa: E402
+import sys
+from typing import Any, Dict, List, Optional
 
-import re
-import time
-from typing import Any, Dict, List, Optional, Tuple
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+_agents = os.path.dirname(_role)
+for _p in (_here, _role, _agents):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.session_memory import SlotSnapshotMemory  # noqa: E402
 
 
-class ContentSessionMemory:
+class ContentSessionMemory(SlotSnapshotMemory):
     """文案创作与运营会话记忆池。"""
 
+    ROLE = "r11"
+    SESSION_ID = "r11_default_session"
     DEFAULT_SLOTS = {
         "topic": "内容复利与自动化运营",
         "channel": "微信公众号",
@@ -33,71 +36,9 @@ class ContentSessionMemory:
         "extra_slots": {},
     }
 
-    def __init__(self, state_file: Optional[str] = None, session_id: str = "r11_default_session") -> None:
-        if not state_file:
-            here = os.path.dirname(os.path.abspath(__file__))
-            agent_root = os.path.dirname(here)
-            state_file = os.path.join(role_workspace(agent_root), "session_state.json")
-        self.state_file = state_file
-        self.session_id = session_id
-
-        self.current_state: Dict[str, Any] = {
-            "session_id": self.session_id,
-            "version": "1.0.0",
-            "slots": copy.deepcopy(self.DEFAULT_SLOTS),
-            "turn_count": 0,
-            "current_snapshot_id": None,
-            "history": [],
-            "snapshots": {},
-        }
-        self.load()
-
-    def load(self) -> None:
-        """从持久化文件加载会话状态。"""
-        if os.path.exists(self.state_file):
-            try:
-                with open(self.state_file, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                    if isinstance(data, dict):
-                        self.current_state.update(data)
-            except Exception:
-                pass
-
-    def save(self) -> None:
-        """将当前会话状态持久化至文件。"""
-        os.makedirs(os.path.dirname(self.state_file), exist_ok=True)
-        with open(self.state_file, "w", encoding="utf-8") as f:
-            json.dump(self.current_state, f, ensure_ascii=False, indent=2)
-
-    def record_turn(self, user_query: str, slot_updates: Dict[str, Any]) -> str:
-        """记录一轮创作交互，更新槽位并生成版本快照。"""
-        self.current_state["turn_count"] += 1
-        for k, v in slot_updates.items():
-            self.current_state["slots"][k] = v
-
-        turn_id = f"turn_{self.current_state['turn_count']:03d}"
-        now_str = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime())
-
-        turn_entry = {
-            "turn_id": turn_id,
-            "query": user_query,
-            "updated_slots": slot_updates,
-            "timestamp": now_str,
-        }
-        self.current_state["history"].append(turn_entry)
-
-        # 自动生成快照
-        snap_id = f"snap_{int(time.time()*1000)}"
-        self.current_state["snapshots"][snap_id] = {
-            "snapshot_id": snap_id,
-            "turn_id": turn_id,
-            "slots": copy.deepcopy(self.current_state["slots"]),
-            "timestamp": now_str,
-            "query": user_query,
-        }
-        self.current_state["current_snapshot_id"] = snap_id
-        self.save()
-        return snap_id
+    def __init__(self, state_file: Optional[str] = None,
+                 session_id: str = "r11_default_session") -> None:
+        super().__init__(state_file, session_id)
 
     def resolve_pronouns(self, query: str) -> Dict[str, Any]:
         """自然语言代词消歧：解析'按刚才第二套风格'、'换成小红书渠道'、'把刚才的标题换掉'等模糊指代。"""
@@ -139,17 +80,3 @@ class ContentSessionMemory:
             "active_channel": resolved_slots.get("channel"),
             "active_style": resolved_slots.get("style"),
         }
-
-    def list_snapshots(self) -> List[Dict[str, Any]]:
-        """获取所有历史版本快照列表。"""
-        return list(self.current_state.get("snapshots", {}).values())
-
-    def rollback(self, snapshot_id: str) -> bool:
-        """一键回滚到指定的快照版本。"""
-        if snapshot_id in self.current_state.get("snapshots", {}):
-            target_snap = self.current_state["snapshots"][snapshot_id]
-            self.current_state["slots"] = copy.deepcopy(target_snap["slots"])
-            self.current_state["current_snapshot_id"] = snapshot_id
-            self.save()
-            return True
-        return False

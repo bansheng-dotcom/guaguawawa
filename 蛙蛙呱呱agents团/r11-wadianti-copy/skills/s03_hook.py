@@ -20,6 +20,23 @@ from . import _common as c
 NAME = "hook"
 DESC = "钩子提纲立场：hook/outline"
 
+EXAMPLES = [
+    "hook hook --input artifacts/hook.json",
+    "hook outline --input artifacts/outline.json",
+]
+RETURNS = {
+    "hook": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+             "next": "下一步提示", "hook_type": "钩子类型",
+             "title_count": "标题备选数"},
+    "outline": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+                "next": "下一步提示", "h2_count": "提纲二级标题数"},
+}
+NOT_FOR = [
+    "要校验整篇成稿字数与禁词 → 用 copy article",
+    "需要选题或关键词 → 用 topic / seo",
+    "需要证据台账支撑结论 → 用 content_chain research",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

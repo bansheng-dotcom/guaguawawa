@@ -13,9 +13,13 @@ import math
 import re
 from typing import Any, Dict, List, Tuple
 
+from shared.engines.reflexive_healer import ReflexiveHealerCore
 
-class AnalysisReflexiveHealer:
+
+class AnalysisReflexiveHealer(ReflexiveHealerCore):
     """分析结果审校与反思自愈器。"""
+
+    ROLE = "r06-wadeqing-analyst"
 
     ADVICE_PATTERNS = [
         (re.compile(r"必须立即"), "R06-REDLINE-101"),
@@ -35,15 +39,10 @@ class AnalysisReflexiveHealer:
     # 病灶扫描
     # ------------------------------------------------------------------ #
     def _walk_numbers(self, node: Any, path: str, out: List[Tuple[str, float]]) -> None:
-        if isinstance(node, dict):
-            for k, v in node.items():
-                self._walk_numbers(v, f"{path}/{k}", out)
-        elif isinstance(node, (list, tuple)):
-            for i, v in enumerate(node):
-                self._walk_numbers(v, f"{path}/{i}", out)
-        elif isinstance(node, float):
-            if math.isnan(node) or math.isinf(node):
-                out.append((path or "/", node))
+        for p, value in self._walk(node, path, style="pointer",
+                                   sequence_types=(list, tuple)):
+            if isinstance(value, float) and (math.isnan(value) or math.isinf(value)):
+                out.append((p or "/", value))
 
     def audit_report(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         """结构化审计：返回带严重级别与 JSON Pointer 定位的问题清单。"""

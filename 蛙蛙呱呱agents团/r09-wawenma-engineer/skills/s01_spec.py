@@ -14,6 +14,29 @@ from . import _common as c
 NAME = "spec"
 DESC = "技术规格与架构：模块边界、拓扑、工程约束"
 
+EXAMPLES = [
+    "spec spec --input artifacts/spec.json",
+    "spec arch --input artifacts/spec.json",
+]
+RETURNS = {
+    "spec": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "module_count": "模块数", "boundary_ok": "模块边界完整且不重名",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+    "arch": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "service_count": "服务数", "topology": "拓扑类型",
+        "edge_count": "连线数", "dangling_edges": "引用了不存在服务的边",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+}
+NOT_FOR = [
+    "产品方案、需求优先级与排期 → 归 r07",
+    "快速 MVP 原型搭建 → 归 r08",
+    "编写业务代码或部署服务 → 本技能只校验规格/拓扑工件",
+]
+
 ACTIONS = {
     "spec": "技术规格与模块边界",
     "arch": "架构拓扑与服务连线",

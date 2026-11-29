@@ -26,6 +26,29 @@ from . import _common as c
 NAME = "h3prompt"
 DESC = "MiniMax H3 视频提示词：build/audit（T2VA/I2VA/FL2VA/L2VA/Ref2VA）"
 
+EXAMPLES = [
+    "h3prompt build --input artifacts/h3_spec.json --out artifacts/h3_prompt.txt",
+    "h3prompt audit --input artifacts/h3_spec.json",
+]
+RETURNS = {
+    "build": {
+        "ok": "是否通过门禁", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "mode": "t2va/i2va/fl2va/l2va/ref2va",
+        "duration_sec": "时长（秒）", "shot_count": "镜头数",
+        "prompt": "装配好的提示词", "out": "落盘的 .txt 路径",
+    },
+    "audit": {
+        "ok": "是否通过门禁", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "mode": "模式", "duration_sec": "时长（秒）",
+        "shot_count": "镜头数", "prompt": "固定为 null", "out": "固定为 null",
+    },
+}
+NOT_FOR = [
+    "真实视频生成/剪辑 → 交给支持视频的生成服务；本技能只装配提示词",
+    "脚本分镜文案创作 → r11 内容主笔",
+    "音视频转码与字幕 → media / transcribe",
+]
+
 MODES = ("t2va", "i2va", "fl2va", "l2va", "ref2va")
 MIN_DURATION = 4.0
 MAX_DURATION = 15.0

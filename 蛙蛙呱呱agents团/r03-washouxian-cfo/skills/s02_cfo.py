@@ -19,6 +19,38 @@ from skills import _common as c
 NAME = "cfo"
 DESC = "CFO 经营诊断：runway/unitecon/healthcheck"
 
+EXAMPLES = [
+    "cfo runway --input artifacts/runway.json",
+    "cfo unitecon --input artifacts/cohorts.json",
+    "cfo healthcheck --input artifacts/three_statements.json",
+]
+RETURNS = {
+    "runway": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "rows": "list[{month, mrr, net_burn, cash_end, runway_months}]（最多 24 期）",
+        "trigger_count": "命中触发器数",
+        "triggers": "list[{month, trigger, runway_months}]",
+        "burn_multiple": "总净烧钱/净新增 ARR（无法算时为 null）",
+        "cash_out_month": "现金耗尽月份（未耗尽为 null）",
+        "next": "下一步提示",
+    },
+    "unitecon": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "cohort_count": "队列数",
+        "cohorts": "list[{label, cac, arpa, monthly_churn, ltv, "
+                   "payback_months, ltv_cac}]",
+        "next": "下一步提示",
+    },
+    "healthcheck": {"ok": "是否全部通过", "checks": "逐条勾稽检查项",
+                    "next": "下一步提示"},
+}
+NOT_FOR = [
+    "经营异常归因、增长结论与行动建议 → 交 r06 分析师 / r01 主理人，"
+    "本技能只出诊断门禁不下经营结论",
+    "财务报表正文与月结包 → 交 r01 报告产线",
+    "融资/降本最终决策 → 触发器命中后交 r01 拍板，本技能只给触发器",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

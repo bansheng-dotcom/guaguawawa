@@ -19,6 +19,34 @@ from . import _common as c
 NAME = "quality"
 DESC = "独立质量评价：critique（禁词/证据链/绝对词三查 + soundness findings）与 converge（总 issue 不再下降即收敛）"
 
+EXAMPLES = [
+    "quality critique --input artifacts/claims.json",
+    "quality converge --input artifacts/findings_round1.json --compare artifacts/findings_round2.json",
+]
+RETURNS = {
+    "critique": {
+        "claims_checked": "逐条 claim {id, text, kind, evidence_refs, status, problems}",
+        "findings": "soundness findings [{id, check, title, detail, severity, autoFixable, suggestedFix, evidence}]",
+        "error_count": "error 条数（>0 即阻断签发）",
+        "warning_count": "warning 条数",
+        "verdict": "PASS / FAIL",
+        "next": "下一步提示",
+    },
+    "converge": {
+        "v1_count": "第一轮 findings 总数",
+        "v2_count": "第二轮 findings 总数",
+        "delta": "v2 - v1",
+        "converged": "总 issue 是否不再下降",
+        "verdict": "CONVERGED / ITERATING / INVALID",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "替生产方改写 claim 或补证据不是评审职责",
+    "生成报告正文或结论不是本角色职责（归 R01 报告产线）",
+    "统计显著性或分布检验 → 用 ttest / anova 等统计技能",
+]
+
 ACTIONS = {
     "critique": "对工作产品的 claims 做禁词、证据链、绝对词三查，error 阻断签发",
     "converge": "对照两轮 findings 总数，不再下降即 converged 终止循环",

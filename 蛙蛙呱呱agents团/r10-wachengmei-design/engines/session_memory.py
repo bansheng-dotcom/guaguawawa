@@ -1,43 +1,45 @@
 # -*- coding: utf-8 -*-
-"""engines/session_memory.py - R10 视觉设计官 · L09 多轮交互会话记忆层 (Session Memory).
+"""engines/session_memory.py - R10 视觉设计官 · L09 会话记忆层（薄适配器）。
 
-对标 MemGPT (Letta) / LangGraph State Store (Stars > 15k)：
-1. 持久化存储设计上下文记忆池至 workspace/session_state.json；
-2. 自然语言代词消歧（“按刚才第二套方案调整”、“把上次的海报换成赛博风”）；
-3. 历史版本快照管理与一键无损回滚 (Rollback)。
+设计上下文记忆池、代词消歧与版本快照回滚。
+JSON 落盘 / 时间戳 / 角色路径由 `shared.engines.session_memory.SessionMemoryCore`
+承载；本文件保留原类名 `VisualSessionMemory`、原方法签名与视觉设计领域消歧规则。
 """
 from __future__ import annotations
 
-import datetime
-import json
 import os
+import sys
+from typing import Any, Dict, List, Optional
+
 from core.base.workspace import role_workspace  # noqa: E402
 
-import re
-from typing import Any, Dict, List, Optional
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+_agents = os.path.dirname(_role)
+for _p in (_here, _role, _agents):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.session_memory import SessionMemoryCore  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AGENT_DIR = os.path.dirname(HERE)
 DEFAULT_STATE_FILE = os.path.join(role_workspace(AGENT_DIR), "session_state.json")
 
 
-class VisualSessionMemory:
+class VisualSessionMemory(SessionMemoryCore):
     """L09 视觉设计会话记忆管理池。"""
+
+    ROLE = "r10"
 
     def __init__(self, state_file: str = DEFAULT_STATE_FILE):
         self.state_file = state_file
         self.state = self._load()
 
     def _load(self) -> Dict[str, Any]:
-        if os.path.exists(self.state_file):
-            try:
-                with open(self.state_file, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception:
-                pass
-        return {
+        return self._read_json_loose(self.state_file, {
             "session_id": "r10-interactive-session",
-            "initialized_at": datetime.datetime.now().isoformat(),
+            "initialized_at": self._iso_now(),
             "active_context": {
                 "last_concept": "商业宣传主视觉",
                 "last_style": "commercial-photography",
@@ -46,18 +48,16 @@ class VisualSessionMemory:
             },
             "snapshots": {},
             "history": [],
-        }
+        })
 
     def _save(self) -> None:
-        os.makedirs(os.path.dirname(self.state_file), exist_ok=True)
-        with open(self.state_file, "w", encoding="utf-8") as f:
-            json.dump(self.state, f, ensure_ascii=False, indent=2)
+        self._write_json(self.state_file, self.state)
 
     def save_snapshot(self, version: str, data: Dict[str, Any]) -> str:
         """保存设计工件快照。"""
         self.state["snapshots"][version] = {
             "version": version,
-            "saved_at": datetime.datetime.now().isoformat(),
+            "saved_at": self._iso_now(),
             "data": data,
         }
         self.state["active_context"]["latest_version"] = version

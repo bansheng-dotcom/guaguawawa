@@ -10,86 +10,86 @@
 2. 提取北极星指标 (WSR, CIR, IDE, ZND, APR) 与量纲容差；
 3. 执行 8 维自动化硬门禁刚性审查 (The 8-Dimension Automation Gate Matrix)；
 4. 输出合规性审查摘要与违规门禁阻断列表。
+
+规格路径 / 读取 / 静态 KPI 与门禁装配由
+`shared.engines.spec_ledger.SpecLedgerCore` 承载；本文件只保留原类名、原方法
+签名与自动化领域 8 维门禁规则。
 """
 from __future__ import annotations
 
 import os
 import re
+import sys
 from typing import Any, Dict, List, Optional
 
 _HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPEC_PATH = os.path.join(_HERE, "AUTOMATION_SPEC.md")
 
+for _p in (os.path.dirname(os.path.abspath(__file__)), _HERE, os.path.dirname(_HERE)):
+    if _p not in sys.path:
+        sys.path.append(_p)
 
-class AutomationSpecLedger:
+from shared.engines.spec_ledger import SpecLedgerCore  # noqa: E402
+
+
+class AutomationSpecLedger(SpecLedgerCore):
     """自动化工程单一信任源规格账本管理器。"""
+
+    ROLE = "r17-wazhiwang-automation"
+    SPEC_NAME = "AUTOMATION_SPEC.md"
+    VERSION = "v13.0"
+    ROLE_TITLE = "R17 蛙织网 · 自动化与集成工程师"
+
+    KPIS: Dict[str, Any] = {
+        "WSR": {
+            "name": "工作流成功率",
+            "target": ">= 99.9%",
+            "tolerance": 0.001,
+            "description": "端到端执行成功的运行实例数 / 总触发运行数",
+        },
+        "CIR": {
+            "name": "凭据零泄露合规率",
+            "target": "= 100.0%",
+            "tolerance": 0.00,
+            "description": "明文 API Key/Token/Secret 零泄露收录与引用合规率",
+        },
+        "IDE": {
+            "name": "写操作幂等覆盖率",
+            "target": "= 100.0%",
+            "tolerance": 0.00,
+            "description": "所有写动作 100% 具备确定性幂等指纹或去重 Key",
+        },
+        "ZND": {
+            "name": "零悬空连接边比率",
+            "target": "= 100.0%",
+            "tolerance": 0.00,
+            "description": "工作流拓扑中所有节点出入边引用的 node_id 真实存在且无环",
+        },
+        "APR": {
+            "name": "高危操作审批阻断率",
+            "target": "= 100.0%",
+            "tolerance": 0.00,
+            "description": "资金调拨、生产发布、权限提权 100% 阻断并移交审批",
+        },
+    }
+
+    GATES: List[Dict[str, Any]] = [
+        {"id": "GATE-01", "name": "悬空边与拓扑无环门禁", "threshold": "dangling_edges == 0 and is_dag == True"},
+        {"id": "GATE-02", "name": "明文凭据零容忍拦截", "threshold": "plaintext_credentials_count == 0"},
+        {"id": "GATE-03", "name": "写操作幂等保障门禁", "threshold": "has_idempotency_key == True"},
+        {"id": "GATE-04", "name": "未经审批擅自发布拦截", "threshold": "unapproved_publish == False"},
+        {"id": "GATE-05", "name": "失败重试与死信兜底门禁", "threshold": "0 <= max_retries <= 10 and has_dlq == True"},
+        {"id": "GATE-06", "name": "字段映射合法性门禁", "threshold": "target_fields in snake_case and no reserved_cols"},
+        {"id": "GATE-07", "name": "AI 节点护栏与权限门禁", "threshold": "has model, purpose, guardrail, and permission"},
+        {"id": "GATE-08", "name": "全链路可观测审计门禁", "threshold": "has trigger, input, execution, output, operator"},
+    ]
 
     def __init__(self, spec_file: str = SPEC_PATH):
         self.spec_file = spec_file
 
     def load_spec(self) -> Dict[str, Any]:
         """读取并结构化解析 AUTOMATION_SPEC.md。"""
-        if not os.path.exists(self.spec_file):
-            raise FileNotFoundError(f"找不到统一规格账本: {self.spec_file}")
-
-        with open(self.spec_file, "r", encoding="utf-8") as f:
-            content = f.read()
-
-        # 提取北极星指标
-        kpis = {
-            "WSR": {
-                "name": "工作流成功率",
-                "target": ">= 99.9%",
-                "tolerance": 0.001,
-                "description": "端到端执行成功的运行实例数 / 总触发运行数",
-            },
-            "CIR": {
-                "name": "凭据零泄露合规率",
-                "target": "= 100.0%",
-                "tolerance": 0.00,
-                "description": "明文 API Key/Token/Secret 零泄露收录与引用合规率",
-            },
-            "IDE": {
-                "name": "写操作幂等覆盖率",
-                "target": "= 100.0%",
-                "tolerance": 0.00,
-                "description": "所有写动作 100% 具备确定性幂等指纹或去重 Key",
-            },
-            "ZND": {
-                "name": "零悬空连接边比率",
-                "target": "= 100.0%",
-                "tolerance": 0.00,
-                "description": "工作流拓扑中所有节点出入边引用的 node_id 真实存在且无环",
-            },
-            "APR": {
-                "name": "高危操作审批阻断率",
-                "target": "= 100.0%",
-                "tolerance": 0.00,
-                "description": "资金调拨、生产发布、权限提权 100% 阻断并移交审批",
-            },
-        }
-
-        # 提取 8 维硬门禁
-        gates = [
-            {"id": "GATE-01", "name": "悬空边与拓扑无环门禁", "threshold": "dangling_edges == 0 and is_dag == True"},
-            {"id": "GATE-02", "name": "明文凭据零容忍拦截", "threshold": "plaintext_credentials_count == 0"},
-            {"id": "GATE-03", "name": "写操作幂等保障门禁", "threshold": "has_idempotency_key == True"},
-            {"id": "GATE-04", "name": "未经审批擅自发布拦截", "threshold": "unapproved_publish == False"},
-            {"id": "GATE-05", "name": "失败重试与死信兜底门禁", "threshold": "0 <= max_retries <= 10 and has_dlq == True"},
-            {"id": "GATE-06", "name": "字段映射合法性门禁", "threshold": "target_fields in snake_case and no reserved_cols"},
-            {"id": "GATE-07", "name": "AI 节点护栏与权限门禁", "threshold": "has model, purpose, guardrail, and permission"},
-            {"id": "GATE-08", "name": "全链路可观测审计门禁", "threshold": "has trigger, input, execution, output, operator"},
-        ]
-
-        return {
-            "spec_file": os.path.basename(self.spec_file),
-            "version": "v13.0",
-            "role": "R17 蛙织网 · 自动化与集成工程师",
-            "north_star_kpis": kpis,
-            "gates_count": len(gates),
-            "gates": gates,
-            "raw_size": len(content),
-        }
+        return self._load_static_doc_spec()
 
     def verify_gate_compliance(self, artifact_type: str, data: Dict[str, Any]) -> Dict[str, Any]:
         """按 8 维自动化门禁标准对给定工件执行刚性合规审查。"""

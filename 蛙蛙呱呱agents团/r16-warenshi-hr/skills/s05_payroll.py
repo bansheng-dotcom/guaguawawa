@@ -29,6 +29,30 @@ from . import _common as c
 NAME = "payroll"
 DESC = "薪酬准备：input/calc"
 
+EXAMPLES = [
+    "payroll input --input artifacts/salary_input.json",
+    "payroll calc --input artifacts/payslip.json",
+]
+RETURNS = {
+    "ok": "全部门禁是否通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条校验结果",
+    "verdict": "PASS/FAIL",
+    "next": "通过后的交接建议或修复提示",
+    "payroll_input_count": "薪酬记录数（input/calc 均为 1）",
+    "payroll_frequency": "发放频率（input）",
+    "component_count": "薪酬组成项数量（input）",
+    "gross_pay": "毛额（calc）",
+    "net_pay": "净额（calc）",
+    "total_deduction": "扣除合计（calc）",
+    "employer_contribution": "单位缴纳合计（calc）",
+    "narrative": "一行摘要（注明非发放）",
+}
+NOT_FOR = [
+    "真实发薪、代发工资、社保与个税申报 → 一律不在能力内；本技能只做本地核算校验，结果须 R03 + 外部专业人士复核",
+    "税率、社保基数等制度性规则的法律适用判断 → 归 r03",
+    "薪酬水平市场对标与人力成本趋势分析 → 交 r06 或 r11",
+]
+
 # 制度性字段关键词：出现但无 source → 幻觉（L4 防护）
 _SYSTEM_FIELD_TOKENS = ["lance", "免税额度", "税率", "社保基数", "公积金基数",
                         "专项附加扣除", "起征点", "速算扣除"]

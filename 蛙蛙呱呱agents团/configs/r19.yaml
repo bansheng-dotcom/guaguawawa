@@ -75,3 +75,6 @@ keyword_map:
   - model card
   - 技术规范
   - 偏差分析
+knowledge_domains:
+- engineering
+knowledge_budget: 12000

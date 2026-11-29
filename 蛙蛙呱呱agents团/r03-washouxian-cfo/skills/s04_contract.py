@@ -20,6 +20,32 @@ from skills import _common as c
 NAME = "contract"
 DESC = "合同与政策：scan/policy/redline"
 
+EXAMPLES = [
+    "contract scan --input artifacts/contract.json",
+    "contract policy --input artifacts/policy.json",
+    "contract redline --input artifacts/redline.json",
+]
+RETURNS = {
+    "scan": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "findings": "list[{rule, severity, matched, why, redline}]",
+        "critical_count": "CRITICAL 命中数", "high_count": "HIGH 命中数",
+        "next": "下一步提示",
+    },
+    "policy": {"ok": "是否全部通过", "checks": "逐条字段检查项",
+               "next": "下一步提示"},
+    "redline": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "open_items": "list[{rule, severity, issue}] 未闭合项",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "正式法律意见或合同谈判代理 → 须外部律师，本技能只扫红线并给整改建议",
+    "合同条款带来的经营收益与定价结论 → 交 r06 分析师 / r01 主理人",
+    "政策全文起草 → 交 r01 报告产线，本技能只查字段完整性与可执行性",
+]
+
 # 12 条规则移植自 contract_risk_scanner.py，补充中文条款模式
 # (id, severity, patterns[regex], why, redline)
 RULES: List[Dict[str, Any]] = [

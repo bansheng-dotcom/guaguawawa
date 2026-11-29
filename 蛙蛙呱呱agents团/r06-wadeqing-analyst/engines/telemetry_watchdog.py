@@ -1,20 +1,8 @@
 # -*- coding: utf-8 -*-
-"""L10 工业容灾层 (Watchdog Circuit Breaker & OpenTelemetry Telemetry Layer)
-对标开源: Temporal / OpenTelemetry / Tenacity / Resilience4j
-核心工业级容灾能力:
-1. 看门狗熔断器 (Watchdog Circuit Breaker)：
-   - 支持 CLOSED / OPEN / HALF_OPEN 三态状态机转移；
-   - 支持超时强熔断守护 (Timeout Hard Kill / Enforcement) 与超时主动熔断；
-   - 支持动态熔断阈值自适应 (Dynamic Failure Ratio / Threshold) 与连续成功恢复计数；
-   - 具备熔断指标统计（总调用数、失败数、熔断拒绝数、恢复数等）。
-2. 全抖动指数退避重试 (Exponential Backoff with Full Jitter / Decorrelated Jitter)：
-   - 对标 AWS/Temporal 全抖动算法与最大延迟限流顶板 (cap)；
-   - 支持可配置可重试异常清单 (retryable_exceptions)。
-3. 高频链路遥测 Span 追踪 (Distributed Tracing & Telemetry)：
-   - 结构化 telemetry.jsonl 追踪；
-   - 支持上下文 Trace/Span 继承 (Parent Span ID, Context Manager `start_span`)；
-   - 自动检测并打标异常耗时离群点告警 (Latency Outlier Alerting)；
-   - Payload SHA256 签名与审计摘要。
+"""r06 薄适配器 → shared.engines.telemetry_watchdog.TelemetryCore。
+
+L10 工业容灾层：看门狗熔断（滑窗失败率 + 半开连续成功）、指数退避重试、
+超时强熔断与全链路 Span 遥测。保留原类名与分析域特有的 W3C traceparent 追踪。
 """
 from __future__ import annotations
 
@@ -22,17 +10,13 @@ import contextlib
 import hashlib
 import json
 import os
-from core.base.workspace import role_workspace  # noqa: E402
-
 import random
-import statistics
-import subprocess
-import sys
 import threading
 import time
 import uuid
-from collections import deque
-from typing import Any, Callable, Deque, Dict, Generator, List, Optional, Tuple, Type
+from typing import Any, Callable, Dict, Generator, List, Optional, Tuple, Type
+
+from shared.engines.telemetry_watchdog import TelemetryCore
 
 
 class TimeoutException(RuntimeError):
@@ -40,8 +24,10 @@ class TimeoutException(RuntimeError):
     pass
 
 
-class AnalysisWatchdogBreaker:
+class AnalysisWatchdogBreaker(TelemetryCore):
     """看门狗与熔断器，防止耗时分析或死锁阻塞系统，对标 Resilience4j 与 Temporal Activity Watchdog。"""
+
+    TIMEOUT_EXC = TimeoutException
 
     def __init__(
         self,
@@ -52,250 +38,27 @@ class AnalysisWatchdogBreaker:
         failure_ratio_threshold: float = 0.5,
         min_calls_in_window: int = 2,
     ):
-        self.failure_threshold = failure_threshold
-        self.reset_timeout_sec = reset_timeout_sec
-        self.half_open_success_threshold = half_open_success_threshold
-        self.window_size = window_size
-        self.failure_ratio_threshold = failure_ratio_threshold
-        self.min_calls_in_window = min_calls_in_window
+        self._cbw_init(failure_threshold, reset_timeout_sec,
+                       half_open_success_threshold, window_size,
+                       failure_ratio_threshold, min_calls_in_window)
 
-        self.failure_count = 0
-        self.consecutive_success_count = 0
-        self.state = "CLOSED"  # CLOSED, OPEN, HALF_OPEN
-        self.last_state_change = time.time()
-        self._outcomes: Deque[bool] = deque(maxlen=window_size)
-
-        # 统计计数
-        self.metrics = {
-            "total_calls": 0,
-            "successful_calls": 0,
-            "failed_calls": 0,
-            "rejected_calls": 0,
-            "timeout_calls": 0,
-            "tripped_count": 0,
-        }
-        self._lock = threading.Lock()
-
-    def window_stats(self) -> Dict[str, Any]:
-        """滑窗失败率统计，用于自适应熔断判定。"""
-        with self._lock:
-            outcomes = list(self._outcomes)
-        failures = sum(1 for ok in outcomes if not ok)
-        ratio = (failures / len(outcomes)) if outcomes else 0.0
-        return {
-            "window_size": self.window_size,
-            "observed": len(outcomes),
-            "failures": failures,
-            "failure_ratio": round(ratio, 4),
-            "threshold": self.failure_ratio_threshold,
-            "state": self.state,
-        }
-
-    def get_state(self) -> str:
-        with self._lock:
-            self._evaluate_state_transition(time.time())
-            return self.state
-
-    def _evaluate_state_transition(self, now: float) -> None:
-        if self.state == "OPEN":
-            if now - self.last_state_change >= self.reset_timeout_sec:
-                self.state = "HALF_OPEN"
-                self.consecutive_success_count = 0
-                self.last_state_change = now
-
-    def execute_with_guard(
-        self,
-        func: Callable,
-        args: tuple = (),
-        kwargs: dict = None,
-        timeout_sec: float = 0.0,
-    ) -> Any:
-        """在熔断器与看门狗超时监控保护下执行目标函数。"""
-        kwargs = kwargs or {}
-        now = time.time()
-
-        with self._lock:
-            self.metrics["total_calls"] += 1
-            self._evaluate_state_transition(now)
-
-            if self.state == "OPEN":
-                self.metrics["rejected_calls"] += 1
-                raise RuntimeError("CircuitBreaker is OPEN: operation rejected for self-protection")
-
-        # 若设置了正超时时间，则利用独立线程执行监护超时（看门狗硬超时杀手）
-        if timeout_sec and timeout_sec > 0:
-            result_container: List[Any] = []
-            exc_container: List[Exception] = []
-
-            def _worker():
-                try:
-                    res = func(*args, **kwargs)
-                    result_container.append(res)
-                except Exception as e:
-                    exc_container.append(e)
-
-            thread = threading.Thread(target=_worker, daemon=True)
-            thread.start()
-            thread.join(timeout=timeout_sec)
-
-            if thread.is_alive():
-                # 超时判定
-                with self._lock:
-                    self.metrics["failed_calls"] += 1
-                    self.metrics["timeout_calls"] += 1
-                    self.failure_count += 1
-                    if self.failure_count >= self.failure_threshold:
-                        self.state = "OPEN"
-                        self.metrics["tripped_count"] += 1
-                        self.last_state_change = time.time()
-                raise TimeoutException(f"Task exceeded hard watchdog limit of {timeout_sec}s")
-
-            if exc_container:
-                self._record_failure(exc_container[0])
-                raise exc_container[0]
-
-            self._record_success()
-            return result_container[0] if result_container else None
-
-        # 无超时约束或普通保护调用
-        try:
-            res = func(*args, **kwargs)
-            self._record_success()
-            return res
-        except Exception as exc:
-            self._record_failure(exc)
-            raise exc
-
-    def _record_success(self) -> None:
-        with self._lock:
-            self.metrics["successful_calls"] += 1
-            self._outcomes.append(True)
-            if self.state == "HALF_OPEN":
-                self.consecutive_success_count += 1
-                if self.consecutive_success_count >= self.half_open_success_threshold:
-                    self.state = "CLOSED"
-                    self.failure_count = 0
-                    self.consecutive_success_count = 0
-                    self._outcomes.clear()
-                    self.last_state_change = time.time()
-            elif self.state == "CLOSED":
-                self.failure_count = 0
-
-    def _record_failure(self, exc: Exception) -> None:
-        with self._lock:
-            self.metrics["failed_calls"] += 1
-            self.failure_count += 1
-            self._outcomes.append(False)
-            observed = len(self._outcomes)
-            ratio = sum(1 for ok in self._outcomes if not ok) / observed if observed else 0.0
-            ratio_tripped = (observed >= self.min_calls_in_window
-                             and ratio >= self.failure_ratio_threshold)
-            if self.state == "HALF_OPEN" or ratio_tripped or self.failure_count >= self.failure_threshold:
-                self.state = "OPEN"
-                self.metrics["tripped_count"] += 1
-                self.last_state_change = time.time()
-
-    def retry_with_backoff(
-        self,
-        func: Callable,
-        max_retries: int = 3,
-        base_delay: float = 0.05,
-        max_delay: float = 2.0,
-        retryable_exceptions: Tuple[Type[Exception], ...] = (Exception,),
-    ) -> Any:
-        """带 Full Jitter (高斯/随机均匀全抖动) 的指数退避重试 (对标 AWS/Temporal)。"""
-        last_exc = None
-        for attempt in range(max_retries):
-            try:
-                return func()
-            except retryable_exceptions as exc:
-                last_exc = exc
-                if attempt == max_retries - 1:
-                    break
-                # Full Jitter: min(max_delay, base_delay * 2^attempt) 的 [0, delay] 均匀抖动
-                exp_delay = min(max_delay, base_delay * (2 ** attempt))
-                jitter_delay = random.uniform(0.0, exp_delay)
-                time.sleep(jitter_delay)
-            except Exception as non_retryable:
-                raise non_retryable
-
-        raise RuntimeError(f"Exceeded max retries ({max_retries}): {last_exc}")
-
-    def reset(self) -> None:
-        """手动重置熔断器至初始关闭状态。"""
-        with self._lock:
-            self.state = "CLOSED"
-            self.failure_count = 0
-            self.consecutive_success_count = 0
-            self._outcomes.clear()
-            self.last_state_change = time.time()
-
-    # ------------------------------------------------------------------ #
-    # 进程级隔离执行（真·硬超时强杀，不依赖线程）
-    # ------------------------------------------------------------------ #
-    def run_isolated(self, argv: List[str], timeout_sec: float = 10.0,
-                     cwd: Optional[str] = None) -> Dict[str, Any]:
-        """在独立子进程中执行任务；超时立即 kill，主进程不被拖垮。"""
-        t0 = time.perf_counter()
-        env = dict(os.environ)
-        env["PYTHONIOENCODING"] = "utf-8"
-        with self._lock:
-            self.metrics["total_calls"] += 1
-        try:
-            proc = subprocess.run(
-                argv, cwd=cwd, capture_output=True, text=True,
-                encoding="utf-8", errors="replace", env=env, timeout=timeout_sec,
-            )
-            duration = round((time.perf_counter() - t0) * 1000.0, 3)
-            status = "OK" if proc.returncode == 0 else "FAILED"
-            with self._lock:
-                self.metrics["successful_calls" if proc.returncode == 0 else "failed_calls"] += 1
-                self._outcomes.append(proc.returncode == 0)
-            return {
-                "status": status,
-                "returncode": proc.returncode,
-                "duration_ms": duration,
-                "stdout_tail": (proc.stdout or "").strip()[-500:],
-                "stderr_tail": (proc.stderr or "").strip()[-500:],
-                "isolated": True,
-            }
-        except subprocess.TimeoutExpired as exc:
-            duration = round((time.perf_counter() - t0) * 1000.0, 3)
-            with self._lock:
-                self.metrics["failed_calls"] += 1
-                self.metrics["timeout_calls"] += 1
-                self._outcomes.append(False)
-            return {
-                "status": "TIMEOUT",
-                "returncode": None,
-                "duration_ms": duration,
-                "stdout_tail": (exc.stdout or "")[-500:] if isinstance(exc.stdout, str) else "",
-                "stderr_tail": f"killed after {timeout_sec}s hard limit",
-                "isolated": True,
-            }
-
-    def execute_with_budget(self, func: Callable, budget_sec: float,
-                            args: tuple = (), kwargs: dict = None) -> Dict[str, Any]:
-        """按剩余预算执行，返回剩余时间用于下游预算传播。"""
-        started = time.perf_counter()
-        result = self.execute_with_guard(func, args=args, kwargs=kwargs or {}, timeout_sec=budget_sec)
-        elapsed = time.perf_counter() - started
-        return {
-            "result": result,
-            "budget_sec": budget_sec,
-            "remaining_sec": round(max(0.0, budget_sec - elapsed), 4),
-            "elapsed_sec": round(elapsed, 4),
-        }
+    window_stats = TelemetryCore._cbw_window_stats
+    get_state = TelemetryCore._cbw_get_state
+    execute_with_guard = TelemetryCore._cbw_execute_guard
+    retry_with_backoff = TelemetryCore._cbw_retry_with_backoff
+    reset = TelemetryCore._cbw_reset
+    run_isolated = TelemetryCore._cbw_run_isolated
+    execute_with_budget = TelemetryCore._cbw_execute_with_budget
 
 
-class AnalysisTelemetryTracer:
+class AnalysisTelemetryTracer(TelemetryCore):
     """工业级遥测追踪器，输出结构化 OpenTelemetry 规范兼容的 telemetry.jsonl 日志。"""
 
     def __init__(self, log_path: str = None, latency_alert_threshold_ms: float = 100.0,
                  sample_rate: float = 1.0):
         if not log_path:
-            here = os.path.dirname(os.path.abspath(__file__))
-            log_path = os.path.join(role_workspace(os.path.dirname(here)), "telemetry.jsonl")
+            log_path = self._role_default_path(
+                os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         self.log_path = log_path
         self.latency_alert_threshold_ms = latency_alert_threshold_ms
         self.sample_rate = max(0.0, min(1.0, float(sample_rate)))

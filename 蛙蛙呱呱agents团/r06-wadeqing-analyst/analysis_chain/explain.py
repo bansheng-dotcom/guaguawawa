@@ -20,6 +20,16 @@ def _period(d: str, split: str) -> str:
     return "before" if str(d)[:10] <= split else "after"
 
 
+_NON_ADDITIVE_KEYS = ("price", "单价", "客单价", "均价", "asp", "rate",
+                      "ratio", "占比", "率", "pct")
+
+
+def _is_non_additive(metric: str) -> bool:
+    """单价/比率类指标不能当总额做量价拆解（sum(price) 没有业务含义）。"""
+    m = str(metric or "").lower()
+    return any(k in m for k in _NON_ADDITIVE_KEYS)
+
+
 def build(data_path: str, plan: Dict[str, Any], findings: Dict[str, Any],
           dim: Optional[str] = None, qty: Optional[str] = None,
           date: Optional[str] = None) -> Dict[str, Any]:
@@ -82,7 +92,12 @@ def build(data_path: str, plan: Dict[str, Any], findings: Dict[str, Any],
             "effect_decomposition": None,
             "decomposition_unavailable_reason": None,
         }
-        if qty and qty in fields and v["q_before"] and v["q_after"]:
+        if _is_non_additive(metric):
+            # 防假拆解：单价/比率列做量价拆解会得到"看起来完整"的恒等式
+            item["decomposition_unavailable_reason"] = (
+                "指标 %s 看起来是单价/比率，不能对总额做量价拆解；请改用金额列" % metric)
+            item["metric_type_guard"] = "non_additive"
+        elif qty and qty in fields and v["q_before"] and v["q_after"]:
             p_before = v["v_before"] / v["q_before"]
             p_after = v["v_after"] / v["q_after"]
             vol_effect = (v["q_after"] - v["q_before"]) * p_before

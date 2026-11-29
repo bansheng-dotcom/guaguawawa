@@ -18,6 +18,28 @@ from . import _common as c
 NAME = "retention"
 DESC = "激活留存推荐：activation/referral"
 
+EXAMPLES = [
+    "retention activation --input artifacts/activation.json",
+    "retention referral --input artifacts/referral.json",
+]
+RETURNS = {
+    "activation": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "recall_count": "召回渠道数",
+    },
+    "referral": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "kfactor": "K 因子=i×转化率", "incentive_type": "双边激励类型",
+    },
+}
+NOT_FOR = [
+    "留存队列与曲线的统计建模 → 交 r06 分析",
+    "召回消息/推送的文案成稿 → 归 r11 内容",
+    "客户工单与一对一服务 → 归 r13 客成",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

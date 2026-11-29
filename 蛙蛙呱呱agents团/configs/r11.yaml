@@ -98,3 +98,6 @@ keyword_map:
   - 改写覆盖率
   - 终检
   - 内容复核
+knowledge_domains:
+- content
+knowledge_budget: 12000

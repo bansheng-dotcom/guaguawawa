@@ -18,6 +18,28 @@ from . import _common as c
 NAME = "loops"
 DESC = "增长循环与自然获客：flywheel/content"
 
+EXAMPLES = [
+    "loops flywheel --input artifacts/flywheel.json",
+    "loops content --input artifacts/content_plan.json",
+]
+RETURNS = {
+    "flywheel": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "ring_count": "飞轮环数",
+    },
+    "content": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "channel_count": "内容获客渠道数",
+    },
+}
+NOT_FOR = [
+    "单篇内容选题与成稿 → 归 r11 内容（本技能只校验飞轮与渠道口径）",
+    "渠道流量的显著性归因 → 交 r06 分析",
+    "付费渠道的账户搭建与预算调整不在本角色能力内",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

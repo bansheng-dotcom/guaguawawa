@@ -23,28 +23,19 @@ import argparse
 import datetime
 import json
 import os
-
-import subprocess
 import sys
-# --- 引导仓库根入 sys.path：本文件可被直接 `python xxx.py` 执行 ---
-_boot = os.path.dirname(os.path.abspath(__file__))
-while _boot and not os.path.isdir(os.path.join(_boot, "core")):
-    _boot = os.path.dirname(_boot)
-if _boot and _boot not in sys.path:
-    sys.path.insert(0, _boot)
-from core.base.workspace import role_workspace  # noqa: E402
 import time
 from typing import Any, Dict, List
 
-# Windows 终端 Unicode 编码安全防御
-for _stream in (sys.stdout, sys.stderr):
-    if hasattr(_stream, "reconfigure"):
-        try:
-            _stream.reconfigure(encoding="utf-8")
-        except Exception:
-            pass
+from shared.engines.auto_evolve_runner import (
+    NOW,
+    AutoEvolveCore,
+    bootstrap,
+)
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE, AGENTS, REPO_ROOT = bootstrap(__file__)
+from core.base.workspace import role_workspace  # noqa: E402
+
 WS = os.path.join(role_workspace(HERE))
 STATE_FILE = os.path.join(WS, "evolution_state.json")
 PY = sys.executable
@@ -250,58 +241,49 @@ STAGE_GROUPS = {
 }
 
 
-def _empty_state() -> Dict[str, Any]:
-    return {
+_CORE = AutoEvolveCore(
+    role="r06-wadeqing-analyst",
+    here=HERE,
+    state_file=STATE_FILE,
+    stages=EVOLUTION_STAGES,
+    empty_state={
         "agent": "r06-wadeqing-analyst",
         "runner_version": "13.0",
-        "initialized_at": datetime.datetime.now().isoformat(),
+        "initialized_at": NOW,
         "cycle": 2,
         "current_round": 0,
         "completed_rounds": [],
         "round_history": [],
         "sop_round_count": 0,
         "sop_rounds": [],
-    }
+    },
+    load_mode="merge",
+    save_makedirs=True,
+    save_atomic=True,
+    cmd_errors="replace",
+    regression="tuple",
+)
+
+
+def _empty_state() -> Dict[str, Any]:
+    return _CORE.empty_state()
 
 
 def load_state() -> Dict[str, Any]:
-    if os.path.exists(STATE_FILE):
-        try:
-            with open(STATE_FILE, "r", encoding="utf-8") as f:
-                state = json.load(f)
-            base = _empty_state()
-            for k, v in base.items():
-                state.setdefault(k, v)
-            return state
-        except Exception:
-            pass
-    return _empty_state()
+    return _CORE.load_state()
 
 
 def save_state(state: Dict[str, Any]) -> None:
-    os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
-    tmp = f"{STATE_FILE}.tmp_{os.getpid()}"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(state, f, ensure_ascii=False, indent=2)
-    os.replace(tmp, STATE_FILE)
+    _CORE.save_state(state)
 
 
 def run_cmd(argv: List[str]) -> tuple:
-    env = dict(os.environ)
-    env["PYTHONIOENCODING"] = "utf-8"
-    p = subprocess.run(argv, cwd=HERE, capture_output=True, text=True,
-                       encoding="utf-8", errors="replace", env=env)
-    return p.returncode, p.stdout, p.stderr
+    return _CORE.run_cmd(argv)
 
 
 def run_dual_regression() -> tuple:
     """双轨零破坏回归：既有 155 项门禁 + L01~L10 演进集成套件。"""
-    rc, stdout, stderr = run_cmd([PY, "run_tests.py"])
-    total = ""
-    for line in stdout.splitlines():
-        if "PASS " in line and "/" in line:
-            total = line.strip()
-    return rc == 0 and "ALL GREEN" in stdout, total, stderr
+    return _CORE.dual_regression()
 
 
 def execute_round(round_num: int, sop_round: int = 0, verbose: bool = True) -> bool:

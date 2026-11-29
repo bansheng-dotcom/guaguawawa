@@ -9,23 +9,29 @@
 1. 伴生导出下游 ERP/对账/财务系统直接消费的结构化资产包 `commerce_bundle.json`；
 2. 导出符合国际标准 OASIS SARIF v2.1.0 规范的交易与履约审计报告 `commerce_audit.sarif.json`；
 3. 导出前端与 BI 可直接渲染的 Vega-Lite 收入流水图表元数据 `commerce_chart.vega.json`。
+
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
 """
 from __future__ import annotations
 
 import datetime
-import json
 import os
 from core.base.workspace import role_workspace  # noqa: E402
 
 from typing import Any, Dict, List, Optional
+
+from shared.engines.asset_bundle import AssetBundleCore
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _PARENT = os.path.dirname(_HERE)
 DEFAULT_BUNDLE_DIR = os.path.join(role_workspace(_PARENT), "bundles")
 
 
-class CommerceAssetBundle:
+class CommerceAssetBundle(AssetBundleCore):
     """交易伴生资产包导出与标准化格式转换引擎。"""
+
+    ROLE = "r14-wajiaoyi-commerce"
+    BUNDLE_DIR_NAME = "bundles"
 
     def __init__(self, export_dir: str = DEFAULT_BUNDLE_DIR):
         self.export_dir = export_dir
@@ -73,21 +79,16 @@ class CommerceAssetBundle:
                 }],
             })
 
-        return {
-            "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
-            "version": "2.1.0",
-            "runs": [{
-                "tool": {
-                    "driver": {
-                        "name": "R14-Commerce-Audit",
-                        "semanticVersion": "12.0.0",
-                        "informationUri": "https://github.com/wawa-guagua/r14-wajiaoyi-commerce",
-                        "rules": rules,
-                    }
-                },
-                "results": results,
-            }],
+        driver = {
+            "name": "R14-Commerce-Audit",
+            "semanticVersion": "12.0.0",
+            "informationUri": "https://github.com/wawa-guagua/r14-wajiaoyi-commerce",
+            "rules": rules,
         }
+        return self._sarif_document(
+            driver, results,
+            schema="https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+            version="2.1.0")
 
     def generate_vega_spec(self, series: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
         """生成 Vega-Lite 交易流水与结算漏斗图表规范。"""
@@ -98,12 +99,11 @@ class CommerceAssetBundle:
             {"stage": "支付成功", "amount": 90000.0},
             {"stage": "履约交付", "amount": 89500.0},
         ]
-        return {
-            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-            "description": "R14 交易与履约结算漏斗图",
-            "data": {"values": data},
-            "mark": {"type": "bar", "cornerRadius": 4, "color": "#0d9488"},
-            "encoding": {
+        return self._vega_document(
+            description="R14 交易与履约结算漏斗图",
+            data={"values": data},
+            mark={"type": "bar", "cornerRadius": 4, "color": "#0d9488"},
+            encoding={
                 "x": {"field": "stage", "type": "nominal", "title": "交易履约环节", "sort": None},
                 "y": {"field": "amount", "type": "quantitative", "title": "累计交易流水 (CNY)"},
                 "tooltip": [
@@ -111,7 +111,8 @@ class CommerceAssetBundle:
                     {"field": "amount", "type": "quantitative"},
                 ],
             },
-        }
+            schema="https://vega.github.io/schema/vega-lite/v5.json",
+        )
 
     def export_bundle(
         self,
@@ -120,7 +121,7 @@ class CommerceAssetBundle:
         audit_issues: Optional[List[Dict[str, Any]]] = None,
     ) -> Dict[str, str]:
         """导出全套标准化伴生资产包并落盘。"""
-        os.makedirs(self.export_dir, exist_ok=True)
+        self._ensure_dir(self.export_dir)
         now_iso = datetime.datetime.now().isoformat()
 
         bundle_payload = {
@@ -133,18 +134,14 @@ class CommerceAssetBundle:
         sarif_payload = self.generate_sarif(audit_issues or [])
         vega_payload = self.generate_vega_spec()
 
-        bundle_path = os.path.join(self.export_dir, f"{run_id}_commerce_bundle.json")
-        sarif_path = os.path.join(self.export_dir, f"{run_id}_commerce_audit.sarif.json")
-        vega_path = os.path.join(self.export_dir, f"{run_id}_commerce_chart.vega.json")
-
-        with open(bundle_path, "w", encoding="utf-8") as f:
-            json.dump(bundle_payload, f, ensure_ascii=False, indent=2)
-
-        with open(sarif_path, "w", encoding="utf-8") as f:
-            json.dump(sarif_payload, f, ensure_ascii=False, indent=2)
-
-        with open(vega_path, "w", encoding="utf-8") as f:
-            json.dump(vega_payload, f, ensure_ascii=False, indent=2)
+        paths = self._write_artifacts(self.export_dir, [
+            (f"{run_id}_commerce_bundle.json", bundle_payload),
+            (f"{run_id}_commerce_audit.sarif.json", sarif_payload),
+            (f"{run_id}_commerce_chart.vega.json", vega_payload),
+        ])
+        bundle_path = paths[f"{run_id}_commerce_bundle.json"]
+        sarif_path = paths[f"{run_id}_commerce_audit.sarif.json"]
+        vega_path = paths[f"{run_id}_commerce_chart.vega.json"]
 
         return {
             "bundle": bundle_path,

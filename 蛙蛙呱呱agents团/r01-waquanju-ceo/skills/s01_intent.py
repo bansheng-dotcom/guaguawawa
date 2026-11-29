@@ -10,6 +10,28 @@ from ._common import make_result
 NAME = "intent"
 DESC = "意图识别与任务分级：brief/clarify/triage"
 
+EXAMPLES = [
+    "intent brief --input examples/brief.json",
+    "intent clarify --input examples/brief.json",
+    "intent triage --input examples/brief.json",
+]
+RETURNS = {
+    "ok": "门禁是否全部通过",
+    "skill": "固定为 intent",
+    "action": "本次执行的 action（brief/clarify/triage）",
+    "checks": "list[{ok, msg}]：未通过项（全过时为 Passed）",
+    "grade": "100=通过 / 0=不通过",
+    "light": "（仅 clarify）green/red：字典项是否都带 evidence",
+    "domains": "（仅 triage）命中的能力域列表",
+    "boardroom": "（仅 triage）命中 ≥2 域时为 True",
+    "level": "（仅 triage）任务分级，默认 strategy",
+}
+NOT_FOR = [
+    "把意图拆成任务卡/波次 → 用 decompose；本技能只判「这是什么事、什么级别」",
+    "具体统计分析、指标测算 → 用 r06 数据技能，R01 只负责编排与分级",
+    "已有 result 要写成报告判断 → 用 interpret",
+]
+
 
 def _validate_brief(input_data: Dict[str, Any]) -> Dict[str, Any]:
     checks = []

@@ -18,6 +18,30 @@ from . import _common as c
 NAME = "automation"
 DESC = "客户运营自动化接口：automation/probe"
 
+EXAMPLES = [
+    "automation automation --input artifacts/automation_request.json",
+    "automation probe",
+]
+RETURNS = {
+    "automation": {
+        "ok": "需求卡是否达标", "checks": "六要素/触发/字段/敏感字段/审批逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "automation_count": "记录数（固定 1）", "field_count": "字段映射数",
+        "trigger": "触发类型", "high_risk": "是否高危动作",
+        "narrative": "需求卡一句话摘要",
+    },
+    "probe": {
+        "ok": "探测完成即为 true（探测非门禁）", "checks": "探测结果",
+        "verdict": "PASS", "status": "ready/blocked", "r17_present": "R17 是否已落地",
+        "next": "R17 就绪度提示",
+    },
+}
+NOT_FOR = [
+    "要真正实现工作流与编排自动化 → 交 R17 自动化（本技能只出需求卡）",
+    "要设定触发阈值背后的数据分析口径 → 交 R06 数据分析",
+    "要审自动化涉及的费用结算与合同授权 → 交 R03 财务合规",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

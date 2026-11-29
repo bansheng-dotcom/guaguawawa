@@ -14,6 +14,20 @@ from . import _stats
 NAME = "anova"
 DESC = "单因素 ANOVA + η² 效应量（能力域5拆细）"
 
+EXAMPLES = [
+    "anova --input artifacts/orders.csv --value amount --group channel",
+]
+RETURNS = {
+    "anova": {"k_groups": "组数", "n": "样本量", "f_statistic": "F 值",
+              "p_exact": "精确 p（装 scipy 才有）", "eta_squared": "η² 效应量",
+              "effect_grade": "small/medium/large", "groups": "各组描述统计",
+              "note": "事后检验提示"},
+}
+NOT_FOR = [
+    "只有两组 → 用 ttest，ANOVA 不提供配对信息",
+    "需要两两事后比较 → ANOVA 只给总体差异，另做多重校正",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

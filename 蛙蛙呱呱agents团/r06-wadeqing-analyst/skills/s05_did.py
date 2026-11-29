@@ -17,6 +17,21 @@ from shared.methods import core, deep  # noqa: E402
 NAME = "did"
 DESC = "DID：2×2 / TWFE / 事件研究 / 安慰剂 / 交错处理"
 
+EXAMPLES = [
+    "did --input artifacts/panel.csv --y revenue --treat treated --post post --unit city --time month --event-study --placebo",
+    "did --input artifacts/panel.csv --y revenue --treat treated --post post",
+]
+RETURNS = {
+    "ok": "bool", "checks": "门禁检查", "y": "结局列",
+    "did": "DID 估计（2×2 或 TWFE）", "event_study": "事件研究（--event-study）",
+    "event_study_engine": "v2/legacy", "placebo": "安慰剂检验（--placebo）",
+    "staggered": "交错处理 ATT（--staggered）",
+}
+NOT_FOR = [
+    "没有前后两期且无面板 → 用 matched 或 causal",
+    "只做横截面组间比较 → 用 ttest/anova",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

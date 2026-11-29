@@ -23,6 +23,28 @@ from . import _common as c
 NAME = "alert"
 DESC = "告警与升级：alert/escalation"
 
+EXAMPLES = [
+    "alert alert --input artifacts/alert_rules.json",
+    "alert escalation --input artifacts/escalation_chain.json",
+]
+RETURNS = {
+    "alert": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "alert_count": "告警规则条数", "narrative": "一句话摘要",
+    },
+    "escalation": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "escalation_count": "升级链级数", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "实际发送通知或呼叫值班 → 本技能只校验策略结构，不触达",
+    "擅自禁用或改生产告警 → 需人工审批，不擅自改生产告警",
+    "客户侧运营跟进与满意度 → 归 R13",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

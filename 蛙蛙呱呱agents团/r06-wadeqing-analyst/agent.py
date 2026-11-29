@@ -66,6 +66,7 @@ import contracts  # noqa: E402
 import harness  # noqa: E402
 import review  # noqa: E402
 from shared import role_runtime  # noqa: E402
+from shared.skill_contract import build_manifest  # noqa: E402
 from core.prompt_kernel import add_clarify_parser, clarify_cli, fallback_route  # noqa: E402
 
 ROLE = "r06"
@@ -470,14 +471,24 @@ def make_demo(path: str, n: int = 60) -> str:
 
 
 def manifest() -> Dict[str, Any]:
+    """给调用者的契约：能力 + 每个技能的参数/示例/返回/不适用场景。
+
+    调用者只看这一份就能发出正确调用，不必再 --help 或读源码。
+    """
     r = registry.by_id(ROLE)
-    return {"role": r["id"], "name": r["name"], "title": r["title"],
-            "capabilities": r["capabilities"],
-            "inputs": r["inputs"], "outputs": r["outputs"],
-            "skills": [(m.NAME, m.DESC) for m in SKILLS],
-            "capability_status": {"local_data_analysis": "real",
-                                  "heavy_backend_scinlp": "blocked",
-                                  "plotly_interactive_export": "simulated"}}
+    meta = {
+        "role": r["id"], "name": r["name"], "title": r["title"],
+        "capabilities": r["capabilities"],
+        "inputs": r["inputs"], "outputs": r["outputs"],
+        "invoke": "python guagua.py call r06 <skill> [args]",
+        "not_for": ["写最终报告（归 R01）",
+                    "取数/爬数（归 R05/R18）",
+                    "交互式图表导出（plotly 仅 simulated）"],
+        "capability_status": {"local_data_analysis": "real",
+                              "heavy_backend_scinlp": "blocked",
+                              "plotly_interactive_export": "simulated"},
+    }
+    return build_manifest(SKILLS, meta)
 
 
 def _input_hash(args) -> str:

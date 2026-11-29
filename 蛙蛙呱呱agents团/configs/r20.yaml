@@ -75,3 +75,7 @@ keyword_map:
   - postmortem
   - 改进项
   - 根因治理
+knowledge_domains:
+- engineering
+- operations
+knowledge_budget: 12000

@@ -14,6 +14,30 @@ from . import _common as c
 NAME = "fullstack"
 DESC = "前端后端全栈：UI、状态、服务、认证与端到端功能"
 
+EXAMPLES = [
+    "fullstack feature --input artifacts/fullstack.json",
+    "fullstack auth --input artifacts/auth.json",
+]
+RETURNS = {
+    "feature": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "component_count": "前端组件数", "service_count": "后端服务数",
+        "e2e_coverage": "被前端连线的后端服务覆盖率",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+    "auth": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "auth_method": "认证方式", "route_count": "路由数",
+        "protected_count": "受保护路由数",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+}
+NOT_FOR = [
+    "快速 MVP 原型界面搭建 → 归 r08",
+    "实际编写前后端代码或部署 → 本技能只校验功能切片/认证工件",
+    "产品方案与优先级 → 归 r07",
+]
+
 ACTIONS = {
     "feature": "端到端功能切片",
     "auth": "认证与受保护路由",

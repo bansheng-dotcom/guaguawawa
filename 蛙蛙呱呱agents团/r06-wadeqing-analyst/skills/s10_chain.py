@@ -18,6 +18,22 @@ from . import _common as c
 NAME = "chain"
 DESC = "分析链：frame/plan/profile/explore/explain/test/run/audit"
 
+EXAMPLES = [
+    "chain run --question '抖音Q3为什么下滑' --input data/orders.csv "
+    "--before 2026-04-01 --after 2026-09-30 --split 2026-07-01 "
+    "--dimensions channel --metric revenue --qty qty --out-dir out/chain",
+    "chain audit --dir out/chain",
+]
+RETURNS = {
+    "run": {"ok": "bool", "artifact": "链条目录", "stages": "list[{stage, ok, grade}]"},
+    "audit": {"ok": "bool", "grade": "PASS/WARN/FAIL", "stage": "audit"},
+    "frame": {"hypotheses": "3-5 条可证伪假设", "decision_use": "决策用途"},
+}
+NOT_FOR = [
+    "只有一句话、没有数据 → 先走 R05/R18 取数",
+    "想直接出报告 → 本链只交分析工件，报告归 R01",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

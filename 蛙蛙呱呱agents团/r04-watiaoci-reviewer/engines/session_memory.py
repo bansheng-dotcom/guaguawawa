@@ -1,25 +1,32 @@
 # -*- coding: utf-8 -*-
-"""L09 会话记忆层：持久化会话状态与代词消歧引擎。
-对标开源标杆：letta-ai/letta (formerly MemGPT, Stars: 13k+), langchain-ai/langgraph (Memory/State, Stars: 11k+)
+"""L09 会话记忆层（r04 薄适配器）：持久化会话状态与代词消歧引擎。
 
-功能：
-1. 持久化存储多轮审查的历史快照 (session_state.json)；
-2. 支持自然语言代词消歧（“按刚才的第二套方案评审”、“对上一次的 findings 进行复核”、“回滚到前一轮状态”）；
-3. 具备版本快照分支与历史追溯/一键 Rollback 能力；
-4. 确保审查会话跨轮次不失忆、上下文连贯。
+对标开源标杆：letta-ai/letta (formerly MemGPT)、langchain-ai/langgraph。
+JSON 落盘 / 时间戳 / 角色路径由 `shared.engines.session_memory.SessionMemoryCore`
+承载；本文件保留原类名 `ReviewSessionMemory`、原方法签名与审查领域消歧规则。
 """
 from __future__ import annotations
 
-import json
 import os
-import time
+import sys
 from typing import Any, Dict, List, Optional
 
-from core.base.workspace import role_workspace
+from core.base.workspace import role_workspace  # noqa: E402
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+_agents = os.path.dirname(_role)
+for _p in (_here, _role, _agents):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.session_memory import SessionMemoryCore  # noqa: E402
 
 
-class ReviewSessionMemory:
+class ReviewSessionMemory(SessionMemoryCore):
     """持久化审查会话状态管理器"""
+
+    ROLE = "r04"
 
     def __init__(self, storage_path: Optional[str] = None) -> None:
         if storage_path is None:
@@ -30,34 +37,24 @@ class ReviewSessionMemory:
         self.state: Dict[str, Any] = self._load()
 
     def _load(self) -> Dict[str, Any]:
-        if os.path.isfile(self.storage_path):
-            try:
-                with open(self.storage_path, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception:
-                pass
-        return {
+        return self._read_json_loose(self.storage_path, {
             "current_session_id": "sess_default",
             "last_action": None,
             "last_target": None,
             "last_findings": [],
             "last_verdict": None,
             "history_snapshots": [],
-        }
+        })
 
     def save(self) -> None:
-        try:
-            with open(self.storage_path, "w", encoding="utf-8") as f:
-                json.dump(self.state, f, indent=2, ensure_ascii=False)
-        except Exception:
-            pass
+        self._write_json(self.storage_path, self.state, swallow=True)
 
     def record_round(self, action: str, target: str, verdict: str, findings: List[Dict[str, Any]], meta: Optional[Dict[str, Any]] = None) -> str:
         """记录一轮审查快照"""
-        snapshot_id = f"snap_{int(time.time() * 1000)}"
+        snapshot_id = f"snap_{self._ms_stamp()}"
         snapshot = {
             "snapshot_id": snapshot_id,
-            "timestamp": time.time(),
+            "timestamp": self._now_ts(),
             "action": action,
             "target": target,
             "verdict": verdict,

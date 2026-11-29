@@ -19,6 +19,39 @@ from skills import _common as c
 NAME = "schedule"
 DESC = "工作拆解与排期：wbs/sprint/critpath"
 
+EXAMPLES = [
+    "schedule wbs --input artifacts/work_breakdown.json",
+    "schedule sprint --input artifacts/work_breakdown.json",
+    "schedule critpath --input artifacts/tasks.json",
+]
+RETURNS = {
+    "wbs": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list",
+        "task_name": "任务名", "item_count": "拆解项数",
+        "total_cost": "合计人日", "kinds": "用到的任务类型",
+        "max_step": "最大 step 序号", "next": "下一步提示",
+    },
+    "sprint": {
+        "ok": "是否可排期", "checks": "WBS/配置门禁明细",
+        "schedule": "list[{name, kind, cost, start, end, days_spanned}]",
+        "end_date": "结束日", "total_workdays": "工作日数",
+        "day_count": "工作日数", "utilization": "逐日利用率",
+        "capacity_per_day": "每日容量（人日）", "cadence": "daily/weekly/monthly",
+        "next": "下一步提示",
+    },
+    "critpath": {
+        "ok": "关键路径是否可算", "checks": "结构/依赖/环门禁",
+        "order": "拓扑排序", "critpath": "关键路径任务 id 列表",
+        "duration_days": "总工期（天）", "slack": "{任务id: 浮动天数}",
+        "cycle": "依赖环（无环为 []）", "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "把 brief 拆给谁（任务卡/波次/角色路由）→ 归 R01 decompose",
+    "团队工时负载与派工 → 用 capacity",
+    "具体数据分析、报告或文案创作 → 交对应执行角色，不在本技能",
+]
+
 _KIND_ORDER = {"analysis": 1, "design": 2, "implementation": 3, "testing": 4,
                "deployment": 5, "documentation": 6, "management": 7,
                "maintenance": 8}

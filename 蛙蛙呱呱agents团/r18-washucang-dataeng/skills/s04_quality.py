@@ -23,6 +23,31 @@ from . import _common as c
 NAME = "quality"
 DESC = "数据质量门禁：check/fresh"
 
+EXAMPLES = [
+    "quality check --input artifacts/quality_check.json",
+    "quality fresh --input artifacts/quality_fresh.json",
+]
+RETURNS = {
+    "check": {
+        "ok": "是否放行（false 即阻断）", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "table": "表名", "check_count": "检查条目数",
+        "row_count": "行数", "measured_by": "实测引擎（无则自报口径）",
+        "measured": "实测行数/空值率/重复率", "narrative": "一句话结论",
+    },
+    "fresh": {
+        "ok": "是否通过", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "table": "表名", "age_hours": "数据年龄（小时）",
+        "max_age_hours": "年龄上限", "narrative": "一句话结论",
+    },
+}
+NOT_FOR = [
+    "解释数字为什么这样 → 交 R06，本技能只判能不能进分析环境",
+    "校验连接器命名与 sync mode → 用 elt connection/sync",
+    "登记表与字段口径 → 用 catalog entry",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

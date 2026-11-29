@@ -1,34 +1,30 @@
 # -*- coding: utf-8 -*-
-"""L09 会话记忆层 —— 持久化记忆池 + 代词消歧 + 快照回滚。
+"""L09 会话记忆层（r20 薄适配器）——持久化记忆池 + 代词消歧 + 快照回滚。
 
-SOP v13.0 L09 体检病灶（R20 真实断点）：
-    第二轮对话彻底失忆：「按刚才第二套方案调整」「把上次那个服务的阈值调高 0.05」
-    「切换到防御加固版」都无法解析；记忆只存在进程内临时变量，退出即丢；
-    没有历史版本快照，改错无法回滚。
-
-对标开源标杆（Stars > 1k）：
-    * MemGPT / Letta (>15k) —— 分层记忆与持久化状态
-    * langchain-ai/langgraph (>10k) —— checkpoint 状态存储与回放
-
-落地的最低 3 项架构升级：
-    1. 持久化 session_state.json 记忆池，slots 与顶层实体双向同步（SOP §5.14）；
-    2. 自然语言代词消歧（第二套方案 / 上次那个服务 / 阈值调高 0.05）；
-    3. 历史版本快照树 + 一键回滚 rollback。
-
-用法：
-    python agent.py evolve memory --query "按刚才第二套方案调整，阈值调高0.05" --out ...
+JSON 落盘 / 时间戳 / 角色路径由 `shared.engines.session_memory.SessionMemoryCore`
+承载；本文件保留原类名 `R20SessionMemory`、原方法签名、模块常量
+`_SCENARIOS` / `_SCENARIO_ALIAS` 与 SRE 领域消歧规则。
 """
 from __future__ import annotations
 
 import copy
-import datetime
 import json
 import os
+import sys
+
 from core.base.workspace import role_workspace  # noqa: E402
 
 import re
-import sys
 from typing import Any, Dict, List, Optional
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+_agents = os.path.dirname(_role)
+for _p in (_here, _role, _agents):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.session_memory import SessionMemoryCore  # noqa: E402
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROLE = os.path.dirname(_HERE)
@@ -45,9 +41,10 @@ _SCENARIO_ALIAS = {"第一套": _SCENARIOS[0], "第二套": _SCENARIOS[1],
                    "方案3": _SCENARIOS[2]}
 
 
-class R20SessionMemory:
+class R20SessionMemory(SessionMemoryCore):
     """R20 持久化会话记忆池。"""
 
+    ROLE = "r20"
     ENGINE = "R20SessionMemory"
     LAYER = "L09"
     CAPABILITIES = [
@@ -75,21 +72,15 @@ class R20SessionMemory:
         }
 
     def _load(self) -> Dict[str, Any]:
-        if os.path.isfile(self.path):
-            try:
-                with open(self.path, encoding="utf-8") as f:
-                    data = json.load(f)
-                if isinstance(data, dict) and "slots" in data:
-                    return data
-            except (OSError, ValueError):
-                pass
+        data = self._read_json_loose(self.path, None)
+        if isinstance(data, dict) and "slots" in data:
+            return data
         return self._default_state()
 
     def save(self) -> None:
         os.makedirs(self.workspace_dir, exist_ok=True)
-        self.state["updated_at"] = datetime.datetime.now().isoformat(timespec="seconds")
-        with open(self.path, "w", encoding="utf-8") as f:
-            json.dump(self.state, f, ensure_ascii=False, indent=2)
+        self.state["updated_at"] = self._iso_now("seconds")
+        self._write_json(self.path, self.state)
 
     # ------------------------------------------------------------------ #
     # 槽位双向同步
@@ -107,7 +98,7 @@ class R20SessionMemory:
         snaps.append({"version": version, "label": label or f"v{version}",
                       "slots": copy.deepcopy(self.state.get("slots", {})),
                       "entities": copy.deepcopy(self.state.get("entities", {})),
-                      "created_at": datetime.datetime.now().isoformat(timespec="seconds")})
+                      "created_at": self._iso_now("seconds")})
         self.state["version"] = version
         return {"ok": True, "version": version, "label": label or f"v{version}",
                 "snapshot_count": len(snaps)}

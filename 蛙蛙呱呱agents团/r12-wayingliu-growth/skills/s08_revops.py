@@ -18,6 +18,30 @@ from . import _common as c
 NAME = "revops"
 DESC = "归因与 RevOps：attribution/roi"
 
+EXAMPLES = [
+    "revops attribution --input artifacts/attribution.json",
+    "revops roi --input artifacts/roi_review.json",
+]
+RETURNS = {
+    "attribution": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "model": "归因模型", "field_count": "埋点字段数",
+    },
+    "roi": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "ltv": "生命周期价值", "cac": "获客成本",
+        "payback_months": "回收月数", "roi": "(LTV-CAC)/CAC",
+        "ltv_cac": "LTV:CAC 比值",
+    },
+}
+NOT_FOR = [
+    "跨平台数据的 ETL 与数仓建模 → 归 r18 数仓",
+    "财务口径的正式结算与报表 → 交 r03 CFO",
+    "归因模型的统计显著性检验 → 交 r06 分析",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

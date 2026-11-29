@@ -1,27 +1,28 @@
 # -*- coding: utf-8 -*-
-"""L08 局部差量层 —— RFC 6902 JSON Patch + 增量门禁影响面重算。
+"""L08 局部差量层 —— R18 薄适配器 → shared.engines.diff_patch_engine。
 
-病灶（体检结论）：升级前 R18 调整一个水位字段或重试次数，只能整条管道重交、
-全量重验，既冲掉已通过的旧门禁结果，也回答不了「这次微调到底影响哪几个门禁」；
-下游拿到的是全量重算，75% 的重复消耗无法省掉。
-
-对标标杆（Stars > 1k）：
-- RFC 6902（JSON Patch，IETF 标准）：add/remove/replace/move/copy/test 六算子；
-- `google/diff-match-patch`（> 7k）：文本/结构差量；
-- `dbt-labs/dbt`（> 14k）：partial parse + 受影响节点选择。
-
-本引擎落地：
-1. `create_patch` / `apply_patch`：标准指针语义、越界/缺路径/`test` 失败即抛错；
-2. `plan_incremental_revalidation`：按指针前缀精确映射受影响门禁（G1~G8），
-   未命中规则的未知指针**保守升级为全量重验**；
-3. `apply_and_plan`：一次完成「应用补丁 + 影响面 + 未受影响门禁复用」。
+RFC 6902 JSON Patch + 增量门禁影响面重算。
+保留原类名 DataEngDiffPatchEngine、原方法名 / 构造签名 / 返回结构；指针六算子
+与差量生成收敛到 `DiffPatchCore`，门禁映射等角色语义保留在本文件。
 """
 from __future__ import annotations
 
 import copy
 import json
 import os
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Tuple
+
+from shared.engines.diff_patch_engine import (
+    DiffPatchCore,
+    add_r18,
+    escape_token,
+    get_r18,
+    index_r18,
+    remove_r18,
+    replace_r18,
+    resolve_r18,
+    tokens_r18,
+)
 
 # 指针前缀 → 受影响门禁（保守原则：未命中即全量重验）
 _GATE_RULES: List[Tuple[str, List[str], str]] = [
@@ -62,163 +63,52 @@ _ALL_GATES = ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"]
 
 
 def _tokens(pointer: str) -> List[str]:
-    if pointer in ("", "/"):
-        return []
-    if not pointer.startswith("/"):
-        raise ValueError(f"非法 JSON Pointer：{pointer!r}（必须以 / 开头）")
-    return [t.replace("~1", "/").replace("~0", "~") for t in pointer.split("/")[1:]]
+    return tokens_r18(pointer)
 
 
 def _resolve(doc: Any, pointer: str) -> Tuple[Any, str]:
-    tokens = _tokens(pointer)
-    if not tokens:
-        return None, ""
-    node = doc
-    for tok in tokens[:-1]:
-        if isinstance(node, dict):
-            if tok not in node:
-                raise KeyError(f"路径不存在：{pointer}")
-            node = node[tok]
-        elif isinstance(node, list):
-            idx = _index(tok, node, pointer)
-            node = node[idx]
-        else:
-            raise KeyError(f"路径不可达：{pointer}")
-    return node, tokens[-1]
+    return resolve_r18(doc, pointer)
 
 
 def _index(token: str, seq: List[Any], pointer: str) -> int:
-    if token == "-":
-        return len(seq)
-    try:
-        idx = int(token)
-    except ValueError as exc:
-        raise ValueError(f"数组下标非法：{pointer}") from exc
-    if idx < 0 or idx > len(seq):
-        raise IndexError(f"数组下标越界：{pointer}（len={len(seq)}）")
-    return idx
+    return index_r18(token, seq, pointer)
 
 
-class DataEngDiffPatchEngine:
+class DataEngDiffPatchEngine(DiffPatchCore):
     """L08 RFC 6902 差量引擎 + 增量门禁影响面重算。"""
+
+    ROLE = "r18-washucang-dataeng"
+    ENGINE = "DataEngDiffPatchEngine"
+    DIFF_STYLE = "r18"
+    APPLY_STYLE = "pointer_r18"
+    STRATEGY = "rfc6902_gate_plan"
 
     # ------------------------------------------------------------------ #
     # 六算子
     # ------------------------------------------------------------------ #
     def apply_patch(self, document: Any, patch: List[Dict[str, Any]]) -> Any:
-        if not isinstance(patch, list):
-            raise ValueError("patch 必须是操作数组")
-        doc = copy.deepcopy(document)
-        for i, op in enumerate(patch):
-            if not isinstance(op, dict) or "op" not in op:
-                raise ValueError(f"第 {i} 个操作缺少 op")
-            kind = op["op"]
-            path = op.get("path", "")
-            if kind == "test":
-                node, last = _resolve(doc, path)
-                actual = doc if not _tokens(path) else (
-                    node[last] if isinstance(node, dict) else node[_index(last, node, path)])
-                if actual != op.get("value"):
-                    raise ValueError(f"test 失败：{path} 实际 {actual!r} != {op.get('value')!r}")
-            elif kind == "add":
-                doc = self._add(doc, path, copy.deepcopy(op.get("value")))
-            elif kind == "replace":
-                self._require(doc, path)
-                doc = self._replace(doc, path, copy.deepcopy(op.get("value")))
-            elif kind == "remove":
-                self._require(doc, path)
-                doc = self._remove(doc, path)
-            elif kind == "copy":
-                value = copy.deepcopy(self._get(doc, op.get("from", "")))
-                doc = self._add(doc, path, value)
-            elif kind == "move":
-                value = copy.deepcopy(self._get(doc, op.get("from", "")))
-                doc = self._remove(doc, op.get("from", ""))
-                doc = self._add(doc, path, value)
-            else:
-                raise ValueError(f"不支持的 op：{kind}")
-        return doc
+        return self._apply_r18(document, patch)
 
     def _get(self, doc: Any, pointer: str) -> Any:
-        if not _tokens(pointer):
-            return doc
-        node, last = _resolve(doc, pointer)
-        if isinstance(node, dict):
-            if last not in node:
-                raise KeyError(f"路径不存在：{pointer}")
-            return node[last]
-        return node[_index(last, node, pointer)]
+        return get_r18(doc, pointer)
 
     def _require(self, doc: Any, pointer: str) -> None:
-        self._get(doc, pointer)
+        get_r18(doc, pointer)
 
     def _add(self, doc: Any, pointer: str, value: Any) -> Any:
-        tokens = _tokens(pointer)
-        if not tokens:
-            return value
-        node, last = _resolve(doc, pointer)
-        if isinstance(node, dict):
-            node[last] = value
-        elif isinstance(node, list):
-            if last == "-":
-                node.append(value)
-            else:
-                node.insert(_index(last, node, pointer), value)
-        else:
-            raise TypeError(f"无法在标量上 add：{pointer}")
-        return doc
+        return add_r18(doc, pointer, value)
 
     def _replace(self, doc: Any, pointer: str, value: Any) -> Any:
-        tokens = _tokens(pointer)
-        if not tokens:
-            return value
-        node, last = _resolve(doc, pointer)
-        if isinstance(node, dict):
-            node[last] = value
-        else:
-            node[_index(last, node, pointer)] = value
-        return doc
+        return replace_r18(doc, pointer, value)
 
     def _remove(self, doc: Any, pointer: str) -> Any:
-        tokens = _tokens(pointer)
-        if not tokens:
-            raise ValueError("不能删除根节点")
-        node, last = _resolve(doc, pointer)
-        if isinstance(node, dict):
-            del node[last]
-        else:
-            node.pop(_index(last, node, pointer))
-        return doc
+        return remove_r18(doc, pointer)
 
     # ------------------------------------------------------------------ #
     # 差量生成
     # ------------------------------------------------------------------ #
     def create_patch(self, old: Any, new: Any, pointer: str = "") -> List[Dict[str, Any]]:
-        ops: List[Dict[str, Any]] = []
-        if isinstance(old, dict) and isinstance(new, dict):
-            for key in old:
-                if key not in new:
-                    ops.append({"op": "remove", "path": f"{pointer}/{_escape(key)}"})
-            for key in new:
-                child = f"{pointer}/{_escape(key)}"
-                if key not in old:
-                    ops.append({"op": "add", "path": child, "value": new[key]})
-                else:
-                    ops.extend(self.create_patch(old[key], new[key], child))
-            return ops
-        if isinstance(old, list) and isinstance(new, list):
-            common = min(len(old), len(new))
-            for i in range(common):
-                ops.extend(self.create_patch(old[i], new[i], f"{pointer}/{i}"))
-            for i in range(common, len(new)):
-                ops.append({"op": "add", "path": f"{pointer}/{i}", "value": new[i]})
-            for i in range(len(old) - 1, len(new) - 1, -1):
-                ops.append({"op": "remove", "path": f"{pointer}/{i}"})
-            return ops
-        if old != new:
-            ops.append({"op": "replace" if _tokens(pointer) else "replace",
-                        "path": pointer or "", "value": new})
-        return ops
+        return self._diff_r18(old, new, pointer)
 
     # ------------------------------------------------------------------ #
     # 增量门禁影响面
@@ -283,7 +173,7 @@ class DataEngDiffPatchEngine:
 
 
 def _escape(token: str) -> str:
-    return str(token).replace("~", "~0").replace("/", "~1")
+    return escape_token(token)
 
 
 # --------------------------------------------------------------------------- #

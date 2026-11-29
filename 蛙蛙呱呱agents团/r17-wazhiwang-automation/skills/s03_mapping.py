@@ -22,6 +22,29 @@ from . import _common as c
 NAME = "mapping"
 DESC = "字段与身份映射：mapping/table"
 
+EXAMPLES = [
+    "mapping mapping --input artifacts/mapping.json",
+    "mapping table --input artifacts/table.json",
+]
+RETURNS = {
+    "mapping": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "mapping_count": "字段映射条数", "primary_key": "主键字段（未声明为 null）",
+        "narrative": "结论摘要",
+    },
+    "table": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "column_count": "列数", "table_name": "表名", "narrative": "结论摘要",
+    },
+}
+NOT_FOR = [
+    "真实建表/写库或同步数据 → blocked，本技能只做结构 dry-run 校验",
+    "生产发布/上线动作 → 归 r20 蛙值守（本技能只出 PASS/FAIL，不执行）",
+    "数仓建模与字段血缘治理 → 归 r18 蛙数仓；业务字段语义 → 归对应业务角色",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

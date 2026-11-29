@@ -23,6 +23,26 @@ from . import _common as c
 NAME = "report"
 DESC = "组织运营报表：headcount/report"
 
+EXAMPLES = [
+    "report headcount --input artifacts/headcount.json",
+    "report report --input artifacts/metrics.json",
+]
+RETURNS = {
+    "ok": "全部门禁是否通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条校验结果",
+    "verdict": "PASS/FAIL",
+    "next": "通过后的交接建议或修复提示",
+    "headcount": "花名册总数（headcount；report 恒为 0）",
+    "group_count": "分组数量（headcount）",
+    "metric_count": "指标项数量（report）",
+    "narrative": "一行摘要",
+}
+NOT_FOR = [
+    "趋势解读、归因与「该不该裁/该不该招」结论 → R01 决策 + r06 分析",
+    "原始数据抽取与数仓建模 → 归 r07/r08",
+    "含身份证、薪资等敏感字段的花名册汇总 → 违反 PII 最小化，不做",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

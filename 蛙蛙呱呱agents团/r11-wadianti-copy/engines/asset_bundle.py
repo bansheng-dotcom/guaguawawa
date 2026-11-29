@@ -6,32 +6,38 @@
 1. 伴生导出下游机器可消费的资产包 content_bundle.json
 2. 导出 OASIS SARIF v2.1.0 格式质检审计规范 copy_audit.sarif.json，供 CI/CD 自动拦截
 3. 导出多平台发布元数据 platform_meta.json
+
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
 """
 from __future__ import annotations
 
-import json
 import os
 from core.base.workspace import role_workspace  # noqa: E402
 
 import time
 from typing import Any, Dict, List, Optional
 
+from shared.engines.asset_bundle import AssetBundleCore
 
-class ContentAssetBundle:
+
+class ContentAssetBundle(AssetBundleCore):
     """内容运营下游伴生消费资产包生成器。"""
+
+    ROLE = "r11-wadianti-copy"
+    BUNDLE_DIR_NAME = "bundles"
 
     def __init__(self, workspace_dir: Optional[str] = None) -> None:
         if not workspace_dir:
             here = os.path.dirname(os.path.abspath(__file__))
             agent_root = os.path.dirname(here)
-            workspace_dir = os.path.join(role_workspace(agent_root), "bundles")
+            workspace_dir = os.path.join(role_workspace(agent_root), self.BUNDLE_DIR_NAME)
         self.workspace_dir = workspace_dir
-        os.makedirs(self.workspace_dir, exist_ok=True)
+        self._ensure_dir(self.workspace_dir)
 
     def export_bundle(self, run_id: str, content_data: Dict[str, Any]) -> Dict[str, str]:
         """打包导出机器可直接消费的结构化内容资产工件。"""
         run_bundle_dir = os.path.join(self.workspace_dir, run_id)
-        os.makedirs(run_bundle_dir, exist_ok=True)
+        self._ensure_dir(run_bundle_dir)
 
         # 1. content_bundle.json: 包含全量正文、AST、指标、平台配置
         bundle_path = os.path.join(run_bundle_dir, "content_bundle.json")
@@ -45,14 +51,12 @@ class ContentAssetBundle:
             "channels": content_data.get("channels", ["微信公众号", "小红书笔记"]),
             "tags": content_data.get("tags", ["#内容复利", "#增长运营"]),
         }
-        with open(bundle_path, "w", encoding="utf-8") as f:
-            json.dump(bundle_payload, f, ensure_ascii=False, indent=2)
+        self._dump_json(bundle_path, bundle_payload)
 
         # 2. copy_audit.sarif.json: 遵循 OASIS SARIF v2.1.0 的质量门禁工件
         sarif_path = os.path.join(run_bundle_dir, "copy_audit.sarif.json")
         sarif_payload = self._build_sarif_spec(run_id, content_data)
-        with open(sarif_path, "w", encoding="utf-8") as f:
-            json.dump(sarif_payload, f, ensure_ascii=False, indent=2)
+        self._dump_json(sarif_path, sarif_payload)
 
         # 3. platform_meta.json: 下游多渠道发布引擎分发配置
         meta_path = os.path.join(run_bundle_dir, "platform_meta.json")
@@ -77,8 +81,7 @@ class ContentAssetBundle:
                 },
             ],
         }
-        with open(meta_path, "w", encoding="utf-8") as f:
-            json.dump(meta_payload, f, ensure_ascii=False, indent=2)
+        self._dump_json(meta_path, meta_payload)
 
         return {
             "bundle_dir": run_bundle_dir,
@@ -103,17 +106,12 @@ class ContentAssetBundle:
                 }],
             })
 
-        return {
-            "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
-            "version": "2.1.0",
-            "runs": [{
-                "tool": {
-                    "driver": {
-                        "name": "R11-CopyAuditEngine",
-                        "version": "1.0.0",
-                        "informationUri": "https://github.com/wawaguagua/r11-wadianti",
-                    }
-                },
-                "results": results,
-            }],
+        driver = {
+            "name": "R11-CopyAuditEngine",
+            "version": "1.0.0",
+            "informationUri": "https://github.com/wawaguagua/r11-wadianti",
         }
+        return self._sarif_document(
+            driver, results,
+            schema="https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+            version="2.1.0")

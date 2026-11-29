@@ -21,6 +21,30 @@ from . import _common as c
 NAME = "retry"
 DESC = "失败处理与重试：retry/errorflow"
 
+EXAMPLES = [
+    "retry retry --input artifacts/retry_policy.json",
+    "retry errorflow --input artifacts/errorflow.json",
+]
+RETURNS = {
+    "retry": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "retry_count": "最大重试次数", "idempotency_declared": "是否声明幂等",
+        "narrative": "结论摘要",
+    },
+    "errorflow": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "errorflow_count": "错误工作流数（声明 id 为 1，否则 0）",
+        "narrative": "结论摘要",
+    },
+}
+NOT_FOR = [
+    "真实执行重试或故障恢复 → blocked，本技能只做结构 dry-run 校验",
+    "可靠性监控、告警升级与恢复演练 → 归 r20 蛙值守",
+    "重试成功率/期望尝试的定量测算 → 用 retry-model",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

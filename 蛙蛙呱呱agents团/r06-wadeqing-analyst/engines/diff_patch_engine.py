@@ -1,15 +1,24 @@
 # -*- coding: utf-8 -*-
-"""L08 局部差量层 (RFC 6901/6902 Differential Patch & Recalculation Layer)
-对标开源: RFC 6901 (JSON Pointer) / RFC 6902 (JSON Patch) / Immer / diff-match-patch
-架构跃迁 (本轮新增):
-1. RFC 6901 指针递归差量：嵌套对象与数组下标精准定位，支持 '-' 数组追加，转义 '~0'/'~1'；
-2. RFC 6902 全算子：add/remove/replace/move/copy/test，test 不符即抛错，杜绝静默错改；
-3. 逆补丁与回放校验：可把差量无损回滚到旧快照，并保留局部切片差量重算能力。
+"""L08 局部差量层 —— R06 薄适配器 → shared.engines.diff_patch_engine。
+
+RFC 6901 / 6902 差分补丁、逆补丁回滚与局部切片重算。
+保留原类名 AnalysisDiffPatchEngine、原方法名 / 构造签名 / 返回结构。
 """
 from __future__ import annotations
 
-import copy
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
+
+from shared.engines.diff_patch_engine import (
+    DiffPatchCore,
+    add_r06,
+    apply_op_r06,
+    build_pointer_r06,
+    escape_token,
+    get_r06,
+    parse_pointer_r06,
+    remove_r06,
+    unescape_token,
+)
 
 
 class PatchApplyError(RuntimeError):
@@ -21,43 +30,37 @@ class PatchTestFailed(PatchApplyError):
 
 
 def _escape(token: str) -> str:
-    return str(token).replace("~", "~0").replace("/", "~1")
+    return escape_token(token)
 
 
 def _unescape(token: str) -> str:
-    return token.replace("~1", "/").replace("~0", "~")
+    return unescape_token(token)
 
 
-class AnalysisDiffPatchEngine:
+class AnalysisDiffPatchEngine(DiffPatchCore):
     """局部差量重算与 JSON Patch 补丁引擎。"""
+
+    ROLE = "r06-wadeqing-analyst"
+    ENGINE = "AnalysisDiffPatchEngine"
+    DIFF_STYLE = "r06"
+    APPLY_STYLE = "pointer_r06"
+    STRATEGY = "rfc6902_inverse"
+    ERROR_CLASS = PatchApplyError
+    TEST_ERROR_CLASS = PatchTestFailed
 
     # ------------------------------------------------------------------ #
     # RFC 6901 指针
     # ------------------------------------------------------------------ #
     @staticmethod
     def parse_pointer(pointer: str) -> List[str]:
-        if pointer in ("", None):
-            return []
-        if not pointer.startswith("/"):
-            raise PatchApplyError(f"Invalid JSON Pointer: {pointer}")
-        return [_unescape(t) for t in pointer.split("/")[1:]]
+        return parse_pointer_r06(pointer, PatchApplyError)
 
     @staticmethod
     def build_pointer(tokens: List[str]) -> str:
-        return "".join(f"/{_escape(t)}" for t in tokens)
+        return build_pointer_r06(tokens)
 
     def _get(self, root: Any, tokens: List[str]) -> Any:
-        node = root
-        for token in tokens:
-            if isinstance(node, list):
-                if token == "-":
-                    raise PatchApplyError("'-' is only valid in add operation")
-                node = node[int(token)]
-            elif isinstance(node, dict):
-                node = node[token]
-            else:
-                raise PatchApplyError(f"Cannot traverse token '{token}'")
-        return node
+        return get_r06(root, tokens, self.ERROR_CLASS)
 
     # ------------------------------------------------------------------ #
     # 差量生成
@@ -65,141 +68,34 @@ class AnalysisDiffPatchEngine:
     def create_patch(self, old_state: Any, new_state: Any,
                      path: str = "") -> List[Dict[str, Any]]:
         """递归计算两份快照之间的 RFC 6902 差量 Patch。"""
-        patches: List[Dict[str, Any]] = []
-
-        if isinstance(old_state, dict) and isinstance(new_state, dict):
-            for key, new_val in new_state.items():
-                child_path = f"{path}/{_escape(key)}"
-                if key not in old_state:
-                    patches.append({"op": "add", "path": child_path, "value": copy.deepcopy(new_val)})
-                else:
-                    patches.extend(self.create_patch(old_state[key], new_val, child_path))
-            for key in old_state:
-                if key not in new_state:
-                    patches.append({"op": "remove", "path": f"{path}/{_escape(key)}"})
-            return patches
-
-        if isinstance(old_state, list) and isinstance(new_state, list):
-            for i in range(min(len(old_state), len(new_state))):
-                patches.extend(self.create_patch(old_state[i], new_state[i], f"{path}/{i}"))
-            for i in range(len(old_state) - 1, len(new_state) - 1, -1):
-                patches.append({"op": "remove", "path": f"{path}/{i}"})
-            for item in new_state[len(old_state):]:
-                patches.append({"op": "add", "path": f"{path}/-", "value": copy.deepcopy(item)})
-            return patches
-
-        if old_state != new_state:
-            patches.append({"op": "replace", "path": path, "value": copy.deepcopy(new_state)})
-        return patches
+        return self._diff_r06(old_state, new_state, path)
 
     # ------------------------------------------------------------------ #
     # 算子实现
     # ------------------------------------------------------------------ #
     def _add(self, root: Any, tokens: List[str], value: Any) -> Any:
-        if not tokens:
-            return copy.deepcopy(value)
-        parent = self._get(root, tokens[:-1])
-        last = tokens[-1]
-        if isinstance(parent, list):
-            if last == "-":
-                parent.append(copy.deepcopy(value))
-            else:
-                idx = int(last)
-                if idx > len(parent):
-                    raise PatchApplyError(f"Array index out of range: {idx}")
-                parent.insert(idx, copy.deepcopy(value))
-        elif isinstance(parent, dict):
-            parent[last] = copy.deepcopy(value)
-        else:
-            raise PatchApplyError("add target parent is not container")
-        return root
+        return add_r06(root, tokens, value, self.ERROR_CLASS)
 
     def _remove(self, root: Any, tokens: List[str]) -> Any:
-        if not tokens:
-            raise PatchApplyError("Cannot remove root")
-        parent = self._get(root, tokens[:-1])
-        last = tokens[-1]
-        if isinstance(parent, list):
-            del parent[int(last)]
-        elif isinstance(parent, dict):
-            if last not in parent:
-                raise PatchApplyError(f"Path not found: {self.build_pointer(tokens)}")
-            del parent[last]
-        else:
-            raise PatchApplyError("remove target parent is not container")
-        return root
+        return remove_r06(root, tokens, self.ERROR_CLASS)
 
     def _apply_one(self, root: Any, patch: Dict[str, Any]) -> Any:
-        op = patch.get("op")
-        tokens = self.parse_pointer(patch.get("path", ""))
-        if op == "add":
-            return self._add(root, tokens, patch.get("value"))
-        if op == "remove":
-            return self._remove(root, tokens)
-        if op == "replace":
-            self._get(root, tokens)  # replace 要求目标已存在
-            if not tokens:
-                return copy.deepcopy(patch.get("value"))
-            return self._add(root, tokens, patch.get("value"))
-        if op == "move":
-            src = self.parse_pointer(patch["from"])
-            value = copy.deepcopy(self._get(root, src))
-            root = self._remove(root, src)
-            return self._add(root, tokens, value)
-        if op == "copy":
-            src = self.parse_pointer(patch["from"])
-            value = self._get(root, src)
-            return self._add(root, tokens, value)
-        if op == "test":
-            actual = self._get(root, tokens)
-            if actual != patch.get("value"):
-                raise PatchTestFailed(
-                    f"test op failed at {patch.get('path')}: {actual!r} != {patch.get('value')!r}")
-            return root
-        raise PatchApplyError(f"Unsupported op: {op}")
+        return apply_op_r06(root, patch, self.ERROR_CLASS, self.TEST_ERROR_CLASS)
 
     def apply_patch(self, target: Any, patches: List[Dict[str, Any]]) -> Any:
         """将补丁应用到目标状态上（RFC 6902 完整语义）。"""
-        res = copy.deepcopy(target)
-        for patch in patches:
-            res = self._apply_one(res, patch)
-        return res
+        return self._apply_r06(target, patches)
 
     # ------------------------------------------------------------------ #
     # 逆补丁
     # ------------------------------------------------------------------ #
     def _resolved_add_path(self, state: Any, tokens: List[str]) -> str:
         """把 add 的 '-' 追加指针解析为具体下标，便于生成可回放的逆补丁。"""
-        if tokens and tokens[-1] == "-":
-            parent = self._get(state, tokens[:-1])
-            if isinstance(parent, list):
-                return self.build_pointer(tokens[:-1] + [str(len(parent))])
-        return self.build_pointer(tokens)
+        return self._resolved_add_path_r06(state, tokens)
 
     def invert_patch(self, old_state: Any, patches: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """生成逆补丁，可把 new_state 无损回滚为 old_state。"""
-        state = copy.deepcopy(old_state)
-        inverses: List[Dict[str, Any]] = []
-        for patch in patches:
-            op = patch.get("op")
-            tokens = self.parse_pointer(patch.get("path", ""))
-            if op == "add":
-                inverses.append({"op": "remove",
-                                 "path": self._resolved_add_path(state, tokens)})
-            elif op == "remove":
-                prev = copy.deepcopy(self._get(state, tokens))
-                inverses.append({"op": "add", "path": patch["path"], "value": prev})
-            elif op == "replace":
-                prev = copy.deepcopy(self._get(state, tokens))
-                inverses.append({"op": "replace", "path": patch["path"], "value": prev})
-            elif op == "move":
-                inverses.append({"op": "move", "from": patch["path"], "path": patch["from"]})
-            elif op == "copy":
-                inverses.append({"op": "remove",
-                                 "path": self._resolved_add_path(state, tokens)})
-            state = self._apply_one(state, patch)
-        inverses.reverse()
-        return inverses
+        return self._invert_r06(old_state, patches)
 
     def apply_and_verify(self, target: Any, patches: List[Dict[str, Any]]) -> Dict[str, Any]:
         """应用差量并生成逆补丁，返回可回滚的变更凭据。"""

@@ -32,6 +32,31 @@ ACTIONS = {
     "audit": "只读复核工作流产物",
 }
 
+EXAMPLES = [
+    "workflows discovery --input artifacts/bundle.json",
+    "workflows run --input artifacts/bundle.json --flow all --out-dir artifacts/workflows",
+    "workflows audit --dir artifacts/workflows",
+]
+RETURNS = {
+    "ok": "整链/本阶段门禁是否通过",
+    "stage": "工作流阶段名（单条工作流与 audit）",
+    "artifact": "产物类型名（单条工作流 / run / audit）",
+    "artifact_path": "产物文件绝对路径",
+    "sha256": "产物文件哈希（单条工作流）",
+    "checks": "list[{ok, msg, dim, sev}] 门禁判据",
+    "grade": "PASS/FAIL",
+    "gate": "本阶段/整链门禁对象",
+    "data": "单条工作流的完整产出包",
+    "manifest": "run 全链的 workflow_manifest",
+    "stages": "阶段清单（run 的 manifest / audit）",
+    "errors": "audit 发现的问题列表",
+}
+NOT_FOR = [
+    "单条产品校验（如 PRD 八门禁）→ 直接用 s03_prd 等内置校验器",
+    "修改已产出的工作流文件 → 应重跑对应 stage 而非手改",
+    "对外报告出具与排版 → 归 R01",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

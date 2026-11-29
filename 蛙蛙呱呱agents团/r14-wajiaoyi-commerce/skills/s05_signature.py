@@ -23,6 +23,30 @@ from . import _common as c
 NAME = "signature"
 DESC = "电子签与签署审计：document/signing"
 
+EXAMPLES = [
+    "signature document --input artifacts/signature_document.json",
+    "signature signing --input artifacts/signature_signing.json",
+]
+RETURNS = {
+    "document": {
+        "ok": "是否通过", "checks": "list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "document_count": "固定 1", "recipient_count": "签署人数",
+        "status": "文件状态", "narrative": "一句话摘要",
+    },
+    "signing": {
+        "ok": "是否通过", "checks": "检查项列表", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "document_count": "固定 1",
+        "recipient_count": "签署人数", "signed_count": "已签必须签署人数",
+        "must_sign_count": "必须签署人总数", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "订单/支付状态一致性 → 用 order 或 payment",
+    "合同条款法律审查 → 归法务，本技能只校验签署流程",
+    "交易状态机整体校验 → 用 workflow state",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

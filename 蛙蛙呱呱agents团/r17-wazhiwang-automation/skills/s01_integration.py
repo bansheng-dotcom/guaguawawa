@@ -22,6 +22,30 @@ from . import _common as c
 NAME = "integration"
 DESC = "SaaS/API 集成：workflow/credential"
 
+EXAMPLES = [
+    "integration workflow --input artifacts/workflow.json",
+    "integration credential --input artifacts/credentials.json",
+]
+RETURNS = {
+    "workflow": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "node_count": "节点数", "trigger_count": "触发器数",
+        "dangling_edges": "悬空连接边数", "narrative": "结论摘要",
+    },
+    "credential": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "credential_count": "凭据数", "unresolved_count": "未解析凭据数",
+        "narrative": "结论摘要",
+    },
+}
+NOT_FOR = [
+    "真正在 n8n 执行工作流或调用 SaaS API → blocked，本技能只做结构 dry-run 校验",
+    "生产发布/上线动作 → 归 r20 蛙值守（本技能只出 PASS/FAIL，不执行）",
+    "业务字段语义与自动化规则定义 → 归对应业务角色（如 r06 数据分析 / r12 增长）",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

@@ -15,9 +15,13 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Tuple
 
+from shared.engines.reflexive_healer import ReflexiveHealerCore
 
-class ReflexiveHealer:
+
+class ReflexiveHealer(ReflexiveHealerCore):
     """客户成功安全红线拦截与反思自愈引擎。"""
+
+    ROLE = "r13-wakecheng-csm"
 
     # 严禁红线关键词匹配
     PAYMENT_REDLINES = [
@@ -35,20 +39,20 @@ class ReflexiveHealer:
         text = str(action_or_text)
 
         # 1. 支付与退款边界检查 (移交 R14)
-        for kw in self.PAYMENT_REDLINES:
-            if kw in text:
-                raise ValueError(
-                    f"[REDLINE BLOCKED] 触犯角色边界：检测到支付/退款/发票相关操作 '{kw}'。"
-                    f"R13 仅负责客户关系与续约健康，支付履约与资金退付请移交 R14 (蛙交易 · 商业化与支付官)。"
-                )
+        kw = self._find_keyword(text, self.PAYMENT_REDLINES)
+        if kw is not None:
+            raise ValueError(
+                f"[REDLINE BLOCKED] 触犯角色边界：检测到支付/退款/发票相关操作 '{kw}'。"
+                f"R13 仅负责客户关系与续约健康，支付履约与资金退付请移交 R14 (蛙交易 · 商业化与支付官)。"
+            )
 
         # 2. 越权承诺与免单检查
-        for kw in self.UNAUTHORIZED_PROMISES:
-            if kw in text:
-                raise ValueError(
-                    f"[REDLINE BLOCKED] 触犯客户承诺红线：检测到未授权的违规承诺 '{kw}'。"
-                    f"严禁在未经过 R01/R03 审批的情况下私自向客户承诺免单或兜底赔偿。"
-                )
+        kw = self._find_keyword(text, self.UNAUTHORIZED_PROMISES)
+        if kw is not None:
+            raise ValueError(
+                f"[REDLINE BLOCKED] 触犯客户承诺红线：检测到未授权的违规承诺 '{kw}'。"
+                f"严禁在未经过 R01/R03 审批的情况下私自向客户承诺免单或兜底赔偿。"
+            )
 
         return {"status": "passed", "action": action_or_text, "blocked": False}
 
@@ -73,21 +77,14 @@ class ReflexiveHealer:
 
     def heal_client_record(self, record: Dict[str, Any]) -> Dict[str, Any]:
         """自愈不完整或带脏别名的客户档案。"""
-        healed = dict(record)
-        heals_applied = []
-
         # 1. 字段别名映射自愈
-        alias_map = {
+        healed, heals_applied = self._remap_aliases(record, {
             "name": "company_name",
             "client": "company_name",
             "nps_score": "nps",
             "health": "health_score",
             "risk": "risk_score",
-        }
-        for alias, std in alias_map.items():
-            if alias in healed and std not in healed:
-                healed[std] = healed.pop(alias)
-                heals_applied.append(f"Mapped alias '{alias}' -> '{std}'")
+        })
 
         # 2. 补齐必填客户健康默认值
         if "health_score" not in healed:

@@ -26,6 +26,30 @@ from . import _common as c
 NAME = "pipeline"
 DESC = "管道调度与编排：dag/run"
 
+EXAMPLES = [
+    "pipeline dag --input artifacts/dag.json",
+    "pipeline run --input artifacts/run.json",
+]
+RETURNS = {
+    "dag": {
+        "ok": "是否通过", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "dag_id": "DAG 标识", "task_count": "任务数",
+        "edge_count": "依赖边数", "narrative": "一句话结论",
+    },
+    "run": {
+        "ok": "是否通过", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "dag_id": "DAG 标识", "task_count": "任务数",
+        "failed_count": "失败任务数", "narrative": "一句话结论",
+    },
+}
+NOT_FOR = [
+    "校验增量水位与重跑幂等 → 用 incremental strategy",
+    "申请真正触发回填 → 用 ops request 走审批，本技能不执行",
+    "检查数据本身的质量阈值 → 用 quality check",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

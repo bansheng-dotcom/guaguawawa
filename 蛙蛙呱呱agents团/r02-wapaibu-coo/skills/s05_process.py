@@ -18,6 +18,38 @@ from skills import _common as c
 NAME = "process"
 DESC = "流程与 SOP：sop/waste/meeting"
 
+EXAMPLES = [
+    "process sop --input artifacts/sop.json",
+    "process waste --input artifacts/process_steps.json",
+    "process meeting --input artifacts/meeting_records.json",
+]
+RETURNS = {
+    "sop": {
+        "ok": "SOP 结构是否达标", "checks": "四要素/步骤/控制点门禁",
+        "step_count": "步骤数", "control_points": "控制点数",
+        "critical_uncovered": "缺控制点的关键步骤 list", "cp_ratio": "控制点比例",
+        "next": "下一步提示",
+    },
+    "waste": {
+        "ok": "是否无明显浪费", "checks": "返工/等待/过度加工门禁",
+        "wastes": "{rework, waiting, overprocessing, cp_ratio}",
+        "opportunity": "机会陈述（现状→优化→量化目标）",
+        "quick_wins": "可快速落地项 list", "transformations": "结构性改造项 list",
+        "next": "下一步提示",
+    },
+    "meeting": {
+        "ok": "会议机制是否达标", "checks": "时间盒/三问/行动项门禁",
+        "timebox": "时间盒上限（分钟）", "within_timebox": "时长是否超盒",
+        "action_count": "行动项数", "coverage": "三问覆盖率 0-1",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "要排具体日期与关键路径 → 用 schedule",
+    "要把定稿 SOP 沉淀成知识条目 → 用 knowledge entry",
+    "要分析业务数据得出经营结论 → 交 R06 等执行角色",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

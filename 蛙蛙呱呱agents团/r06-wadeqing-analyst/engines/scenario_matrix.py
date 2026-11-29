@@ -5,14 +5,30 @@
 1. 四准则加权 MCDA：增长/ROI/风险/成本归一打分，输出排名与推荐理由；
 2. 区间预测：每套方案给出置信带与风险调整期望值，拒绝单点拍脑袋；
 3. 敏感性分析：对增速与预算做 ±20% 扰动，验证推荐排名是否稳健 (龙卷风)。
+
+归一化与排名由 `shared.engines.scenario_matrix.ScenarioMatrixCore` 承载，
+本文件只保留原类名、原方法签名与增长领域的增速/预算模型。
 """
 from __future__ import annotations
 
+import os
+import sys
 from typing import Any, Dict, List
 
+_here = os.path.dirname(os.path.abspath(__file__))
+_agents = os.path.dirname(os.path.dirname(_here))
+if _agents not in sys.path:
+    sys.path.append(_agents)
 
-class ScenarioComparativeMatrix:
+from shared.engines.scenario_matrix import ScenarioMatrixCore  # noqa: E402
+
+
+class ScenarioComparativeMatrix(ScenarioMatrixCore):
     """多维情景推演与横向决策看板生成器。"""
+
+    ROLE = "r06"
+    LEVELS = ("conservative", "baseline", "aggressive")
+    BASE_KEY = "baseline"
 
     CRITERIA_WEIGHTS = {
         "growth": 0.25,
@@ -85,32 +101,23 @@ class ScenarioComparativeMatrix:
     # MCDA 打分与排名
     # ------------------------------------------------------------------ #
     def _score_and_rank(self, scenarios: List[Dict[str, Any]]) -> None:
-        def _norm(values: List[float], invert: bool = False) -> List[float]:
-            lo, hi = min(values), max(values)
-            if hi - lo == 0:
-                return [1.0 for _ in values]
-            return [(1 - (v - lo) / (hi - lo)) if invert else ((v - lo) / (hi - lo))
-                    for v in values]
-
         growth_raw = [s["growth_rate_pct"] for s in scenarios]
         roi_raw = [s["roi_expected"] for s in scenarios]
         cost_raw = [s["budget_required"] for s in scenarios]
         risk_raw = [self.RISK_SCORES[s["type"]] for s in scenarios]
 
         scores = {
-            "growth": _norm(growth_raw),
-            "roi": _norm(roi_raw),
-            "risk": _norm(risk_raw),
-            "cost": _norm(cost_raw, invert=True),
+            "growth": self._normalize(growth_raw),
+            "roi": self._normalize(roi_raw),
+            "risk": self._normalize(risk_raw),
+            "cost": self._normalize(cost_raw, invert=True),
         }
         for i, sc in enumerate(scenarios):
             weighted = sum(scores[k][i] * w for k, w in self.CRITERIA_WEIGHTS.items())
             sc["mcda_scores"] = {k: round(scores[k][i] * 100, 1) for k in scores}
             sc["weighted_score"] = round(weighted * 100, 1)
 
-        ranked = sorted(scenarios, key=lambda s: s["weighted_score"], reverse=True)
-        for idx, sc in enumerate(ranked, 1):
-            sc["rank"] = idx
+        self._rank_inplace(scenarios, "weighted_score", reverse=True)
 
     # ------------------------------------------------------------------ #
     # 敏感性分析（±20% 扰动）

@@ -19,6 +19,30 @@ ACTIONS = {
     "premortem": "事前尸息（pre-mortem）失效推演",
 }
 
+EXAMPLES = [
+    "scenario pestel --input artifacts/pestel_factors.json",
+    "scenario premortem --input artifacts/risk_scenarios.json",
+]
+RETURNS = {
+    "pestel": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "categories_checked": "已覆盖 PESTEL 类别数", "total_factors": "因子总数",
+        "evidence_coverage": "有证据因子占比", "impact_summary": "各影响级别计数",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+    "premortem": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "scenario_count": "失效场景数", "risk_ranking": "按风险分排序的场景",
+        "highest_risk": "最高风险场景（无有效场景时为 null）",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "行业格局与竞品事实 → 用 industry / competitor",
+    "风险发生概率的历史数据检验 → 交 r06 分析师",
+    "替客户决定是否接受该风险 → 本角色只呈证据与选项，拍板归 r01 主理人",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

@@ -15,6 +15,24 @@ from . import _common as c
 NAME = "rootcause"
 DESC = "根因与贡献度：贡献分解 / 下钻与帕累托"
 
+EXAMPLES = [
+    "rootcause decompose --input artifacts/orders.csv --dim channel --value amount "
+    "--period quarter --before Q2 --after Q3",
+    "rootcause drilldown --input artifacts/orders.csv --dim channel --value amount",
+]
+RETURNS = {
+    "decompose": {
+        "total_change": "总变化（after - before）",
+        "dimension": "分段维度",
+        "segments": "list[{segment, before, after, delta, contribution_pct}]",
+    },
+    "drilldown": {"dimension": "维度", "total": "总量", "items": "按贡献排序的条目"},
+}
+NOT_FOR = [
+    "需要置信区间或显著性 → 先用本技能定位，再用 ttest/anova 检验",
+    "--value 必须是总额类指标；单价不能直接做贡献分解",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

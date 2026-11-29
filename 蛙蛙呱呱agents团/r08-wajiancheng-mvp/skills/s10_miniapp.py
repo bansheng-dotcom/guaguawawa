@@ -19,6 +19,28 @@ from . import _common as c
 NAME = "miniapp"
 DESC = "小程序工程脚手架：plan/scaffold"
 
+EXAMPLES = [
+    "miniapp plan --input artifacts/miniapp.json",
+    "miniapp scaffold --input artifacts/miniapp.json --out projects/demo --force",
+]
+RETURNS = {
+    "plan": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "page_count": "页面数量",
+    },
+    "scaffold": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "out": "输出目录", "file_count": "生成文件数", "files": "生成文件相对路径列表",
+    },
+}
+NOT_FOR = [
+    "小程序业务逻辑与页面交互开发 → 归 r09 代码工程官",
+    "页面信息架构与功能优先级 → 归 r07 产品经理",
+    "真机调试、审核提审与发布上架不在本角色能力内",
+]
+
 NAME_RE = re.compile(r"^[a-z][a-z0-9-]{2,30}$")
 PATH_RE = re.compile(r"^pages/[a-z0-9-]+/[a-z0-9-]+$")
 MIN_PAGES, MAX_PAGES = 2, 20

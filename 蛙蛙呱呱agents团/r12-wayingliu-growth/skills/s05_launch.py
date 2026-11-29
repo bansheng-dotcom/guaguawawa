@@ -18,6 +18,28 @@ from . import _common as c
 NAME = "launch"
 DESC = "ASO 与发布：aso/ph"
 
+EXAMPLES = [
+    "launch aso --input artifacts/aso.json",
+    "launch ph --input artifacts/launch_plan.json",
+]
+RETURNS = {
+    "aso": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "store": "应用商店", "score": "六维加权得分", "grade": "A-F 等级",
+    },
+    "ph": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "stage_count": "上市节奏阶段数",
+    },
+}
+NOT_FOR = [
+    "应用商店后台的实际提交与上架操作不在本角色能力内",
+    "产品功能与 MVP 范围 → 归 r07 产品 / r08 MVP",
+    "商店素材的视觉设计 → 归 r10 设计",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

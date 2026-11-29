@@ -18,6 +18,28 @@ from . import _common as c
 NAME = "outreach"
 DESC = "冷启动与外联：coldemail/sequence"
 
+EXAMPLES = [
+    "outreach coldemail --input artifacts/cold_email.json",
+    "outreach sequence --input artifacts/outreach_sequence.json",
+]
+RETURNS = {
+    "coldemail": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "ai_tell_count": "命中的 AI 腔禁词数",
+    },
+    "sequence": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "email_count": "序列封数",
+    },
+}
+NOT_FOR = [
+    "邮件正文的文案润色与成稿 → 归 r11 内容",
+    "邮件发送与收件箱账户操作不在本角色能力内",
+    "法规层面的合规定性 → 交 r03 CFO/合规复核",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

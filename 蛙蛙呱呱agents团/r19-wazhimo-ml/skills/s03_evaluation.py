@@ -24,6 +24,30 @@ from . import _common as c
 NAME = "evaluation"
 DESC = "评估数据集与评分器：dataset/scorer"
 
+EXAMPLES = [
+    "evaluation dataset --input examples/evaluation_dataset.json",
+    "evaluation scorer --input examples/evaluation_scorer.json",
+]
+RETURNS = {
+    "dataset": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "dataset_id": "评估集 ID", "record_count": "记录数",
+        "narrative": "一句话说明",
+    },
+    "scorer": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "scorer_name": "评分器名", "scorer_type": "评分器类型",
+        "feedback_source": "反馈来源", "narrative": "一句话说明",
+    },
+}
+NOT_FOR = [
+    "实验运行记录与复现校验 → tracking",
+    "发布候选三裁决与回归证据 → release",
+    "描述统计与假设检验 → r06 统计分析（describe/ttest/anova）",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

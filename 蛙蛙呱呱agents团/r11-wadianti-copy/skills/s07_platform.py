@@ -21,6 +21,29 @@ from . import _common as c
 NAME = "platform"
 DESC = "多平台适配：adapt/publish/visual"
 
+EXAMPLES = [
+    "platform adapt --input artifacts/platform.json",
+    "platform publish --input artifacts/publish.json",
+    "platform visual --need 中秋节蔬菜礼盒封面图 --style 3d-food",
+]
+RETURNS = {
+    "adapt": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+              "next": "下一步提示", "platform": "平台名"},
+    "publish": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+                "next": "下一步提示", "item_count": "发布条目数"},
+    "visual": {"ok": "R10 是否成功", "checks": "单项检查",
+               "verdict": "PASS/FAIL", "next": "下一步提示",
+               "delegated_to": "固定 r10", "prompt": "生图提示词",
+               "negative_prompt": "反向提示词", "image_size": "画幅",
+               "text_policy": "文字策略", "risks": "风险列表",
+               "hard_limits": "硬限制", "artifacts": "R10 落盘产物"},
+}
+NOT_FOR = [
+    "要校验原始文案质量 → 用 copy article",
+    "需要小红书发布包 → 用 xhs note/score/compliance",
+    "需要选题或整篇生产 → 用 topic / content_chain run",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

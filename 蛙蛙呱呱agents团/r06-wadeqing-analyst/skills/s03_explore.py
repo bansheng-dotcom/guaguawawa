@@ -22,6 +22,31 @@ NAME = "explore"
 DESC = ("探索与产品分析：trend / groupby / funnel / cohort / rfm / saas "
         "/ time_series / segment / metrics")
 
+EXAMPLES = [
+    "explore trend --input artifacts/orders.csv --date date --value amount",
+    "explore funnel --input artifacts/orders.csv --stage status --order 浏览,加购,下单,支付",
+    "explore segment --input artifacts/orders.csv --features amount --k 3 --user user_id",
+]
+RETURNS = {
+    "trend": {"type": "trend", "series": "list[{date, value}]", "total": "总量"},
+    "groupby": {"type": "groupby", "groups": "list[{group, sum, mean, n}]"},
+    "funnel": {"type": "funnel", "stages": "list[{stage, count, conversion_step, drop_alert}]"},
+    "cohort": {"type": "cohort", "periods": "期数", "matrix": "留存矩阵"},
+    "rfm": {"type": "rfm", "user_count": "用户数", "segments": "list[{user, r, f, m, rfm}]"},
+    "saas": {"mrr": "月经常性收入", "arpu": "每用户收入", "ltv": "生命周期价值"},
+    "time_series": {"type": "time_series", "trend": "斜率/方向/头尾变化",
+                    "seasonality_strength": "季节强度", "anomalies": "异常点"},
+    "segment": {"type": "segment", "k": "簇数", "silhouette": "轮廓系数",
+                "clusters": "list[{segment, size, strategy, profile}]"},
+    "metrics": {"type": "metrics", "model": "saas/ecommerce",
+                "指标字段": "SaaS: mrr/nrr/churn/ltv_cac；电商: gmv/orders/aov"},
+}
+NOT_FOR = [
+    "要解释变化原因 → 先 explore 描述，再用 rootcause/causal 归因",
+    "要做显著性检验 → 用 ttest/anova/chi2",
+    "要出图表或报告 → 用 viz",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

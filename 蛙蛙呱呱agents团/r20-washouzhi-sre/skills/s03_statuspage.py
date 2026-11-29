@@ -23,6 +23,30 @@ from . import _common as c
 NAME = "statuspage"
 DESC = "状态页与事件沟通：statuspage/incident"
 
+EXAMPLES = [
+    "statuspage statuspage --input artifacts/statuspage.json",
+    "statuspage incident --input artifacts/incident.json",
+]
+RETURNS = {
+    "statuspage": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "component_id": "状态页 ID", "component_count": "组件数",
+        "narrative": "一句话摘要",
+    },
+    "incident": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "incident_id": "事件 ID", "timeline_count": "时间线节点数",
+        "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "判断故障严重度与告警策略 → 归 alert",
+    "对外通报的责任认定与业务影响结论 → 归 R06/R01",
+    "生产环境切换与恢复 → blocked，本地只做状态结构校验",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

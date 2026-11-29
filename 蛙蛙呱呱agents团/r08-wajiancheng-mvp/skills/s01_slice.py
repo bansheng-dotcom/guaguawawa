@@ -18,6 +18,28 @@ from . import _common as c
 NAME = "slice"
 DESC = "产品切片与MVP：slice/mvp"
 
+EXAMPLES = [
+    "slice slice --input artifacts/slice.json",
+    "slice mvp --input artifacts/mvp.json",
+]
+RETURNS = {
+    "slice": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "artifact_type": "交付形态", "slice_count": "切片数量",
+    },
+    "mvp": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "passed_gates": "五 gate 中通过数",
+    },
+}
+NOT_FOR = [
+    "产品需求排序、路线图与商业方案 → 归 r07 产品经理",
+    "生产级架构设计与代码审查 → 归 r09 代码工程官",
+    "真实立项、资源投入与上线决策不在本角色能力内",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

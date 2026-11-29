@@ -24,6 +24,29 @@ from . import _common as c
 NAME = "appointment"
 DESC = "服务预约：appointment/calendar"
 
+EXAMPLES = [
+    "appointment appointment --input artifacts/appointment.json",
+    "appointment calendar --input artifacts/calendar.json",
+]
+RETURNS = {
+    "appointment": {
+        "ok": "是否通过", "checks": "list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "appointment_count": "固定 1", "status": "预约状态",
+        "narrative": "一句话摘要",
+    },
+    "calendar": {
+        "ok": "是否通过", "checks": "检查项列表", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "appointment_count": "事件数",
+        "overlap_count": "重叠事件数", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "跨资源排班的冲突裁定 → 由日历系统判定，本技能只看记录完整性",
+    "订单与支付校验 → 用 order",
+    "预约状态迁移 → 用 workflow transition",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

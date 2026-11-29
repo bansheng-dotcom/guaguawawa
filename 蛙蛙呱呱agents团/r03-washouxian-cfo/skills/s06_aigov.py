@@ -17,6 +17,42 @@ from skills import _common as c
 NAME = "aigov"
 DESC = "AI 治理与披露：frameworks/aiclassify/disclose"
 
+EXAMPLES = [
+    "aigov frameworks --input artifacts/company_profile.json",
+    "aigov aiclassify --input artifacts/ai_system.json",
+    "aigov disclose --input artifacts/ai_disclosure.json",
+]
+RETURNS = {
+    "frameworks": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "selected": "list[{framework, binding, why, deps}] 命中框架",
+        "roadmap": "按 legal→contract→voluntary 排序的框架名",
+        "legal_frameworks": "法定框架清单",
+        "next": "下一步提示",
+    },
+    "aiclassify": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "level": "prohibited/high/limited/minimal", "level_rank": "分级序号",
+        "prohibited_hit_count": "禁止实践命中数",
+        "high_risk_hit_count": "高风险标记命中数",
+        "practice_count": "实践项数",
+        "prohibited_hits": "命中的禁止实践", "high_risk_hits": "命中的高风险标记",
+        "next": "下一步提示",
+    },
+    "disclose": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "disclosure_complete": "齐全度 如 3/4",
+        "disclosure_complete_count": "齐全项数", "required_count": "必填项数",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "AI 产品路线与商业价值结论 → 交 r06 分析师 / r01 主理人，"
+    "本技能只判合规框架与披露",
+    "模型效果与算法评测 → 交模型评估角色，本技能不评估性能",
+    "正式认证审核 → 交外部审计机构，本技能只做差距自查",
+]
+
 # 适用框架决策树（移植 framework_selector.select_frameworks）
 _FRAMEWORK_RULES = [
     {"id": "GDPR", "binding": "legal", "deps": [],

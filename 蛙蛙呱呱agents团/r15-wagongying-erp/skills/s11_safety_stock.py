@@ -15,6 +15,22 @@ from shared.methods import core  # noqa: E402
 NAME = "safety-stock"
 DESC = "安全库存：z × σ_d × √LT（库存优化）"
 
+EXAMPLES = [
+    "safety-stock --sigma 12 --lead 7 --z 1.65",
+]
+RETURNS = {
+    "ok": "是否成功", "checks": "检查列表（本技能为空）",
+    "safety_stock": {
+        "safety_stock": "安全库存量", "z": "服务水平系数",
+        "sigma_daily": "日需求标准差", "lead_days": "提前期（天）",
+    },
+}
+NOT_FOR = [
+    "完整补货策略与 (s,S) 参数评估 → 用 fulfill-sim",
+    "需求预测与服务水平目标制定 → 用 R06 蛙得清",
+    "真实库存补货下单或 ERP 变更 → 不在能力内",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

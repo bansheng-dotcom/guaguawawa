@@ -10,86 +10,86 @@
 2. 提取北极星指标 (PRA, OTA, PMR, LBR, TOR) 与量纲容差；
 3. 执行 8 维人事硬门禁刚性审查 (The 8-Dimension HR Gate Matrix)；
 4. 输出合规性审查摘要与违规门禁阻断列表。
+
+规格路径 / 读取 / 静态 KPI 与门禁装配由
+`shared.engines.spec_ledger.SpecLedgerCore` 承载；本文件只保留原类名、原方法
+签名与人事领域 8 维门禁规则。
 """
 from __future__ import annotations
 
 import os
 import re
+import sys
 from typing import Any, Dict, List, Optional
 
 _HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPEC_PATH = os.path.join(_HERE, "HR_SPEC.md")
 
+for _p in (os.path.dirname(os.path.abspath(__file__)), _HERE, os.path.dirname(_HERE)):
+    if _p not in sys.path:
+        sys.path.append(_p)
 
-class HRSpecLedger:
+from shared.engines.spec_ledger import SpecLedgerCore  # noqa: E402
+
+
+class HRSpecLedger(SpecLedgerCore):
     """HR 与组织运营单一信任源规格账本管理器。"""
+
+    ROLE = "r16-warenshi-hr"
+    SPEC_NAME = "HR_SPEC.md"
+    VERSION = "v13.0"
+    ROLE_TITLE = "R16 蛙人事 · 人力资源与组织运营官"
+
+    KPIS: Dict[str, Any] = {
+        "PRA": {
+            "name": "薪酬记录准度",
+            "target": ">= 100.0%",
+            "tolerance": 0.00,
+            "description": "实发净额与应发扣款绝对守恒，净额容差 0.00",
+        },
+        "OTA": {
+            "name": "录用接受前置率",
+            "target": "= 100.0%",
+            "tolerance": 0.00,
+            "description": "Offer 发放必须前置通过筛选/面试且状态源自 Shortlisted/Accepted",
+        },
+        "PMR": {
+            "name": "敏感个人信息泄露率",
+            "target": "= 0.00%",
+            "tolerance": 0.00,
+            "description": "明文身份证号、银行卡号、私密家庭住址零泄露收录",
+        },
+        "LBR": {
+            "name": "休假天数与余额恒等率",
+            "target": "= 100.0%",
+            "tolerance": 0.00,
+            "description": "申请天数<=可用余额且同一员工假期区间不重叠",
+        },
+        "TOR": {
+            "name": "流动率实算率",
+            "target": "= 100.0%",
+            "tolerance": 0.00,
+            "description": "离职流动率严格实算，拒绝主观臆断拍脑袋",
+        },
+    }
+
+    GATES: List[Dict[str, Any]] = [
+        {"id": "GATE-01", "name": "净额恒等门禁", "threshold": "gross - Σdeduction == net (tolerance 0.00)"},
+        {"id": "GATE-02", "name": "PII 最小化刚性拦截", "threshold": "pii_violations == 0 (no raw id_card/bank_card/address)"},
+        {"id": "GATE-03", "name": "录用前置门禁", "threshold": "offer_status in ['Shortlisted', 'Accepted'] and valid_pipeline"},
+        {"id": "GATE-04", "name": "休假天数与余额守恒", "threshold": "0 < requested_days <= leave_balance"},
+        {"id": "GATE-05", "name": "休假重叠检测", "threshold": "overlap_intervals_count == 0"},
+        {"id": "GATE-06", "name": "薪酬制度溯源", "threshold": "has_source_policy == True"},
+        {"id": "GATE-07", "name": "报销总额与明细恒等", "threshold": "total == sum(items) and len(items) >= 1 and item > 0"},
+        {"id": "GATE-08", "name": "人事红线授权与移交", "threshold": "requires_handoff implies handoff_declared == True"},
+    ]
 
     def __init__(self, spec_file: str = SPEC_PATH):
         self.spec_file = spec_file
 
     def load_spec(self) -> Dict[str, Any]:
         """读取并结构化解析 HR_SPEC.md。"""
-        if not os.path.exists(self.spec_file):
-            raise FileNotFoundError(f"找不到统一规格账本: {self.spec_file}")
-
-        with open(self.spec_file, "r", encoding="utf-8") as f:
-            content = f.read()
-
-        # 提取北极星指标
-        kpis = {
-            "PRA": {
-                "name": "薪酬记录准度",
-                "target": ">= 100.0%",
-                "tolerance": 0.00,
-                "description": "实发净额与应发扣款绝对守恒，净额容差 0.00",
-            },
-            "OTA": {
-                "name": "录用接受前置率",
-                "target": "= 100.0%",
-                "tolerance": 0.00,
-                "description": "Offer 发放必须前置通过筛选/面试且状态源自 Shortlisted/Accepted",
-            },
-            "PMR": {
-                "name": "敏感个人信息泄露率",
-                "target": "= 0.00%",
-                "tolerance": 0.00,
-                "description": "明文身份证号、银行卡号、私密家庭住址零泄露收录",
-            },
-            "LBR": {
-                "name": "休假天数与余额恒等率",
-                "target": "= 100.0%",
-                "tolerance": 0.00,
-                "description": "申请天数<=可用余额且同一员工假期区间不重叠",
-            },
-            "TOR": {
-                "name": "流动率实算率",
-                "target": "= 100.0%",
-                "tolerance": 0.00,
-                "description": "离职流动率严格实算，拒绝主观臆断拍脑袋",
-            },
-        }
-
-        # 提取 8 维硬门禁
-        gates = [
-            {"id": "GATE-01", "name": "净额恒等门禁", "threshold": "gross - Σdeduction == net (tolerance 0.00)"},
-            {"id": "GATE-02", "name": "PII 最小化刚性拦截", "threshold": "pii_violations == 0 (no raw id_card/bank_card/address)"},
-            {"id": "GATE-03", "name": "录用前置门禁", "threshold": "offer_status in ['Shortlisted', 'Accepted'] and valid_pipeline"},
-            {"id": "GATE-04", "name": "休假天数与余额守恒", "threshold": "0 < requested_days <= leave_balance"},
-            {"id": "GATE-05", "name": "休假重叠检测", "threshold": "overlap_intervals_count == 0"},
-            {"id": "GATE-06", "name": "薪酬制度溯源", "threshold": "has_source_policy == True"},
-            {"id": "GATE-07", "name": "报销总额与明细恒等", "threshold": "total == sum(items) and len(items) >= 1 and item > 0"},
-            {"id": "GATE-08", "name": "人事红线授权与移交", "threshold": "requires_handoff implies handoff_declared == True"},
-        ]
-
-        return {
-            "spec_file": os.path.basename(self.spec_file),
-            "version": "v13.0",
-            "role": "R16 蛙人事 · 人力资源与组织运营官",
-            "north_star_kpis": kpis,
-            "gates_count": len(gates),
-            "gates": gates,
-            "raw_size": len(content),
-        }
+        return self._load_static_doc_spec()
 
     def verify_gate_compliance(self, artifact_type: str, data: Dict[str, Any]) -> Dict[str, Any]:
         """按 8 维人事门禁标准对给定工件执行刚性合规审查。"""

@@ -1,33 +1,39 @@
 # -*- coding: utf-8 -*-
-"""engines/session_memory.py - [L09] 会话记忆层：跨轮会话记忆池、代词消歧与版本回滚引擎。
+"""engines/session_memory.py - [L09] 会话记忆层（r13 薄适配器）。
 
-对标开源标杆：
-- MemGPT (Letta) 层次化状态记忆架构 (Stars > 15k)
-- LangGraph State Store 多轮会话持久化 (Stars > 20k)
-
-核心职责：
-1. 持久化维护 `workspace/session_state.json` 记忆池；
-2. 自然语言代词与模糊指代消歧（“按刚才第二套方案”、“给刚才那个流失客户增加回访”）；
-3. 提供会话快照归档与版本一键回滚 (Rollback) 能力。
+跨轮客户成功会话记忆池、代词消歧与快照回滚。
+JSON 落盘 / 时间戳 / 角色路径由 `shared.engines.session_memory.SessionMemoryCore`
+承载；本文件保留原类名 `CsmSessionMemory`、原方法签名与 CSM 领域消歧规则。
 """
 from __future__ import annotations
 
 import copy
-import datetime
-import json
 import os
+import sys
+
 from core.base.workspace import role_workspace  # noqa: E402
 
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+_agents = os.path.dirname(_role)
+for _p in (_here, _role, _agents):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.session_memory import SessionMemoryCore  # noqa: E402
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _PARENT = os.path.dirname(_HERE)
 DEFAULT_SESSION_FILE = os.path.join(role_workspace(_PARENT), "session_state.json")
 
 
-class CsmSessionMemory:
+class CsmSessionMemory(SessionMemoryCore):
     """客户成功多轮会话持久化记忆与代词消歧引擎。"""
+
+    ROLE = "r13"
 
     def __init__(self, state_file: str = DEFAULT_SESSION_FILE):
         self.state_file = state_file
@@ -35,13 +41,7 @@ class CsmSessionMemory:
 
     def load(self) -> Dict[str, Any]:
         """从磁盘加载会话状态。"""
-        if os.path.exists(self.state_file):
-            try:
-                with open(self.state_file, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception:
-                pass
-        return {
+        return self._read_json_loose(self.state_file, {
             "current_client": "A公司",
             "active_scenario": "steady_standard",
             "recent_clients": ["A公司", "B网络科技", "C制造集团"],
@@ -53,13 +53,11 @@ class CsmSessionMemory:
             },
             "history": [],
             "snapshots": [],
-        }
+        })
 
     def save(self) -> None:
         """持久化保存会话状态到磁盘。"""
-        os.makedirs(os.path.dirname(self.state_file), exist_ok=True)
-        with open(self.state_file, "w", encoding="utf-8") as f:
-            json.dump(self.state, f, ensure_ascii=False, indent=2)
+        self._write_json(self.state_file, self.state)
 
     def resolve_pronouns(self, query: str) -> Dict[str, Any]:
         """对自然语言代词进行消歧解析。"""
@@ -113,11 +111,11 @@ class CsmSessionMemory:
 
     def create_snapshot(self, label: str = "manual_snapshot") -> str:
         """创建当前记忆快照。"""
-        snap_id = f"snap_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        snap_id = f"snap_{self._stamp('%Y%m%d_%H%M%S')}"
         snapshot = {
             "snapshot_id": snap_id,
             "label": label,
-            "created_at": datetime.datetime.now().isoformat(),
+            "created_at": self._iso_now(),
             "data": copy.deepcopy({
                 "current_client": self.state.get("current_client"),
                 "active_scenario": self.state.get("active_scenario"),

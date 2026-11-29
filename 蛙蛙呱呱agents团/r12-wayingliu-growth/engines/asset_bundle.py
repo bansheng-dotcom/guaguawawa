@@ -6,33 +6,39 @@
 1. 伴生导出下游机器可消费的结构化增长资产包 growth_bundle.json
 2. 导出符合 OASIS SARIF v2.1.0 国际规范的增长质检审计工件 growth_audit.sarif.json (供 CI/CD / 门禁拦截)
 3. 伴随生成下游前端可视化图表元数据 vega_charts.json (基于 Vega-Lite 规范)
+
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
 """
 from __future__ import annotations
 
-import json
 import os
 from core.base.workspace import role_workspace  # noqa: E402
 
 import time
 from typing import Any, Dict, List, Optional
 
+from shared.engines.asset_bundle import AssetBundleCore
 
-class GrowthAssetBundle:
+
+class GrowthAssetBundle(AssetBundleCore):
     """增长运营下游伴生消费资产包生成器。"""
+
+    ROLE = "r12-wayingliu-growth"
+    BUNDLE_DIR_NAME = "bundles"
 
     def __init__(self, workspace_dir: Optional[str] = None) -> None:
         if not workspace_dir:
             here = os.path.dirname(os.path.abspath(__file__))
             agent_root = os.path.dirname(here)
-            workspace_dir = os.path.join(role_workspace(agent_root), "bundles")
+            workspace_dir = os.path.join(role_workspace(agent_root), self.BUNDLE_DIR_NAME)
         self.workspace_dir = workspace_dir
-        os.makedirs(self.workspace_dir, exist_ok=True)
+        self._ensure_dir(self.workspace_dir)
 
     def export_bundle(self, run_id: str, growth_data: Optional[Dict[str, Any]] = None) -> Dict[str, str]:
         """打包导出机器可直接消费的结构化增长资产工件。"""
         growth_data = growth_data or {}
         run_bundle_dir = os.path.join(self.workspace_dir, run_id)
-        os.makedirs(run_bundle_dir, exist_ok=True)
+        self._ensure_dir(run_bundle_dir)
 
         # 1. growth_bundle.json: 完整增长策略、全渠道资产、实验参数与核心指标
         bundle_path = os.path.join(run_bundle_dir, "growth_bundle.json")
@@ -57,20 +63,17 @@ class GrowthAssetBundle:
             }),
             "tags": growth_data.get("tags", ["#全域增长", "#飞轮模型", "#RevOps"]),
         }
-        with open(bundle_path, "w", encoding="utf-8") as f:
-            json.dump(bundle_payload, f, ensure_ascii=False, indent=2)
+        self._dump_json(bundle_path, bundle_payload)
 
         # 2. growth_audit.sarif.json: 遵循 OASIS SARIF v2.1.0 的质量与合规静态审计报告
         sarif_path = os.path.join(run_bundle_dir, "growth_audit.sarif.json")
         sarif_payload = self._build_sarif_spec(run_id, growth_data)
-        with open(sarif_path, "w", encoding="utf-8") as f:
-            json.dump(sarif_payload, f, ensure_ascii=False, indent=2)
+        self._dump_json(sarif_path, sarif_payload)
 
         # 3. vega_charts.json: 供看板/BI 渲染的 Vega-Lite 增长图表元数据 (漏斗、留存与LTV/CAC)
         vega_path = os.path.join(run_bundle_dir, "vega_charts.json")
         vega_payload = self._build_vega_charts(run_id, growth_data)
-        with open(vega_path, "w", encoding="utf-8") as f:
-            json.dump(vega_payload, f, ensure_ascii=False, indent=2)
+        self._dump_json(vega_path, vega_payload)
 
         return {
             "bundle_dir": run_bundle_dir,
@@ -126,37 +129,32 @@ class GrowthAssetBundle:
                 }],
             })
 
-        return {
-            "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
-            "version": "2.1.0",
-            "runs": [{
-                "tool": {
-                    "driver": {
-                        "name": "R12-GrowthAuditEngine",
-                        "version": "1.0.0",
-                        "informationUri": "https://github.com/wawaguagua/r12-wayingliu-growth",
-                        "rules": [
-                            {
-                                "id": "R12-GROWTH-GATE-001",
-                                "shortDescription": {"text": "北极星指标对齐门禁"},
-                                "defaultConfiguration": {"level": "error"}
-                            },
-                            {
-                                "id": "R12-GROWTH-GATE-002",
-                                "shortDescription": {"text": "统计显著性与置信度门禁"},
-                                "defaultConfiguration": {"level": "error"}
-                            },
-                            {
-                                "id": "R12-GROWTH-GATE-003",
-                                "shortDescription": {"text": "LTV/CAC及单位经济学门禁"},
-                                "defaultConfiguration": {"level": "warning"}
-                            }
-                        ]
-                    }
+        driver = {
+            "name": "R12-GrowthAuditEngine",
+            "version": "1.0.0",
+            "informationUri": "https://github.com/wawaguagua/r12-wayingliu-growth",
+            "rules": [
+                {
+                    "id": "R12-GROWTH-GATE-001",
+                    "shortDescription": {"text": "北极星指标对齐门禁"},
+                    "defaultConfiguration": {"level": "error"}
                 },
-                "results": results,
-            }],
+                {
+                    "id": "R12-GROWTH-GATE-002",
+                    "shortDescription": {"text": "统计显著性与置信度门禁"},
+                    "defaultConfiguration": {"level": "error"}
+                },
+                {
+                    "id": "R12-GROWTH-GATE-003",
+                    "shortDescription": {"text": "LTV/CAC及单位经济学门禁"},
+                    "defaultConfiguration": {"level": "warning"}
+                }
+            ]
         }
+        return self._sarif_document(
+            driver, results,
+            schema="https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+            version="2.1.0")
 
     def _build_vega_charts(self, run_id: str, growth_data: Dict[str, Any]) -> Dict[str, Any]:
         """构建标准 Vega-Lite 漏斗转化与留存图表元数据。"""

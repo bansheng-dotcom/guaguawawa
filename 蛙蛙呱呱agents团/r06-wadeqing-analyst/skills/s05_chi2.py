@@ -15,6 +15,20 @@ from . import _stats
 NAME = "chi2"
 DESC = "卡方独立性检验 + Cramér's V（能力域5拆细）"
 
+EXAMPLES = [
+    "chi2 --input artifacts/orders.csv --row channel --col status",
+]
+RETURNS = {
+    "chi2": {"chi2_statistic": "卡方值", "df": "自由度", "p_exact": "精确 p（装 scipy 才有）",
+             "significant_at_0.05": "bool", "cramers_v": "效应量",
+             "effect_grade": "small/medium/large", "min_expected": "最小期望频数",
+             "table": "列联表计数", "note": "期望频数<5 的可靠性提示"},
+}
+NOT_FOR = [
+    "连续指标组间均值比较 → 用 ttest/anova",
+    "期望频数大量 <5 → 合并类别或改用精确检验，别直接读卡方",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

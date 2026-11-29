@@ -23,42 +23,24 @@
 from __future__ import annotations
 
 import argparse
-import datetime
 import json
 import os
-
 import subprocess
 import sys
-# --- 引导仓库根入 sys.path：本文件可被直接 `python xxx.py` 执行 ---
-_boot = os.path.dirname(os.path.abspath(__file__))
-while _boot and not os.path.isdir(os.path.join(_boot, "core")):
-    _boot = os.path.dirname(_boot)
-if _boot and _boot not in sys.path:
-    sys.path.insert(0, _boot)
+from typing import Any, Dict, List, Tuple
+
+from shared.engines.auto_evolve_runner import (
+    NOW,
+    AutoEvolveCore,
+    bootstrap,
+    now_iso,
+)
+
+HERE, AGENTS, REPO_ROOT = bootstrap(__file__)
 from core.base.workspace import role_workspace  # noqa: E402
-import time
-from typing import Any, Dict, List, Optional
-
-# Windows 终端 Unicode 编码安全防御
-if hasattr(sys.stdout, "reconfigure"):
-    try:
-        sys.stdout.reconfigure(encoding="utf-8")
-    except Exception:
-        pass
-if hasattr(sys.stderr, "reconfigure"):
-    try:
-        sys.stderr.reconfigure(encoding="utf-8")
-    except Exception:
-        pass
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-AGENTS = os.path.dirname(HERE)
-REPO_ROOT = os.path.dirname(AGENTS)
-for p in (HERE, AGENTS, REPO_ROOT):
-    if p not in sys.path:
-        sys.path.insert(0, p)
 
 WS = os.path.join(role_workspace(HERE))
+os.makedirs(WS, exist_ok=True)
 STATE_FILE = os.path.join(WS, "evolution_state.json")
 
 # 10 轮阶梯元模型定义（特化于 R17 蛙织网 · 自动化与集成工程师）
@@ -173,6 +155,25 @@ STAGE_BATCH_MAPPING = {
 }
 
 
+_CORE = AutoEvolveCore(
+    role="r17-wazhiwang-automation",
+    here=HERE,
+    state_file=STATE_FILE,
+    stages=EVOLUTION_STAGES,
+    empty_state={
+        "role": "r17-wazhiwang-automation",
+        "sop_version": "v13.0",
+        "current_round": 0,
+        "overall_status": "NOT_STARTED",
+        "rounds_passed": [],
+        "history": [],
+        "updated_at": NOW,
+    },
+    save_makedirs=False,
+    save_updated_at=True,
+)
+
+
 class AutoEvolveRunner:
     """自动化演进状态机物理执行器。"""
 
@@ -183,26 +184,10 @@ class AutoEvolveRunner:
         self.state = self._load_or_init_state()
 
     def _load_or_init_state(self) -> Dict[str, Any]:
-        if os.path.exists(self.state_file):
-            try:
-                with open(self.state_file, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception:
-                pass
-        return {
-            "role": "r17-wazhiwang-automation",
-            "sop_version": "v13.0",
-            "current_round": 0,
-            "overall_status": "NOT_STARTED",
-            "rounds_passed": [],
-            "history": [],
-            "updated_at": datetime.datetime.now().isoformat(),
-        }
+        return _CORE.load_state(self.state_file)
 
     def _save_state(self) -> None:
-        self.state["updated_at"] = datetime.datetime.now().isoformat()
-        with open(self.state_file, "w", encoding="utf-8") as f:
-            json.dump(self.state, f, ensure_ascii=False, indent=2)
+        _CORE.save_state(self.state, self.state_file)
 
     def print_status(self) -> None:
         """打印当前十维演进状态看板。"""
@@ -291,7 +276,7 @@ class AutoEvolveRunner:
         self.state.setdefault("history", []).append({
             "round": round_num,
             "layer": meta["layer"],
-            "timestamp": datetime.datetime.now().isoformat(),
+            "timestamp": now_iso(),
             "status": "PASS",
         })
         self._save_state()

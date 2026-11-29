@@ -25,6 +25,25 @@ from . import _common as c
 NAME = "causal"
 DESC = "因果推断四步（dowhy 口径）：混淆识别/后门调整/安慰剂反驳（能力域5拆细）"
 
+EXAMPLES = [
+    "causal --input artifacts/experiment.csv --outcome amount --treatment group --confounders channel",
+    "causal --input artifacts/experiment.csv --outcome amount --treatment group --confounders channel --trials 500 --seed 1",
+]
+RETURNS = {
+    "causal": {"model": "结局/处理/混杂与 estimand",
+               "identify": "后门集合 + 臂间不平衡度",
+               "estimate": "调整/未调整效应 + contribution 分解 + 分层明细",
+               "refute": "安慰剂置换 p 与是否通过",
+               "note": "仅对已观测混杂成立"},
+    "contribution": {"treatment_effect": "调整后效应", "confounding_bias": "混杂偏差",
+                     "unadjusted_effect": "naive 差", "sum_check": "naive=效应+偏差"},
+}
+NOT_FOR = [
+    "处理列不是两组 → 先改设计，或改用 matched/did",
+    "只想看相关或趋势 → 用 correlate/explore，别直接称因果",
+    "存在未观测混杂 → 结果不可外推为总因果效应",
+]
+
 
 class _LCG:
     """确定性线性同余发生器（种子固定 → 结果逐位可复现）。"""

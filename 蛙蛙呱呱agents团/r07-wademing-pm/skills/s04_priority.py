@@ -19,6 +19,22 @@ DESC = "优先级与 Backlog"
 ACTIONS = {"opportunity": "机会分（Importance × 满足度缺口）",
            "ice": "ICE 打分", "rice": "RICE 打分", "backlog": "Backlog 排序门禁"}
 
+EXAMPLES = []
+RETURNS = {
+    "ok": "是否全部门禁通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+    "grade": "PASS/FAIL",
+    "formula": "本动作所用公式（opportunity / ice / rice）",
+    "ranked": "list 打分并按 score 降序（opportunity / ice / rice）",
+    "item_count": "条目数（打分 / backlog）",
+    "ordered": "依赖先行 + 同层分数降序的条目（backlog）",
+}
+NOT_FOR = [
+    "本技能不是 CLI 入口，需通过 run --task 由意图路由调用",
+    "只跑 RICE 且输入是裸 items → 直接用 s10_rice",
+    "战略级取舍与资源分配 → 归 R01",
+]
+
 _PRIORITY_LEVELS = ("P0", "P1", "P2", "P3")
 
 

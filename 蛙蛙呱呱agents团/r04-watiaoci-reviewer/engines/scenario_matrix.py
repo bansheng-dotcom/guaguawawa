@@ -9,14 +9,30 @@
    - 【方案 B：稳健基准版 / Standard 生产上线】：阻断所有 CRITICAL，严格限制 WARN 数量 ≤ 2，兼顾安全与进度；
    - 【方案 C：严苛防御版 / Security 核心加固】：零容忍任何 WARN/HEDGE/STUB，必须 100% 具备实质证据与高测试覆盖；
 3. 输出多方案对比权衡矩阵与决策 Markdown 看板。
+
+看板表格由 `shared.engines.scenario_matrix.ScenarioMatrixCore` 承载，
+本文件只保留原类名、原方法签名与审查领域的准入条件。
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+import os
+import sys
+from typing import Any, Dict, List
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_agents = os.path.dirname(os.path.dirname(_here))
+if _agents not in sys.path:
+    sys.path.append(_agents)
+
+from shared.engines.scenario_matrix import ScenarioMatrixCore  # noqa: E402
 
 
-class ScenarioMatrixPlanner:
+class ScenarioMatrixPlanner(ScenarioMatrixCore):
     """横向决策看板与三维情景规划器"""
+
+    ROLE = "r04"
+    LEVELS = ("aggressive", "balanced", "strict")
+    BASE_KEY = "balanced"
 
     def evaluate_scenarios(self, review_summary: Dict[str, Any]) -> Dict[str, Any]:
         """根据审查指标（blockers, warnings, test_pass_rate, code_score 等）裂变三种场景"""
@@ -74,14 +90,17 @@ class ScenarioMatrixPlanner:
 
     def generate_markdown_board(self, scenarios: List[Dict[str, Any]]) -> str:
         """生成 Markdown 对比看板"""
-        lines = [
-            "### [Board] R04 审查决策三维横向对比看板 (Decision Stylescape)",
-            "",
-            "| 决策方案 | 风险评级 | 裁决建议 | 准入条件 | 核心权衡 (Trade-off) |",
-            "| :--- | :---: | :---: | :--- | :--- |",
-        ]
+        rows = []
         for s in scenarios:
             badge = "[PASS]" if s["verdict"] == "APPROVED" else ("[CONDITIONAL]" if "CONDITIONAL" in s["verdict"] else "[BLOCK]")
-            lines.append(f"| **{s['name']}** | `{s['risk_tier']}` | {badge} | {s['condition']} | {s['tradeoff']} |")
-        lines.append("")
-        return "\n".join(lines)
+            rows.append([
+                f"**{s['name']}**", f"`{s['risk_tier']}`", badge,
+                s["condition"], s["tradeoff"],
+            ])
+        return self._render_table(
+            "### [Board] R04 审查决策三维横向对比看板 (Decision Stylescape)",
+            ["决策方案", "风险评级", "裁决建议", "准入条件", "核心权衡 (Trade-off)"],
+            [":---", ":---:", ":---:", ":---", ":---"],
+            rows,
+            trailing_blank=True,
+        )

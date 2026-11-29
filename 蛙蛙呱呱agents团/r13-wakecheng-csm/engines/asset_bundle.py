@@ -9,23 +9,29 @@
 1. 伴生导出 downstream CRM/工单系统直接消费的结构化资产包 `csm_bundle.json`；
 2. 导出符合国际标准 OASIS SARIF v2.1.0 规范的客户成功质检审计报告 `csm_audit.sarif.json`；
 3. 导出前端可直接无缝渲染的 Vega-Lite 四维健康图表元数据 `csm_health_chart.vega.json`。
+
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
 """
 from __future__ import annotations
 
 import datetime
-import json
 import os
 from core.base.workspace import role_workspace  # noqa: E402
 
 from typing import Any, Dict, List, Optional
+
+from shared.engines.asset_bundle import AssetBundleCore
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _PARENT = os.path.dirname(_HERE)
 DEFAULT_BUNDLE_DIR = os.path.join(role_workspace(_PARENT), "bundles")
 
 
-class CsmAssetBundle:
+class CsmAssetBundle(AssetBundleCore):
     """客户成功伴生资产包导出与标准化格式转换引擎。"""
+
+    ROLE = "r13-wakecheng-csm"
+    BUNDLE_DIR_NAME = "bundles"
 
     def __init__(self, export_dir: str = DEFAULT_BUNDLE_DIR):
         self.export_dir = export_dir
@@ -67,20 +73,15 @@ class CsmAssetBundle:
                 }],
             })
 
-        return {
-            "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
-            "version": "2.1.0",
-            "runs": [{
-                "tool": {
-                    "driver": {
-                        "name": "CSM-Health-Auditor",
-                        "semanticVersion": "11.0.0",
-                        "rules": rules,
-                    }
-                },
-                "results": results,
-            }],
+        driver = {
+            "name": "CSM-Health-Auditor",
+            "semanticVersion": "11.0.0",
+            "rules": rules,
         }
+        return self._sarif_document(
+            driver, results,
+            schema="https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+            version="2.1.0")
 
     def generate_vega_spec(self, health_data: Dict[str, float]) -> Dict[str, Any]:
         """生成 Vega-Lite 四维健康雷达/柱状图规格配置。"""
@@ -90,12 +91,11 @@ class CsmAssetBundle:
             {"dimension": "客情关系 (Relationship)", "score": health_data.get("relationship", 75.0)},
             {"dimension": "商业健康 (Commercial)", "score": health_data.get("commercial", 70.0)},
         ]
-        return {
-            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-            "description": "客户四维健康度评分分布",
-            "data": {"values": data_values},
-            "mark": {"type": "bar", "cornerRadius": 4},
-            "encoding": {
+        return self._vega_document(
+            description="客户四维健康度评分分布",
+            data={"values": data_values},
+            mark={"type": "bar", "cornerRadius": 4},
+            encoding={
                 "x": {"field": "dimension", "type": "nominal", "axis": {"title": "健康维度"}},
                 "y": {"field": "score", "type": "quantitative", "scale": {"domain": [0, 100]}, "axis": {"title": "得分"}},
                 "color": {
@@ -105,18 +105,14 @@ class CsmAssetBundle:
                     "legend": None,
                 },
             },
-        }
+            schema="https://vega.github.io/schema/vega-lite/v5.json",
+        )
 
     def export_bundle(
         self, run_id: str, client_data: Dict[str, Any], issues: Optional[List[Dict[str, Any]]] = None
     ) -> Dict[str, Any]:
         """批量导出伴生资产包。"""
         target_dir = os.path.join(self.export_dir, run_id)
-        os.makedirs(target_dir, exist_ok=True)
-
-        bundle_path = os.path.join(target_dir, "csm_bundle.json")
-        sarif_path = os.path.join(target_dir, "csm_audit.sarif.json")
-        vega_path = os.path.join(target_dir, "csm_health_chart.vega.json")
 
         bundle_payload = {
             "run_id": run_id,
@@ -130,14 +126,14 @@ class CsmAssetBundle:
         health_breakdown = client_data.get("health_breakdown", {"usage": 80, "quality": 85, "relationship": 75, "commercial": 70})
         vega_payload = self.generate_vega_spec(health_breakdown)
 
-        with open(bundle_path, "w", encoding="utf-8") as f:
-            json.dump(bundle_payload, f, ensure_ascii=False, indent=2)
-
-        with open(sarif_path, "w", encoding="utf-8") as f:
-            json.dump(sarif_payload, f, ensure_ascii=False, indent=2)
-
-        with open(vega_path, "w", encoding="utf-8") as f:
-            json.dump(vega_payload, f, ensure_ascii=False, indent=2)
+        paths = self._write_artifacts(target_dir, [
+            ("csm_bundle.json", bundle_payload),
+            ("csm_audit.sarif.json", sarif_payload),
+            ("csm_health_chart.vega.json", vega_payload),
+        ])
+        bundle_path = paths["csm_bundle.json"]
+        sarif_path = paths["csm_audit.sarif.json"]
+        vega_path = paths["csm_health_chart.vega.json"]
 
         return {
             "status": "success",

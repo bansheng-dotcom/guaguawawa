@@ -19,6 +19,28 @@ from . import _common as c
 NAME = "qa"
 DESC = "质量验证与交接：qa/handoff"
 
+EXAMPLES = [
+    "qa qa --input artifacts/qa.json",
+    "qa handoff --input artifacts/handoff.json",
+]
+RETURNS = {
+    "qa": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "check_count": "检查项数量",
+    },
+    "handoff": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "artifact_count": "产出物数量",
+    },
+}
+NOT_FOR = [
+    "独立验收与质检结论 → 归 r04 质检评审官（生成与校验分离）",
+    "生产环境测试脚本编写与压测 → 归 r09 代码工程官",
+    "上线后的监控告警与故障恢复 → 归 r20 可靠性与恢复官",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

@@ -164,7 +164,10 @@ def build(data_path: str, plan: Dict[str, Any], findings: Dict[str, Any],
         pvals.append(p)
         tests.append({"segment": seg, "n_before": r.get("n_a"), "n_after": r.get("n_b"),
                       "mean_before": r["mean_a"], "mean_after": r["mean_b"],
-                      "diff": r["diff"], "cohens_d": r["cohens_d"],
+                      # 统一方向：after - before，与 headline.diff 一致。
+                      # welch_t 返回的 diff 是 mean_a - mean_b（而此处 a=before），不能直接用。
+                      "diff": round(float(r["mean_b"]) - float(r["mean_a"]), 4),
+                      "cohens_d": r["cohens_d"],
                       "effect_grade": r["effect_grade"],
                       "p_raw": round(p, 6)})
     adj = _holm(pvals) if pvals else []
@@ -179,6 +182,7 @@ def build(data_path: str, plan: Dict[str, Any], findings: Dict[str, Any],
         "metric": metric,
         "dimension": chosen,
         "alpha": alpha,
+        "diff_direction": "after_minus_before",
         "headline": {
             "test": "welch_t",
             "n_before": len(before), "n_after": len(after),

@@ -14,6 +14,28 @@ from . import _common as c
 NAME = "special"
 DESC = "特殊技术载体：Godot、MCP 与工程 Agent 工作流"
 
+EXAMPLES = [
+    "special mcp --input artifacts/mcp_server.json",
+    "special godot --input artifacts/godot_project.json",
+]
+RETURNS = {
+    "mcp": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "transport": "传输方式", "tool_count": "工具数",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+    "godot": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "scene_count": "场景数", "script_count": "脚本数",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+}
+NOT_FOR = [
+    "真实运行 Godot 编辑器或部署 MCP 服务 → 本技能只校验载体工件",
+    "快速 MVP 原型搭建 → 归 r08",
+    "线上持续监控、告警与恢复 → 归 r20",
+]
+
 ACTIONS = {
     "mcp": "MCP 工具服务",
     "godot": "Godot 可加载脚本",

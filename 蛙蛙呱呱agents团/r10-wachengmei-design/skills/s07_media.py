@@ -20,6 +20,27 @@ from . import _common as c
 NAME = "media"
 DESC = "视频与音频处理：media/probe"
 
+EXAMPLES = [
+    "media media --input artifacts/media.json",
+    "media probe",
+]
+RETURNS = {
+    "media": {
+        "ok": "是否放行", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "修复建议", "operation_count": "操作条数", "source": "源文件路径",
+    },
+    "probe": {
+        "ok": "固定 true", "checks": "ffmpeg/ffprobe 探测项", "verdict": "PASS",
+        "ffmpeg": "ffmpeg 是否可用", "ffprobe": "ffprobe 是否可用",
+        "status": "ready/blocked", "next": "缺依赖说明",
+    },
+}
+NOT_FOR = [
+    "转写与字幕 → transcribe",
+    "视频提示词装配 → h3prompt",
+    "营销物料版式渲染 → render",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

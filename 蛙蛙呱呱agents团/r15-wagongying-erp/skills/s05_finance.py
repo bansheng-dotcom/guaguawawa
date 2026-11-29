@@ -25,6 +25,30 @@ from . import _common as c
 NAME = "finance"
 DESC = "ERP财务业务接口：invoice/payment"
 
+EXAMPLES = [
+    "finance invoice --input artifacts/invoice.json",
+    "finance payment --input artifacts/payment.json",
+]
+RETURNS = {
+    "invoice": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "invoice_count": "发票数（恒为 1）", "total": "Σ(qty×rate) 合计",
+        "line_item_count": "行项目数", "narrative": "一句话摘要",
+    },
+    "payment": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "payment_count": "付款单数（恒为 1）", "paid_amount": "付款金额",
+        "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "实际付款、记账或报税申报 → 不在能力内，付款须人工授权",
+    "财务报表口径、税务结论与月结 → 用 R03 蛙守线",
+    "应收应付账龄与利润归因分析 → 用 R06 蛙得清",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

@@ -19,6 +19,21 @@ DEPTH = "L3"
 NAME = "ev"
 DESC = "决策期望值：EV 排序 + 盈亏平衡 p + 敏感性"
 
+EXAMPLES = [
+    "ev --input artifacts/r01_ev.json",
+]
+RETURNS = {
+    "ok": "是否成功计算（缺 options 时为 False）",
+    "checks": "恒为空列表（本技能无逐条门禁）",
+    "ev": "ranking[{name,ev,p}] / best / breakeven_p_vs_second / sensitivity / note",
+    "error": "仅失败时出现，如「缺 options」",
+}
+NOT_FOR = [
+    "需要可逆性与决策卡门禁 → 用 decide；EV 只是排序工具，不判该不该做",
+    "概率来源没交代、只想让工具替你证明结论 → 不适用；p 必须自带来源",
+    "多变量不确定性建模/蒙特卡洛 → 走 r06 的分析方法库，不在这里硬算",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

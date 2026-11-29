@@ -25,6 +25,30 @@ from . import _common as c
 NAME = "backup"
 DESC = "加密增量备份：backup/snapshot"
 
+EXAMPLES = [
+    "backup backup --input artifacts/backup_repo.json",
+    "backup snapshot --input artifacts/snapshot_list.json",
+]
+RETURNS = {
+    "backup": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "repo": "备份仓路径", "snapshot_count": "快照数（backup 动作恒为 0）",
+        "encrypted": "是否声明加密", "narrative": "一句话摘要",
+    },
+    "snapshot": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "repo": "备份仓路径", "snapshot_count": "快照数",
+        "snapshot_id": "首个快照 ID", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "实际执行 restic 备份或持有仓库密码 → 凭据红线，绝不出现在产出",
+    "生产环境恢复 → blocked（本地只做演练，见 restore/drill）",
+    "备份成本与容量预算的经营结论 → 归 R06/R01",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

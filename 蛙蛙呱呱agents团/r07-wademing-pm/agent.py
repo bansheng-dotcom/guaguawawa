@@ -61,6 +61,7 @@ for _p in (_HERE, _AGENTS):
 
 # core imports
 from core.base import protocol, registry, workspace  # noqa: E402
+from shared.skill_contract import enrich  # noqa: E402
 from core.prompt_kernel import add_clarify_parser, clarify_cli, fallback_route  # noqa: E402
 from skills import SKILLS, _common as c
 from skills import s01_discover, s02_ost, s03_prd, s04_priority, s05_roadmap, s06_metrics, s07_techbrief, s08_decision  # noqa: E402
@@ -451,7 +452,7 @@ def make_demo(artifacts_dir: str) -> Dict[str, str]:
 
 def manifest() -> Dict[str, Any]:
     r = registry.by_id(ROLE)
-    return {"role": r["id"], "name": r["name"], "title": r["title"],
+    return enrich({"role": r["id"], "name": r["name"], "title": r["title"],
             "capabilities": r["capabilities"],
             "inputs": r["inputs"], "outputs": r["outputs"],
             "capability_status": {"default": "real",
@@ -460,7 +461,7 @@ def manifest() -> Dict[str, Any]:
             "skills": [{"skill": m.NAME, "name": m.NAME,
                         "description": m.DESC, "desc": m.DESC,
                         "actions": list(getattr(m, "ACTIONS", {}).keys())}
-                       for m in SKILLS]}
+                       for m in SKILLS]}, SKILLS)
 
 
 def _input_hash(args) -> str:

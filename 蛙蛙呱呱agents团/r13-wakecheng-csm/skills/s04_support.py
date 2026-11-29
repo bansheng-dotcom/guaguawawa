@@ -22,6 +22,31 @@ from . import _common as c
 NAME = "support"
 DESC = "全渠道客服：inbox/ticket"
 
+EXAMPLES = [
+    "support inbox --input artifacts/conversations.json",
+    "support ticket --input artifacts/ticket.json",
+]
+RETURNS = {
+    "inbox": {
+        "ok": "是否通过客服 SLA 门禁", "checks": "渠道/状态/首响/解决/重开/CSAT 逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "ticket_count": "会话条数", "channel_count": "渠道数",
+        "open_count": "开放会话数", "avg_csat": "CSAT 均值（无评分则 null）",
+        "reopen_count": "重开会话数", "narrative": "收件箱一句话摘要",
+    },
+    "ticket": {
+        "ok": "单张工单是否完整", "checks": "状态/渠道/消息方向/私有备注/入站逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "ticket_count": "记录数（固定 1）", "status": "会话状态",
+        "message_count": "消息条数", "narrative": "工单一句话摘要",
+    },
+}
+NOT_FOR = [
+    "要对客服时长/CSAT 做趋势与显著性分析 → 交 R06 数据分析",
+    "要撰写回复模板、FAQ 文案与对外公告 → 交 R11 内容团队",
+    "要评审 SLA 合同条款与赔付责任 → 交 R03 财务合规",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

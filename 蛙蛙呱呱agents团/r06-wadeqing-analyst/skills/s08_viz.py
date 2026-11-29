@@ -47,6 +47,24 @@ def _prompt_of(canon_key: str) -> Dict[str, Any]:
 NAME = "viz"
 DESC = "可视化与报告：图表规格校验 / 报告组装 / 图表选型"
 
+EXAMPLES = [
+    "viz spec --input artifacts/chart_spec.json",
+    "viz report --metrics artifacts/result.json --title 渠道分析 --output artifacts/report.md",
+    "viz guide --chart line",
+]
+RETURNS = {
+    "spec": {"ok": "bool", "chart_type": "输入类型", "canonical": "规范类型",
+             "errors": "校验错误", "prompt_meta": "对应提示词条目"},
+    "report": {"report_path": "markdown 路径", "sections": "章节",
+               "qa_checklist": "QA 清单"},
+    "guide": {"chart": "类型", "guide": "选型建议", "canonical": "规范名（单图时）"},
+    "prompt": {"prompt": "完整提示词包", "canonical": "规范名"},
+}
+NOT_FOR = [
+    "要真正导出 PNG/交互图 → 本技能只产规格与 markdown",
+    "最终对外报告 → 报告由 R01 统一出具",
+]
+
 # 48 类图表（对齐 ai-data-visualization-prompts 的完整清单）
 CHART_TYPES = [
     "vertical-bar", "horizontal-bar", "grouped-bar", "stacked-bar",

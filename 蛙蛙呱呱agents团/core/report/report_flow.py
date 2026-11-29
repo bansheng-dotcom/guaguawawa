@@ -1226,8 +1226,6 @@ def build_sections_contract(draft: Dict[str, Any], pack: Dict[str, Any],
     else:
         title_lines = draft.get("title_lines") or [draft.get("intent") or "R01 报告"]
     banner = str(draft.get("banner") or "")
-    if banner:
-        summary = [{"text": banner, "emphasis": True}] + summary
     from core.report import report_structure
     contract = {
         "doc_type": draft.get("doc_type") or "R01 报告",
@@ -1258,6 +1256,11 @@ def build_sections_contract(draft: Dict[str, Any], pack: Dict[str, Any],
         # 来源标记：确定性编译线（拆卡/收卡/看板合成）不适用 F12 结构同构判据
         "machine_compiled": bool(draft.get("machine_compiled")),
     }
+    if banner:
+        # 降级/豁免信息不占首屏结论位，移入附录「运行状态」
+        _notes = contract.setdefault("notes", {})
+        _notes.setdefault("items", []).append(
+            {"label": "运行状态　", "text": banner})
     from core.report import report_editorial
     return report_editorial.enrich(contract, pack)
 

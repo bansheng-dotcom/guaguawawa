@@ -36,6 +36,37 @@ _HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_FIXTURE = os.path.join(_HERE, "fixtures", "pet_smart_hardware.json")
 DEFAULT_OUT = os.path.join(_HERE, "artifacts", "chain")
 
+EXAMPLES = [
+    "chain run --fixture fixtures/pet_smart_hardware.json --out-dir artifacts/chain",
+    "chain report --fixture fixtures/pet_smart_hardware.json",
+    "chain audit --out-dir artifacts/chain",
+]
+RETURNS = {
+    "common": {
+        "artifact": "工件名（阶段名 / chain_run / chain_audit）",
+        "ok": "是否全部通过", "verdict": "PASS/FAIL",
+        "checks": "逐条检查项", "out_dir": "产物目录",
+    },
+    "run": {"manifest": "全链清单", "failed": "失败检查 id", "stage_count": "阶段数"},
+    "audit": {"failed": "失败的复核项 id", "research_id": "研究 id"},
+    "stage": {
+        "subquestion_count": "scope 子问题数", "mece_ok": "scope MECE 是否通过",
+        "candidate_count": "source 候选数", "type_count": "source 类型数",
+        "evidence_count": "collect 证据条数",
+        "verified_count": "verify 已验证数", "unverified_count": "verify 未验证数",
+        "conclusion_count": "合成/报告结论数", "contradiction_count": "矛盾记录数",
+        "tam_top": "size 自上而下 TAM", "tam_bottom": "size 自下而上 TAM",
+        "tam_p50": "size 蒙特卡洛 p50",
+        "competitor_count": "compete 竞品数", "dimension_count": "compete 维度数",
+        "appendix_count": "report 证据附录条数",
+    },
+}
+NOT_FOR = [
+    "单个环节的细算（如只要敏感性）→ 直接用 sizing sensitivity 等单技能",
+    "财务与法律合规判断 → 交 r03 财务法务角色",
+    "替客户决定采用哪套结论对外发布 → 本角色只呈结论与置信度，签发归 r01 主理人",
+]
+
 
 def add_parser(sub) -> None:
     """注册 chain 技能及 10 个子命令（与 ACTIONS 同序）。"""

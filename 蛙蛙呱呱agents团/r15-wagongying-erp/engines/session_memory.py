@@ -1,101 +1,52 @@
 # -*- coding: utf-8 -*-
-"""engines/session_memory.py - [L09] 会话记忆层：跨轮多会话上下文持久化与自然语言代词消歧。
+"""engines/session_memory.py - [L09] 会话记忆层（r15 薄适配器）。
 
-对标开源标杆：
-- MemGPT (Letta) 分层上下文记忆架构
-- LangGraph State Store 快照树与版本回滚机制 (Stars > 15k)
-
-核心职责：
-1. 持久化存储多轮供应链交互状态池 workspace/session_state.json；
-2. 智能消歧自然语言代词引用（如：“按刚才第二套方案补货”、“给上次那单追加 50 件”、“回滚到上一版库存账”）；
-3. 历史版本快照链 (Snapshot History) 与一键回退 (Rollback)；
-4. 确保第二轮多轮会话不失忆，上下文无损贯通。
+供应链多轮会话状态池、代词消歧与快照回退。
+存储路径 / JSON 落盘 / 快照链 / 时间戳由
+`shared.engines.session_memory.ContextSnapshotStore` 承载；本文件保留原类名
+`ERPSessionMemory`、原方法签名与供应链领域消歧规则。
 """
 from __future__ import annotations
 
-import copy
-import datetime
-import json
 import os
+import sys
+
 from core.base.workspace import role_workspace  # noqa: E402
 
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+_agents = os.path.dirname(_role)
+for _p in (_here, _role, _agents):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.session_memory import ContextSnapshotStore  # noqa: E402
 
 _HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _WS = os.path.join(role_workspace(_HERE))
 SESSION_FILE = os.path.join(_WS, "session_state.json")
 
 
-class ERPSessionMemory:
+class ERPSessionMemory(ContextSnapshotStore):
     """ERP 多轮会话记忆池与代词消歧引擎。"""
 
+    ROLE = "r15"
+
     def __init__(self, storage_path: str = SESSION_FILE):
-        self.storage_path = storage_path
-        self._ensure_storage()
+        super().__init__(storage_path)
 
-    def _ensure_storage(self) -> None:
-        os.makedirs(os.path.dirname(self.storage_path), exist_ok=True)
-        if not os.path.exists(self.storage_path):
-            self.save_state({
-                "session_id": "r15_default_session",
-                "last_active": datetime.datetime.now().isoformat(),
-                "current_context": {},
-                "last_order": None,
-                "last_scenario_selected": None,
-                "snapshots": [],
-            })
-
-    def load_state(self) -> Dict[str, Any]:
-        """读取持久化会话记忆。"""
-        if os.path.exists(self.storage_path):
-            try:
-                with open(self.storage_path, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception:
-                pass
-        return {"snapshots": []}
-
-    def save_state(self, state: Dict[str, Any]) -> None:
-        """保存状态至 session_state.json。"""
-        os.makedirs(os.path.dirname(self.storage_path), exist_ok=True)
-        with open(self.storage_path, "w", encoding="utf-8") as f:
-            json.dump(state, f, ensure_ascii=False, indent=2)
-
-    def record_snapshot(self, label: str, data: Dict[str, Any]) -> str:
-        """创建历史状态快照节点，支持版本回退。"""
-        state = self.load_state()
-        snapshot_id = f"snap_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}_{len(state.get('snapshots', []))}"
-        snapshot_entry = {
-            "snapshot_id": snapshot_id,
-            "label": label,
-            "created_at": datetime.datetime.now().isoformat(),
-            "data": copy.deepcopy(data),
+    def _initial_state(self) -> Dict[str, Any]:
+        return {
+            "session_id": "r15_default_session",
+            "last_active": self._iso_now(),
+            "current_context": {},
+            "last_order": None,
+            "last_scenario_selected": None,
+            "snapshots": [],
         }
-        state.setdefault("snapshots", []).append(snapshot_entry)
-        state["current_context"] = copy.deepcopy(data)
-        state["last_active"] = datetime.datetime.now().isoformat()
-        self.save_state(state)
-        return snapshot_id
-
-    def rollback(self, snapshot_id: Optional[str] = None) -> Optional[Dict[str, Any]]:
-        """回退到指定快照，若未传 snapshot_id 则回退到最近上一版本。"""
-        state = self.load_state()
-        snaps = state.get("snapshots", [])
-        if not snaps:
-            return None
-
-        if snapshot_id is None:
-            # 回退到上一个
-            target = snaps[-1]["data"]
-        else:
-            match = next((s for s in snaps if s["snapshot_id"] == snapshot_id), None)
-            target = match["data"] if match else None
-
-        if target:
-            state["current_context"] = copy.deepcopy(target)
-            self.save_state(state)
-        return target
 
     def disambiguate_query(self, query: str) -> Dict[str, Any]:
         """对自然语言代词进行消歧解析。"""

@@ -18,6 +18,39 @@ from skills import _common as c
 NAME = "financial"
 DESC = "财务报表与月结：rollforward/recon/variance"
 
+EXAMPLES = [
+    "financial rollforward --input artifacts/balance.json",
+    "financial recon --input artifacts/gl_subledger.json",
+    "financial variance --input artifacts/variance.json",
+]
+RETURNS = {
+    "rollforward": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "account_count": "账户数", "balanced": "平衡账户数",
+        "broken": "list[{account, expected_closing, reported_closing, diff}]",
+        "next": "下一步提示",
+    },
+    "recon": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "total": "对账总条数", "matched_pct": "匹配率（0–1）",
+        "buckets": "六桶计数{matched,amount_break,quantity_break,"
+                   "timing_break,gl_only,subledger_only}",
+        "breaks": "破差明细（最多 20 条）", "break_count": "破差总数",
+        "next": "下一步提示",
+    },
+    "variance": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "variance_count": "差异行数", "flagged": "触发评论行数",
+        "material_missing": "注解缺口账户数", "missing": "缺口明细（最多 10 条）",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "从报表数据做经营归因与增长结论 → 交 r06 分析师，本技能只判月结门禁",
+    "跑道与单位经济测算 → 用 cfo runway/unitecon",
+    "税务申报与 AMT 判定 → 用 tax iso/rmd/safeharbor",
+]
+
 _LIKELY_CAUSES = ["timing", "fx", "mapping", "duplicate_missing_post",
                   "fee_accrual", "data_quality"]
 

@@ -23,6 +23,29 @@ from . import _common as c
 NAME = "revenue"
 DESC = "收入数据接口与交易自动化：events/webhook"
 
+EXAMPLES = [
+    "revenue events --input artifacts/events.json",
+    "revenue webhook --input artifacts/webhook.json",
+]
+RETURNS = {
+    "events": {
+        "ok": "是否通过", "checks": "list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "event_count": "事件数", "total_amount": "事件总额",
+        "narrative": "一句话摘要",
+    },
+    "webhook": {
+        "ok": "是否通过", "checks": "检查项列表", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "event_count": "固定 1",
+        "event": "回调事件类型", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "收入口径分析与归因 → 交 R06 分析师",
+    "真实回调实现与重试落地 → 交 R17 自动化",
+    "账单金额复算 → 用 billing invoice",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

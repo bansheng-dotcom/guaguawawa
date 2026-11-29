@@ -1,34 +1,30 @@
 # -*- coding: utf-8 -*-
-"""L08 局部差量层 —— RFC 6902 JSON Patch 增量热修 + 指标增量重算。
+"""L08 局部差量层 —— R19 薄适配器 → shared.engines.diff_patch_engine。
 
-SOP v13.0 L08 体检病灶（R19 真实断点）：
-    1. 改一个评估记录（例如 tp 从 1 改成 2）必须整份评估集重跑重评分，
-       旧的门禁结果全部被冲掉，无法回答「这次微调影响哪几个门禁」；
-    2. 没有 RFC 6902 标准 Patch：差异只能人工描述，无法机器应用与回放；
-    3. 改完不会触发派生指标（accuracy/precision/recall/f1）与守恒的增量重算。
-
-对标开源标杆（Stars > 1k）：
-    * RFC 6902 (JSON Patch)        —— add/remove/replace/test/move/copy 标准算子
-    * google/diff-match-patch (>7k) —— 增量差异与无损应用
-    * jsonpatch (Python, >1k)      —— 引用实现语义（~0/~1 转义）
-
-落地的最低 3 项架构升级：
-    1. 递归 diff → 标准 RFC 6902 patch（含 ~0/~1 指针转义）；
-    2. apply_patch 支持 add/remove/replace/test + 原位深拷贝，失败即抛；
-    3. 评估记录增量重算：混淆矩阵变更 → 派生指标 + 守恒校验 + 门禁影响面。
-
-用法：
-    python -m engines.diff_patch_engine --base workspace/rounds/L02_dag.json \
-        --out workspace/rounds/L08_patch.json
+RFC 6902 递归 diff + 指标增量重算 + 门禁影响面 + 逆补丁/冲突/压缩治理。
+保留原类名 R19DiffPatchEngine、原函数名 / 方法名 / 构造签名 / 返回结构；
+指针六算子、逆补丁、冲突检测与压缩收敛到 `DiffPatchCore`，领域方法留在本文件。
 """
 from __future__ import annotations
 
-import copy
 import datetime
 import json
 import os
 import sys
 from typing import Any, Dict, List, Optional
+
+from shared.engines.diff_patch_engine import (
+    DiffPatchCore,
+    add_r19,
+    diff_r19,
+    escape_token,
+    list_index_r19,
+    remove_r19,
+    resolve_r19,
+    set_r19,
+    split_pointer_r19,
+    unescape_token,
+)
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROLE = os.path.dirname(_HERE)
@@ -45,122 +41,39 @@ class PatchError(ValueError):
 
 
 def _escape(token: str) -> str:
-    return str(token).replace("~", "~0").replace("/", "~1")
+    return escape_token(token)
 
 
 def _unescape(token: str) -> str:
-    return str(token).replace("~1", "/").replace("~0", "~")
+    return unescape_token(token)
 
 
 def _split(pointer: str) -> List[str]:
-    if pointer in ("", "/"):
-        return []
-    if not pointer.startswith("/"):
-        raise PatchError(f"非法 JSON Pointer: {pointer!r}")
-    return [_unescape(t) for t in pointer[1:].split("/")]
+    return split_pointer_r19(pointer, PatchError)
 
 
 def _resolve(doc: Any, pointer: str) -> Any:
-    cur = doc
-    for token in _split(pointer):
-        if isinstance(cur, list):
-            idx = _list_index(token, len(cur))
-            cur = cur[idx]
-        elif isinstance(cur, dict):
-            if token not in cur:
-                raise PatchError(f"路径不存在: {pointer!r}（缺 {token!r}）")
-            cur = cur[token]
-        else:
-            raise PatchError(f"路径不可达: {pointer!r}")
-    return cur
+    return resolve_r19(doc, pointer, PatchError)
 
 
 def _list_index(token: str, length: int, allow_end: bool = False) -> int:
-    if token == "-":
-        if allow_end:
-            return length
-        raise PatchError("'-' 仅用于 add 末尾追加")
-    try:
-        idx = int(token)
-    except ValueError as exc:
-        raise PatchError(f"列表索引非法: {token!r}") from exc
-    if idx < 0 or idx > (length if allow_end else length - 1):
-        raise PatchError(f"列表索引越界: {idx} (len={length})")
-    return idx
+    return list_index_r19(token, length, allow_end, PatchError)
 
 
 def _set(doc: Any, pointer: str, value: Any) -> None:
-    tokens = _split(pointer)
-    if not tokens:
-        raise PatchError("不支持根替换")
-    parent = _resolve(doc, "/" + "/".join(_escape(t) for t in tokens[:-1])) if len(tokens) > 1 else doc
-    last = tokens[-1]
-    if isinstance(parent, list):
-        parent[_list_index(last, len(parent))] = value
-    elif isinstance(parent, dict):
-        parent[last] = value
-    else:
-        raise PatchError(f"父路径不可写: {pointer!r}")
+    set_r19(doc, pointer, value, PatchError)
 
 
 def _add(doc: Any, pointer: str, value: Any) -> None:
-    tokens = _split(pointer)
-    if not tokens:
-        raise PatchError("不支持根新增")
-    parent = _resolve(doc, "/" + "/".join(_escape(t) for t in tokens[:-1])) if len(tokens) > 1 else doc
-    last = tokens[-1]
-    if isinstance(parent, list):
-        if last == "-":
-            parent.append(value)
-        else:
-            parent.insert(_list_index(last, len(parent), allow_end=True), value)
-    elif isinstance(parent, dict):
-        parent[last] = value
-    else:
-        raise PatchError(f"父路径不可写: {pointer!r}")
+    add_r19(doc, pointer, value, PatchError)
 
 
 def _remove(doc: Any, pointer: str) -> None:
-    tokens = _split(pointer)
-    if not tokens:
-        raise PatchError("不支持根删除")
-    parent = _resolve(doc, "/" + "/".join(_escape(t) for t in tokens[:-1])) if len(tokens) > 1 else doc
-    last = tokens[-1]
-    if isinstance(parent, list):
-        del parent[_list_index(last, len(parent))]
-    elif isinstance(parent, dict):
-        if last not in parent:
-            raise PatchError(f"删除不存在的键: {pointer!r}")
-        del parent[last]
-    else:
-        raise PatchError(f"父路径不可写: {pointer!r}")
+    remove_r19(doc, pointer, PatchError)
 
 
 def _diff(old: Any, new: Any, path: str = "") -> List[Dict[str, Any]]:
-    if isinstance(old, dict) and isinstance(new, dict):
-        ops: List[Dict[str, Any]] = []
-        for k in old:
-            if k not in new:
-                ops.append({"op": "remove", "path": f"{path}/{_escape(k)}"})
-            else:
-                ops.extend(_diff(old[k], new[k], f"{path}/{_escape(k)}"))
-        for k in new:
-            if k not in old:
-                ops.append({"op": "add", "path": f"{path}/{_escape(k)}", "value": copy.deepcopy(new[k])})
-        return ops
-    if isinstance(old, list) and isinstance(new, list):
-        ops = []
-        common = min(len(old), len(new))
-        for i in range(common):
-            ops.extend(_diff(old[i], new[i], f"{path}/{i}"))
-        for i in range(common, len(new)):
-            ops.append({"op": "add", "path": f"{path}/{i}", "value": copy.deepcopy(new[i])})
-        for i in range(len(old) - 1, common - 1, -1):
-            ops.append({"op": "remove", "path": f"{path}/{i}"})
-        return ops
-    if old != new:
-        return [{"op": "replace", "path": path or "/", "value": copy.deepcopy(new)}]
-    return []
+    return diff_r19(old, new, path)
 
 
 def recompute_derived(metrics: Dict[str, Any]) -> Dict[str, Any]:
@@ -202,11 +115,17 @@ _GATE_FIELD_MAP = {
 }
 
 
-class R19DiffPatchEngine:
+class R19DiffPatchEngine(DiffPatchCore):
     """RFC 6902 差量热修 + 指标增量重算 + 门禁影响面分析。"""
 
+    ROLE = "r19-wazhimo-ml"
     ENGINE = "R19DiffPatchEngine"
     LAYER = "L08"
+    DIFF_STYLE = "r19"
+    APPLY_STYLE = "pointer_r19"
+    STRATEGY = "rfc6902_eval"
+    ERROR_CLASS = PatchError
+    TEST_ERROR_CLASS = PatchError
     CAPABILITIES = [
         "RFC 6902 递归 diff (add/remove/replace + ~0/~1 指针转义)",
         "apply_patch 深拷贝无损应用 + test/remove/add/replace 语义",
@@ -217,36 +136,11 @@ class R19DiffPatchEngine:
     ]
 
     def create_patch(self, old: Any, new: Any) -> List[Dict[str, Any]]:
-        return _diff(old, new)
+        return self._diff_r19(old, new)
 
     def apply_patch(self, base: Any, patches: List[Dict[str, Any]],
                     recompute: bool = True) -> Any:
-        doc = copy.deepcopy(base)
-        for p in patches or []:
-            op = str(p.get("op", "")).lower()
-            path = p.get("path", "")
-            if op == "test":
-                cur = _resolve(doc, path)
-                if cur != p.get("value"):
-                    raise PatchError(f"test 失败: {path} 期望 {p.get('value')!r} 实际 {cur!r}")
-            elif op == "add":
-                _add(doc, path, copy.deepcopy(p.get("value")))
-            elif op == "remove":
-                _remove(doc, path)
-            elif op == "replace":
-                if path in ("", "/"):
-                    doc = copy.deepcopy(p.get("value"))
-                else:
-                    _resolve(doc, path)
-                    _set(doc, path, copy.deepcopy(p.get("value")))
-            elif op in ("move", "copy"):
-                src = p.get("from", "")
-                val = copy.deepcopy(_resolve(doc, src))
-                if op == "move":
-                    _remove(doc, src)
-                _add(doc, path, val)
-            else:
-                raise PatchError(f"不支持的 op: {op!r}")
+        doc = self._apply_r19(base, patches)
         if recompute and isinstance(doc, dict) and isinstance(doc.get("confusion"), dict):
             rec = recompute_derived(doc)
             if rec.get("ok"):
@@ -262,111 +156,14 @@ class R19DiffPatchEngine:
     # ------------------------------------------------------------------ #
     def invert_patch(self, base: Any,
                      patches: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        doc = copy.deepcopy(base)
-        inverse: List[Dict[str, Any]] = []
-        for p in patches or []:
-            op = str(p.get("op", "")).lower()
-            path = p.get("path", "")
-            if op == "test":
-                continue
-            if op == "add":
-                try:
-                    old = copy.deepcopy(_resolve(doc, path))
-                    existed = True
-                except PatchError:
-                    old, existed = None, False
-                inverse.append({"op": "replace" if existed else "remove",
-                                "path": path, **({"value": old} if existed else {})})
-                _add(doc, path, copy.deepcopy(p.get("value")))
-            elif op == "remove":
-                old = copy.deepcopy(_resolve(doc, path))
-                inverse.append({"op": "add", "path": path, "value": old})
-                _remove(doc, path)
-            elif op == "replace":
-                old = copy.deepcopy(doc) if path in ("", "/") else copy.deepcopy(_resolve(doc, path))
-                inverse.append({"op": "replace", "path": path, "value": old})
-                if path in ("", "/"):
-                    doc = copy.deepcopy(p.get("value"))
-                else:
-                    _set(doc, path, copy.deepcopy(p.get("value")))
-            elif op in ("move", "copy"):
-                src = p.get("from", "")
-                old = copy.deepcopy(_resolve(doc, src))
-                val = copy.deepcopy(old)
-                if op == "move":
-                    _remove(doc, src)
-                    inverse.append({"op": "move", "from": path, "path": src})
-                else:
-                    inverse.append({"op": "remove", "path": path})
-                _add(doc, path, val)
-            else:
-                raise PatchError(f"不支持的 op: {op!r}")
-        return list(reversed(inverse))
+        return self._invert_r19(base, patches)
 
     def detect_conflicts(self, base: Any,
                          patches: List[Dict[str, Any]]) -> Dict[str, Any]:
-        doc = copy.deepcopy(base)
-        conflicts: List[Dict[str, Any]] = []
-        applied = 0
-        for idx, p in enumerate(patches or []):
-            try:
-                op = str(p.get("op", "")).lower()
-                path = p.get("path", "")
-                if op == "test":
-                    cur = _resolve(doc, path)
-                    if cur != p.get("value"):
-                        raise PatchError(f"test 失败: 期望 {p.get('value')!r} 实际 {cur!r}")
-                elif op == "add":
-                    _add(doc, path, copy.deepcopy(p.get("value")))
-                elif op == "remove":
-                    _remove(doc, path)
-                elif op == "replace":
-                    if path in ("", "/"):
-                        doc = copy.deepcopy(p.get("value"))
-                    else:
-                        _resolve(doc, path)
-                        _set(doc, path, copy.deepcopy(p.get("value")))
-                elif op in ("move", "copy"):
-                    src = p.get("from", "")
-                    val = copy.deepcopy(_resolve(doc, src))
-                    if op == "move":
-                        _remove(doc, src)
-                    _add(doc, path, val)
-                else:
-                    raise PatchError(f"不支持的 op: {op!r}")
-                applied += 1
-            except (PatchError, KeyError, IndexError, TypeError) as exc:
-                conflicts.append({"index": idx, "op": p.get("op"), "path": p.get("path"),
-                                  "reason": str(exc)})
-        return {"ok": not conflicts, "conflicts": conflicts,
-                "conflict_count": len(conflicts), "applied": applied,
-                "total": len(patches or [])}
+        return self._detect_conflicts_r19(base, patches)
 
     def compact_patch(self, patches: List[Dict[str, Any]]) -> Dict[str, Any]:
-        compacted: List[Dict[str, Any]] = []
-        index_by_path: Dict[str, int] = {}
-        for p in patches or []:
-            op = str(p.get("op", "")).lower()
-            path = p.get("path", "")
-            if op == "test":
-                continue
-            if path in index_by_path:
-                prev_idx = index_by_path[path]
-                prev = compacted[prev_idx]
-                if op == "replace" and prev.get("op") == "replace":
-                    compacted[prev_idx] = {"op": "replace", "path": path,
-                                           "value": p.get("value")}
-                    continue
-                if op == "remove" and prev.get("op") == "replace":
-                    compacted[prev_idx] = {"op": "remove", "path": path}
-                    continue
-            index_by_path[path] = len(compacted)
-            compacted.append(dict(p))
-        before = len(patches or [])
-        after = len(compacted)
-        return {"ok": True, "patches": compacted, "before": before, "after": after,
-                "removed": before - after,
-                "reduction_ratio": round((before - after) / before, 4) if before else 0.0}
+        return self._compact_r19(patches)
 
     def diff_evaluation(self, old: Any, new: Any) -> Dict[str, Any]:
         patches = self.create_patch(old, new)

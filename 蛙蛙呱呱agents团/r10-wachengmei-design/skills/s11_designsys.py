@@ -35,6 +35,46 @@ except ImportError:  # pragma: no cover - 直接单文件运行时的兜底
 NAME = "designsys"
 DESC = "设计系统库：list/recommend/show/apply/audit"
 
+EXAMPLES = [
+    "designsys recommend --project saas",
+    "designsys show --brand linear.app",
+    "designsys apply --brand linear.app --out workspace/design-systems/linear",
+]
+RETURNS = {
+    "list": {
+        "ok": "固定 true", "checks": "检查项", "verdict": "PASS",
+        "next": "下一步建议", "count": "命中数量", "systems": "设计系统清单",
+        "library": "库目录", "categories": "分类字典",
+    },
+    "recommend": {
+        "ok": "是否成功", "checks": "检查项", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "types": "--list-types 时的项目类型清单",
+        "project_type": "项目类型", "zh": "中文名", "why": "推荐理由", "brands": "推荐品牌",
+    },
+    "show": {
+        "ok": "是否成功", "checks": "检查项", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "brand": "品牌元数据", "sections": "九段式章节",
+        "palette": "色板", "palette_count": "色数", "fonts": "字体",
+        "components": "组件清单", "missing_sections": "缺失章节",
+    },
+    "apply": {
+        "ok": "是否成功", "checks": "检查项", "verdict": "PASS/FAIL",
+        "next": "交接建议", "brand": "品牌 slug", "out_dir": "落盘目录",
+        "written": "已写入文件", "skipped": "已存在跳过的文件",
+        "palette_count": "色数",
+    },
+    "audit": {
+        "ok": "是否通过", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "修复建议", "source": "被审文件路径",
+        "palette_count": "色数", "component_count": "组件数",
+    },
+}
+NOT_FOR = [
+    "品牌定位与品牌故事撰写 → r11 内容主笔",
+    "设计令牌落地到前端代码 → r09 代码工程官",
+    "产物颜色/字体/对比度的一致性复核 → brandcheck",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

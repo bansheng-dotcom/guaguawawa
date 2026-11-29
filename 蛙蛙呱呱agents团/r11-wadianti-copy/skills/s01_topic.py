@@ -19,6 +19,23 @@ from . import _common as c
 NAME = "topic"
 DESC = "内容策略与选题：brief/plan"
 
+EXAMPLES = [
+    "topic brief --input artifacts/topic.json",
+    "topic plan --input artifacts/plan.json",
+]
+RETURNS = {
+    "brief": {"ok": "是否通过", "checks": "逐项检查 [{ok,msg,dim,sev}]",
+              "verdict": "PASS/FAIL", "next": "下一步提示",
+              "channel": "渠道", "topic_count": "选题数（固定 1）"},
+    "plan": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+             "next": "下一步提示", "item_count": "规划条目数"},
+}
+NOT_FOR = [
+    "需要统计口径或显著性 → 用 R06 统计技能",
+    "选题需要市场/竞品数据 → 用 R05 研究技能",
+    "只想校验正文成稿 → 用 copy article",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

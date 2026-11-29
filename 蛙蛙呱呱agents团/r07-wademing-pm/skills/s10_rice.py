@@ -19,6 +19,21 @@ DEPTH = "L3"
 NAME = "rice"
 DESC = "RICE 排序：Reach×Impact×Confidence/Effort + 敏感性"
 
+EXAMPLES = [
+    "rice --input artifacts/items.json",
+]
+RETURNS = {
+    "ok": "是否产出排序",
+    "checks": "固定为空列表（输入门禁在 s04_priority）",
+    "rice": "RICE 排序结果（Reach×Impact×Confidence/Effort + 敏感性）",
+    "error": "缺 items 时的错误信息",
+}
+NOT_FOR = [
+    "输入没有 items 数组 → 先整理候选清单再调用",
+    "ICE / 机会分排序 → 用 s04_priority 的 ice/opportunity",
+    "对外报告出具 → 归 R01",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

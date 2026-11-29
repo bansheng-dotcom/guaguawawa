@@ -75,3 +75,7 @@ keyword_map:
   - 无障碍
   - 工程交接
   - mvp验收
+knowledge_domains:
+- product
+- engineering
+knowledge_budget: 12000

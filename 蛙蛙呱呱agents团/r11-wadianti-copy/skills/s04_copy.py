@@ -20,6 +20,24 @@ from . import _common as c
 NAME = "copy"
 DESC = "文案与长文：article/script"
 
+EXAMPLES = [
+    "copy article --input artifacts/article.json",
+    "copy script --input artifacts/script.json",
+]
+RETURNS = {
+    "article": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+                "next": "下一步提示", "char_count": "去标记后字数",
+                "profile": "article", "forbidden_count": "禁词命中数"},
+    "script": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+               "next": "下一步提示", "char_count": "去标记后字数",
+               "profile": "script", "forbidden_count": "禁词命中数"},
+}
+NOT_FOR = [
+    "需要统一称谓/术语并留清洁记录 → 用 voice guide/edit",
+    "需要小红书四要素与合规 → 用 xhs note/compliance",
+    "需要生成或改写内容 → 本技能只做终稿校验",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

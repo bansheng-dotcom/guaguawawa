@@ -16,6 +16,99 @@ from engines.inpaint import InpaintEditEngine
 
 NAME = "imagegen"
 DESC = "AI生图与插画：prompt / style / generate (LLM + VLM + Engines)"
+
+EXAMPLES = [
+    "imagegen compose --need \"中秋蔬菜礼盒主图，暖色调，突出新鲜\" --style 3d-food --media image",
+    "imagegen prompt --input artifacts/prompt.json",
+    "imagegen generate --input brief.json --dry-run",
+]
+RETURNS = {
+    "route_menu": {
+        "ok": "固定 true", "verdict": "PASS", "route_menu": "是否走了菜单分支",
+        "options": "可选路线列表", "recommended": "推荐路线 id",
+        "picked": "交互模式下选中的 id", "engine": "引擎可用性探测",
+        "reason": "为何回到菜单", "menu_text": "菜单文本",
+        "checks": "检查项", "next": "选定后执行的命令提示",
+    },
+    "compose": {
+        "ok": "是否产出", "checks": "检查项", "verdict": "PASS/FAIL", "grade": "PASS/…",
+        "next": "下一步建议", "prompt": "正向提示词", "negative_prompt": "负向提示词",
+        "image_size": "出图尺寸", "text_policy": "文字策略", "resolved_style": "解析后的 core 风格",
+        "level": "core/extended", "style_defaulted": "是否回落到默认风格",
+        "reference": "命中的参考设计系统", "risks": "已知风险", "hard_limits": "结构性硬限制",
+        "artifacts": "落盘的 md/json 路径",
+    },
+    "refs": {
+        "ok": "是否成功", "checks": "检查项", "verdict": "PASS/FAIL", "grade": "PASS/…",
+        "next": "下一步建议", "count": "参考库总数",
+        "reference": "--site 命中的单条", "prompt_hint": "可注入的提示词片段",
+        "matches": "--query 命中列表", "sites": "列表模式下的站点清单",
+    },
+    "inspire": {
+        "ok": "是否成功", "checks": "检查项", "verdict": "PASS/FAIL", "grade": "PASS/…",
+        "next": "下一步建议", "need": "灵感主题", "plan": "站点检索计划",
+        "fetched": "--fetch 抓到的元信息", "rights_notice": "版权规则",
+        "prompt_seed": "可传给 compose 的 mood",
+    },
+    "prompt": {
+        "ok": "是否放行", "checks": "逐项门禁", "verdict": "PASS/FAIL", "grade": "PASS/…",
+        "next": "修复建议", "media": "载体", "style": "请求的风格",
+        "resolved_style": "解析后的风格", "style_level": "core/extended/experimental",
+        "text_policy": "文字策略", "lock_count": "风格锁条数", "warning_count": "WARN 数",
+    },
+    "style": {
+        "ok": "是否放行", "checks": "逐项门禁", "verdict": "PASS/FAIL", "grade": "PASS/…",
+        "next": "修复建议", "style": "请求的风格", "resolved_style": "解析后的风格",
+        "style_level": "风格级别", "comp_count": "构图条目数", "palette": "色板",
+    },
+    "probe": {
+        "total_engines": "引擎总数", "online_count": "在线引擎数",
+        "engines": "各引擎健康状态", "recommendation": "接入建议",
+    },
+    "catalog": {
+        "ok": "是否成功", "checks": "检查项", "verdict": "PASS/FAIL", "grade": "PASS/…",
+        "next": "下一步建议", "styles_total": "风格总数", "core": "core 风格数",
+        "extended": "extended 风格数", "verified": "已验证数", "sampled": "待人工数",
+        "failed": "已知失败数", "unverified": "未跑基准数", "upgrade_ready": "可升级数",
+        "media": "载体数", "combinations": "可声明组合数", "artifacts": "catalog.json/html",
+    },
+    "admit": {
+        "ok": "固定 true", "checks": "检查项", "verdict": "PASS", "grade": "PASS",
+        "next": "下一步建议", "drift": "与建议级别不一致的条目", "drift_count": "条数",
+    },
+    "engines": {
+        "ok": "固定 true", "checks": "检查项", "verdict": "PASS", "grade": "PASS",
+        "next": "接入提示", "engines": "引擎接口清单", "online_count": "在线数", "text": "文本说明",
+    },
+    "pack": {
+        "ok": "是否成功", "checks": "检查项", "verdict": "PASS/FAIL", "grade": "PASS/…",
+        "next": "下一步建议", "count": "提示词条数", "seeds_per_style": "每风格 seed 数",
+        "subjects": "用到的统一主体", "artifacts": "MANIFEST/README 路径",
+    },
+    "score": {
+        "ok": "是否成功", "checks": "检查项", "verdict": "PASS/FAIL", "grade": "PASS/…",
+        "next": "下一步建议", "report": "score_report.json 路径",
+        "total": "图片总数", "real_images": "真实图数", "placeholders": "占位/损坏数",
+    },
+    "edit": {
+        "ok": "是否成功", "verdict": "PASS/FAIL", "error": "失败原因",
+        "instruction": "改稿指令", "target_region": "重绘区域", "mask_artifact": "遮罩路径",
+        "edited_artifact": "改稿成品路径", "engine_used": "引擎名", "next": "下一步建议",
+    },
+    "generate": {
+        "ok": "是否成功", "verdict": "PASS/PASS_WITH_WARNING/FAIL",
+        "engine_used": "引擎名", "attempts": "尝试次数", "retry_count": "重试次数",
+        "auto_heal_log": "反思自愈记录", "prompt_used": "最终正向词",
+        "negative_used": "最终负向词", "artifacts": "后处理成品", "spec_bundle": "图层规格路径",
+        "raw_images": "原始生图", "vlm_review": "VLM 质检结果", "steps_log": "分步日志",
+        "next": "交付建议",
+    },
+}
+NOT_FOR = [
+    "文案撰写、脚本与广告语 → r11 内容主笔",
+    "前端页面/组件工程实现 → r09 代码工程官",
+    "照片级营销物料的确定性排版模板 → render poster（模板非 AI 图）",
+]
 _AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from core.base.workspace import role_workspace  # noqa: E402  产物根统一在团外
 

@@ -6,478 +6,478 @@
    "engine": "asset_bundle",
    "role": "r01-waquanju-ceo",
    "path": "r01-waquanju-ceo/engines/asset_bundle.py",
-   "sha256": "c5c8b598e20a1871994e13b3ac9c7c0eeb19c4582d536ae38bc658310d3c580c",
-   "lines": 61,
-   "status": "domain_variant",
-   "nearest_similarity": 0.685
+   "sha256": "c1f170a194a3286f04514d707382ef2ee8e0ec05213cd6c53d124669dd721d4b",
+   "lines": 69,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.702
   },
   {
    "engine": "asset_bundle",
    "role": "r02-wapaibu-coo",
    "path": "r02-wapaibu-coo/engines/asset_bundle.py",
-   "sha256": "45afe229af596021cbd1fbe2f03f31db79c0676741cce7e40a811fbc2f1336d9",
-   "lines": 38,
-   "status": "domain_variant",
-   "nearest_similarity": 0.865
+   "sha256": "ee917d341e3db804a2247f2e56788c8c205ad3745c375a672426bd9fde8b45a2",
+   "lines": 46,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.877
   },
   {
    "engine": "asset_bundle",
    "role": "r03-washouxian-cfo",
    "path": "r03-washouxian-cfo/engines/asset_bundle.py",
-   "sha256": "540352a304d916f1f52f5b020d10d02ff0c94f4befb7c95b53992d3154b81ad8",
-   "lines": 42,
-   "status": "domain_variant",
-   "nearest_similarity": 0.865
+   "sha256": "302223b09020b4a7567a9dc1b964e1fe3006bbdcba9cb98582f407d10b1d682a",
+   "lines": 47,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.877
   },
   {
    "engine": "asset_bundle",
    "role": "r05-washenyuan-research",
    "path": "r05-washenyuan-research/engines/asset_bundle.py",
-   "sha256": "9fedcc12c3633cb5e53aa6869c3a2847862a89f19accba1f0ecab3590481485a",
-   "lines": 376,
-   "status": "domain_variant",
-   "nearest_similarity": 0.89
+   "sha256": "b68ee39d3b71793c2848bb2b52b32c3bee93223e30ae1050eaa243ad188a02a1",
+   "lines": 344,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.891
   },
   {
    "engine": "asset_bundle",
    "role": "r06-wadeqing-analyst",
    "path": "r06-wadeqing-analyst/engines/asset_bundle.py",
-   "sha256": "ee0d21ef3dfe98e5c782344f52ffb1b6e3bded0196e5b27b2fbc398eee748f4b",
-   "lines": 232,
-   "status": "domain_variant",
-   "nearest_similarity": 0.867
+   "sha256": "9730c9bfb9e7cd68187664c07378798f1aac65f4fd4cbe61950ab193cebf31bd",
+   "lines": 227,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.854
   },
   {
    "engine": "asset_bundle",
    "role": "r07-wademing-pm",
    "path": "r07-wademing-pm/engines/asset_bundle.py",
-   "sha256": "163dedbcb8d8b2b2b0c1e5e0ec91cbeb1747565e767f9fb99a54f6be123389c3",
-   "lines": 323,
-   "status": "domain_variant",
-   "nearest_similarity": 0.916
+   "sha256": "1383d927b2143e3914e0a34a4e5167f084fa65cedba7b653d1c27a63479f3d13",
+   "lines": 332,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.908
   },
   {
    "engine": "asset_bundle",
    "role": "r08-wajiancheng-mvp",
    "path": "r08-wajiancheng-mvp/engines/asset_bundle.py",
-   "sha256": "9c08e261bba4f1880649677e75a2da79c6b8dbb498d9578a0db827aa3fb99b4e",
-   "lines": 113,
-   "status": "domain_variant",
-   "nearest_similarity": 0.922
+   "sha256": "0b3ee9f8a08ad5ef9517817b4b81dd9274306c986c1517645cb7ae7d9fd4393b",
+   "lines": 114,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.905
   },
   {
    "engine": "asset_bundle",
    "role": "r10-wachengmei-design",
    "path": "r10-wachengmei-design/engines/asset_bundle.py",
-   "sha256": "b933520f0c8c463114cf4ac7eed0790ba9c83af5fefea85ce2fd5d1bc9707a39",
-   "lines": 124,
-   "status": "domain_variant",
-   "nearest_similarity": 0.892
+   "sha256": "d521be620cb0b5e7d9c765ac098190e0c1e729c35bbfc000a614f18ad70f7d13",
+   "lines": 128,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.889
   },
   {
    "engine": "asset_bundle",
    "role": "r11-wadianti-copy",
    "path": "r11-wadianti-copy/engines/asset_bundle.py",
-   "sha256": "07af125169e11ae64a2a9d654665a8f7dc0ab62707ad4bce8f57e42bce88bf81",
-   "lines": 119,
-   "status": "domain_variant",
-   "nearest_similarity": 0.922
+   "sha256": "7f0610d93160e9773cafddcd521902362749471fb9e54c1d7957c557c47e0ec0",
+   "lines": 117,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.911
   },
   {
    "engine": "asset_bundle",
    "role": "r12-wayingliu-growth",
    "path": "r12-wayingliu-growth/engines/asset_bundle.py",
-   "sha256": "7fc38fe17c495a3aa4f8e9a83260b2d9862bf154c95052126abc4e6b06b265f5",
-   "lines": 193,
-   "status": "domain_variant",
-   "nearest_similarity": 0.88
+   "sha256": "6ac316c9afdc4a9d182a067088038657ac1954cb327e22da00ad0c3fd70e4fe1",
+   "lines": 191,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.882
   },
   {
    "engine": "asset_bundle",
    "role": "r13-wakecheng-csm",
    "path": "r13-wakecheng-csm/engines/asset_bundle.py",
-   "sha256": "a043f2000dc0da11405efacdd94150d3b6ba8b1de325e1c86e0ba40230284a9d",
-   "lines": 150,
-   "status": "domain_variant",
-   "nearest_similarity": 0.942
+   "sha256": "709bdb535dd59b2530edf432f2a258da3204f84a3c3e2eed13f5f46a79d992fd",
+   "lines": 146,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.94
   },
   {
    "engine": "asset_bundle",
    "role": "r14-wajiaoyi-commerce",
    "path": "r14-wajiaoyi-commerce/engines/asset_bundle.py",
-   "sha256": "aace48254c9df5e5f967dfc30740ae3ecd554f61af3cbbbf10acfc70c5837cf4",
-   "lines": 153,
-   "status": "domain_variant",
-   "nearest_similarity": 0.942
+   "sha256": "c8e69798637f3a309166ce72f2537de9db6f4b20b15dfd951f17d07a4f611418",
+   "lines": 150,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.94
   },
   {
    "engine": "asset_bundle",
    "role": "r15-wagongying-erp",
    "path": "r15-wagongying-erp/engines/asset_bundle.py",
-   "sha256": "86d001090a02cc51933d959c3d76926a25f1f936ab007a5761198d15d940a5a5",
-   "lines": 157,
-   "status": "domain_variant",
-   "nearest_similarity": 0.91
+   "sha256": "99ac16927c8fe343233d053c9e0902670cca06794f1084af8387a64b90df5512",
+   "lines": 154,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.911
   },
   {
    "engine": "asset_bundle",
    "role": "r16-warenshi-hr",
    "path": "r16-warenshi-hr/engines/asset_bundle.py",
-   "sha256": "f7e4fa6ebea68865b382379cde12c94e1c22284b08c73cfcfc6e5d00e48612ea",
-   "lines": 133,
-   "status": "domain_variant",
-   "nearest_similarity": 0.921
+   "sha256": "bc137731989a98479da4ffca7599ab83352c00a62dfedd4684d180542921c189",
+   "lines": 130,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.911
   },
   {
    "engine": "asset_bundle",
    "role": "r17-wazhiwang-automation",
    "path": "r17-wazhiwang-automation/engines/asset_bundle.py",
-   "sha256": "c41b5a9a804386d9502bc351f261e283d79d5f99195e435531378c5c4f3630bd",
-   "lines": 134,
-   "status": "domain_variant",
-   "nearest_similarity": 0.908
+   "sha256": "22f46a35b625be2afc89868aee73e680d73e3fe2526c96e298d3c66b3424cf0d",
+   "lines": 130,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.897
   },
   {
    "engine": "asset_bundle",
    "role": "r18-washucang-dataeng",
    "path": "r18-washucang-dataeng/engines/asset_bundle.py",
-   "sha256": "1617e899af3efc567365befbe5906bf4274e32b390f94c364e8035e53d11048c",
-   "lines": 271,
-   "status": "domain_variant",
-   "nearest_similarity": 0.88
+   "sha256": "cb3aaaf7d2c751e8975f84819d75316c73f774f703adfd306d0000cf75a238d6",
+   "lines": 275,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.885
   },
   {
    "engine": "asset_bundle",
    "role": "r19-wazhimo-ml",
    "path": "r19-wazhimo-ml/engines/asset_bundle.py",
-   "sha256": "7a9dfbd29fe24f727bc5cfb6ade8d43071842b6210c971d4486ed69f04b33513",
-   "lines": 309,
-   "status": "domain_variant",
-   "nearest_similarity": 0.916
+   "sha256": "8fae7aab5dc070da6b7b155b27b9c3958c1752cbf48f9d7aacf8b91a88d32f68",
+   "lines": 305,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.908
   },
   {
    "engine": "asset_bundle",
    "role": "r20-washouzhi-sre",
    "path": "r20-washouzhi-sre/engines/asset_bundle.py",
-   "sha256": "a31aaed0abe546de93ad20b63edaf8e6ad8ad609f6d0179e73e5d9a29c0046ce",
-   "lines": 217,
-   "status": "domain_variant",
-   "nearest_similarity": 0.88
+   "sha256": "ea571575a566afa1ec0e9eee3c4f2e24b75e7cfd823cd6f44ae998fc69542b14",
+   "lines": 214,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.882
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r01-waquanju-ceo",
    "path": "r01-waquanju-ceo/auto_evolve_runner.py",
-   "sha256": "cb6ce32cf24458388ff92765119b5e3b5672894c9ef8ec2b3835a35b2961e6d2",
-   "lines": 343,
-   "status": "domain_variant",
-   "nearest_similarity": 0.934
+   "sha256": "8861fc44a8f0cdb574cdf8da80fec2e2bef6b61541b26f05cbbec18562aa41cb",
+   "lines": 256,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.915
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r05-washenyuan-research",
    "path": "r05-washenyuan-research/auto_evolve_runner.py",
-   "sha256": "7ea0cad84d9b12e7af1736e3cff79b62cdd8451b62d20e83141eb7b2125b6823",
-   "lines": 1102,
-   "status": "domain_variant",
-   "nearest_similarity": 0.768
+   "sha256": "6da7991bbd8aafa9ec21fce57067d65b0721b69b1594344342335222fa110e83",
+   "lines": 1073,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.767
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r06-wadeqing-analyst",
    "path": "r06-wadeqing-analyst/auto_evolve_runner.py",
-   "sha256": "8a7f2e760f761ba8a8efce899075cb94852cd2db87489b426ef0d0cd40cbb869",
-   "lines": 483,
-   "status": "domain_variant",
-   "nearest_similarity": 0.901
+   "sha256": "5cc417b36075a70b70f2756c414e500a8451c985052a2326e71e24fe67b339d1",
+   "lines": 465,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.894
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r07-wademing-pm",
    "path": "r07-wademing-pm/auto_evolve_runner.py",
-   "sha256": "563da681309cc6671b1d165b986fe9fbc0d7ba110f99fd1a33678218dd476029",
-   "lines": 622,
-   "status": "domain_variant",
-   "nearest_similarity": 0.829
+   "sha256": "13384ffb438c8c429ed5a3dacf30605720048215df5858f6ce4d1e7036dc4ed6",
+   "lines": 605,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.819
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r08-wajiancheng-mvp",
    "path": "r08-wajiancheng-mvp/auto_evolve_runner.py",
-   "sha256": "4b824109ecd6339246ffeb398f7ee934502ecb7339ae456dc3c44e11cf48cf57",
-   "lines": 327,
-   "status": "domain_variant",
-   "nearest_similarity": 0.934
+   "sha256": "49d9ddcea0e24a726280c845232206d5e586ccd2143cb3e7138f418112e5f6ed",
+   "lines": 246,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.917
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r09-wawenma-engineer",
    "path": "r09-wawenma-engineer/auto_evolve_runner.py",
-   "sha256": "460530571bfe9131e09b4d11250bdb6ce64690d16ada94b59711a1365ba8a0de",
-   "lines": 309,
-   "status": "domain_variant",
-   "nearest_similarity": 0.894
+   "sha256": "1028de23c93e64f3fd82ed6ab18d21c4cf9d573e55d3ab5ae205210db3b79c18",
+   "lines": 243,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.888
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r10-wachengmei-design",
    "path": "r10-wachengmei-design/auto_evolve_runner.py",
-   "sha256": "85adf471c79c560035f76fea46d21e07f12286ead0564164d70adea729062437",
-   "lines": 389,
-   "status": "domain_variant",
-   "nearest_similarity": 0.949
+   "sha256": "b826eb8b3b7f06997a345fc47fc1577e653fef1350811e2e995d65df408dd48a",
+   "lines": 294,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.94
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r11-wadianti-copy",
    "path": "r11-wadianti-copy/auto_evolve_runner.py",
-   "sha256": "5aed32c558209822a6597aacc4c5ed10c21fce1087ce3e3d0781d74b22f50eba",
-   "lines": 385,
-   "status": "domain_variant",
-   "nearest_similarity": 0.948
+   "sha256": "f932f45ce0b09aad9316c6475595646d254f0a1d992ec73a3f65f3e65862aae9",
+   "lines": 289,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.938
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r12-wayingliu-growth",
    "path": "r12-wayingliu-growth/auto_evolve_runner.py",
-   "sha256": "22b429878470de04f44e2fbb1acbb73c45c2119b7620b641b85746289f519dfd",
-   "lines": 393,
-   "status": "domain_variant",
+   "sha256": "08db3c28f792090f1c4589ee861da78406e601a2dfa06fca727f00f65ef904ca",
+   "lines": 293,
+   "status": "shared_adapter",
    "nearest_similarity": 0.946
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r13-wakecheng-csm",
    "path": "r13-wakecheng-csm/auto_evolve_runner.py",
-   "sha256": "20a427498032106f31c5cad04fda8cf6ca45c7095291ca7fb884f9edf06cb491",
-   "lines": 402,
-   "status": "domain_variant",
-   "nearest_similarity": 0.949
+   "sha256": "9368664931f7b48d5d7b982ba549de2cf87e36df046ed943e8acdf84f387ed44",
+   "lines": 291,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.946
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r14-wajiaoyi-commerce",
    "path": "r14-wajiaoyi-commerce/auto_evolve_runner.py",
-   "sha256": "1a413663ff0771cf1a64a53126ddcbd451b7f82bb875ed30e1a3aa75a3eb9db6",
-   "lines": 393,
-   "status": "domain_variant",
-   "nearest_similarity": 0.947
+   "sha256": "d68ad786e6f5b5ecf92455d2bb978aa24c2261cbc5cb46b3ce3114e5c2360e63",
+   "lines": 292,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.942
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r15-wagongying-erp",
    "path": "r15-wagongying-erp/auto_evolve_runner.py",
-   "sha256": "8c91750c7fee73c0cc7c1d2577f6636c2602e4fbd3015b28542b31875042f481",
-   "lines": 394,
-   "status": "domain_variant",
-   "nearest_similarity": 0.966
+   "sha256": "e7aed3223d412a4e9cee61dae734d68517db8e661221e097a0290b5284de6786",
+   "lines": 299,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.953
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r16-warenshi-hr",
    "path": "r16-warenshi-hr/auto_evolve_runner.py",
-   "sha256": "56ac8b770f39acab59e96abec526d513b470501d6a5b21ddf5d1aa5a60a0ffe4",
-   "lines": 394,
-   "status": "domain_variant",
-   "nearest_similarity": 0.966
+   "sha256": "e554b64ba3d64750c040023db9477f19472c37a3e5b71fe82ec5d2547608a3ed",
+   "lines": 299,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.953
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r17-wazhiwang-automation",
    "path": "r17-wazhiwang-automation/auto_evolve_runner.py",
-   "sha256": "e6797167478de58b51bc5604c3ddb3859d4df74bcd9915fdfa7a750b8698c678",
-   "lines": 368,
-   "status": "domain_variant",
-   "nearest_similarity": 0.916
+   "sha256": "3eb44f13f259ff904fcefbf912ee2dcacd81c42099a084ccd06d36d81903ed45",
+   "lines": 353,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.881
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r18-washucang-dataeng",
    "path": "r18-washucang-dataeng/auto_evolve_runner.py",
-   "sha256": "6f089d6c7d29822ee628ae546edcf2a158a23ca747942a6cdc846f0ecd17f468",
-   "lines": 458,
-   "status": "domain_variant",
-   "nearest_similarity": 0.901
+   "sha256": "74ea662df2e07c785b87bdf31faa5a29faf5499907c2b5ddc04380079e00b49d",
+   "lines": 441,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.894
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r19-wazhimo-ml",
    "path": "r19-wazhimo-ml/auto_evolve_runner.py",
-   "sha256": "9414e2c22be2c05017c28a50a359aad57a88727f1bfe18bacc4704352d406bc5",
-   "lines": 811,
-   "status": "domain_variant",
-   "nearest_similarity": 0.809
+   "sha256": "7a83984fd8a133df5837a7e4589c52b7f3f9155dde018571054c8f29c813ecb0",
+   "lines": 794,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.804
   },
   {
    "engine": "auto_evolve_runner",
    "role": "r20-washouzhi-sre",
    "path": "r20-washouzhi-sre/auto_evolve_runner.py",
-   "sha256": "eaed82c8a90a04c3e02ae8e755a294b1a78bb99ae38ee25c6964baca59265d95",
-   "lines": 396,
-   "status": "domain_variant",
-   "nearest_similarity": 0.888
+   "sha256": "06f3d0860e46b09650e9bb8d39070c59cb3801d79e7d0ff4b8e486f27883eee2",
+   "lines": 393,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.891
   },
   {
    "engine": "diff_patch_engine",
    "role": "r05-washenyuan-research",
    "path": "r05-washenyuan-research/engines/diff_patch_engine.py",
-   "sha256": "2ce30fb1fc362c48f72b7f3069ae600dd6bb7ee4318f2aa81c5f296ebaf7bb0e",
-   "lines": 270,
-   "status": "domain_variant",
-   "nearest_similarity": 0.899
+   "sha256": "33997743fe5f69c001eec4c88b1a6fc908df05c1dbffb8b12cad8760389d9b34",
+   "lines": 135,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.898
   },
   {
    "engine": "diff_patch_engine",
    "role": "r06-wadeqing-analyst",
    "path": "r06-wadeqing-analyst/engines/diff_patch_engine.py",
-   "sha256": "f3f4d386d553c67c5ce7338c1ddf2424e045697918b21addad529081b6d4d9e0",
-   "lines": 235,
-   "status": "domain_variant",
-   "nearest_similarity": 0.897
+   "sha256": "6780a2b487d1f34194b8c039002045aa8a6bbcc1c7055a5021d613092ce32781",
+   "lines": 131,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.898
   },
   {
    "engine": "diff_patch_engine",
    "role": "r07-wademing-pm",
    "path": "r07-wademing-pm/engines/diff_patch_engine.py",
-   "sha256": "447d0e0d85fad96e6c0316d6926a27f1fc14ccb9ef251b74b64298a639ef5ef4",
-   "lines": 335,
-   "status": "domain_variant",
-   "nearest_similarity": 0.855
+   "sha256": "dfb68ee757c862b9ad3b52c9af6b4df876f11524650795344e66b168f5e44be9",
+   "lines": 193,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.833
   },
   {
    "engine": "diff_patch_engine",
    "role": "r08-wajiancheng-mvp",
    "path": "r08-wajiancheng-mvp/engines/diff_patch_engine.py",
-   "sha256": "60eab41d4d6d46408bf02452c11734992cbe04d9ad1ee3525191c9c86c56617c",
-   "lines": 70,
-   "status": "domain_variant",
-   "nearest_similarity": 0.92
+   "sha256": "f7a08f86394dac0410f544256e9fa0bc71fbb12d955bf419e7ccfbcb29d91872",
+   "lines": 36,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.91
   },
   {
    "engine": "diff_patch_engine",
    "role": "r10-wachengmei-design",
    "path": "r10-wachengmei-design/engines/diff_patch_engine.py",
-   "sha256": "511320bc15962c356b8726703a3a2fa0f6540745083055b01884ce49734841c1",
-   "lines": 84,
-   "status": "domain_variant",
-   "nearest_similarity": 0.884
+   "sha256": "1dc0eba9f197b47f9c69dc265e8ed44f3b0b437fed1b05af879b20bd40805083",
+   "lines": 50,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.864
   },
   {
    "engine": "diff_patch_engine",
    "role": "r11-wadianti-copy",
    "path": "r11-wadianti-copy/engines/diff_patch_engine.py",
-   "sha256": "64f2accc694bb4e17bdf43dc9cc850d014531d2739414d0606bf573b6ce2c314",
-   "lines": 81,
-   "status": "domain_variant",
-   "nearest_similarity": 0.896
+   "sha256": "6f71084a71f3005d29ddf3bb0a998bd8da129f4706a525f305f8dbe418c11825",
+   "lines": 58,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.893
   },
   {
    "engine": "diff_patch_engine",
    "role": "r12-wayingliu-growth",
    "path": "r12-wayingliu-growth/engines/diff_patch_engine.py",
-   "sha256": "c8bcc18d177372ac7a033826982b7409d15df7d7bac20acc6cff106cd5d5c9c6",
-   "lines": 94,
-   "status": "domain_variant",
-   "nearest_similarity": 0.898
+   "sha256": "bdc7a27f08f49bcc319ab6ce8cf1b5467bccaa2033a76c08c61f25a6e44b7619",
+   "lines": 55,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.893
   },
   {
    "engine": "diff_patch_engine",
    "role": "r13-wakecheng-csm",
    "path": "r13-wakecheng-csm/engines/diff_patch_engine.py",
-   "sha256": "1708e8161e832833a3ffda57279f91537a667045c813b30f4d948821f9224839",
-   "lines": 90,
-   "status": "domain_variant",
-   "nearest_similarity": 0.926
+   "sha256": "7498de4d129df5a38c7628d1c26c9ba013741bc66cd83ee34a883b0d1c0d663e",
+   "lines": 52,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.888
   },
   {
    "engine": "diff_patch_engine",
    "role": "r14-wajiaoyi-commerce",
    "path": "r14-wajiaoyi-commerce/engines/diff_patch_engine.py",
-   "sha256": "fa39f216db441787a099f111a22e6bab8db63e9efe823dd60ea9dc0a48814921",
-   "lines": 99,
-   "status": "domain_variant",
-   "nearest_similarity": 0.926
+   "sha256": "f8da1053bb3b7b32bb09ca8423fed6d831d80d5bd09f466b3818bea46ab463bc",
+   "lines": 60,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.889
   },
   {
    "engine": "diff_patch_engine",
    "role": "r15-wagongying-erp",
    "path": "r15-wagongying-erp/engines/diff_patch_engine.py",
-   "sha256": "944675204350a2ccbe134abd400915a06382bf0a44bbdda933d42b5b5d6b466a",
-   "lines": 92,
-   "status": "domain_variant",
-   "nearest_similarity": 0.906
+   "sha256": "4261e3859fdcb5bcbb8f9b8b15940bb6d76f2fc5245bc1c9d95f7e861e892502",
+   "lines": 67,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.889
   },
   {
    "engine": "diff_patch_engine",
    "role": "r16-warenshi-hr",
    "path": "r16-warenshi-hr/engines/diff_patch_engine.py",
-   "sha256": "60b170e35e9b7f6e755eb30789c43472a381474ca2b2d4c38a0b346fb8a60151",
-   "lines": 106,
-   "status": "domain_variant",
-   "nearest_similarity": 0.897
+   "sha256": "596cd64e623ef6dfb34307144b8c8d4b9ad45f1656240acda81e4f3fe7c5c67d",
+   "lines": 81,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.882
   },
   {
    "engine": "diff_patch_engine",
    "role": "r17-wazhiwang-automation",
    "path": "r17-wazhiwang-automation/engines/diff_patch_engine.py",
-   "sha256": "8ead119528456bc9981565de90417e7ad18c7150dc33b02e3ec602ae752d0c6f",
-   "lines": 78,
-   "status": "domain_variant",
-   "nearest_similarity": 0.92
+   "sha256": "1e43cb06f3d9ec119272bca208813cabf8d8067c824c2e38d0af26eceaa59eb5",
+   "lines": 40,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.91
   },
   {
    "engine": "diff_patch_engine",
    "role": "r18-washucang-dataeng",
    "path": "r18-washucang-dataeng/engines/diff_patch_engine.py",
-   "sha256": "603598ebcfcf3a947e2ff16b4a853d1312d85adb7d5a8819f1ffc16100c1aa66",
-   "lines": 331,
-   "status": "domain_variant",
-   "nearest_similarity": 0.861
+   "sha256": "0883df161ec2bcb4c91907cb23503aa5897e23737197a05cf5e7887d8d02debd",
+   "lines": 221,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.833
   },
   {
    "engine": "diff_patch_engine",
    "role": "r19-wazhimo-ml",
    "path": "r19-wazhimo-ml/engines/diff_patch_engine.py",
-   "sha256": "889af706c9e29956284a0b885d2d773cea1355ed83a004fc44b0bceea0231430",
-   "lines": 458,
-   "status": "domain_variant",
-   "nearest_similarity": 0.831
+   "sha256": "6789b36b1dd0486b8b06dfa6be31d2e9267283b942f8d96e204a12a16b4fe992",
+   "lines": 255,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.832
   },
   {
    "engine": "diff_patch_engine",
    "role": "r20-washouzhi-sre",
    "path": "r20-washouzhi-sre/engines/diff_patch_engine.py",
-   "sha256": "ac538a9fccce129c661a595dd81e85f88338cff3d503f500f25b97c85597b871",
-   "lines": 251,
-   "status": "domain_variant",
-   "nearest_similarity": 0.899
+   "sha256": "f0215a62899183d04a4ae19dbad281489c1dad72dbd6026a76f0fc30ede10169",
+   "lines": 165,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.829
   },
   {
    "engine": "reflexive_healer",
    "role": "r05-washenyuan-research",
    "path": "r05-washenyuan-research/engines/reflexive_healer.py",
-   "sha256": "db82122862b60ec8569a4f1989b3396b6743d7f0c405f8a959e6b045e6ee4200",
-   "lines": 416,
-   "status": "domain_variant",
-   "nearest_similarity": 0.797
+   "sha256": "c4be2361d2291c783591a71ddfbc59f33e2d5287990816b55b0c93b52b18fb04",
+   "lines": 361,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.796
   },
   {
    "engine": "reflexive_healer",
    "role": "r06-wadeqing-analyst",
    "path": "r06-wadeqing-analyst/engines/reflexive_healer.py",
-   "sha256": "c1113e2634221e6345648da983fa6209604c97300577de96f61bc504fadbed9c",
-   "lines": 238,
-   "status": "domain_variant",
-   "nearest_similarity": 0.88
+   "sha256": "5b697b330341fb97b454448609cbff9f40ee4171c8b4c9e976b1425f759aedd6",
+   "lines": 237,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.877
   },
   {
    "engine": "reflexive_healer",
    "role": "r08-wajiancheng-mvp",
    "path": "r08-wajiancheng-mvp/engines/reflexive_healer.py",
-   "sha256": "c503e1cf552e9b3f00c6a513becf4202466e082911502a7c9f55e22dde3d1d17",
+   "sha256": "6a460ad23b7ee216eba63414133692ea2dfccfa705f19f99e53f0e679a5ab37e",
    "lines": 109,
-   "status": "domain_variant",
-   "nearest_similarity": 0.856
+   "status": "shared_adapter",
+   "nearest_similarity": 0.85
   },
   {
    "engine": "reflexive_healer",
@@ -486,70 +486,70 @@
    "sha256": "246d80269a41daf015ababbc043cb9a3f01a41f540eabc601e6ac8e3e1c80bbe",
    "lines": 120,
    "status": "domain_variant",
-   "nearest_similarity": 0.856
+   "nearest_similarity": 0.847
   },
   {
    "engine": "reflexive_healer",
    "role": "r10-wachengmei-design",
    "path": "r10-wachengmei-design/engines/reflexive_healer.py",
-   "sha256": "a39ba8e32b451293fd93a8722fae0bfef7e8193494ab39b8eccd30103db17a47",
-   "lines": 105,
-   "status": "domain_variant",
-   "nearest_similarity": 0.838
+   "sha256": "77f61157eddd8f75b642edcba734e74b63b6120004632b23aeea2bc3254f693a",
+   "lines": 106,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.85
   },
   {
    "engine": "reflexive_healer",
    "role": "r12-wayingliu-growth",
    "path": "r12-wayingliu-growth/engines/reflexive_healer.py",
-   "sha256": "0b011ba31ef2040d3fdf899dcb5c379ff93a60062af86e353dab95fa4af540b8",
+   "sha256": "65d73fe6407950db7f7b1116aa7bf756ab4e7e7d28485b6045a1876607ccb29f",
    "lines": 6,
    "status": "domain_variant",
-   "nearest_similarity": 0.146
+   "nearest_similarity": 0.142
   },
   {
    "engine": "reflexive_healer",
    "role": "r13-wakecheng-csm",
    "path": "r13-wakecheng-csm/engines/reflexive_healer.py",
-   "sha256": "342cf5e47c2f936e1116a55631141cb32420ab37162e8ebe2395f873a6c2e7ce",
-   "lines": 124,
-   "status": "domain_variant",
+   "sha256": "51791718b885d9f07836b1301678c7862f9ef163facaadbc59c8bb0c396d5be1",
+   "lines": 121,
+   "status": "shared_adapter",
    "nearest_similarity": 0.841
   },
   {
    "engine": "reflexive_healer",
    "role": "r14-wajiaoyi-commerce",
    "path": "r14-wajiaoyi-commerce/engines/reflexive_healer.py",
-   "sha256": "5c9102a7bf747b5b2a9c39b03b8a89d4a9f5ce171d105271cf1902c2bf75e683",
-   "lines": 136,
-   "status": "domain_variant",
+   "sha256": "61edc6c3f4e937ea59078b0e794e8b980bd3df818cb93c727a3a09b5bf4409f6",
+   "lines": 140,
+   "status": "shared_adapter",
    "nearest_similarity": 0.841
   },
   {
    "engine": "reflexive_healer",
    "role": "r15-wagongying-erp",
    "path": "r15-wagongying-erp/engines/reflexive_healer.py",
-   "sha256": "2b2dbc0777e3597730e3fa95fc617b4f7b43625b39a2c7d3529c2e3c2ff27425",
-   "lines": 138,
-   "status": "domain_variant",
+   "sha256": "7a4b44515bdc7bd6ffda1f25cd1fae91ee13884a6caf5dfc7ead74a62c0f957d",
+   "lines": 142,
+   "status": "shared_adapter",
    "nearest_similarity": 0.838
   },
   {
    "engine": "reflexive_healer",
    "role": "r16-warenshi-hr",
    "path": "r16-warenshi-hr/engines/reflexive_healer.py",
-   "sha256": "ed1aab6385ba29df4c386588ed44467aad3e292d113c6df65b6266e4e54fc634",
-   "lines": 178,
-   "status": "domain_variant",
-   "nearest_similarity": 0.834
+   "sha256": "c37d619c47cdde7f268b9c3dfc9ef3e020476e4ff2a72b190bda44c9e1b7e1b6",
+   "lines": 182,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.837
   },
   {
    "engine": "reflexive_healer",
    "role": "r17-wazhiwang-automation",
    "path": "r17-wazhiwang-automation/engines/reflexive_healer.py",
-   "sha256": "d75f24d07c501727dfa30c80a86ba11abd792ed12a311592708494c74c1d73a1",
-   "lines": 156,
-   "status": "domain_variant",
-   "nearest_similarity": 0.834
+   "sha256": "3928be7cd565f47a5a5335f9b6d6ad6559c194c70c01ae3dd05a81a904f68e51",
+   "lines": 160,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.837
   },
   {
    "engine": "reflexive_healer",
@@ -567,7 +567,7 @@
    "sha256": "b7d10aee31849c790f7dbdadaa35adaa511624a51f114d09bfb8cc2d4cc5519b",
    "lines": 486,
    "status": "domain_variant",
-   "nearest_similarity": 0.797
+   "nearest_similarity": 0.741
   },
   {
    "engine": "reflexive_healer",
@@ -582,451 +582,451 @@
    "engine": "scenario_matrix",
    "role": "r04-watiaoci-reviewer",
    "path": "r04-watiaoci-reviewer/engines/scenario_matrix.py",
-   "sha256": "913e8ea315388474331f98e47e3c89702fa8dcaff73cc8eea911a27248bcfcc2",
-   "lines": 87,
-   "status": "domain_variant",
-   "nearest_similarity": 0.794
+   "sha256": "f4fd74692a688c8691e9fd4076c33f37ddd9466b09b6b33fdff9759224b74445",
+   "lines": 106,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.826
   },
   {
    "engine": "scenario_matrix",
    "role": "r05-washenyuan-research",
    "path": "r05-washenyuan-research/engines/scenario_matrix.py",
-   "sha256": "aef2c55d584d709925a0d01dc251b54090f941e0c4ee35dad684315944e2522d",
-   "lines": 241,
-   "status": "domain_variant",
-   "nearest_similarity": 0.827
+   "sha256": "8a1041bcd2af6cf2a7c61ff8aadb62ae3da82fda3bba13cd513a362b54231c83",
+   "lines": 259,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.828
   },
   {
    "engine": "scenario_matrix",
    "role": "r06-wadeqing-analyst",
    "path": "r06-wadeqing-analyst/engines/scenario_matrix.py",
-   "sha256": "5ee78aa35c70302a3d8f26c3e8252ff1ac4e8a3acfe3bb9a884f886e385e7b2a",
-   "lines": 174,
-   "status": "domain_variant",
-   "nearest_similarity": 0.861
+   "sha256": "ea332ab06f284936e571abac83291cd7be9676f1017bf23a7a6915fa616be0e9",
+   "lines": 181,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.857
   },
   {
    "engine": "scenario_matrix",
    "role": "r07-wademing-pm",
    "path": "r07-wademing-pm/engines/scenario_matrix.py",
-   "sha256": "963d9c522de9d16eaa027c94bbc758de3a86446f8488f0da18d0fb0d3c3ea37d",
-   "lines": 89,
-   "status": "domain_variant",
-   "nearest_similarity": 0.823
+   "sha256": "8414e961b8ded39a3f8ed99777d5cbec06062b059cc13a747457d5e60fe87a6a",
+   "lines": 108,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.839
   },
   {
    "engine": "scenario_matrix",
    "role": "r08-wajiancheng-mvp",
    "path": "r08-wajiancheng-mvp/engines/scenario_matrix.py",
-   "sha256": "d9afff5aebf79bea089a8ee6c7b3a3cea15087a6e92972d201e706e77afb1e21",
-   "lines": 76,
-   "status": "domain_variant",
-   "nearest_similarity": 0.843
+   "sha256": "64d46a576c3094b6de92970ad6087313fe82bf82dec59d7d58502c0dc945bacb",
+   "lines": 94,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.862
   },
   {
    "engine": "scenario_matrix",
    "role": "r09-wawenma-engineer",
    "path": "r09-wawenma-engineer/engines/scenario_matrix.py",
-   "sha256": "88a74ddc2a4b2ca1aca5d94d320da8b7919b5a38659a25e467120459bc261a6a",
-   "lines": 84,
-   "status": "domain_variant",
-   "nearest_similarity": 0.845
+   "sha256": "7ea5b60cdc999e94a78564aa44276b5307d6d782dddaef311189ceb56ac860a7",
+   "lines": 102,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.862
   },
   {
    "engine": "scenario_matrix",
    "role": "r10-wachengmei-design",
    "path": "r10-wachengmei-design/engines/scenario_matrix.py",
-   "sha256": "09e40b15802733a4e64e2f0c1933fc888ea097c020cd87f34be4680d10652b10",
-   "lines": 76,
-   "status": "domain_variant",
-   "nearest_similarity": 0.833
+   "sha256": "64251b12bccb55dfe759db35320c984b5790e5c7870bc0a2f709e17951246b80",
+   "lines": 93,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.848
   },
   {
    "engine": "scenario_matrix",
    "role": "r11-wadianti-copy",
    "path": "r11-wadianti-copy/engines/scenario_matrix.py",
-   "sha256": "064896ad0a0105617aaf528b533eb97e4254a5e799f87881114d12f149dbdbe7",
-   "lines": 96,
-   "status": "domain_variant",
-   "nearest_similarity": 0.829
+   "sha256": "35ca63165df632933bdca58fbf22bf9605b0e854214d084d80ccd369f5a4e142",
+   "lines": 113,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.843
   },
   {
    "engine": "scenario_matrix",
    "role": "r12-wayingliu-growth",
    "path": "r12-wayingliu-growth/engines/scenario_matrix.py",
-   "sha256": "6acc0d677b282c1a518fc19c811c5c8a5e6b0be402e0493824fcd752ab6e364a",
-   "lines": 4,
-   "status": "domain_variant",
-   "nearest_similarity": 0.106
+   "sha256": "3570e21e3351a34b5067e6da48534d850dbbfd8b6a19f2047f9074a8bcfda520",
+   "lines": 33,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.391
   },
   {
    "engine": "scenario_matrix",
    "role": "r13-wakecheng-csm",
    "path": "r13-wakecheng-csm/engines/scenario_matrix.py",
-   "sha256": "867a1b6f9485d971f2803f073fd0e8a946324a275ae2531101d9b6a643184a1b",
-   "lines": 105,
-   "status": "domain_variant",
-   "nearest_similarity": 0.838
+   "sha256": "9ac77001d7c607299b4bc61e15819b916e94fbfecd3657dd374f6b768c6f21dd",
+   "lines": 128,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.848
   },
   {
    "engine": "scenario_matrix",
    "role": "r14-wajiaoyi-commerce",
    "path": "r14-wajiaoyi-commerce/engines/scenario_matrix.py",
-   "sha256": "c59227c231fc8dd4a3ae8d8ce08c64b6e6043ac3b7c1c9ab0bf73167e030d494",
-   "lines": 97,
-   "status": "domain_variant",
-   "nearest_similarity": 0.838
+   "sha256": "c7601c0f0795c4ebd9274b3d96ca117907f2d60f69b426e5445c3cc8e7ee13cb",
+   "lines": 118,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.848
   },
   {
    "engine": "scenario_matrix",
    "role": "r15-wagongying-erp",
    "path": "r15-wagongying-erp/engines/scenario_matrix.py",
-   "sha256": "f4c3c994eeb5f6e14f38a7ca2d9215ca4c68c0d490a61eea643273fe54ed4672",
-   "lines": 108,
-   "status": "domain_variant",
-   "nearest_similarity": 0.808
+   "sha256": "084d2140e4700c866d6e9b1feac39e8eacbb978b3ab92e1c7e7ff221a63f2cce",
+   "lines": 133,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.846
   },
   {
    "engine": "scenario_matrix",
    "role": "r16-warenshi-hr",
    "path": "r16-warenshi-hr/engines/scenario_matrix.py",
-   "sha256": "9bb92172cede68dd93a879f1e60fb44d9f0af69b78256c85dd4a143f9ca6840e",
-   "lines": 129,
-   "status": "domain_variant",
-   "nearest_similarity": 0.777
+   "sha256": "10d167f45e4fd07465c2651ee29e22965f8f62dfd2c4ebbe574a20448d7408a4",
+   "lines": 151,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.84
   },
   {
    "engine": "scenario_matrix",
    "role": "r17-wazhiwang-automation",
    "path": "r17-wazhiwang-automation/engines/scenario_matrix.py",
-   "sha256": "7c3172b8274214e529dbd1ead11889bbf5c4a4cb20c366ae291f98a947fffc65",
-   "lines": 92,
-   "status": "domain_variant",
-   "nearest_similarity": 0.845
+   "sha256": "af0f31c5bf24245d00fbf6e228b4aee1c78d53750c207c4a92441d661e0bbea4",
+   "lines": 114,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.85
   },
   {
    "engine": "scenario_matrix",
    "role": "r18-washucang-dataeng",
    "path": "r18-washucang-dataeng/engines/scenario_matrix.py",
-   "sha256": "06e0cf802cbf75a404a00d029f96a484be3e5079b723576424b95626daeffe32",
-   "lines": 191,
-   "status": "domain_variant",
-   "nearest_similarity": 0.853
+   "sha256": "1ccfea45a208d4527dc7ef285c776fcf291340cf63055082f7e8fd8670a705db",
+   "lines": 201,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.847
   },
   {
    "engine": "scenario_matrix",
    "role": "r19-wazhimo-ml",
    "path": "r19-wazhimo-ml/engines/scenario_matrix.py",
-   "sha256": "2da75a8f61630dc9aaf224006396b4330e1bcf74903b648644a5c46b5a85e3ca",
-   "lines": 276,
-   "status": "domain_variant",
-   "nearest_similarity": 0.803
+   "sha256": "fdd1128fe1e2cbafa30e7fa08a82112d1e25efa4e1a6ad29d561a123aea78a2e",
+   "lines": 275,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.828
   },
   {
    "engine": "scenario_matrix",
    "role": "r20-washouzhi-sre",
    "path": "r20-washouzhi-sre/engines/scenario_matrix.py",
-   "sha256": "a73d262addd6447975597647a440b7fa90ff229c67d040a8a1cff0fe6db89ed4",
+   "sha256": "593cf4fa270b720970caf55e12c78746c439431536e322e5509d50c3b73add2c",
    "lines": 194,
-   "status": "domain_variant",
-   "nearest_similarity": 0.861
+   "status": "shared_adapter",
+   "nearest_similarity": 0.857
   },
   {
    "engine": "session_memory",
    "role": "r04-watiaoci-reviewer",
    "path": "r04-watiaoci-reviewer/engines/session_memory.py",
-   "sha256": "7fdf3fcada38486a6d2733aab5f364d403d68949c034c933d5d8e93227337d95",
-   "lines": 113,
-   "status": "domain_variant",
-   "nearest_similarity": 0.894
+   "sha256": "1ec6b701ba268d98fbe7e03a8b2fcb14e9927384736718c13bc7e0222b295234",
+   "lines": 110,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.871
   },
   {
    "engine": "session_memory",
    "role": "r05-washenyuan-research",
    "path": "r05-washenyuan-research/engines/session_memory.py",
-   "sha256": "cefb7cb72d51f44aea0a68fc5d6d21bceec89078a7dbf59605b929d94b44de57",
-   "lines": 335,
-   "status": "domain_variant",
-   "nearest_similarity": 0.856
+   "sha256": "7180442534859356c1d8f33fbb3c3e9835f320e3a8fe5e4ac9af89a388f2905b",
+   "lines": 330,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.862
   },
   {
    "engine": "session_memory",
    "role": "r06-wadeqing-analyst",
    "path": "r06-wadeqing-analyst/engines/session_memory.py",
-   "sha256": "8e240876fdbe53163cb02b51762bc73061a683beb5de56d21a777235d08cf48a",
-   "lines": 496,
-   "status": "domain_variant",
-   "nearest_similarity": 0.811
+   "sha256": "669e293bda33617f2ec7c8a5ea725f3b5fe1aac9ba613b0c683ed68ac3da2363",
+   "lines": 494,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.812
   },
   {
    "engine": "session_memory",
    "role": "r07-wademing-pm",
    "path": "r07-wademing-pm/engines/session_memory.py",
-   "sha256": "8a6bc8914a465f8714f65b93dd75f32b0f67cc1183fa78cc58379e532b7d8bbe",
-   "lines": 384,
-   "status": "domain_variant",
-   "nearest_similarity": 0.928
+   "sha256": "ff03f9789b7ff93265e79b384c6ac6618f6d6dd5a65b9deda3443d129510f3cc",
+   "lines": 365,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.931
   },
   {
    "engine": "session_memory",
    "role": "r08-wajiancheng-mvp",
    "path": "r08-wajiancheng-mvp/engines/session_memory.py",
-   "sha256": "4a6246b38ef6ad64181bb2a04a81bd01926879a2e72c158bb005974ceb3b93c6",
+   "sha256": "cbf5ca79f2770dc7e475701f26ee0f8811cb423083bc98016013981208c6895b",
    "lines": 93,
-   "status": "domain_variant",
-   "nearest_similarity": 0.923
+   "status": "shared_adapter",
+   "nearest_similarity": 0.928
   },
   {
    "engine": "session_memory",
    "role": "r10-wachengmei-design",
    "path": "r10-wachengmei-design/engines/session_memory.py",
-   "sha256": "1df7a91bd64d993cc750503d6675dcb674f7b52141c04119dac23029643527c3",
+   "sha256": "caed12e330d4ef1d91b9d75e3088fe5c312669351016ee7b4b61296e0e4dbafd",
    "lines": 101,
-   "status": "domain_variant",
-   "nearest_similarity": 0.923
+   "status": "shared_adapter",
+   "nearest_similarity": 0.928
   },
   {
    "engine": "session_memory",
    "role": "r11-wadianti-copy",
    "path": "r11-wadianti-copy/engines/session_memory.py",
-   "sha256": "ea65f54a2c4f0a6ee131cfcb2dd2e581d8928044b4588f7cf9dfd4be34c3a476",
-   "lines": 155,
-   "status": "domain_variant",
-   "nearest_similarity": 0.907
+   "sha256": "c3d45a2012deafb83ac756c36b69375e2862e2b2cb3c74fd88a26b3e45dd5e84",
+   "lines": 82,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.839
   },
   {
    "engine": "session_memory",
    "role": "r12-wayingliu-growth",
    "path": "r12-wayingliu-growth/engines/session_memory.py",
-   "sha256": "8b318729893e850dd65342e160cf7afa5486eccf27877a41100b1ae9032c358c",
-   "lines": 169,
-   "status": "domain_variant",
-   "nearest_similarity": 0.907
+   "sha256": "2433501cc64762295c90253890fca25df644d78c8bab073080ea217c774b4292",
+   "lines": 98,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.862
   },
   {
    "engine": "session_memory",
    "role": "r13-wakecheng-csm",
    "path": "r13-wakecheng-csm/engines/session_memory.py",
-   "sha256": "b8b778c00995799846026a0d23b2fba9315009f0eebd736ba87305437467b7d6",
-   "lines": 142,
-   "status": "domain_variant",
-   "nearest_similarity": 0.896
+   "sha256": "17ced3a823b3b24e71d92b5f93a508d247e6aea97d2263d0f5934850fea4f049",
+   "lines": 140,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.871
   },
   {
    "engine": "session_memory",
    "role": "r14-wajiaoyi-commerce",
    "path": "r14-wajiaoyi-commerce/engines/session_memory.py",
-   "sha256": "14772535f4c74ee5aa7425bcf21a3b3e1e17e6344c7635e87b951adac725afb1",
-   "lines": 189,
-   "status": "domain_variant",
-   "nearest_similarity": 0.889
+   "sha256": "b1234c82b79d819634583a681d1bb5bd9edf7b33cd2493df7053078df81251b6",
+   "lines": 194,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.827
   },
   {
    "engine": "session_memory",
    "role": "r15-wagongying-erp",
    "path": "r15-wagongying-erp/engines/session_memory.py",
-   "sha256": "589047f1061d5d155c2a25ed41c24e5cc1fcfec48741026ce5a10253ca32f5fe",
-   "lines": 126,
-   "status": "domain_variant",
-   "nearest_similarity": 0.946
+   "sha256": "436429559439f204e0e0f5f19b2b4031e5386f5457334894f987a41f73af568a",
+   "lines": 77,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.903
   },
   {
    "engine": "session_memory",
    "role": "r16-warenshi-hr",
    "path": "r16-warenshi-hr/engines/session_memory.py",
-   "sha256": "a227876736573c537dac42c4c9c151683b77cd73c8c885dff836896c8260a32a",
-   "lines": 136,
-   "status": "domain_variant",
-   "nearest_similarity": 0.946
+   "sha256": "3b22763fcc7ec60b6e56f4f7bac50548d250030cfaacb12f75a82e6fd55f291d",
+   "lines": 88,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.914
   },
   {
    "engine": "session_memory",
    "role": "r17-wazhiwang-automation",
    "path": "r17-wazhiwang-automation/engines/session_memory.py",
-   "sha256": "8760be7ceaa56a769c07d096ab994de396b5c9742702ccac02a85ebb4f81d870",
-   "lines": 143,
-   "status": "domain_variant",
-   "nearest_similarity": 0.938
+   "sha256": "dec4371e3e8ec7d6b89b6d2ce80428a11fc5b3da4715d6e624aecde583bf13c9",
+   "lines": 92,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.914
   },
   {
    "engine": "session_memory",
    "role": "r18-washucang-dataeng",
    "path": "r18-washucang-dataeng/engines/session_memory.py",
-   "sha256": "4c0f8b13ac0602f55c3075dfcfafb4802b70b9c5e6667096139659e676c1da9c",
-   "lines": 262,
-   "status": "domain_variant",
-   "nearest_similarity": 0.859
+   "sha256": "3fd49820e869468d40877e9c4206878eb0d6357663f4506ffcb0ea9bc436b1aa",
+   "lines": 259,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.862
   },
   {
    "engine": "session_memory",
    "role": "r19-wazhimo-ml",
    "path": "r19-wazhimo-ml/engines/session_memory.py",
-   "sha256": "f81b3f7216b5c0389a7581ef4645aa1505fe48e8a8e149d9cc329b9759ec7f96",
-   "lines": 379,
-   "status": "domain_variant",
-   "nearest_similarity": 0.928
+   "sha256": "72fc594aac57594342e43038e182b10bff7f581f232fab334abba247789f4baa",
+   "lines": 367,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.931
   },
   {
    "engine": "session_memory",
    "role": "r20-washouzhi-sre",
    "path": "r20-washouzhi-sre/engines/session_memory.py",
-   "sha256": "1cbb2007b870005f7bb99eba302fc4847ed92a0353ea02a209f7870bcce8f2ec",
-   "lines": 219,
-   "status": "domain_variant",
-   "nearest_similarity": 0.859
+   "sha256": "4fc04a8307cb825ebaf6ad949064d1c62acc565f964e23ce6e710bcf3db77625",
+   "lines": 210,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.858
   },
   {
    "engine": "spec_ledger",
    "role": "r05-washenyuan-research",
    "path": "r05-washenyuan-research/engines/spec_ledger.py",
-   "sha256": "5a9e4dfede1fc32ecaa29fcc0a7a41001351ef96f994dc892bf1f9986938a7ab",
-   "lines": 227,
-   "status": "domain_variant",
-   "nearest_similarity": 0.802
+   "sha256": "667c45b1ea71de3a43c62b119da3889f32d85024f3ed156cca82f8bc380cbcd3",
+   "lines": 222,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.791
   },
   {
    "engine": "spec_ledger",
    "role": "r10-wachengmei-design",
    "path": "r10-wachengmei-design/engines/spec_ledger.py",
-   "sha256": "ad2dfd74681a8382b5f94311c77f88f8fd28c01b7334238b0249d6b61f2e1ba7",
-   "lines": 146,
-   "status": "domain_variant",
-   "nearest_similarity": 0.868
+   "sha256": "6676d16340480237dcee53fc9a3ed11b9493d944e1384698f43de1b2758a1532",
+   "lines": 158,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.847
   },
   {
    "engine": "spec_ledger",
    "role": "r12-wayingliu-growth",
    "path": "r12-wayingliu-growth/engines/spec_ledger.py",
-   "sha256": "bac3372ec43e25255ff31c4b8116e25a5858a01ccdac3401640e97299ae1a249",
-   "lines": 330,
-   "status": "domain_variant",
-   "nearest_similarity": 0.855
+   "sha256": "9e52e9f8b1f22d70e4359883a7d601b96106384d088a0d14aa780da4e8a00ec4",
+   "lines": 342,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.828
   },
   {
    "engine": "spec_ledger",
    "role": "r13-wakecheng-csm",
    "path": "r13-wakecheng-csm/engines/spec_ledger.py",
-   "sha256": "530f876f0c6197077022a69f2aac7c9794e62850081c406522f8c9729c75271c",
-   "lines": 134,
-   "status": "domain_variant",
-   "nearest_similarity": 0.886
+   "sha256": "ad1c51c62c2afcac4a305fc21db615acd64a9eef25fa1419328fc7c98fa300d0",
+   "lines": 140,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.889
   },
   {
    "engine": "spec_ledger",
    "role": "r14-wajiaoyi-commerce",
    "path": "r14-wajiaoyi-commerce/engines/spec_ledger.py",
-   "sha256": "07c1b389bfddfcbc4348fe3a694abb6003b54d8aaa1bb9e1ce7912da360839dd",
-   "lines": 124,
-   "status": "domain_variant",
-   "nearest_similarity": 0.898
+   "sha256": "dc9471fd70f5755e808aa5f5fbd1902442c636344635f6ec1ff9a0a2e3e4f26c",
+   "lines": 130,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.894
   },
   {
    "engine": "spec_ledger",
    "role": "r15-wagongying-erp",
    "path": "r15-wagongying-erp/engines/spec_ledger.py",
-   "sha256": "e6dc2cdd2116821e4f87041aa543f37ba816dbe1f25f6d345bc3e69f02532055",
+   "sha256": "94b045310aea3714805afad3b63a680501ce771d2ae5cec3ae3c0c50cb975423",
    "lines": 125,
-   "status": "domain_variant",
-   "nearest_similarity": 0.898
+   "status": "shared_adapter",
+   "nearest_similarity": 0.894
   },
   {
    "engine": "spec_ledger",
    "role": "r16-warenshi-hr",
    "path": "r16-warenshi-hr/engines/spec_ledger.py",
-   "sha256": "0c951074f21ab18beabcb112658fe47b1afcc0a27e75ed0e40f88e6dad65b0d9",
+   "sha256": "ef9a1bd259619e301cd20ebf73ce1ce1215fea5befc219c82ae7fec37b02ebc2",
    "lines": 396,
-   "status": "domain_variant",
-   "nearest_similarity": 0.872
+   "status": "shared_adapter",
+   "nearest_similarity": 0.878
   },
   {
    "engine": "spec_ledger",
    "role": "r17-wazhiwang-automation",
    "path": "r17-wazhiwang-automation/engines/spec_ledger.py",
-   "sha256": "fbbae4fc079d0ecccd16222dce78ba1473675778bb992fb0e045b90c42befe60",
+   "sha256": "faf064834e6031a28413c31981e2f357cc8c533f330bf5117e09fa7e3540466f",
    "lines": 190,
-   "status": "domain_variant",
-   "nearest_similarity": 0.794
+   "status": "shared_adapter",
+   "nearest_similarity": 0.791
   },
   {
    "engine": "spec_ledger",
    "role": "r18-washucang-dataeng",
    "path": "r18-washucang-dataeng/engines/spec_ledger.py",
-   "sha256": "951c3c68dddaa81a49e2e10888936f5d2ca74a983a3f327d401f0ccf1ceedba6",
-   "lines": 322,
-   "status": "domain_variant",
-   "nearest_similarity": 0.881
+   "sha256": "d55d16eddad454559ce9227e0022402391aca8bbb2fe2be98a58cc3d2ca5e027",
+   "lines": 304,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.895
   },
   {
    "engine": "spec_ledger",
    "role": "r19-wazhimo-ml",
    "path": "r19-wazhimo-ml/engines/spec_ledger.py",
-   "sha256": "e5b8e35a7c4d8348293d0f3254252d9a15fc210799a48d3b61dae27ee54c1fdb",
-   "lines": 460,
-   "status": "domain_variant",
-   "nearest_similarity": 0.872
+   "sha256": "48396de969d0073a6026e1495eae3b839834e2d448c005b7586f199e6bc68225",
+   "lines": 452,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.878
   },
   {
    "engine": "spec_ledger",
    "role": "r20-washouzhi-sre",
    "path": "r20-washouzhi-sre/engines/spec_ledger.py",
-   "sha256": "b251a055ff34fc44929f5d5ff614b4095714995210b8e3570a74f93931965163",
-   "lines": 274,
-   "status": "domain_variant",
-   "nearest_similarity": 0.881
+   "sha256": "7c5905b6634e7ecd4741bd500a4d54aba267756383b5e13fa3ca156e426edfd3",
+   "lines": 280,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.895
   },
   {
    "engine": "telemetry_watchdog",
    "role": "r04-watiaoci-reviewer",
    "path": "r04-watiaoci-reviewer/engines/telemetry_watchdog.py",
-   "sha256": "c940fcd4f69dee31440d02b1feb00ccf2d3a12d4ec12a86907c7c7b52606afd8",
-   "lines": 117,
-   "status": "domain_variant",
-   "nearest_similarity": 0.895
+   "sha256": "a8d07e668ccdb557c4cc814ef7fccd9b4fd49988455b06d527584c28933671e3",
+   "lines": 112,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.868
   },
   {
    "engine": "telemetry_watchdog",
    "role": "r05-washenyuan-research",
    "path": "r05-washenyuan-research/engines/telemetry_watchdog.py",
-   "sha256": "f3674cf345778f4db615f9e75799e94252aa3075958de47eda16186ad727326a",
-   "lines": 262,
-   "status": "domain_variant",
-   "nearest_similarity": 0.875
+   "sha256": "5123578db017edbe26b731da6fb85764630754972dcb88b308bb2229ebe50460",
+   "lines": 119,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.864
   },
   {
    "engine": "telemetry_watchdog",
    "role": "r06-wadeqing-analyst",
    "path": "r06-wadeqing-analyst/engines/telemetry_watchdog.py",
-   "sha256": "68c46b8a5d5f3e1e2d5450520e6ae9e615260914842bb37ba45b2849d3ac9fa4",
-   "lines": 460,
-   "status": "domain_variant",
-   "nearest_similarity": 0.92
+   "sha256": "68787656eb646c8550a4cdda6e416cc1b33884aa96639a816eb66ef17518af0b",
+   "lines": 223,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.862
   },
   {
    "engine": "telemetry_watchdog",
    "role": "r07-wademing-pm",
    "path": "r07-wademing-pm/engines/telemetry_watchdog.py",
-   "sha256": "25907fbf370897faee6330e171d5fee17c98079f7f4f5e027d22eed45c0e88c3",
-   "lines": 490,
-   "status": "domain_variant",
-   "nearest_similarity": 0.881
+   "sha256": "88140ff2a5e0757b56b56a016853b24b2499f53d6ce5d15164bc8ece7ec8f812",
+   "lines": 454,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.664
   },
   {
    "engine": "telemetry_watchdog",
    "role": "r08-wajiancheng-mvp",
    "path": "r08-wajiancheng-mvp/engines/telemetry_watchdog.py",
-   "sha256": "946219af9aed832ae8d25ceb0786d94268ebd40bf725873485f39d605b3b1e74",
-   "lines": 102,
-   "status": "domain_variant",
-   "nearest_similarity": 0.91
+   "sha256": "695a1d7c557be19fa9b0f3f6653366ab3f0fd341371d4f02e62890053830c2f2",
+   "lines": 91,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.903
   },
   {
    "engine": "telemetry_watchdog",
    "role": "r10-wachengmei-design",
    "path": "r10-wachengmei-design/engines/telemetry_watchdog.py",
-   "sha256": "4ce15797859eb1198d3df96da65f8ceb43f23f7ddbaa92c89422e52ee800f403",
-   "lines": 99,
-   "status": "domain_variant",
-   "nearest_similarity": 0.906
+   "sha256": "5cd6657a84caab2effc23fcb1ec0a8fe29cf425845b8e3b3e1391d7beca247a1",
+   "lines": 89,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.903
   },
   {
    "engine": "telemetry_watchdog",
@@ -1050,244 +1050,244 @@
    "engine": "telemetry_watchdog",
    "role": "r13-wakecheng-csm",
    "path": "r13-wakecheng-csm/engines/telemetry_watchdog.py",
-   "sha256": "1bc967582c8d0fa3789ebd4a5d61590844e913243da3b29ca8f64cb3d82285be",
-   "lines": 128,
-   "status": "domain_variant",
-   "nearest_similarity": 0.948
+   "sha256": "66393cab6549fac7f8e0db6cec001df2b9b7136e3e6879afe1ee32a62b28c2c0",
+   "lines": 120,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.929
   },
   {
    "engine": "telemetry_watchdog",
    "role": "r14-wajiaoyi-commerce",
    "path": "r14-wajiaoyi-commerce/engines/telemetry_watchdog.py",
-   "sha256": "bfa9e5301fd9b7b2fcea5c5b4c989322e0fb45a3d98f7e6974cf73d220cdd9d4",
-   "lines": 143,
-   "status": "domain_variant",
-   "nearest_similarity": 0.948
+   "sha256": "5184cc056c7544799f75958869bba7708aca1015f4c14e26b8ccd9027e98de88",
+   "lines": 131,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.937
   },
   {
    "engine": "telemetry_watchdog",
    "role": "r15-wagongying-erp",
    "path": "r15-wagongying-erp/engines/telemetry_watchdog.py",
-   "sha256": "1a4364c0d99b41b040fc06162f09167d0844d010c2f5d70614dd095750a43b31",
-   "lines": 155,
-   "status": "domain_variant",
-   "nearest_similarity": 0.973
+   "sha256": "4754d27be358a87e1eba7956ef81a92eaf7016864e83ff00623c1b6587c3e810",
+   "lines": 93,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.994
   },
   {
    "engine": "telemetry_watchdog",
    "role": "r16-warenshi-hr",
    "path": "r16-warenshi-hr/engines/telemetry_watchdog.py",
-   "sha256": "394b3342c319d2d32bd137c58e09c4d49c3d819f00b74826148e250982968c62",
-   "lines": 161,
-   "status": "domain_variant",
-   "nearest_similarity": 0.973
+   "sha256": "8e7683bf3c87caca91ae0fd64fea625b320d9fd1effef493aa3294a61d2e43a6",
+   "lines": 93,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.994
   },
   {
    "engine": "telemetry_watchdog",
    "role": "r17-wazhiwang-automation",
    "path": "r17-wazhiwang-automation/engines/telemetry_watchdog.py",
-   "sha256": "bfd0703d1a84995f4370f7267629c3e5194db05aa732831295cc3e967c33d15b",
-   "lines": 143,
-   "status": "domain_variant",
-   "nearest_similarity": 0.927
+   "sha256": "86b9c7ecb6bcde32e6305b672f3f7fef85dfeec3e52aa96ef27dab2cdb95fb9e",
+   "lines": 125,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.937
   },
   {
    "engine": "telemetry_watchdog",
    "role": "r18-washucang-dataeng",
    "path": "r18-washucang-dataeng/engines/telemetry_watchdog.py",
-   "sha256": "a173e90f24775f1c9cae0d706f8b9057b20ed10715f5d146902f2b3d5ae95388",
-   "lines": 279,
-   "status": "domain_variant",
-   "nearest_similarity": 0.906
+   "sha256": "a9a501238fa4d699650557493db54a1fe75ec7336b1f1393b44d5a8032dd470a",
+   "lines": 155,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.822
   },
   {
    "engine": "telemetry_watchdog",
    "role": "r19-wazhimo-ml",
    "path": "r19-wazhimo-ml/engines/telemetry_watchdog.py",
-   "sha256": "fa5e4e7eee059e33062856f85da1df5f6548d90fe518efc4e29980164914b7f5",
-   "lines": 412,
-   "status": "domain_variant",
-   "nearest_similarity": 0.92
+   "sha256": "6e48811e49ac31b6f91a776616c82c9cb08bb7798007667ea0909914c58936e1",
+   "lines": 217,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.885
   },
   {
    "engine": "telemetry_watchdog",
    "role": "r20-washouzhi-sre",
    "path": "r20-washouzhi-sre/engines/telemetry_watchdog.py",
-   "sha256": "dbc0711edf06eb16705e508fb822efcd9be419108329c4226910fdcdf79a9ec7",
-   "lines": 273,
-   "status": "domain_variant",
-   "nearest_similarity": 0.906
+   "sha256": "f5dd5d4eb9176336fdc75cff9dcfbab6481ed59a787ade19196f342bc651803b",
+   "lines": 247,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.885
   },
   {
    "engine": "verify_loop",
    "role": "r02-wapaibu-coo",
    "path": "r02-wapaibu-coo/verify_loop.py",
-   "sha256": "32d43caea224e55b8f82741deb6a218217fb32ba27e05e0d725c755b3fbcb01f",
-   "lines": 94,
-   "status": "domain_variant",
-   "nearest_similarity": 0.826
+   "sha256": "498f4c510dbca183d86106f5c15c045413c29a6c26b04725582b5d7602729220",
+   "lines": 77,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.823
   },
   {
    "engine": "verify_loop",
    "role": "r03-washouxian-cfo",
    "path": "r03-washouxian-cfo/verify_loop.py",
-   "sha256": "a710cb1321efa85c29955aa737d95adeb20d2e944a4f606ee09ce08abfb2a949",
-   "lines": 110,
-   "status": "domain_variant",
-   "nearest_similarity": 0.826
+   "sha256": "bcad3f41ed0ca04047c57f34cdd00321a7757b7d0875c1a94f045bae24b4ddd0",
+   "lines": 69,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.715
   },
   {
    "engine": "verify_loop",
    "role": "r04-watiaoci-reviewer",
    "path": "r04-watiaoci-reviewer/verify_loop.py",
-   "sha256": "ab4d73de785bf4f542390eec4f071f6dcbb10d30aae5f8dd3b81d3f1b06fae46",
-   "lines": 164,
-   "status": "domain_variant",
-   "nearest_similarity": 0.906
+   "sha256": "b19332067fa89c4c22884858524dbad6d8db2ec278131b299bef537c26b9913a",
+   "lines": 112,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.845
   },
   {
    "engine": "verify_loop",
    "role": "r05-washenyuan-research",
    "path": "r05-washenyuan-research/verify_loop.py",
-   "sha256": "a698797a2e863e674ff16ede4482abc94cb5f0e395277dd4487d2509c26365a4",
-   "lines": 181,
-   "status": "domain_variant",
-   "nearest_similarity": 0.95
+   "sha256": "9617ae4cf6be9314431c84cde98214e9e9a6b76d3002fe921da528a3f6a6dd58",
+   "lines": 105,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.94
   },
   {
    "engine": "verify_loop",
    "role": "r06-wadeqing-analyst",
    "path": "r06-wadeqing-analyst/verify_loop.py",
-   "sha256": "446d375660d8a2c4bea22806dc48f21251ce2e4ba1ddd5b55601732fddf14685",
-   "lines": 299,
-   "status": "domain_variant",
-   "nearest_similarity": 0.75
+   "sha256": "8f02a8b1661150476ea8b605f9e4b1c8805217335e103c1f0633b4f135f9039c",
+   "lines": 236,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.618
   },
   {
    "engine": "verify_loop",
    "role": "r07-wademing-pm",
    "path": "r07-wademing-pm/verify_loop.py",
-   "sha256": "662336743c96d4c587662d916dd69d0d77df26faed4d0c9b2714e93ea4d89b19",
-   "lines": 214,
-   "status": "domain_variant",
-   "nearest_similarity": 0.923
+   "sha256": "27f2d143673994e1934e39f9e914ef8f2dae52c9a31e9cc363ee663817bf86ff",
+   "lines": 137,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.85
   },
   {
    "engine": "verify_loop",
    "role": "r08-wajiancheng-mvp",
    "path": "r08-wajiancheng-mvp/verify_loop.py",
-   "sha256": "4119b7a56e1181ff9724c9ab50ff734e54f6e0c2a28d2aa30ba5291faed357b7",
-   "lines": 187,
-   "status": "domain_variant",
-   "nearest_similarity": 0.949
+   "sha256": "96c51d55cbd10146ca1ec23c4faea74b8218247a99877cb2e31da4b03928dfdb",
+   "lines": 105,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.944
   },
   {
    "engine": "verify_loop",
    "role": "r09-wawenma-engineer",
    "path": "r09-wawenma-engineer/verify_loop.py",
-   "sha256": "07869b37419f38f8bf45c02bbb852c8d8277fdf127aabc772ab6f3f392b14e95",
-   "lines": 185,
-   "status": "domain_variant",
-   "nearest_similarity": 0.948
+   "sha256": "cce31ebaa382802a5e6e29f628e986f57195f53aac47fb942640b13d10e14295",
+   "lines": 109,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.939
   },
   {
    "engine": "verify_loop",
    "role": "r10-wachengmei-design",
    "path": "r10-wachengmei-design/verify_loop.py",
-   "sha256": "e07568fb2d71d7a1e22f32e54375bb35761844e027429bbc57568ea0cc3d68e8",
-   "lines": 188,
-   "status": "domain_variant",
-   "nearest_similarity": 0.95
+   "sha256": "79c7ae91a17f1035aa49ac9fed380dae3b440c74c3541369dcf090aa61df2714",
+   "lines": 108,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.944
   },
   {
    "engine": "verify_loop",
    "role": "r11-wadianti-copy",
    "path": "r11-wadianti-copy/verify_loop.py",
-   "sha256": "2d6e13d3a09a6ba4fc7915ce01471daf5b2f66228934cd13e44f1a45f7b6eab2",
-   "lines": 192,
-   "status": "domain_variant",
-   "nearest_similarity": 0.946
+   "sha256": "ec747c0d16b5d8609f9a0441a8cd502d6ef93cbb80ff39e51b760dac297ae86e",
+   "lines": 112,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.942
   },
   {
    "engine": "verify_loop",
    "role": "r12-wayingliu-growth",
    "path": "r12-wayingliu-growth/verify_loop.py",
-   "sha256": "787ba0b6d22805910e6988c4f66967979fa9fa80eadbf74438f895af5f0c1e41",
-   "lines": 194,
-   "status": "domain_variant",
-   "nearest_similarity": 0.903
+   "sha256": "53b32661a97473a45394fdb2a3109477fe583d7272494ef34d4360de420d4197",
+   "lines": 114,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.949
   },
   {
    "engine": "verify_loop",
    "role": "r13-wakecheng-csm",
    "path": "r13-wakecheng-csm/verify_loop.py",
-   "sha256": "1c2e6269af7b06f8ad1597334ce35755be899cae7dc7161d17eac080fea6a968",
-   "lines": 189,
-   "status": "domain_variant",
-   "nearest_similarity": 0.949
+   "sha256": "015da9efec08f2d9cbede4f5ebdf4e3870c535ff1b969ae5ca553963df34303c",
+   "lines": 109,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.94
   },
   {
    "engine": "verify_loop",
    "role": "r14-wajiaoyi-commerce",
    "path": "r14-wajiaoyi-commerce/verify_loop.py",
-   "sha256": "db1a51a735a4fcc0b11c369933b506e2f05dfeb393eb5861deba1296211cc204",
-   "lines": 201,
-   "status": "domain_variant",
-   "nearest_similarity": 0.95
+   "sha256": "2013cb004cb1b94b33215cd65983bd0273640b570b42b692ee511897d7ee428b",
+   "lines": 118,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.949
   },
   {
    "engine": "verify_loop",
    "role": "r15-wagongying-erp",
    "path": "r15-wagongying-erp/verify_loop.py",
-   "sha256": "06ede58c731e684b8f0ea1017aac3614ab33d5300361ab90a729078de19200f0",
-   "lines": 203,
-   "status": "domain_variant",
-   "nearest_similarity": 0.94
+   "sha256": "1b0e3dcefcf7e62c8f49c6a897e3d3f8b47c0b07bd0e61bc6d400c102ff15682",
+   "lines": 120,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.949
   },
   {
    "engine": "verify_loop",
    "role": "r16-warenshi-hr",
    "path": "r16-warenshi-hr/verify_loop.py",
-   "sha256": "369fb202600e50c8617c2d3a6f729279e15a610b532f632cf1927ae6a51da9c4",
-   "lines": 199,
-   "status": "domain_variant",
-   "nearest_similarity": 0.95
+   "sha256": "e2b5d24b086c013fc275ed33af85d14571845af352d216c57a1f3ad1e1f45b58",
+   "lines": 116,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.948
   },
   {
    "engine": "verify_loop",
    "role": "r17-wazhiwang-automation",
    "path": "r17-wazhiwang-automation/verify_loop.py",
-   "sha256": "e3c958338ade0f82c870d6dbeffc64044211948f8e478b4e8a93327f9ac905f5",
-   "lines": 199,
-   "status": "domain_variant",
-   "nearest_similarity": 0.944
+   "sha256": "5609949b1b3d7c89dd8168eb1e141df5655fa2c216bf6f036ee7528f51ee73c2",
+   "lines": 116,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.949
   },
   {
    "engine": "verify_loop",
    "role": "r18-washucang-dataeng",
    "path": "r18-washucang-dataeng/verify_loop.py",
-   "sha256": "1ed11e1f0c4c68afc0532c8659e263bcc3230a51d903e6eb6f59054247c1a015",
-   "lines": 195,
-   "status": "domain_variant",
-   "nearest_similarity": 0.894
+   "sha256": "a87e2f88200115c7c255c1aae499542ee8c10f03733ac8dfaf98d11e73bf5110",
+   "lines": 112,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.946
   },
   {
    "engine": "verify_loop",
    "role": "r19-wazhimo-ml",
    "path": "r19-wazhimo-ml/verify_loop.py",
-   "sha256": "c911847b1dba89a4c7129146a587675112594c68716c7b36341d0343e772fe37",
-   "lines": 195,
-   "status": "domain_variant",
-   "nearest_similarity": 0.949
+   "sha256": "11d569bb3f93a56417f7cfc0d1dc7776c5ca7ee099793a8f6eed2b9ba5ce065c",
+   "lines": 112,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.942
   },
   {
    "engine": "verify_loop",
    "role": "r20-washouzhi-sre",
    "path": "r20-washouzhi-sre/verify_loop.py",
-   "sha256": "e829f4ddfb6681325a79a749495fa5c9562a938f842d205d692d2c00f7cdb313",
-   "lines": 195,
-   "status": "domain_variant",
-   "nearest_similarity": 0.897
+   "sha256": "735a123f0eb8dae8d25bfbdcaae87d9a5cee5111f7cce8cde946276f38ce8010",
+   "lines": 112,
+   "status": "shared_adapter",
+   "nearest_similarity": 0.946
   }
  ]
 }

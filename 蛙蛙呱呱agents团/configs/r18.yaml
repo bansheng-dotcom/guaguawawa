@@ -75,3 +75,7 @@ keyword_map:
   - 重试告警
   - 高危操作
   - 故障排查
+knowledge_domains:
+- supply
+- engineering
+knowledge_budget: 12000

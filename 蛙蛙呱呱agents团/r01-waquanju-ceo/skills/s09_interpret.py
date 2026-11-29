@@ -26,6 +26,30 @@ from . import _common as c
 NAME = "interpret"
 DESC = "解读：result → 带数字的判断（结论/驱动/边界/动作），供 R01 出唯一报告"
 
+EXAMPLES = [
+    "interpret judge --input artifacts/r01_judge_input.json",
+    "interpret check --input artifacts/r01_judge_output.json",
+    "interpret sections --input artifacts/r01_sections_input.json",
+]
+RETURNS = {
+    "ok": "判断是否通过全部硬校验",
+    "mode": "（judge）rule/draft；无证据时为 none",
+    "branch": "（judge）任务分支 A 单角色 / 其他跨角色",
+    "intent": "（judge）本次报告意图",
+    "judgement": "（judge）headline/conclusions/drivers/boundary/actions/gaps",
+    "checks": "list[{id, ok, msg, fail?}]：逐条校验结果",
+    "numbers": "（judge/check）可复算数字表；check 下为数字个数",
+    "evidence_count": "（judge）输入 result 份数",
+    "runtime_ms": "（judge）预留运行时字段，当前固定 0",
+    "sections": "（sections）通过时返回节数；失败时返回 None",
+    "errors": "（sections）失败原因列表，最多 12 条",
+}
+NOT_FOR = [
+    "生成/渲染 HTML 报告页面 → 用报告产线 report_flow，本技能只决定「报告说什么」",
+    "替执行角色做统计分析、出趋势数字 → 用 r06；interpret 只消费 result，不生产数据",
+    "校验技能输入参数是否合法 → 看各技能自己的 checks，这里只校验判断稿",
+]
+
 # 报告禁用词（与 REPORT-STANDARD 一致；命中即不合格）
 BANNED = ("需要关注", "有待进一步分析", "值得注意", "综合来看",
           "可能存在问题", "有待观察", "进一步优化", "一定程度上")

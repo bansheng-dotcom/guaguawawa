@@ -12,9 +12,7 @@
 """
 from __future__ import annotations
 
-import json
 import os
-import subprocess
 import sys
 from typing import Any, Dict, List
 
@@ -26,6 +24,7 @@ for _p in (_ROOT, _HERE):
 
 import contracts                                                      # noqa: E402
 import review as review_lib                                          # noqa: E402
+from shared.engines.verify_loop import VerifyLoopCore                # noqa: E402
 
 EX = os.path.join(_HERE, "examples")
 
@@ -96,118 +95,42 @@ _DIRTY_ROWS: List[tuple] = [
     ("decision", "experience", "experience_dirty.json", ()),
 ]
 
-MATRIX: List[Dict[str, Any]] = (
-    [{"skill": s, "action": a, "input": os.path.join(EX, f),
-      "extra": list(x), "expect_ok": True, "full_check": True}
-     for s, a, f, x in _CLEAN_ROWS]
-    + [{"skill": s, "action": a, "input": os.path.join(EX, f),
-        "extra": list(x), "expect_ok": False, "full_check": False}
-       for s, a, f, x in _DIRTY_ROWS]
-)
+
+class _RoleVerifyLoop(VerifyLoopCore):
+    ROLE = "R07"
+    HERE = _HERE
+    EX_DIR = EX
+    CONTRACTS = contracts
+    REVIEW = review_lib
+    CLEAN_ROWS = _CLEAN_ROWS
+    DIRTY_ROWS = _DIRTY_ROWS
+    HAS_EXTRA = True
+    ENV_UTF8 = False
+    PARSE_TOLERANT = False
+    REVIEW_MODE = "verdict"
+    REVIEW_ROUTE = False
+    ROW_VERDICT = False
+    SKILL_WIDTH = 22
+    INPUT_WIDTH = 28
+    CLI_FIELD = "exit"
+    TIMEOUT = 60
+
+
+_impl = _RoleVerifyLoop()
+MATRIX: List[Dict[str, Any]] = _impl.build_matrix()
+_RoleVerifyLoop.MATRIX = MATRIX
 
 
 def _run_subprocess(skill: str, action: str, input_path: str, extra: List[str]):
-    cmd = [sys.executable, "agent.py", skill, action, "--input", input_path] + extra
-    proc = subprocess.run(cmd, cwd=_HERE, capture_output=True, text=True,
-                          encoding="utf-8", errors="replace", timeout=60)
-    result = None
-    for line in (proc.stdout or "").splitlines():
-        if line.startswith("__AGENT_RESULT__ "):
-            result = json.loads(line[len("__AGENT_RESULT__ "):])
-            break
-    return result, proc.returncode
+    return _impl.run_subprocess_step(skill, action, input_path, extra)
 
 
 def run_all() -> Dict[str, Any]:
-    rows: List[Dict[str, Any]] = []
-    passed = 0
-    failed = 0
-    for spec in MATRIX:
-        skill, action = spec["skill"], spec["action"]
-        expect_ok = spec["expect_ok"]
-        full_check = spec["full_check"]
-        row: Dict[str, Any] = {"skill": f"{skill}/{action}",
-                               "input": os.path.basename(spec["input"]),
-                               "expect_ok": expect_ok}
-        ok = True
-        notes: List[str] = []
-
-        # 1. 子进程真实运行
-        result, exit_code = _run_subprocess(skill, action, spec["input"],
-                                            spec["extra"])
-        if result is None:
-            ok = False
-            notes.append("无 __AGENT_RESULT__ 输出")
-            row.update({"ok": False, "notes": notes})
-            rows.append(row)
-            failed += 1
-            continue
-
-        # 2. 契约双向校验（干净行硬门禁；脏行只要求输出结构合规）
-        try:
-            with open(spec["input"], encoding="utf-8") as f:
-                input_data = json.load(f)
-        except (OSError, ValueError) as e:
-            ok = False
-            notes.append(f"夹具不可读：{e}")
-            input_data = None
-        if input_data is not None:
-            vi = contracts.validate_input(skill, action, input_data)
-            if full_check and not vi["ok"]:
-                ok = False
-                notes.append(f"契约输入不合规：{vi['errors']}")
-            vo = contracts.validate_output(skill, action, result)
-            if not vo["ok"]:
-                ok = False
-                notes.append(f"契约输出不合规：{vo['errors']}")
-
-        # 3. T7 对抗评审（干净产出必须过评审）
-        rv = review_lib.review_packet({"skill": skill, "action": action,
-                                       "result": result})
-        if full_check and rv["verdict"] != "PASS":
-            ok = False
-            notes.append(f"对抗评审未过：{rv.get('failure_category')}")
-
-        # 4. ok 语义
-        if bool(result.get("ok")) != expect_ok:
-            ok = False
-            notes.append(f"ok={result.get('ok')} 与 expect_ok={expect_ok} 不符")
-        want_exit = 0 if expect_ok else 1
-        if exit_code != want_exit:
-            ok = False
-            notes.append(f"exit={exit_code} 应为 {want_exit}")
-
-        row.update({"ok": ok, "result_ok": bool(result.get("ok")),
-                    "exit": exit_code, "notes": notes})
-        if ok:
-            passed += 1
-        else:
-            failed += 1
-        rows.append(row)
-
-    total = len(rows)
-    out = {"ok": failed == 0,
-           "matrix": rows,
-           "total": total,
-           "passed": passed,
-           "failed": failed,
-           "verdict": "PASS" if failed == 0 else "FAIL",
-           "next": "闭环矩阵全绿，可交付" if failed == 0
-                   else "存在红行：按 notes 修复后重跑"}
-    return out
+    return _impl.run_matrix()
 
 
 def _cli() -> int:
-    out = run_all()
-    for row in out["matrix"]:
-        mark = "OK" if row["ok"] else "XX"
-        print(f"[{mark}] {row['skill']:<22} {row['input']:<28} "
-              f"ok={row.get('result_ok')} exit={row.get('exit')}")
-        for n in row.get("notes", []):
-            print(f"    - {n}")
-    print(f"\ntotal={out['total']} passed={out['passed']} failed={out['failed']} "
-          f"verdict={out['verdict']}")
-    return 0 if out["ok"] else 1
+    return _impl.cli_matrix()
 
 
 if __name__ == "__main__":

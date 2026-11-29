@@ -28,6 +28,41 @@ from . import _common as c
 NAME = "content_chain"
 DESC = "内容生产线：topic/research/outline/draft/review/rewrite/final/run/audit"
 
+EXAMPLES = [
+    "content_chain run --input artifacts/brief.json --out artifacts/outputs",
+    "content_chain topic --input artifacts/brief.json --out artifacts/outputs",
+    "content_chain audit --out artifacts/outputs",
+]
+RETURNS = {
+    "topic": {"artifact": "topic_candidates", "candidates": "10 个候选",
+              "top3": "Top3 及理由", "selected": "选中 id",
+              "selected_title": "选中标题", "gate": "门禁"},
+    "research": {"artifact": "research_pack", "sources": "来源",
+                 "claims": "论断", "quotes": "可引用原文", "gaps": "缺口",
+                 "tier_counts": "三档来源计数", "claim_numbers": "论断数字集",
+                 "gate": "门禁"},
+    "outline": {"artifact": "outline", "sections": "章节（每节 6 字段）",
+                "chapter_ids": "章节 id", "fields": "六字段名", "gate": "门禁"},
+    "draft": {"artifact": "drafts", "sections": "每节三候选+分数",
+              "chapter_ids": "章节 id", "gate": "门禁"},
+    "review": {"artifact": "review", "findings": "五维 findings（原文+改法）",
+               "dims": "维度", "chapter_texts": "章节选中稿", "gate": "门禁"},
+    "rewrite": {"artifact": "rewrite", "sections": "单元与候选",
+                "mismatches": "数字/专名不一致", "gate": "门禁"},
+    "final": {"artifact": "final_audit", "char_len": "正文字数",
+              "section_titles": "节标题", "fluff": "套话密度",
+              "numbers": "正文与 claims 数字", "gate": "门禁"},
+    "run": {"artifact": "chain_manifest", "outputs": "final.md/html 路径",
+            "stages": "七段 sha256 与门禁", "cross_checks": "跨段一致性",
+            "gate": "整链门禁"},
+    "audit": {"artifact": "chain_audit", "out_dir": "产物目录", "gate": "复核门禁"},
+}
+NOT_FOR = [
+    "只需校验一篇已有成稿 → 用 copy article",
+    "只做选题单步校验 → 用 topic brief/plan",
+    "需要统计分析或图表 → 用 R06 统计技能",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

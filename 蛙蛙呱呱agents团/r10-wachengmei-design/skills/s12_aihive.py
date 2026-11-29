@@ -28,6 +28,40 @@ from . import _common as c
 NAME = "aihive"
 DESC = "AI 图片生成与编辑（Nano Banana Pro）：probe/preview/generate/task"
 
+EXAMPLES = [
+    "aihive preview --prompt \"苏打水海报主视觉，冷色渐变\" --batch 1",
+    "aihive generate --prompt \"苏打水海报主视觉，冷色渐变\" --yes",
+    "aihive task --task-id <taskId> --yes",
+]
+RETURNS = {
+    "probe": {
+        "ok": "固定 true", "checks": "探测项", "verdict": "PASS",
+        "status": "ready/blocked", "model": "模型 id", "script": "vendor 脚本路径",
+        "command_hint": "生成命令示例", "next": "下一步建议",
+    },
+    "preview": {
+        "ok": "是否通过", "checks": "检查项", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "command": "脱敏后的待执行命令",
+        "model": "模型 id", "note": "计费提示",
+    },
+    "generate": {
+        "ok": "是否成功", "checks": "检查项", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "status": "blocked/done/error/timeout",
+        "model": "模型 id", "task_id": "任务 id", "files": "下载到本地的图片",
+        "returncode": "子进程返回码", "stdout_tail": "输出尾部",
+    },
+    "task": {
+        "ok": "是否成功", "checks": "检查项", "verdict": "PASS/FAIL",
+        "status": "blocked/done/error", "task_id": "任务 id",
+        "stdout_tail": "输出尾部",
+    },
+}
+NOT_FOR = [
+    "不想产生费用的提示词草稿 → imagegen compose",
+    "本地抠图/缩放等确定性处理 → imgops",
+    "文案与广告语撰写 → r11 内容主笔",
+]
+
 MODEL = "public_model_nano_banana_pro"
 MAX_BATCH = 4
 _ROLE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

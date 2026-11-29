@@ -19,6 +19,31 @@ ACTIONS = {
     "battlecard": "竞品Battlecard",
 }
 
+EXAMPLES = [
+    "competitor matrix --input artifacts/competitor_matrix.json",
+    "competitor battlecard --input artifacts/battlecard.json",
+]
+RETURNS = {
+    "matrix": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "competitor_count": "竞品数", "feature_count": "特征数",
+        "gaps": "我方缺失特征", "our_coverage": "我方覆盖率",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+    "battlecard": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "threat_level": "low/medium/high/critical",
+        "battlecard_sections": "必填 section 清单",
+        "positioning_overlap": "定位重叠度（词集 Jaccard）",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "行业整体格局与集中度 → 用 industry",
+    "竞品销量/投放等经营数据结论 → 交 r06 分析师",
+    "替客户决定要不要打价格战 → 本角色只呈竞品证据与选项，决策归 r01 主理人",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

@@ -27,6 +27,31 @@ from . import _common as c
 NAME = "render"
 DESC = "数据视觉与营销物料：poster/theme"
 
+EXAMPLES = [
+    "render poster --input artifacts/poster.json --output artifacts/poster.svg",
+    "render theme --name tech-blue",
+]
+RETURNS = {
+    "poster": {
+        "ok": "契约是否通过", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "point_count": "卖点条数",
+        "artifact": "渲染出的 SVG 路径（通过时）",
+        "deterministic": "是否为确定性模板（通过时）",
+        "not_ai_generated": "是否非 AI 生成（通过时）",
+        "template": "是否为版式模板（通过时）",
+    },
+    "theme": {
+        "ok": "主题名是否有效", "grade": "PASS/FAIL", "verdict": "PASS/FAIL",
+        "checks": "检查项", "themes": "内置主题名列表",
+        "selected": "选中的主题", "palette": "选中主题色板",
+    },
+}
+NOT_FOR = [
+    "照片级产品图/主视觉生图 → imagegen compose 出提示词后交给真实生图模型",
+    "图表数据结论与口径分析 → r06 数据分析师",
+    "版式文案与卖点文案撰写 → r11 内容主笔",
+]
+
 # 内置主题（semantic color token）。阈值外置到 thresholds.json 后可覆盖。
 _THEMES: Dict[str, Dict[str, str]] = {
     "tech-blue": {

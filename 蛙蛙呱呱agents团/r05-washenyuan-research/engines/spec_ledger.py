@@ -13,6 +13,10 @@
    做 min/max 比较，权重和恒为 1.0，输出 100 分制加权得分与 PASS/FAIL 判定；
 3. 可回放快照：export_json() 落盘带 exported_at 与 source 的 spec 快照，
    多轮/多 Agent 口径漂移可被审计追溯。
+
+路径定位 / 围栏解析 / 深合并 / 数值转换 / 阈值比较 / 快照落盘由
+`shared.engines.spec_ledger.SpecLedgerCore` 承载；本文件保留原类名、原函数名、
+原默认口径与 8 维加权门禁语义。
 """
 from __future__ import annotations
 import copy
@@ -20,7 +24,16 @@ import datetime
 import json
 import os
 import re
+import sys
 from typing import Any, Dict, List, Optional
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+for _p in (_here, _role, os.path.dirname(_role)):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.spec_ledger import SpecLedgerCore  # noqa: E402
 
 # 解析器只认第一个 json 围栏块（RESEARCH_SPEC.md 为唯一 SSOT）
 _JSON_FENCE_RE = re.compile(r"```json[ \t]*\r?\n(.*?)```", re.DOTALL)
@@ -72,32 +85,23 @@ DEFAULT_SPEC: Dict[str, Any] = {
 
 def _deep_merge(base: Dict[str, Any], override: Dict[str, Any]) -> Dict[str, Any]:
     """递归合并：标量与列表以 override 为准，字典逐键下沉合并。"""
-    merged = copy.deepcopy(base)
-    for key, value in override.items():
-        if isinstance(value, dict) and isinstance(merged.get(key), dict):
-            merged[key] = _deep_merge(merged[key], value)
-        else:
-            merged[key] = copy.deepcopy(value)
-    return merged
+    return SpecLedgerCore._deep_merge(base, override)
 
 
 def _as_float(value: Any) -> Optional[float]:
     """把门禁指标安全转换为 float；不可比较时返回 None（按不通过处理，不伪造数据）。"""
-    if isinstance(value, bool):
-        return float(value)
-    try:
-        return float(value)
-    except (TypeError, ValueError):
-        return None
+    return SpecLedgerCore._as_float(value)
 
 
-class ResearchSpecLedger:
+class ResearchSpecLedger(SpecLedgerCore):
     """领域账本 SSOT 解析器与 8 维发布门禁执行器。"""
+
+    ROLE = "r05-washenyuan-research"
+    SPEC_NAME = "RESEARCH_SPEC.md"
 
     def __init__(self, spec_path: Optional[str] = None):
         if spec_path is None:
-            role_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-            spec_path = os.path.join(role_root, "RESEARCH_SPEC.md")
+            spec_path = self._default_spec_path()
         self.spec_path = spec_path
         self.source = "builtin_default"
         self.rules_loaded = False
@@ -111,16 +115,15 @@ class ResearchSpecLedger:
         if not os.path.isfile(self.spec_path):
             return None
         try:
-            with open(self.spec_path, "r", encoding="utf-8", errors="replace") as handle:
-                content = handle.read()
+            content = self._read_text(self.spec_path, errors="replace")
         except OSError:
             return None
 
-        match = _JSON_FENCE_RE.search(content)
-        if match is None:
+        block = self._extract_json_fence(content, _JSON_FENCE_RE)
+        if block is None:
             return None
         try:
-            parsed = json.loads(match.group(1))
+            parsed = json.loads(block)
         except (TypeError, ValueError):
             return None
         return parsed if isinstance(parsed, dict) else None
@@ -180,13 +183,7 @@ class ResearchSpecLedger:
             weight = _as_float(gate.get("weight", 0.0)) or 0.0
             rule = str(gate.get("rule", "min"))
             numeric = _as_float(raw_value)
-
-            if threshold is None or numeric is None:
-                ok = False
-            elif rule == "max":
-                ok = numeric <= threshold
-            else:  # min 为默认规则，未知规则按 min 保守处理
-                ok = numeric >= threshold
+            ok = self._gate_ok(numeric, threshold, rule)
 
             gate_results.append({
                 "id": str(gate.get("id", metric)),
@@ -217,11 +214,9 @@ class ResearchSpecLedger:
         spec = self.load()
         payload: Dict[str, Any] = copy.deepcopy(spec)
         payload["gates"] = copy.deepcopy(spec.get("gates", []))
-        payload["exported_at"] = datetime.datetime.now().isoformat(timespec="seconds")
+        payload["exported_at"] = self._iso_now(timespec="seconds")
         payload["source"] = self.spec_path
 
         target = os.path.abspath(path)
-        os.makedirs(os.path.dirname(target), exist_ok=True)
-        with open(target, "w", encoding="utf-8") as handle:
-            json.dump(payload, handle, ensure_ascii=False, indent=2)
+        self._write_json(target, payload)
         return target

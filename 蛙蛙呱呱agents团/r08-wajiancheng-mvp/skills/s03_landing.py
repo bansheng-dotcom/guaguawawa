@@ -18,6 +18,28 @@ from . import _common as c
 NAME = "landing"
 DESC = "落地页与H5：landing/form"
 
+EXAMPLES = [
+    "landing landing --input artifacts/landing.json",
+    "landing form --input artifacts/form.json",
+]
+RETURNS = {
+    "landing": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "proof_count": "佐证点数量",
+    },
+    "form": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "field_count": "表单字段数",
+    },
+}
+NOT_FOR = [
+    "品牌视觉与文案终稿 → 归 r10 视觉设计官 / r11 内容主笔",
+    "落地页转化归因与 A/B 实验结论 → 归 r06 数据分析师",
+    "真实站点上线、表单后端与域名部署不在本角色能力内",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

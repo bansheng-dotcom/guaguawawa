@@ -14,6 +14,28 @@ from . import _common as c
 NAME = "data_api"
 DESC = "数据库与 API：Schema 设计、索引、API 契约与错误码"
 
+EXAMPLES = [
+    "data_api schema --input artifacts/schema.json",
+    "data_api api --input artifacts/api.json",
+]
+RETURNS = {
+    "schema": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "table_count": "表数", "column_count": "列总数",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+    "api": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "endpoint_count": "接口数", "error_codes_total": "错误码总数",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+}
+NOT_FOR = [
+    "实际建库、执行 DDL 或部署 API → 本技能只校验 Schema/契约工件",
+    "产品方案与优先级 → 归 r07",
+    "接口线上可用性监控与告警恢复 → 归 r20",
+]
+
 ACTIONS = {
     "schema": "数据库 Schema 校验",
     "api": "API 契约校验",

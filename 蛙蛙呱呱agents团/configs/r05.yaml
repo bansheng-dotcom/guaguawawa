@@ -95,3 +95,6 @@ keyword_map:
   - 研究简报
   - 八段研究
   - 交付审计
+knowledge_domains:
+- research
+knowledge_budget: 12000

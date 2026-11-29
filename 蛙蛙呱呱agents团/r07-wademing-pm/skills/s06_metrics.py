@@ -16,6 +16,28 @@ ACTIONS = {"northstar": "北极星指标七判据", "metrics": "指标分层门�
            "okr": "OKR 3×3 门禁", "vision": "产品愿景门禁",
            "canvas": "商业模式画布门禁"}
 
+EXAMPLES = []
+RETURNS = {
+    "ok": "是否全部门禁通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+    "grade": "PASS/FAIL",
+    "nsm_criteria": "已满足的北极星判据名（northstar）",
+    "nsm_criteria_required": "账本要求的判据条数（northstar）",
+    "input_metric_count": "输入指标数（northstar）",
+    "layers": "各层指标数（metrics）",
+    "metric_count": "指标条数（metrics）",
+    "okr_sets": "OKR 目标数（okr）",
+    "confidence": "信心指数（okr）",
+    "kr_per_set": "每组 KR 数（okr）",
+    "variant_count": "愿景备选条数（vision）",
+    "canvas_sections": "已填写的画布区块（canvas）",
+}
+NOT_FOR = [
+    "本技能不是 CLI 入口，需通过 run --task 由意图路由调用",
+    "计算指标数值或做归因分析 → 归 R06",
+    "目标承诺与资源拍板 → 归 R01",
+]
+
 _VANITY = ("注册量", "下载量", "用户总数", "总用户数", "浏览量", "曝光量",
            "粉丝数", "点击量", "提升用户体验", "功能数量", "上线数量")
 

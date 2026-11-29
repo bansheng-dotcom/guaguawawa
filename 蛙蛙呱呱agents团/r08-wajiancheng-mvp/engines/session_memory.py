@@ -1,25 +1,33 @@
 # -*- coding: utf-8 -*-
-"""engines/session_memory.py - L09 会话记忆层 (Persistent Session State & Disambiguation).
+"""engines/session_memory.py - L09 会话记忆层（r08 薄适配器）。
 
-对标开源标杆：MemGPT (Letta) / LangGraph State Store (Stars > 15k)
-核心职责：
-1. 维护跨会话状态记忆池 session_state.json；
-2. 提供自然语言代词消歧能力（如：“按刚才第二套方案调整主色”、“把上次的落地页加上移动端适配”）；
-3. 维护历史原型快照树（Snapshot Tree），支持一键快照版本回滚 (Rollback)。
+多轮原型会话记忆、代词消歧与原型快照回滚。
+JSON 落盘 / 时间戳 / 角色路径由 `shared.engines.session_memory.SessionMemoryCore`
+承载；本文件保留原类名 `PrototypeSessionMemory`、原方法签名与原型领域消歧规则。
 """
 from __future__ import annotations
 
 import copy
-import json
 import os
-import time
+import sys
 from typing import Any, Dict, List, Optional
 
-from core.base.workspace import role_workspace
+from core.base.workspace import role_workspace  # noqa: E402
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+_agents = os.path.dirname(_role)
+for _p in (_here, _role, _agents):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.session_memory import SessionMemoryCore  # noqa: E402
 
 
-class PrototypeSessionMemory:
+class PrototypeSessionMemory(SessionMemoryCore):
     """R08 L09 多轮原型会话记忆与代词消歧引擎。"""
+
+    ROLE = "r08"
 
     def __init__(self, state_file: Optional[str] = None):
         if state_file is None:
@@ -31,30 +39,22 @@ class PrototypeSessionMemory:
         self.state = self._load()
 
     def _load(self) -> Dict[str, Any]:
-        if os.path.exists(self.state_file):
-            try:
-                with open(self.state_file, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception:
-                pass
-        return {
+        return self._read_json_loose(self.state_file, {
             "current_context": {},
             "recent_scenarios": [],
             "snapshots": [],
-            "updated_at": time.time(),
-        }
+            "updated_at": self._now_ts(),
+        })
 
     def _save(self) -> None:
-        os.makedirs(os.path.dirname(self.state_file), exist_ok=True)
-        self.state["updated_at"] = time.time()
-        with open(self.state_file, "w", encoding="utf-8") as f:
-            json.dump(self.state, f, ensure_ascii=False, indent=2)
+        self.state["updated_at"] = self._now_ts()
+        self._write_json(self.state_file, self.state)
 
     def save_snapshot(self, version_tag: str, artifact_data: Dict[str, Any]) -> str:
         """保存历史原型快照。"""
         snap = {
             "version": version_tag,
-            "timestamp": time.time(),
+            "timestamp": self._now_ts(),
             "data": copy.deepcopy(artifact_data),
         }
         self.state["snapshots"].append(snap)

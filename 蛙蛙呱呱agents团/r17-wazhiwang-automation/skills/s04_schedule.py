@@ -22,6 +22,29 @@ from . import _common as c
 NAME = "schedule"
 DESC = "定时与批处理：schedule/batch"
 
+EXAMPLES = [
+    "schedule schedule --input artifacts/schedule.json",
+    "schedule batch --input artifacts/batches.json",
+]
+RETURNS = {
+    "schedule": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "schedule_type": "cron/interval/manual", "narrative": "结论摘要",
+    },
+    "batch": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "batch_count": "批次数", "failed_count": "失败批数",
+        "narrative": "结论摘要",
+    },
+}
+NOT_FOR = [
+    "真实触发定时任务或跑批 → blocked，本技能只做结构 dry-run 校验",
+    "生产发布/上线动作 → 归 r20 蛙值守（本技能只出 PASS/FAIL，不执行）",
+    "数据管道调度与补数 → 归 r18 蛙数仓；重试策略校验 → retry",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

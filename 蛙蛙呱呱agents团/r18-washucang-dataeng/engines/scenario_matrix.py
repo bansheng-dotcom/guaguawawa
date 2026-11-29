@@ -21,12 +21,23 @@
    权重与归一化全部确定性、可复算；
 3. 按上下文（SLA / 预算 / 强一致要求）做确定性加权修正，输出排序与推荐，
    但最终选择权仍交还人类（不替人类拍板）。
+
+排序与结果落盘由 `shared.engines.scenario_matrix.ScenarioMatrixCore` 承载，
+本文件只保留原类名、原方法签名与数据管道领域的分档评分。
 """
 from __future__ import annotations
 
 import json
 import os
+import sys
 from typing import Any, Dict, List, Optional
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_agents = os.path.dirname(os.path.dirname(_here))
+if _agents not in sys.path:
+    sys.path.append(_agents)
+
+from shared.engines.scenario_matrix import ScenarioMatrixCore  # noqa: E402
 
 WEIGHTS: Dict[str, float] = {
     "lead_time": 0.25, "cost": 0.20, "risk": 0.25, "freshness": 0.15, "consistency": 0.15,
@@ -62,8 +73,12 @@ SCENARIOS: List[Dict[str, Any]] = [
 ]
 
 
-class DataEngScenarioMatrix:
+class DataEngScenarioMatrix(ScenarioMatrixCore):
     """L06 三维方案裂变器。"""
+
+    ROLE = "r18"
+    LEVELS = ("fast", "balanced", "strict")
+    BASE_KEY = "balanced"
 
     # ------------------------------------------------------------------ #
     # 评分
@@ -114,9 +129,7 @@ class DataEngScenarioMatrix:
                 "total_score": round(comp["weighted"] * 100, 1),
                 "effort_man_days": round(scn["lead_time_days"], 2),
             })
-        ranked = sorted(rows, key=lambda r: (-r["total_score"], r["id"]))
-        for i, row in enumerate(ranked, 1):
-            row["rank"] = i
+        ranked = self._rank_inplace(rows, "total_score", reverse=True, tie_key="id")
         best = ranked[0]
         return {
             "ok": True,
@@ -172,13 +185,10 @@ def _cli(argv=None) -> int:
             ctx = json.load(f)
     matrix = DataEngScenarioMatrix().generate(ctx)
     if args.out:
-        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-        with open(args.out, "w", encoding="utf-8") as f:
-            json.dump(matrix, f, ensure_ascii=False, indent=2)
+        DataEngScenarioMatrix._write_json(args.out, matrix)
     if args.md:
-        os.makedirs(os.path.dirname(os.path.abspath(args.md)), exist_ok=True)
-        with open(args.md, "w", encoding="utf-8") as f:
-            f.write(DataEngScenarioMatrix().render_markdown(matrix))
+        DataEngScenarioMatrix._write_text(
+            args.md, DataEngScenarioMatrix().render_markdown(matrix))
     print("__AGENT_RESULT__ " + json.dumps(
         {"ok": matrix["ok"], "scenario_count": matrix["scenario_count"],
          "recommended_id": matrix["recommended_id"],

@@ -16,19 +16,22 @@ SOP v13.0 L07 体检病灶（R20 真实断点）：
     2. OASIS SARIF v2.1.0 审计结果（tool/driver/rules/results/invocations）；
     3. Vega-Lite v5 可用率趋势图规格，供前端直接渲染。
 
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
+
 用法：
     python agent.py evolve bundle --run-id L07 --out-dir workspace/bundles --out ...
 """
 from __future__ import annotations
 
 import datetime
-import hashlib
 import json
 import os
 from core.base.workspace import role_workspace  # noqa: E402
 
 import sys
 from typing import Any, Dict, List
+
+from shared.engines.asset_bundle import AssetBundleCore
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROLE = os.path.dirname(_HERE)
@@ -42,16 +45,14 @@ VEGA_SCHEMA = "https://vega.github.io/schema/vega-lite/v5.json"
 
 
 def _sha256(path: str) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return AssetBundleCore._sha256_file(path)
 
 
-class R20AssetBundle:
+class R20AssetBundle(AssetBundleCore):
     """R20 伴生资产包构建器。"""
 
+    ROLE = "r20-washouzhi-sre"
+    BUNDLE_DIR_NAME = "bundles"
     ENGINE = "R20AssetBundle"
     LAYER = "L07"
     CAPABILITIES = [
@@ -82,18 +83,17 @@ class R20AssetBundle:
         }
 
     def build(self, run_id: str = "L07") -> Dict[str, Any]:
-        os.makedirs(self.out_dir, exist_ok=True)
+        self._ensure_dir(self.out_dir)
         payload = self._payload()
         bundle_path = os.path.join(self.out_dir, f"sre_bundle_{run_id}.json")
         sarif_path = os.path.join(self.out_dir, f"sre_audit_{run_id}.sarif.json")
         vega_path = os.path.join(self.out_dir, f"sre_reliability_chart_{run_id}.vega.json")
 
         # 1) Bundle：先写载荷，再回填指纹
-        with open(bundle_path, "w", encoding="utf-8") as f:
-            json.dump({"schema": "r20.sre.bundle/v1", "run_id": run_id,
-                       "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
-                       "payload": payload, "files": []},
-                      f, ensure_ascii=False, indent=2)
+        self._dump_json(bundle_path, {
+            "schema": "r20.sre.bundle/v1", "run_id": run_id,
+            "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
+            "payload": payload, "files": []})
 
         # 2) SARIF 2.1.0
         sarif = {
@@ -139,8 +139,7 @@ class R20AssetBundle:
                 "artifacts": [{"location": {"uri": os.path.basename(bundle_path)}}],
             }],
         }
-        with open(sarif_path, "w", encoding="utf-8") as f:
-            json.dump(sarif, f, ensure_ascii=False, indent=2)
+        self._dump_json(sarif_path, sarif)
 
         # 3) Vega-Lite v5
         vega = {
@@ -167,8 +166,7 @@ class R20AssetBundle:
                 "encoding": {"y": {"datum": 0.999}},
             }],
         }
-        with open(vega_path, "w", encoding="utf-8") as f:
-            json.dump(vega, f, ensure_ascii=False, indent=2)
+        self._dump_json(vega_path, vega)
 
         files = [{"path": bundle_path, "role": "bundle"},
                  {"path": sarif_path, "role": "sarif"},
@@ -182,8 +180,7 @@ class R20AssetBundle:
                   "lineage": payload["lineage"], "payload": payload,
                   "files": [{"path": os.path.basename(x["path"]), "role": x["role"],
                              "bytes": x["bytes"], "sha256": x["sha256"]} for x in files]}
-        with open(bundle_path, "w", encoding="utf-8") as f:
-            json.dump(bundle, f, ensure_ascii=False, indent=2)
+        self._dump_json(bundle_path, bundle)
         files[0]["sha256"] = _sha256(bundle_path)
         files[0]["bytes"] = os.path.getsize(bundle_path)
 

@@ -12,14 +12,78 @@
    - 方案 C: 战略安全缓冲版 (Buffer Maximized) —— 大批量享受价格阶梯、高安全库存抗断供、资金占用较高。
 2. 5 维量化权衡指标精算 (订货批量, 资金占用, 交付周期, 缺货风险, 综合 ROI 评分)；
 3. 输出结构化 JSON 与 Markdown 对比看板。
+
+情景展开与看板表格由 `shared.engines.scenario_matrix.ScenarioMatrixCore` 承载，
+本文件只保留原类名、原方法签名与采购领域的批量/资金公式。
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+import os
+import sys
+from typing import Any, Dict, List
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_agents = os.path.dirname(os.path.dirname(_here))
+if _agents not in sys.path:
+    sys.path.append(_agents)
+
+from shared.engines.scenario_matrix import ScenarioMatrixCore  # noqa: E402
 
 
-class SupplyScenarioMatrix:
+class SupplyScenarioMatrix(ScenarioMatrixCore):
     """供应链三维采购/补货决策看板裂变引擎。"""
+
+    ROLE = "r15"
+    LEVELS = ("SCN_A_JIT", "SCN_B_EOQ", "SCN_C_BUFFER")
+    BASE_KEY = "SCN_B_EOQ"
+
+    PLANS = {
+        "SCN_A_JIT": {"batch_ratio": 0.25, "price_mult": 1.08, "hold_rate": 0.05},
+        "SCN_B_EOQ": {"batch_ratio": 0.50, "price_mult": 1.00, "hold_rate": 0.08},
+        "SCN_C_BUFFER": {"batch_ratio": 1.20, "price_mult": 0.92, "hold_rate": 0.15},
+    }
+
+    SCENARIOS = [
+        {
+            "id": "SCN_A_JIT",
+            "name": "极速敏捷突击版 (JIT Rush)",
+            "is_recommended": False,
+            "batch_qty": None,
+            "unit_price": None,
+            "capital_lock_amount": None,
+            "lead_time_days": 3,
+            "stockout_risk": "中等 (依赖供应商高频交付能力)",
+            "holding_cost_annual": None,
+            "roi_score": 8.2,
+            "summary": "以极小批次多频次下单，资金占用降低 60%，适合需求波动大或现金紧缺期。",
+        },
+        {
+            "id": "SCN_B_EOQ",
+            "name": "稳健经济批量版 (EOQ Balanced)",
+            "is_recommended": True,
+            "batch_qty": None,
+            "unit_price": None,
+            "capital_lock_amount": None,
+            "lead_time_days": 7,
+            "stockout_risk": "极低 (维持 10 天安全库存)",
+            "holding_cost_annual": None,
+            "roi_score": 9.4,
+            "summary": "标准经济订货批量模型，兼顾订货成本与持货费用，综合运营与交期体验最佳。",
+        },
+        {
+            "id": "SCN_C_BUFFER",
+            "name": "战略安全缓冲版 (Buffer Maximized)",
+            "is_recommended": False,
+            "batch_qty": None,
+            "unit_price": None,
+            "capital_lock_amount": None,
+            "lead_time_days": 14,
+            "stockout_risk": "零风险 (维持 30 天超额安全缓冲)",
+            "holding_cost_annual": None,
+            "roi_score": 8.0,
+            "summary": "享受 8% 大宗采购阶梯折扣并锁定货源，杜绝断供，但资金占用与仓储成本较高。",
+        },
+    ]
 
     def __init__(self):
         pass
@@ -34,73 +98,34 @@ class SupplyScenarioMatrix:
         demand = max(10.0, float(target_demand_qty))
         cost = max(1.0, float(base_unit_cost))
 
-        # 方案 A: 极速敏捷版 (JIT Rush)
-        jit_batch = round(demand * 0.25, 1)
-        jit_unit_price = round(cost * 1.08, 2)
-        jit_capital = round(jit_batch * jit_unit_price, 2)
-        scenario_a = {
-            "id": "SCN_A_JIT",
-            "name": "极速敏捷突击版 (JIT Rush)",
-            "is_recommended": False,
-            "batch_qty": jit_batch,
-            "unit_price": jit_unit_price,
-            "capital_lock_amount": jit_capital,
-            "lead_time_days": 3,
-            "stockout_risk": "中等 (依赖供应商高频交付能力)",
-            "holding_cost_annual": round(jit_capital * 0.05, 2),
-            "roi_score": 8.2,
-            "summary": "以极小批次多频次下单，资金占用降低 60%，适合需求波动大或现金紧缺期。",
-        }
-
-        # 方案 B: 稳健经济批量版 (EOQ Balanced)
-        eoq_batch = round(demand * 0.50, 1)
-        eoq_unit_price = round(cost * 1.00, 2)
-        eoq_capital = round(eoq_batch * eoq_unit_price, 2)
-        scenario_b = {
-            "id": "SCN_B_EOQ",
-            "name": "稳健经济批量版 (EOQ Balanced)",
-            "is_recommended": True,
-            "batch_qty": eoq_batch,
-            "unit_price": eoq_unit_price,
-            "capital_lock_amount": eoq_capital,
-            "lead_time_days": 7,
-            "stockout_risk": "极低 (维持 10 天安全库存)",
-            "holding_cost_annual": round(eoq_capital * 0.08, 2),
-            "roi_score": 9.4,
-            "summary": "标准经济订货批量模型，兼顾订货成本与持货费用，综合运营与交期体验最佳。",
-        }
-
-        # 方案 C: 战略安全缓冲版 (Buffer Maximized)
-        buf_batch = round(demand * 1.20, 1)
-        buf_unit_price = round(cost * 0.92, 2)  # 阶梯折扣
-        buf_capital = round(buf_batch * buf_unit_price, 2)
-        scenario_c = {
-            "id": "SCN_C_BUFFER",
-            "name": "战略安全缓冲版 (Buffer Maximized)",
-            "is_recommended": False,
-            "batch_qty": buf_batch,
-            "unit_price": buf_unit_price,
-            "capital_lock_amount": buf_capital,
-            "lead_time_days": 14,
-            "stockout_risk": "零风险 (维持 30 天超额安全缓冲)",
-            "holding_cost_annual": round(buf_capital * 0.15, 2),
-            "roi_score": 8.0,
-            "summary": "享受 8% 大宗采购阶梯折扣并锁定货源，杜绝断供，但资金占用与仓储成本较高。",
-        }
-
-        return [scenario_a, scenario_b, scenario_c]
+        scenarios = self._expand(self.SCENARIOS)
+        for scenario in scenarios:
+            plan = self.PLANS[scenario["id"]]
+            batch = round(demand * plan["batch_ratio"], 1)
+            unit_price = round(cost * plan["price_mult"], 2)
+            capital = round(batch * unit_price, 2)
+            scenario["batch_qty"] = batch
+            scenario["unit_price"] = unit_price
+            scenario["capital_lock_amount"] = capital
+            scenario["holding_cost_annual"] = round(capital * plan["hold_rate"], 2)
+        return scenarios
 
     def render_markdown(self, scenarios: List[Dict[str, Any]]) -> str:
         """渲染 Markdown 对比看板表格。"""
-        lines = [
-            "| 方案代号 | 策略名称 | 推荐 | 单次批量 | 采购单价 | 资金占用 | 交期 | 缺货风险 | 综合评分 |",
-            "| :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :---: |",
-        ]
+        rows = []
         for sc in scenarios:
             rec = "⭐ 推荐" if sc["is_recommended"] else "-"
-            lines.append(
-                f"| {sc['id']} | {sc['name']} | {rec} | {sc['batch_qty']} | ¥{sc['unit_price']} | ¥{sc['capital_lock_amount']} | {sc['lead_time_days']}天 | {sc['stockout_risk']} | {sc['roi_score']} |"
-            )
+            rows.append([
+                sc["id"], sc["name"], rec, sc["batch_qty"], f"¥{sc['unit_price']}",
+                f"¥{sc['capital_lock_amount']}", f"{sc['lead_time_days']}天",
+                sc["stockout_risk"], sc["roi_score"],
+            ])
+        lines = self._table_lines(
+            None,
+            ["方案代号", "策略名称", "推荐", "单次批量", "采购单价", "资金占用", "交期", "缺货风险", "综合评分"],
+            [":---", ":---", ":---:", ":---", ":---", ":---", ":---", ":---", ":---:"],
+            rows,
+        )
         return "\n".join(lines)
 
 

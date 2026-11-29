@@ -22,38 +22,28 @@
 from __future__ import annotations
 
 import argparse
-import datetime
 import json
 import os
-
 import re
 import subprocess
 import sys
-# --- 引导仓库根入 sys.path：本文件可被直接 `python xxx.py` 执行 ---
-_boot = os.path.dirname(os.path.abspath(__file__))
-while _boot and not os.path.isdir(os.path.join(_boot, "core")):
-    _boot = os.path.dirname(_boot)
-if _boot and _boot not in sys.path:
-    sys.path.insert(0, _boot)
-from core.base.workspace import role_workspace  # noqa: E402
 import time
 from typing import Any, Dict, List, Optional
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-if HERE not in sys.path:
-    sys.path.insert(0, HERE)
+from shared.engines.auto_evolve_runner import (
+    AutoEvolveCore,
+    bootstrap,
+    now_iso,
+)
+
+HERE, AGENTS, REPO_ROOT = bootstrap(__file__)
+from core.base.workspace import role_workspace  # noqa: E402
 
 SOP_VERSION = "13.0"
 ROLE = "r20"
 WORKSPACE = os.path.join(role_workspace(HERE))
 ROUNDS_DIR = os.path.join(WORKSPACE, "rounds")
 STATE_PATH = os.path.join(WORKSPACE, "evolution_state.json")
-
-try:
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-except (AttributeError, ValueError):
-    pass
 
 
 # --------------------------------------------------------------------------- #
@@ -150,27 +140,34 @@ ROUNDS: Dict[int, Dict[str, Any]] = {
 # 状态
 # --------------------------------------------------------------------------- #
 def _now() -> str:
-    return datetime.datetime.now().isoformat(timespec="seconds")
+    return now_iso(timespec="seconds")
+
+
+_CORE = AutoEvolveCore(
+    role=ROLE,
+    here=HERE,
+    state_file=STATE_PATH,
+    stages=[],
+    empty_state={
+        "role": ROLE,
+        "sop_version": SOP_VERSION,
+        "current_round": 0,
+        "rounds": {},
+        "updated_at": None,
+    },
+    load_validate=lambda d: isinstance(d, dict) and "rounds" in d,
+    load_isfile=True,
+    save_makedirs=True,
+    save_updated_at=_now,
+)
 
 
 def load_state() -> Dict[str, Any]:
-    if os.path.isfile(STATE_PATH):
-        try:
-            with open(STATE_PATH, encoding="utf-8") as f:
-                data = json.load(f)
-            if isinstance(data, dict) and "rounds" in data:
-                return data
-        except (OSError, ValueError):
-            pass
-    return {"role": ROLE, "sop_version": SOP_VERSION, "current_round": 0,
-            "rounds": {}, "updated_at": None}
+    return _CORE.load_state()
 
 
 def save_state(state: Dict[str, Any]) -> None:
-    os.makedirs(WORKSPACE, exist_ok=True)
-    state["updated_at"] = _now()
-    with open(STATE_PATH, "w", encoding="utf-8") as f:
-        json.dump(state, f, ensure_ascii=False, indent=2)
+    _CORE.save_state(state)
 
 
 # --------------------------------------------------------------------------- #

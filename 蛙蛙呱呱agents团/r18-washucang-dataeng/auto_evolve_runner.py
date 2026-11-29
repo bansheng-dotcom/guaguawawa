@@ -21,37 +21,23 @@
 from __future__ import annotations
 
 import argparse
-import datetime
-import hashlib
 import json
 import os
-
 import re
 import subprocess
 import sys
-# --- 引导仓库根入 sys.path：本文件可被直接 `python xxx.py` 执行 ---
-_boot = os.path.dirname(os.path.abspath(__file__))
-while _boot and not os.path.isdir(os.path.join(_boot, "core")):
-    _boot = os.path.dirname(_boot)
-if _boot and _boot not in sys.path:
-    sys.path.insert(0, _boot)
-from core.base.workspace import role_workspace  # noqa: E402
 from typing import Any, Dict, List, Optional, Tuple
 
-# Windows 终端 Unicode 编码安全防御（SOP §5.2）
-for _stream in (sys.stdout, sys.stderr):
-    if hasattr(_stream, "reconfigure"):
-        try:
-            _stream.reconfigure(encoding="utf-8", errors="replace")
-        except Exception:  # pragma: no cover
-            pass
+from shared.engines.auto_evolve_runner import (
+    NOW,
+    AutoEvolveCore,
+    bootstrap,
+    now_iso,
+    sha256_file,
+)
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-AGENTS = os.path.dirname(HERE)
-REPO_ROOT = os.path.dirname(AGENTS)
-for _p in (HERE, AGENTS, REPO_ROOT):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
+HERE, AGENTS, REPO_ROOT = bootstrap(__file__, errors="replace")
+from core.base.workspace import role_workspace  # noqa: E402
 
 WS = os.path.join(role_workspace(HERE))
 ROUNDS_DIR = os.path.join(WS, "rounds")
@@ -198,15 +184,32 @@ STAGE_BATCH_MAPPING: Dict[int, List[int]] = {
 
 
 def _now() -> str:
-    return datetime.datetime.now().isoformat(timespec="seconds")
+    return now_iso(timespec="seconds")
 
 
 def _sha256_file(path: str) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return sha256_file(path)
+
+
+_CORE = AutoEvolveCore(
+    role="r18-washucang-dataeng",
+    here=HERE,
+    state_file=STATE_FILE,
+    stages=EVOLUTION_STAGES,
+    empty_state={
+        "role": "r18-washucang-dataeng",
+        "sop_version": "v13.0",
+        "current_round": 0,
+        "overall_status": "NOT_STARTED",
+        "rounds_passed": [],
+        "layers_passed": [],
+        "history": [],
+        "updated_at": NOW,
+    },
+    load_validate=lambda d: isinstance(d, dict) and "rounds_passed" in d,
+    save_makedirs=True,
+    save_updated_at=_now,
+)
 
 
 class R18AutoEvolveRunner:
@@ -223,30 +226,10 @@ class R18AutoEvolveRunner:
     # 状态机
     # ------------------------------------------------------------------ #
     def _load_or_init_state(self) -> Dict[str, Any]:
-        if os.path.exists(self.state_file):
-            try:
-                with open(self.state_file, encoding="utf-8") as f:
-                    data = json.load(f)
-                if isinstance(data, dict) and "rounds_passed" in data:
-                    return data
-            except (OSError, ValueError):
-                pass
-        return {
-            "role": "r18-washucang-dataeng",
-            "sop_version": "v13.0",
-            "current_round": 0,
-            "overall_status": "NOT_STARTED",
-            "rounds_passed": [],
-            "layers_passed": [],
-            "history": [],
-            "updated_at": _now(),
-        }
+        return _CORE.load_state(self.state_file)
 
     def _save_state(self) -> None:
-        self.state["updated_at"] = _now()
-        os.makedirs(os.path.dirname(self.state_file), exist_ok=True)
-        with open(self.state_file, "w", encoding="utf-8") as f:
-            json.dump(self.state, f, ensure_ascii=False, indent=2)
+        _CORE.save_state(self.state, self.state_file)
 
     def print_status(self) -> None:
         passed = set(self.state.get("rounds_passed", []))

@@ -22,6 +22,7 @@ sys.path.insert(0, AGENT_DIR)
 
 import contracts  # noqa: E402
 import review as review_mod  # noqa: E402
+from shared.engines.verify_loop import VerifyLoopCore  # noqa: E402
 from skills import _common as c  # noqa: E402
 from skills import (s01_schedule, s02_capacity, s03_handoff, s04_retro,  # noqa: E402
                     s05_process, s06_knowledge, s07_portfolio)
@@ -53,39 +54,21 @@ _ACTIONS: List[Dict[str, Any]] = [
 ]
 
 
+class _RoleVerifyLoop(VerifyLoopCore):
+    ROLE = "R02"
+    HERE = AGENT_DIR
+    EX_DIR = os.path.join(AGENT_DIR, "examples")
+    CONTRACTS = contracts
+    REVIEW = review_mod
+    COMMON = c
+    ACTIONS = _ACTIONS
+
+
+_impl = _RoleVerifyLoop()
+
+
 def run() -> Dict[str, Any]:
-    rows: List[Dict[str, Any]] = []
-    contract_pass = 0
-    review_pass = 0
-    run_pass = 0
-    for skill, action, fn, fixture, expect_ok in _ACTIONS:
-        path = os.path.join(AGENT_DIR, "examples", fixture)
-        data = c.load_json(path)
-        result = fn(data)
-        errs = contracts.validate_output(skill, action, result)
-        packet = {"skill": skill, "action": action, "input": data,
-                  "result": result}
-        rev = review_mod.review_packet(packet)
-        run_ok = result.get("ok") == expect_ok
-        if run_ok:
-            run_pass += 1
-        if not errs:
-            contract_pass += 1
-        if rev.get("verdict") == "PASS":
-            review_pass += 1
-        rows.append({"skill": skill, "action": action,
-                     "run": "PASS" if run_ok else "FAIL",
-                     "contract": "PASS" if not errs else "FAIL",
-                     "review": rev.get("verdict"),
-                     "ok": result.get("ok"), "expected_ok": expect_ok})
-    total = len(_ACTIONS)
-    ok = (run_pass == total and contract_pass == total
-          and review_pass == total)
-    return {"ok": ok, "total": total, "run_pass": run_pass,
-            "contract_pass": contract_pass, "review_pass": review_pass,
-            "matrix": rows,
-            "verdict": ("全部动作跑通 + 契约通过 + 评审全绿"
-                        if ok else "存在断点，按矩阵修复")}
+    return _impl.run_actions()
 
 
 if __name__ == "__main__":

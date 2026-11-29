@@ -20,6 +20,30 @@ ACTIONS = {
     "sensitivity": "关键驱动敏感性分析",
 }
 
+EXAMPLES = [
+    "sizing size --input artifacts/sizing.json",
+    "sizing sensitivity --input artifacts/drivers.json",
+]
+RETURNS = {
+    "size": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "tam": "双口径均值 TAM", "tam_top": "自上而下 TAM", "tam_bottom": "自下而上 TAM",
+        "variance": "双口径相对方差", "by_scenario": "各场景 SAM/SOM",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+    "sensitivity": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "sensitivity_matrix": "各 driver 的 swing/swing_pct",
+        "key_drivers": "影响最大的前 3 个驱动",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "行业格局与集中度 → 用 industry",
+    "用统计检验判断市场差异是否显著 → 交 r06 分析师",
+    "替客户决定要不要进入该市场 → 本角色只呈测算区间与选项，拍板归 r01 主理人",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

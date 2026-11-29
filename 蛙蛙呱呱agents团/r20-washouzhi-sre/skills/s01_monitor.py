@@ -23,6 +23,30 @@ from . import _common as c
 NAME = "monitor"
 DESC = "可用性监控：monitor/uptime"
 
+EXAMPLES = [
+    "monitor monitor --input artifacts/monitor.json",
+    "monitor uptime --input artifacts/uptime.json",
+]
+RETURNS = {
+    "monitor": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "monitor_id": "监控项 ID", "monitor_count": "监控项数（恒为 1）",
+        "monitor_type": "监控类型", "narrative": "一句话摘要",
+    },
+    "uptime": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "monitor_id": "监控项 ID", "uptime_ratio": "实算可用率 up/checks_total",
+        "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "生产环境实时探测、判定「现在通不通」→ 生产恢复属 blocked，本地只做探测定义与历史校验",
+    "SLO 预算与燃尽率分析 → 用 slo",
+    "监控埋点与可观测性架构设计 → 归 R09",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

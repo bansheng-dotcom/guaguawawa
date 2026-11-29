@@ -19,6 +19,30 @@ ACTIONS = {
     "monetize": "变现模式与单位经济",
 }
 
+EXAMPLES = [
+    "business canvas --input artifacts/business_canvas.json",
+    "business monetize --input artifacts/unit_economics.json",
+]
+RETURNS = {
+    "canvas": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "blocks_complete": "已就绪画布块数", "fit_gaps": "缺失画布块",
+        "monetization_paths": "收入相关块数",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+    "monetize": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "gross_margin": "毛利率", "ltv_cac_ratio": "LTV/CAC",
+        "break_even": "盈亏平衡单量（无法计算时为 null）",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "财务测算复核与资金安排 → 交 r03 财务法务角色",
+    "定价实验的统计显著性检验 → 交 r06 分析师",
+    "替客户拍板定价或改商业模式 → 本角色只呈单位经济证据与选项，决策归 r01 主理人",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

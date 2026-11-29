@@ -17,6 +17,8 @@
 2. `dataeng_audit_<run>.sarif.json`：严格 SARIF v2.1.0（ruleId/level/message/locations）；
 3. `dataeng_chart_<run>.vega.json`：Vega-Lite v5 图表规范（门禁通过情况）；
 4. `dataeng_lineage_<run>.ast.json`：管道/血缘 AST（节点 + 依赖边），供编译器装配。
+
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
 """
 from __future__ import annotations
 
@@ -27,6 +29,8 @@ from core.base.workspace import role_workspace  # noqa: E402
 import time
 from typing import Any, Dict, List, Optional
 
+from shared.engines.asset_bundle import AssetBundleCore
+
 SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
 VEGA_SCHEMA = "https://vega.github.io/schema/vega-lite/v5.json"
 BUNDLE_SCHEMA_VERSION = "1.0.0"
@@ -34,8 +38,12 @@ TOOL_NAME = "R18-Washucang-DataEng"
 TOOL_VERSION = "13.0.0"
 
 
-class DataEngAssetBundle:
+class DataEngAssetBundle(AssetBundleCore):
     """L07 伴生资产包导出器。"""
+
+    ROLE = "r18-washucang-dataeng"
+    BUNDLE_DIR_NAME = "bundles"
+    HASH_ALGO = "sha256"
 
     def __init__(self, workspace_dir: Optional[str] = None):
         here = os.path.dirname(os.path.abspath(__file__))
@@ -93,18 +101,12 @@ class DataEngAssetBundle:
                         "artifactLocation": {"uri": uri},
                         "region": {"startLine": 1}}}],
                 })
-        return {
-            "$schema": SARIF_SCHEMA,
-            "version": "2.1.0",
-            "runs": [{
-                "tool": {"driver": {"name": TOOL_NAME, "semanticVersion": TOOL_VERSION,
-                                    "rules": rules}},
-                "invocations": [{"executionSuccessful": not any(
-                    r["level"] == "error" for r in results),
-                    "properties": {"runId": run_id}}],
-                "results": results,
-            }],
-        }
+        driver = {"name": TOOL_NAME, "semanticVersion": TOOL_VERSION, "rules": rules}
+        invocations = [{"executionSuccessful": not any(
+            r["level"] == "error" for r in results),
+            "properties": {"runId": run_id}}]
+        return self._sarif_document(driver, results, invocations=invocations,
+                                    schema=SARIF_SCHEMA, version="2.1.0")
 
     def build_vega(self, run_id: str, payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         gates = self._gates(dict(payload or {}))
@@ -113,17 +115,17 @@ class DataEngAssetBundle:
                    "label": "PASS" if g.get("ok") else "FAIL"} for g in gates]
         if not values:
             values = [{"gate": "no_gate", "status": 0, "label": "N/A"}]
-        return {
-            "$schema": VEGA_SCHEMA,
-            "description": f"R18 8 维发布门禁通过情况 · {run_id}",
-            "data": {"values": values},
-            "mark": {"type": "bar", "tooltip": True},
-            "encoding": {
+        return self._vega_document(
+            schema=VEGA_SCHEMA,
+            description=f"R18 8 维发布门禁通过情况 · {run_id}",
+            data={"values": values},
+            mark={"type": "bar", "tooltip": True},
+            encoding={
                 "x": {"field": "gate", "type": "nominal", "axis": {"title": "门禁"}},
                 "y": {"field": "status", "type": "quantitative", "axis": {"title": "通过=1/未过=0"}},
                 "color": {"field": "label", "type": "nominal"},
             },
-        }
+        )
 
     def build_ast(self, run_id: str, payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         payload = dict(payload or {})
@@ -149,22 +151,24 @@ class DataEngAssetBundle:
     # ------------------------------------------------------------------ #
     def export(self, run_id: str, payload: Optional[Dict[str, Any]] = None,
                out_dir: Optional[str] = None) -> Dict[str, Any]:
-        target = out_dir or os.path.join(self.workspace_dir, "bundles")
-        os.makedirs(target, exist_ok=True)
+        target = out_dir or os.path.join(self.workspace_dir, self.BUNDLE_DIR_NAME)
+        self._ensure_dir(target)
         bundle = self.build_bundle(run_id, payload)
         sarif = self.build_sarif(run_id, payload)
         vega = self.build_vega(run_id, payload)
         ast = self.build_ast(run_id, payload)
+        written = self._write_artifacts(target, [
+            (f"dataeng_bundle_{run_id}.json", bundle),
+            (f"dataeng_audit_{run_id}.sarif.json", sarif),
+            (f"dataeng_chart_{run_id}.vega.json", vega),
+            (f"dataeng_lineage_{run_id}.ast.json", ast),
+        ])
         paths = {
-            "bundle": os.path.join(target, f"dataeng_bundle_{run_id}.json"),
-            "sarif": os.path.join(target, f"dataeng_audit_{run_id}.sarif.json"),
-            "vega": os.path.join(target, f"dataeng_chart_{run_id}.vega.json"),
-            "ast": os.path.join(target, f"dataeng_lineage_{run_id}.ast.json"),
+            "bundle": written[f"dataeng_bundle_{run_id}.json"],
+            "sarif": written[f"dataeng_audit_{run_id}.sarif.json"],
+            "vega": written[f"dataeng_chart_{run_id}.vega.json"],
+            "ast": written[f"dataeng_lineage_{run_id}.ast.json"],
         }
-        for key, obj in (("bundle", bundle), ("sarif", sarif),
-                         ("vega", vega), ("ast", ast)):
-            with open(paths[key], "w", encoding="utf-8") as f:
-                json.dump(obj, f, ensure_ascii=False, indent=2)
         return {"ok": True, "run_id": run_id, **paths,
                 "sarif_results": len(sarif["runs"][0]["results"]),
                 "gate_count": len(bundle["gates"])}

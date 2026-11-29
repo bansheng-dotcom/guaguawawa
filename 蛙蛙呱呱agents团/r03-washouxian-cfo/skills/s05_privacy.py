@@ -21,6 +21,34 @@ from skills import _common as c
 NAME = "privacy"
 DESC = "隐私与数据安全：map/dsr/minimize"
 
+EXAMPLES = [
+    "privacy map --input artifacts/data_flows.json",
+    "privacy dsr --input artifacts/dsr_requests.json",
+    "privacy minimize --input artifacts/field_inventory.json",
+]
+RETURNS = {
+    "map": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "flow_count": "数据流数", "gaps": "缺口明细（最多 15 条）",
+        "next": "下一步提示",
+    },
+    "dsr": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "overdue": "list[{id, days_open}] 逾期请求",
+        "next": "下一步提示",
+    },
+    "minimize": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "unnecessary": "非必要/无目的字段（最多 15 条）",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "数据合规风险对业务的影响与经营结论 → 交 r06 分析师 / r01 主理人",
+    "隐私条款正文起草 → 交 r01 报告产线，本技能只做字段与时限门禁",
+    "泄露事件的对外沟通与诉讼应对 → 交外部法律与公关，不用本技能",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

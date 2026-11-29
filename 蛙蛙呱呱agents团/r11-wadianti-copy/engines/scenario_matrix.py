@@ -6,14 +6,30 @@
 1. 文案决策自动裂变：【极简数据流 / 故事共鸣流 / 爆款转化流】三维方案
 2. 自动化生成多维 ROI 权衡矩阵看板（预期 CTR、完读率、互动率、推荐渠道）
 3. 杜绝一锤子买卖，为人类运营决策者提供差异化选择
+
+看板表格由 `shared.engines.scenario_matrix.ScenarioMatrixCore` 承载，
+本文件只保留原类名、原方法签名与文案领域的三套风格方案。
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+import os
+import sys
+from typing import Any, Dict, List
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_agents = os.path.dirname(os.path.dirname(_here))
+if _agents not in sys.path:
+    sys.path.append(_agents)
+
+from shared.engines.scenario_matrix import ScenarioMatrixCore  # noqa: E402
 
 
-class ScenarioMatrix:
+class ScenarioMatrix(ScenarioMatrixCore):
     """文案运营多维情景决策推演矩阵引擎。"""
+
+    ROLE = "r11"
+    LEVELS = ("lean_datacopy", "story_empathy", "viral_conversion")
+    BASE_KEY = "story_empathy"
 
     def generate_matrix(self, topic: str, base_content: str = "") -> Dict[str, Any]:
         """围绕核心主题裂变三套差异化风格文案并生成全链路 ROI 权衡看板。"""
@@ -80,17 +96,18 @@ class ScenarioMatrix:
         }
 
     def _render_matrix_markdown(self, topic: str, scenarios: List[Dict[str, Any]]) -> str:
-        lines = [
-            f"### 【{topic}】多维风格决策权衡矩阵",
-            "",
-            "| 风格方案 | 黄金钩子策略 | 预期 CTR | 完读率 | 互动率 | 核心推荐渠道 | 综合收益评级 |",
-            "| :--- | :--- | :---: | :---: | :---: | :--- | :---: |",
-        ]
+        rows = []
         for s in scenarios:
-            lines.append(
-                f"| **{s['name']}** | {s['core_hook']} | `{s['predicted_ctr']}` | "
-                f"`{s['predicted_completion_rate']}` | `{s['predicted_engagement_rate']}` | "
-                f"{', '.join(s['primary_channels'])} | ⭐⭐⭐⭐ |"
-            )
-        lines.append("")
-        return "\n".join(lines)
+            rows.append([
+                f"**{s['name']}**", s["core_hook"], f"`{s['predicted_ctr']}`",
+                f"`{s['predicted_completion_rate']}`",
+                f"`{s['predicted_engagement_rate']}`",
+                ", ".join(s["primary_channels"]), "⭐⭐⭐⭐",
+            ])
+        return self._render_table(
+            f"### 【{topic}】多维风格决策权衡矩阵",
+            ["风格方案", "黄金钩子策略", "预期 CTR", "完读率", "互动率", "核心推荐渠道", "综合收益评级"],
+            [":---", ":---", ":---:", ":---:", ":---:", ":---", ":---:"],
+            rows,
+            trailing_blank=True,
+        )

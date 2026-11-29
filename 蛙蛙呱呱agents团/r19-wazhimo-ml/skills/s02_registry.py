@@ -22,6 +22,30 @@ from . import _common as c
 NAME = "registry"
 DESC = "模型注册与版本：register/version"
 
+EXAMPLES = [
+    "registry register --input examples/registry_register.json",
+    "registry version --input examples/registry_version.json",
+]
+RETURNS = {
+    "register": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "model_name": "模型名", "version": "版本号",
+        "stage": "阶段", "narrative": "一句话说明",
+    },
+    "version": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "model_name": "模型名", "version_count": "版本数",
+        "narrative": "一句话说明",
+    },
+}
+NOT_FOR = [
+    "实验参数/指标/环境追踪 → tracking",
+    "发布候选三裁决与回归证据 → release",
+    "生产部署与模型上线发布不在能力内 → 交创始人/运维",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

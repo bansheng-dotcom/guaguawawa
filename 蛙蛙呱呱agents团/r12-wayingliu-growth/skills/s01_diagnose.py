@@ -19,6 +19,29 @@ from . import _common as c
 NAME = "diagnose"
 DESC = "增长诊断与基线：diagnose/unit"
 
+EXAMPLES = [
+    "diagnose diagnose --input artifacts/growth_diagnose.json",
+    "diagnose unit --input artifacts/unit_econ.json",
+]
+RETURNS = {
+    "diagnose": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "funnel_count": "漏斗阶段数", "signal_count": "PMF 信号数",
+    },
+    "unit": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "ltv": "生命周期价值", "cac": "获客成本",
+        "payback_months": "回收月数", "ltv_cac": "LTV:CAC 比值",
+    },
+}
+NOT_FOR = [
+    "需要统计显著性检验（t 检验/ANOVA）→ 交 r06 分析（ttest/anova）",
+    "内容成稿与渠道文案 → 归 r11 内容",
+    "真实投放账户的开户与调价操作不在本角色能力内",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

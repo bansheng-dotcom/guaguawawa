@@ -17,6 +17,26 @@ DESC = "技术翻译与代码反推需求"
 ACTIONS = {"techbrief": "技术翻译五模块门禁", "uibrief": "UI Brief 五态门禁",
            "codetoprd": "代码反推需求门禁", "releasegate": "发布门禁"}
 
+EXAMPLES = []
+RETURNS = {
+    "ok": "是否全部门禁通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+    "grade": "PASS/FAIL",
+    "modules": "已具备的技术翻译模块（techbrief）",
+    "ui_modules": "已具备的 UI Brief 模块（uibrief）",
+    "states_required": "已齐备的五态（uibrief）",
+    "page_count": "页面数（codetoprd）",
+    "api_count": "接口数（codetoprd）",
+    "decision": "go/blocked（releasegate）",
+    "blocker_count": "阻断项数（releasegate）",
+    "check_count": "检查项数（releasegate）",
+}
+NOT_FOR = [
+    "本技能不是 CLI 入口，需通过 run --task 由意图路由调用",
+    "写具体实现代码或接口开发 → 归工程角色",
+    "视觉稿与交互设计 → 归设计角色",
+]
+
 _CODE_LEAK = ("def ", "class ", "import ", "select * from", "实现代码")
 _UI_STATES = ("empty", "loading", "success", "failure", "permission")
 _BLOCK_STATUS = ("block", "blocked", "fail", "failed", "red")

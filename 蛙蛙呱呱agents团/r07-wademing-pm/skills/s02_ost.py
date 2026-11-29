@@ -17,6 +17,29 @@ DESC = "机会树与用户研究"
 ACTIONS = {"ost": "校验机会解决方案树", "poc": "POC 方案打分与推荐",
            "assumption": "承重假设四象限分流", "research": "用户研究记录门禁"}
 
+EXAMPLES = []
+RETURNS = {
+    "ok": "是否全部门禁通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+    "grade": "PASS/FAIL",
+    "opportunity_count": "机会点数量（ost）",
+    "selected_count": "选中的机会点数量（ost）",
+    "experiment_count": "可验证实验总数（ost）",
+    "focus_count": "聚焦机会数（ost）",
+    "recommended_poc": "达到推荐阈值的方案名（poc）",
+    "solutions": "list[{name, score}] 打分结果（poc）",
+    "recommend_threshold": "推荐阈值（poc）",
+    "quadrants": "四象限假设名（assumption）",
+    "assumptions": "list[{name, impact, confidence, quadrant}]（assumption）",
+    "feature_request_count": "需求条目数（research）",
+    "note_fields": "访谈笔记已填写字段（research）",
+}
+NOT_FOR = [
+    "本技能不是 CLI 入口，需通过 run --task 由意图路由调用",
+    "自行生成机会树或方案内容 → 本技能只校验结构与打分",
+    "对外拍板可行性 → 归 R04 / R01",
+]
+
 _NOTE_REQUIRED = ("participant", "biggest_pain", "desired_outcome")
 
 

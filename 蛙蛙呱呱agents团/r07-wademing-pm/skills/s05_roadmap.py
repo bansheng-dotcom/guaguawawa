@@ -16,6 +16,22 @@ DESC = "路线图与发布"
 ACTIONS = {"roadmap": "结果导向路线图门禁", "releasenotes": "发布说明五分类门禁",
            "premortem": "事前验尸门禁"}
 
+EXAMPLES = []
+RETURNS = {
+    "ok": "是否全部门禁通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+    "grade": "PASS/FAIL",
+    "item_count": "路线图条目数（roadmap）",
+    "categories": "发布说明要求的五分类（releasenotes）",
+    "tiger_count": "失败原因条数（premortem）",
+    "action_count": "行动计划条数（premortem）",
+}
+NOT_FOR = [
+    "本技能不是 CLI 入口，需通过 run --task 由意图路由调用",
+    "撰写发布说明或路线图正文 → 本技能只校验结构与分类齐备",
+    "对外发布审批 → 归 R04",
+]
+
 _FEATURE_WORDS = ("功能", "页面", "接口", "需求")  # 仅作为提示维度，不单独判失败
 
 

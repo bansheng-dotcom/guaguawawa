@@ -17,6 +17,37 @@ from . import _common as c
 NAME = "artifact"
 DESC = "成品实体核验：inventory（存在/非空/大小）与 verify（EXISTS/SUBSTANTIVE/WIRED 三级证据链）"
 
+EXAMPLES = [
+    "artifact inventory --input artifacts/manifest.json",
+    "artifact verify --input artifacts/manifest.json",
+]
+RETURNS = {
+    "inventory": {
+        "items": "逐项 {path, type, required, exists, resolved_to, size_bytes, empty, status}",
+        "item_count": "物料条目数",
+        "missing_required": "缺失的必需物料列表",
+        "missing_required_count": "缺失必需物料数",
+        "missing_optional": "缺失的可选物料列表",
+        "verdict": "COMPLETE / BLOCKED",
+        "next": "下一步提示",
+    },
+    "verify": {
+        "level_results": "L1_EXISTS / L2_SUBSTANTIVE / L3_WIRED 各层 per_artifact 与 failed",
+        "per_artifact": "每个工件三级结果 {l1_exists, l2_substantive, l3_wired, passed, failed_level}",
+        "artifact_count": "工件数",
+        "passed_count": "三级全过的工件数",
+        "stub_hit_count": "stub 反模式命中总数",
+        "gaps": "未过项 [{path, level, reason}]",
+        "verdict": "COMPLETE / INCOMPLETE",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "生成或补写成品物料不是本角色职责（归对应执行角色）",
+    "替作者修复/补齐缺失物料不是评审职责（评审只记录不修复）",
+    "非文件型产物的主观质量评价 → 用 quality 或 criteria",
+]
+
 ACTIONS = {
     "inventory": "逐项检查成品物料存在/非空/大小，required 缺失即 BLOCKED",
     "verify": "三级证据链核验：L1 存在 → L2 实质（stub 反模式扫描）→ L3 接线（被引用/被测试/入口豁免）",

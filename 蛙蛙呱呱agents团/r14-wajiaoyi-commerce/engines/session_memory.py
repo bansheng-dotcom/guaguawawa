@@ -1,26 +1,31 @@
 # -*- coding: utf-8 -*-
-"""engines/session_memory.py - [L09] 会话记忆层：跨轮会话记忆池、交易槽位代词消歧与快照回滚引擎。
+"""engines/session_memory.py - [L09] 会话记忆层（r14 薄适配器）。
 
-对标开源标杆：
-- MemGPT (Letta) 层次化状态记忆架构 (Stars > 15k)
-- LangGraph State Store 多轮会话持久化 (Stars > 20k)
-
-核心职责：
-1. 持久化维护 `workspace/session_state.json` 交易记忆池；
-2. 交易意图与实体槽位（订单号、商品标的、结算方案、退款单）代词消歧（“按刚才第二套方案”、“把刚才那个订单增加一件”）；
-3. 提供交易会话快照归档与版本一键回滚 (Rollback) 能力。
+交易会话记忆池、槽位代词消歧与快照回滚。
+JSON 落盘 / 时间戳 / 角色路径由 `shared.engines.session_memory.SessionMemoryCore`
+承载；本文件保留原类名 `CommerceSessionMemory`、原方法签名与交易领域消歧规则，
+以及记忆池体积护栏（core/memory_guard.py）。
 """
 from __future__ import annotations
 
 import copy
-import datetime
 import json
 import os
+import sys
+
 from core.base.workspace import role_workspace  # noqa: E402
 
 import re
-import sys
 from typing import Any, Dict, List, Optional
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+_agents = os.path.dirname(_role)
+for _p in (_here, _role, _agents):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.session_memory import SessionMemoryCore  # noqa: E402
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _PARENT = os.path.dirname(_HERE)
@@ -43,8 +48,10 @@ except Exception:  # pragma: no cover
     _GUARD_HARD_LIMIT = 0
 
 
-class CommerceSessionMemory:
+class CommerceSessionMemory(SessionMemoryCore):
     """交易多轮会话持久化记忆与代词消歧引擎。"""
+
+    ROLE = "r14"
 
     def __init__(self, state_file: str = DEFAULT_SESSION_FILE):
         self.state_file = state_file
@@ -82,9 +89,7 @@ class CommerceSessionMemory:
 
     def save(self) -> None:
         """持久化保存会话状态到磁盘。"""
-        os.makedirs(os.path.dirname(self.state_file), exist_ok=True)
-        with open(self.state_file, "w", encoding="utf-8") as f:
-            json.dump(self.state, f, ensure_ascii=False, indent=2)
+        self._write_json(self.state_file, self.state)
 
     def disambiguate_query(self, query: str) -> Dict[str, Any]:
         """对自然语言中的指代与代词进行确定性消歧。"""
@@ -134,14 +139,14 @@ class CommerceSessionMemory:
           （历史事故：19 次快照 → 966 MB / 52 万次嵌套）；
         - 复制 ``history`` → 第 i 条快照装 i 条历史，体积按 O(n²) 膨胀（R05 同款问题）。
         """
-        snap_id = f"snap_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        snap_id = f"snap_{self._stamp('%Y%m%d_%H%M%S')}"
         business_state = {k: v for k, v in self.state.items()
                           if k not in ("snapshots", "history")}
         business_state["history_len"] = len(self.state.get("history") or [])
         snapshot_entry = {
             "snapshot_id": snap_id,
             "label": label,
-            "timestamp": datetime.datetime.now().isoformat(),
+            "timestamp": self._iso_now(),
             "state_dump": copy.deepcopy(business_state),
         }
         if "snapshots" not in self.state:

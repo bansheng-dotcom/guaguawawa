@@ -19,6 +19,38 @@ from skills import _common as c
 NAME = "handoff"
 DESC = "交接与验收追踪：package/accept/trace"
 
+EXAMPLES = [
+    "handoff package --input artifacts/handoff_package.json",
+    "handoff accept --input artifacts/acceptance.json",
+    "handoff trace --input artifacts/audit_trail.json",
+]
+RETURNS = {
+    "package": {
+        "ok": "交接包是否达标", "checks": "工单字段/复现/下游/验收门禁",
+        "package_id": "交接包 ID（HP-xxxxxxxx）", "artifact_type": "工件类型",
+        "repro_count": "复现命令条数", "downstream_fields": "下游字段 list",
+        "downstream_count": "下游字段数", "criteria_count": "验收标准条数",
+        "next": "下一步提示",
+    },
+    "accept": {
+        "ok": "是否全部通过", "checks": "逐条验收明细",
+        "verdict": "PASS/FAIL", "passed_count": "通过条数",
+        "failed": "list[{criterion, reason}]",
+        "audit": "{type, package_id, passed, total}", "next": "下一步提示",
+    },
+    "trace": {
+        "ok": "轨迹是否完整", "checks": "时间单调/事件白名单/actor 门禁",
+        "event_count": "事件数", "types_used": "出现的事件类型",
+        "monotonic": "时间戳是否单调不减", "chain_complete": "链路是否闭环",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "还没有可交接的工件/派工包 → 先用 capacity delegate 出包",
+    "判断工艺与产出质量本身 → 由 R04 reviewer 独立验收，不在本技能",
+    "事故根因复盘 → 用 retro postmortem",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

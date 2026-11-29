@@ -14,6 +14,29 @@ from . import _common as c
 NAME = "crossplatform"
 DESC = "跨端生产工程：构建、测试、平台差异"
 
+EXAMPLES = [
+    "crossplatform build --input artifacts/build_matrix.json",
+    "crossplatform platform --input artifacts/platform_diff.json",
+]
+RETURNS = {
+    "build": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "target_count": "构建目标数", "skipped": "被跳过的构建数",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+    "platform": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "target_count": "平台目标数", "state_management": "声明的状态管理方案",
+        "diff_count": "平台差异文档条数",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+}
+NOT_FOR = [
+    "快速 MVP 原型搭建 → 归 r08",
+    "真实设备/商店构建与发版 → 本技能只校验构建矩阵工件",
+    "线上版本持续监控、备份与告警恢复 → 归 r20",
+]
+
 ACTIONS = {
     "build": "跨端构建矩阵",
     "platform": "平台差异与状态管理",

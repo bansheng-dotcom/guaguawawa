@@ -75,3 +75,6 @@ keyword_map:
   - 库存周转
   - 交付达成率
   - 采购分析
+knowledge_domains:
+- supply
+knowledge_budget: 12000

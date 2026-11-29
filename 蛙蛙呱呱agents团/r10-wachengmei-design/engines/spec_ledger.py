@@ -5,21 +5,34 @@
 1. 加载并解析设计规范唯一可信源 (SSOT) `DESIGN.md`；
 2. 提取并管理语义化 Design Tokens（色彩、网格排版、安全留白、字阶规范）；
 3. 提供向跨端生态（CSS Variables、Flutter Theme、JSON Tokens）的确定性一键导出。
+
+路径定位 / 文件读取由 `shared.engines.spec_ledger.SpecLedgerCore` 承载；本文件
+保留原类名、原方法签名与设计领域 Token 提取与跨端导出规则。
 """
 from __future__ import annotations
 
 import json
 import os
 import re
+import sys
 from typing import Any, Dict, List, Optional
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AGENT_DIR = os.path.dirname(HERE)
 DEFAULT_SPEC_PATH = os.path.join(AGENT_DIR, "DESIGN.md")
 
+for _p in (HERE, AGENT_DIR, os.path.dirname(AGENT_DIR)):
+    if _p not in sys.path:
+        sys.path.append(_p)
 
-class DesignSpecLedger:
+from shared.engines.spec_ledger import SpecLedgerCore  # noqa: E402
+
+
+class DesignSpecLedger(SpecLedgerCore):
     """L04 设计系统规范账本。"""
+
+    ROLE = "r10-wachengmei-design"
+    SPEC_NAME = "DESIGN.md"
 
     def __init__(self, spec_path: str = DEFAULT_SPEC_PATH):
         self.spec_path = spec_path
@@ -36,8 +49,7 @@ class DesignSpecLedger:
             self._cached_spec = spec
             return spec
 
-        with open(self.spec_path, "r", encoding="utf-8") as f:
-            content = f.read()
+        content = self._read_text(self.spec_path)
 
         # 正则提取色彩 Token
         colors = {

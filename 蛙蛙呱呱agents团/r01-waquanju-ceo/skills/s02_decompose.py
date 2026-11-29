@@ -17,6 +17,30 @@ from . import _common as c
 NAME = "decompose"
 DESC = "跨部门拆解：taskcard/wave/route"
 
+EXAMPLES = [
+    "decompose taskcard --input examples/taskcard.json",
+    "decompose wave --input wave.json",
+    "decompose route --input route.json",
+]
+RETURNS = {
+    "ok": "门禁是否全部通过",
+    "checks": "list[{ok, msg, dim, sev}]：逐条判据",
+    "sections": "（仅 taskcard）六段字段清单",
+    "owner": "（仅 taskcard）唯一主责；非单一 owner 时为 null",
+    "wave_count": "（仅 wave）波次数量",
+    "waves": "（仅 wave）list[list[task_id]]，按依赖分层",
+    "cycle": "（仅 wave）检测到的依赖环；无环为空列表",
+    "matched": "（仅 route）list[{role, hits}]，按命中数降序",
+    "roles": "（仅 route）命中的角色 id 列表",
+    "boardroom": "（仅 route）≥2 个角色命中时为 True",
+    "next": "（仅 route）下一步：boardroom / 主责角色 / 六问澄清先行",
+}
+NOT_FOR = [
+    "判断决策本身该不该做、可逆性如何 → 用 decide；本技能只拆活不拍板",
+    "实际执行拆出来的任务（分析/开发/设计）→ 按 route 结果交给 r02-r20 对应角色",
+    "统计口径与数据计算 → 用 r06，R01 不代做执行层分析",
+]
+
 # 信号 → 角色：编排器 plan 与 decompose route 共用的唯一事实来源。
 # 顺序即同分时的主责优先级（CEO 视角：先战略/运营，再专业域，最后平台域）。
 ROUTE_MATRIX: List[tuple] = [

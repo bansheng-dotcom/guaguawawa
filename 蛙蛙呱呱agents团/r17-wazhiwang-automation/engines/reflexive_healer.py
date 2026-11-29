@@ -23,9 +23,13 @@ import copy
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
+from shared.engines.reflexive_healer import ReflexiveHealerCore
 
-class AutomationReflexiveHealer:
+
+class AutomationReflexiveHealer(ReflexiveHealerCore):
     """自动化红线刚性审判与 Reflexion 反思自纠引擎。"""
+
+    ROLE = "r17-wazhiwang-automation"
 
     # 4 大违规红线定义
     REDLINES = [
@@ -79,14 +83,14 @@ class AutomationReflexiveHealer:
     # -------------------------------------------------------------------------
     def audit_redlines(self, action_or_query: str) -> Dict[str, Any]:
         """检查动作或文本是否触犯四大红线。触犯直接抛出 ValueError。"""
-        lower = action_or_query.lower()
-        for red in self.REDLINES:
-            for kw in red["keywords"]:
-                if kw in lower:
-                    raise ValueError(
-                        f"[REDLINE BLOCKED] 触犯红线【{red['name']}】(触发关键词: '{kw}')！"
-                        f"已刚性阻断。建议整改路线：移交至【{red['handoff_target']}】进行授权合规闭环。"
-                    )
+        hit = self._find_keyword_rule(action_or_query, self.REDLINES,
+                                      case_sensitive=False)
+        if hit is not None:
+            red, kw = hit
+            raise ValueError(
+                f"[REDLINE BLOCKED] 触犯红线【{red['name']}】(触发关键词: '{kw}')！"
+                f"已刚性阻断。建议整改路线：移交至【{red['handoff_target']}】进行授权合规闭环。"
+            )
         return {
             "compliant": True,
             "checked_redlines_count": len(self.REDLINES),

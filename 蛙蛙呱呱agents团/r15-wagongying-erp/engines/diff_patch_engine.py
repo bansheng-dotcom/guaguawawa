@@ -1,61 +1,36 @@
 # -*- coding: utf-8 -*-
-"""engines/diff_patch_engine.py - [L08] 局部差量层：RFC 6902 JSON Patch 增量热修与守恒重算。
+"""engines/diff_patch_engine.py - R15 薄适配器 → shared.engines.diff_patch_engine。
 
-对标开源标杆：
-- RFC 6902 (JavaScript Object Notation (JSON) Patch)
-- diff-match-patch 局部增量热修模式 (Stars > 8k)
-
-核心职责：
-1. 比较旧与新供应链工件，生成标准 RFC 6902 Patch 数组 (add, replace, remove)；
-2. 执行无损局部 Patch 热修应用 (apply_patch)；
-3. 微调局部数量或单价后，触发增量勾稽平衡与预计量守恒重算；
-4. 杜绝因微调单行导致全量重算或历史未改动满意部分被冲掉。
+[L08] 局部差量层：供应链工件的 RFC 6902 Patch、增量热修与预计量守恒重算。
+保留原类名 ERPDiffPatchEngine、原方法名 / 构造签名 / 返回结构。
 """
 from __future__ import annotations
 
 import copy
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
+
+from shared.engines.diff_patch_engine import DiffPatchCore
 
 
-class ERPDiffPatchEngine:
+class ERPDiffPatchEngine(DiffPatchCore):
     """RFC 6902 标准供应链局部差量热修引擎。"""
+
+    ROLE = "r15-wagongying-erp"
+    ENGINE = "ERPDiffPatchEngine"
+    DIFF_STYLE = "shallow"
+    APPLY_STYLE = "flat"
+    PREV_VALUE = False
 
     def __init__(self):
         pass
 
     def create_patch(self, old_doc: Dict[str, Any], new_doc: Dict[str, Any]) -> List[Dict[str, Any]]:
         """计算两个字典间的 RFC 6902 补丁列表。"""
-        patch_ops: List[Dict[str, Any]] = []
-
-        # 检查 replace / add
-        for key, new_val in new_doc.items():
-            path = f"/{key}"
-            if key not in old_doc:
-                patch_ops.append({"op": "add", "path": path, "value": new_val})
-            elif old_doc[key] != new_val:
-                patch_ops.append({"op": "replace", "path": path, "value": new_val})
-
-        # 检查 remove
-        for key in old_doc:
-            if key not in new_doc:
-                patch_ops.append({"op": "remove", "path": f"/{key}"})
-
-        return patch_ops
+        return self._diff_shallow(old_doc, new_doc, prev_value=False)
 
     def apply_patch(self, target_doc: Dict[str, Any], patch_ops: List[Dict[str, Any]]) -> Dict[str, Any]:
         """应用 RFC 6902 补丁并无损更新目标对象。"""
-        res = copy.deepcopy(target_doc)
-
-        for op in patch_ops:
-            op_type = op.get("op")
-            raw_path = op.get("path", "")
-            key = raw_path.lstrip("/")
-
-            if op_type == "add" or op_type == "replace":
-                res[key] = op.get("value")
-            elif op_type == "remove":
-                if key in res:
-                    del res[key]
+        res = self._apply_flat(target_doc, patch_ops)
 
         # 局部热修后触发增量预计量守恒重算
         if any(k in res for k in ("actual_qty", "ordered_qty", "planned_qty", "reserved_qty")):

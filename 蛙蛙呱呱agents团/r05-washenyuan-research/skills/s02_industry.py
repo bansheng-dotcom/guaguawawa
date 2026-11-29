@@ -19,6 +19,30 @@ ACTIONS = {
     "concentration": "市场集中度分析",
 }
 
+EXAMPLES = [
+    "industry landscape --input artifacts/industry_landscape.json",
+    "industry concentration --input artifacts/market_shares.json",
+]
+RETURNS = {
+    "landscape": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "player_count": "玩家数", "segment_count": "细分市场数",
+        "value_chain_stages": "价值链环节数", "profit_structure": "各环节利润结构",
+        "role_distribution": "角色分布", "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+    "concentration": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "hhi": "赫芬达尔指数", "cr4": "前 4 份额合计", "cr8": "前 8 份额合计",
+        "market_structure": "competitive/moderate/oligopoly/monopoly",
+        "total_share": "份额合计", "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "单个竞品的打法与 Battlecard → 用 competitor",
+    "市场规模测算（TAM/SAM/SOM）→ 用 sizing",
+    "替老板拍板进入或退出某行业 → 本角色只呈格局证据与选项，决策归 r01 主理人",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

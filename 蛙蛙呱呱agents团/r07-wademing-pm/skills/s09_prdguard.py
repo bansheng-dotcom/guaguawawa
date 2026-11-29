@@ -18,6 +18,26 @@ from . import _common as c
 NAME = "prdguard"
 DESC = "PRD 结构门禁：check/render"
 
+EXAMPLES = [
+    "prdguard check --input artifacts/prd.json",
+    "prdguard render --input artifacts/prd.json --out artifacts/prd.md",
+]
+RETURNS = {
+    "ok": "是否通过结构门禁",
+    "verdict": "PASS/FAIL",
+    "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+    "p0_count": "P0 功能条数（check）",
+    "non_goal_count": "明确不做条数（check）",
+    "out": "渲染出的 Markdown 路径（render）",
+    "size_bytes": "渲染文件字节数（render）",
+    "next": "下一步建议（补齐后重检 / 交 R04 或进 R08）",
+}
+NOT_FOR = [
+    "判断方案优劣或做独立评审 → 归 R04",
+    "校验用户故事 / 验收准则 → 用 s03_prd 的 story/acceptance",
+    "出具对外报告或排版 → 归 R01",
+]
+
 CONTRACT_KEYS = ("user", "trigger", "job", "completion")
 FEATURE_KEYS = ("trigger", "rule", "result", "state")
 SOURCES = {"evidence", "judgment", "assumption"}

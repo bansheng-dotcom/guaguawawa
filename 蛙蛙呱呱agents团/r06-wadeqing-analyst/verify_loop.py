@@ -19,11 +19,9 @@
 """
 from __future__ import annotations
 
-import argparse
 import json
 import os
 
-import subprocess
 import sys
 # --- 引导仓库根入 sys.path：本文件可被直接 `python xxx.py` 执行 ---
 _boot = os.path.dirname(os.path.abspath(__file__))
@@ -41,28 +39,10 @@ for p in (HERE, _AGENTS):
 
 import contracts  # noqa: E402
 import review  # noqa: E402
+from shared.engines.verify_loop import VerifyLoopCore  # noqa: E402
 from skills import _common as c  # noqa: E402
 
 WS = os.path.join(role_workspace(HERE))
-
-
-def run(argv):
-    r = subprocess.run([sys.executable, os.path.join(HERE, "agent.py"), *argv],
-                       cwd=HERE, capture_output=True, text=True, encoding="utf-8")
-    return r.returncode, r.stdout, r.stderr
-
-
-def extract(stdout):
-    marker = "__AGENT_RESULT__"
-    i = stdout.find(marker)
-    if i == -1:
-        return None
-    s = stdout[i + len(marker):].strip()
-    try:
-        return json.loads(s)
-    except Exception:
-        a, b = s.find("{"), s.rfind("}")
-        return json.loads(s[a:b + 1]) if a != -1 and b != -1 else None
 
 
 def _write_clean(path):
@@ -223,76 +203,33 @@ _META_ACTIONS = {("viz", "guide"), ("domain", "list"), ("scinlp", "backend"),
                  ("viz", "report"), ("selfmedia", "normalize")}
 
 
+class _RoleVerifyLoop(VerifyLoopCore):
+    ROLE = "R06"
+    HERE = HERE
+    CONTRACTS = contracts
+    REVIEW = review
+    COMMON = c
+    META_ACTIONS = _META_ACTIONS
+    TITLE = "R06 每个技能产出的验证闭环"
+
+
+_impl = _RoleVerifyLoop()
+
+
+def run(argv):
+    return _impl.run_plan_step(argv)
+
+
+def extract(stdout):
+    return _impl.extract_result(stdout)
+
+
 def run_closed_loop(plan):
-    rows = []
-    for skill, action, argv, data_ref in plan:
-        rc, out, err = run(argv)
-        result = extract(out)
-        if result is None:
-            rows.append({"skill": skill, "action": action, "ran": False,
-                         "exit_code": rc, "error": "no __AGENT_RESULT__",
-                         "contract_ok": False, "review_verdict": "N/A"})
-            continue
-        cok = contracts.validate_output(skill, action, result)["ok"]
-        rev = review.review_packet({"skill": skill, "action": action,
-                                    "result": result, "data_ref": data_ref},
-                                   check_value_utility=(skill, action) not in _META_ACTIONS)
-        rows.append({"skill": skill, "action": action, "ran": True,
-                     "exit_code": rc, "contract_ok": cok,
-                     "review_verdict": rev["verdict"],
-                     "failure_category": rev.get("failure_category"),
-                     "issue_count": len(rev.get("issues", []))})
-    return rows
+    return _impl.run_plan_rows(plan)
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--json", action="store_true")
-    args = ap.parse_args()
-
-    d = prepare()
-    plan = build_plan(d)
-    rows = run_closed_loop(plan)
-
-    passed = [r for r in rows if r.get("contract_ok") and r.get("review_verdict") == "PASS"]
-    failed = [r for r in rows if r not in passed]
-
-    summary = {
-        "total": len(rows),
-        "passed": len(passed),
-        "failed": len(failed),
-        "rows": rows,
-        "failed_detail": failed,
-    }
-
-    if args.json:
-        print(json.dumps(summary, ensure_ascii=False, indent=2))
-        return 0 if not failed else 1
-
-    print("== R06 每个技能产出的验证闭环 ==")
-    for r in rows:
-        mark = "PASS" if (r.get("contract_ok") and r.get("review_verdict") == "PASS") else "FAIL"
-        cat = r.get("failure_category") or ""
-        err = r.get("error") or ""
-        print(f"  [{mark}] {r['skill']}/{r['action']}"
-              f"  contract={'OK' if r.get('contract_ok') else 'X'}"
-              f"  review={r.get('review_verdict')}"
-              f"  issues={r.get('issue_count', 0)}"
-              + (f"  cat={cat}" if cat else "")
-              + (f"  ERR={err}" if err else ""))
-
-    print("\n================ 闭环汇总 ================")
-    print(f"  PASS {len(passed)} / {len(rows)}")
-    if failed:
-        print("  未闭环的动作：")
-        for r in failed:
-            print(f"    - {r['skill']}/{r['action']}"
-                  f"  contract={'OK' if r.get('contract_ok') else 'FAIL'}"
-                  f"  review={r.get('review_verdict')}"
-                  f"  cat={r.get('failure_category') or r.get('error')}")
-        return 1
-    print("  ALL CLOSED-LOOP GREEN")
-    return 0
+    return _impl.main_plan(prepare, build_plan)
 
 
 if __name__ == "__main__":

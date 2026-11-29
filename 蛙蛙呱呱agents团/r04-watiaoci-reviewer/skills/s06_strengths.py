@@ -18,6 +18,34 @@ from . import _common as c
 NAME = "strengths"
 DESC = "保留优点与复评：mark（keep_list 必带 why_keep/evidence）与 recheck（只评本轮修改：降级须理由/新 FAIL 须落在 change 区/resolved 不重报）"
 
+EXAMPLES = [
+    "strengths mark --input artifacts/keep_list.json",
+    "strengths recheck --input artifacts/critique_prev.json --new artifacts/critique_new.json",
+]
+RETURNS = {
+    "mark": {
+        "keep_list": "逐条 {id, what, why_keep, evidence, valid, missing_fields}",
+        "keep_count": "保留优点条数",
+        "invalid": "缺必填字段的 keep 项 [{id, missing_fields}]",
+        "verdict": "PASS / FAIL",
+        "next": "下一步提示",
+    },
+    "recheck": {
+        "downgrades": "被降级的 prev keep 项 [{keep_id, what, resolution_reason, documented}]",
+        "untraceable_new_fails": "无法定位到 change 区的新 FAIL [{id, title, changed_ref}]",
+        "resurfaced_resolved": "已 resolved 却被重复报的项",
+        "dropped_keeps": "新版 keep_list 中消失的 prev keep id",
+        "violations": "复评违例 [{rule, detail, finding_id}]",
+        "recheck_verdict": "PASS / FAIL",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "替生产方保留、删改或重做优点不是评审职责",
+    "生成新方案或新稿件不是本角色职责（归对应执行角色）",
+    "全量首轮评审 → 用 criteria 或 quality，本技能只做保留项复评",
+]
+
 ACTIONS = {
     "mark": "提取并校验 keep_list：每条优点必须有保留理由与证据",
     "recheck": "对照上轮批评只复评本轮修改：降级/新增/复活三查",

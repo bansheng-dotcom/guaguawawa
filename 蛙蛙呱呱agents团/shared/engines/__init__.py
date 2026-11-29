@@ -17,7 +17,13 @@
 from .telemetry_watchdog import (  # noqa: F401
     ContentTelemetryWatchdog,
     GrowthTelemetryWatchdog,
+    TelemetryCore,
     TelemetryWatchdog,
 )
 
-__all__ = ["TelemetryWatchdog", "ContentTelemetryWatchdog", "GrowthTelemetryWatchdog"]
+__all__ = [
+    "TelemetryWatchdog",
+    "TelemetryCore",
+    "ContentTelemetryWatchdog",
+    "GrowthTelemetryWatchdog",
+]

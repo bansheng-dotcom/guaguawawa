@@ -17,6 +17,21 @@ DEPTH = "L3"
 NAME = "queue"
 DESC = "排队等待：Kingman 近似（利用率/等待/在制品）"
 
+EXAMPLES = [
+    "queue --arrivals 12 --service 15",
+    "queue --arrivals 12 --service 15 --cv-arrival 1.5 --cv-service 0.8",
+]
+RETURNS = {
+    "ok": "固定 True", "checks": "固定 []（无门禁）",
+    "queue": "{utilization, wait_days, cycle_days, wip, note}",
+    "next": "固定空串",
+}
+NOT_FOR = [
+    "只做 WIP = 到达率 × 周期的换算 → 用 little",
+    "要评估成员/团队负载与超载红线 → 用 capacity check",
+    "要做需求波动预测或统计检验 → 交 R06 等执行角色",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

@@ -14,6 +14,24 @@ from . import _stats
 NAME = "regression"
 DESC = "回归：一元 OLS（兼容）+ 多元 OLS / Logit + 聚类稳健 SE"
 
+EXAMPLES = [
+    "regression --input artifacts/retail.csv --x qty --y revenue",
+    "regression --input artifacts/retail.csv --x qty,discount_rate --y revenue --categorical channel",
+    "regression --input artifacts/saas.csv --x seats --y churn_flag --model logit",
+]
+RETURNS = {
+    "regression": {"slope": "斜率", "intercept": "截距", "pearson_r": "相关系数",
+                   "r_squared": "R²", "t": "t 值", "p_value_approx": "p（近似）",
+                   "significant": "bool", "residual_sd": "残差标准差"},
+    "multivariate": "多元 OLS/Logit 结果（系数/SE/p/拟合优度，由 shared.methods 计算）",
+    "x": "自变量", "y": "因变量", "categorical": "类别自变量", "rows_used": "入模行数",
+}
+NOT_FOR = [
+    "只想看线性相关强度 → 用 correlate",
+    "担心未观测混杂、要点名因果 → 用 causal/did，回归系数不自动等于因果",
+    "二分类 y 却用 --model ols → 应改 --model logit",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

@@ -19,6 +19,22 @@ from . import _common as c
 NAME = "pr"
 DESC = "广告公关新闻稿：ad/press"
 
+EXAMPLES = [
+    "pr ad --input artifacts/ad.json",
+    "pr press --input artifacts/press.json",
+]
+RETURNS = {
+    "ad": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+           "next": "下一步提示", "banned_count": "绝对化禁词命中数"},
+    "press": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+              "next": "下一步提示", "section_count": "新闻稿必备段落数"},
+}
+NOT_FOR = [
+    "需要平台改写与发布授权 → 用 platform adapt/publish",
+    "需要整篇文案终稿校验 → 用 copy article",
+    "需要小红书合规扫描 → 用 xhs compliance",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

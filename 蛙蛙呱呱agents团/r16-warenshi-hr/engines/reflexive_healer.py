@@ -21,9 +21,13 @@ from __future__ import annotations
 import copy
 from typing import Any, Dict, List, Optional, Tuple
 
+from shared.engines.reflexive_healer import ReflexiveHealerCore
 
-class HRReflexiveHealer:
+
+class HRReflexiveHealer(ReflexiveHealerCore):
     """人事红线刚性审判与 Reflexion 反思自纠引擎。"""
+
+    ROLE = "r16-warenshi-hr"
 
     # 4 大违规红线定义
     REDLINES = [
@@ -76,14 +80,14 @@ class HRReflexiveHealer:
     # -------------------------------------------------------------------------
     def audit_redlines(self, action_or_query: str) -> Dict[str, Any]:
         """检查动作或文本是否触犯四大红线。触犯直接抛出 ValueError 或阻断判定。"""
-        lower = action_or_query.lower()
-        for red in self.REDLINES:
-            for kw in red["keywords"]:
-                if kw in lower:
-                    raise ValueError(
-                        f"触犯人事运营刚性红线 [{red['id']} - {red['name']}]："
-                        f"检测到高危受限指令 '{kw}'！强制拦截阻断，必须移交 {red['handoff_target']}！"
-                    )
+        hit = self._find_keyword_rule(action_or_query, self.REDLINES,
+                                      case_sensitive=False)
+        if hit is not None:
+            red, kw = hit
+            raise ValueError(
+                f"触犯人事运营刚性红线 [{red['id']} - {red['name']}]："
+                f"检测到高危受限指令 '{kw}'！强制拦截阻断，必须移交 {red['handoff_target']}！"
+            )
         return {"ok": True, "compliant": True}
 
     # -------------------------------------------------------------------------

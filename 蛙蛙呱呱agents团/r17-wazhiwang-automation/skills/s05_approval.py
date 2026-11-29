@@ -22,6 +22,29 @@ from . import _common as c
 NAME = "approval"
 DESC = "人工审批节点：approval/publish"
 
+EXAMPLES = [
+    "approval approval --input artifacts/approvals.json",
+    "approval publish --input artifacts/publish.json",
+]
+RETURNS = {
+    "approval": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "approval_count": "审批节点数", "high_risk_count": "高危动作数",
+        "narrative": "结论摘要",
+    },
+    "publish": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "publish_ready": "是否可发布", "narrative": "结论摘要",
+    },
+}
+NOT_FOR = [
+    "真实审批签发或发布执行 → blocked，本技能只校验授权记录与门禁",
+    "生产发布/上线动作 → 归 r20 蛙值守；不可逆动作签发 → 归 r01/r03",
+    "业务层面的风险与合规判定 → 归 r03 蛙守线（本技能只看结构与授权字段）",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

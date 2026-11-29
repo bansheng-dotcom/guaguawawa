@@ -18,6 +18,28 @@ from . import _common as c
 NAME = "partner"
 DESC = "红人与合作增长：influencer/comarketing"
 
+EXAMPLES = [
+    "partner influencer --input artifacts/influencer.json",
+    "partner comarketing --input artifacts/comarketing.json",
+]
+RETURNS = {
+    "influencer": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "tier": "达人分级", "partner_count": "合作方计数",
+    },
+    "comarketing": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "element_count": "联合营销已齐备要素数",
+    },
+}
+NOT_FOR = [
+    "达人内容的脚本与成稿 → 归 r11 内容",
+    "合同签署与付款审批不在本角色能力内（需创始人签字）",
+    "合作关系存续期的客户服务 → 归 r13 客成",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

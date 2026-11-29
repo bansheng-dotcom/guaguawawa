@@ -16,6 +16,25 @@ from . import _common as c
 NAME = "scinlp"
 DESC = "科学计算与NLP：describe / textstats / backend 探测"
 
+EXAMPLES = [
+    "scinlp describe --input artifacts/orders.csv --col amount",
+    "scinlp textstats --input artifacts/posts.csv --text content --top 20",
+    "scinlp backend",
+]
+RETURNS = {
+    "describe": {"describe": "均值/中位数/分位/极值/离散", "skew_pearson2": "偏度"},
+    "textstats": {"doc_count": "文档数", "token_count": "词数", "vocab_size": "词表大小",
+                  "top_words": "高频词", "top_bigrams": "高频二元组",
+                  "zipf_like_rank1_share": "首词占比"},
+    "backend": {"backends": "scipy/spacy/statsmodels/numpy/pandas 可用性",
+                "note": "退化说明"},
+}
+NOT_FOR = [
+    "需要词向量/情感分类等深度 NLP → 本技能只做词频统计",
+    "中文分词精度要求高 → 本实现按字符切分，需 jieba/spaCy",
+    "常规业务指标分析 → 用 explore",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

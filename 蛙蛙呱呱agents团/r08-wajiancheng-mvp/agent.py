@@ -58,6 +58,7 @@ for _p in (_HERE, _AGENTS):
         sys.path.insert(0, _p)
 
 from core.base import protocol, registry, workspace  # noqa: E402
+from shared.skill_contract import enrich  # noqa: E402
 from core.prompt_kernel import add_clarify_parser, clarify_cli, fallback_route  # noqa: E402
 from shared import role_runtime  # noqa: E402
 from skills import SKILLS, _common as c  # noqa: E402
@@ -390,7 +391,7 @@ def manifest() -> Dict[str, Any]:
     skills = [{"name": m.NAME, "desc": m.DESC,
                "actions": contracts.actions(m.NAME)}
               for m in SKILLS]
-    return {"role": r["id"], "capability_status": CAPABILITY_STATUS, "title": r["title"],
+    return enrich({"role": r["id"], "capability_status": CAPABILITY_STATUS, "title": r["title"],
             "capabilities": r["capabilities"],
             "inputs": r["inputs"], "outputs": r["outputs"],
             "skills": skills,
@@ -409,7 +410,7 @@ def manifest() -> Dict[str, Any]:
                           "无具体交付物的叙述性输出"],
             },
             "intent_routes": [{"keys": list(k), "skill": s, "action": a}
-                              for k, s, a, _ in _INTENT_ROUTES]}
+                              for k, s, a, _ in _INTENT_ROUTES]}, SKILLS)
 
 
 def _input_hash(args) -> str:

@@ -268,7 +268,10 @@ def render_agent(role: dict, yaml_conf: dict, profile: dict, members: list) -> s
     principles = yaml_conf.get("key_principles") or []
     outputs = yaml_conf.get("output_requirements") or []
     actions = action_entries(profile)
-    caps = role["capabilities"]
+    caps = list(role["capabilities"])
+    # 方法库（knowledge/<域>）由 configs/rXX.yaml 声明，渲染进能力清单便于宿主发现
+    for _d in yaml_conf.get("knowledge_domains") or []:
+        caps.append(f"方法库 · {_d} 域")
     inputs, outs = role["inputs"], role["outputs"]
 
     L = []

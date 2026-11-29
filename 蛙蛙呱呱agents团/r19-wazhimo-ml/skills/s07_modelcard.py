@@ -23,6 +23,29 @@ from . import _common as c
 NAME = "modelcard"
 DESC = "模型卡与资产证据：card/asset"
 
+EXAMPLES = [
+    "modelcard card --input examples/modelcard_card.json",
+    "modelcard asset --input examples/modelcard_asset.json",
+]
+RETURNS = {
+    "card": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "model_name": "模型名", "risk_tier": "风险分层",
+        "license_type": "许可类型", "narrative": "一句话说明",
+    },
+    "asset": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "asset_count": "资产数", "narrative": "一句话说明",
+    },
+}
+NOT_FOR = [
+    "模型打包分发与对外服务发布 → r09 服务集成（本技能只出资产证据）",
+    "模型上线发布决策 → release 候选裁决 / 创始人",
+    "业务归因与经营结论 → r06 分析师 / r01 主理人",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

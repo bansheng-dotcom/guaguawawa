@@ -6,23 +6,36 @@
 1. 规范并动态加载 GROWTH_SPEC.md 单一信任源 (Single Source of Truth)；
 2. 提取北极星指标、8 维增长门禁、统计显著性准则、全渠道标准及反劣化黑名单；
 3. 提供动态校验与规则导出 (JSON / Markdown / Dict)。
+
+路径定位 / 文件读取由 `shared.engines.spec_ledger.SpecLedgerCore` 承载；本文件
+保留原类名、原别名、原方法签名与增长领域解析 / 门禁规则。
 """
 from __future__ import annotations
 
 import json
 import os
 import re
+import sys
 from typing import Any, Dict, List, Optional
 
+for _p in (os.path.dirname(os.path.abspath(__file__)),
+           os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+           os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))):
+    if _p not in sys.path:
+        sys.path.append(_p)
 
-class SpecLedger:
+from shared.engines.spec_ledger import SpecLedgerCore  # noqa: E402
+
+
+class SpecLedger(SpecLedgerCore):
     """增长运营领域业务与技术账本解析管理引擎。"""
+
+    ROLE = "r12-wayingliu-growth"
+    SPEC_NAME = "GROWTH_SPEC.md"
 
     def __init__(self, spec_path: Optional[str] = None) -> None:
         if spec_path is None:
-            here = os.path.dirname(os.path.abspath(__file__))
-            agent_root = os.path.dirname(here)
-            spec_path = os.path.join(agent_root, "GROWTH_SPEC.md")
+            spec_path = self._default_spec_path()
         self.spec_path = spec_path
         self._cached_spec: Optional[Dict[str, Any]] = None
 
@@ -36,8 +49,7 @@ class SpecLedger:
             self._cached_spec = spec
             return spec
 
-        with open(self.spec_path, "r", encoding="utf-8") as f:
-            raw_text = f.read()
+        raw_text = self._read_text(self.spec_path)
 
         north_star = self._parse_north_star(raw_text)
         stat_criteria = self._parse_statistical_criteria(raw_text)

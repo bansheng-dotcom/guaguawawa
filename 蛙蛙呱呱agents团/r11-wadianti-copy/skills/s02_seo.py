@@ -20,6 +20,24 @@ from . import _common as c
 NAME = "seo"
 DESC = "SEO/AEO 与搜索发现：keyword/audit"
 
+EXAMPLES = [
+    "seo keyword --input artifacts/keyword.json",
+    "seo audit --input artifacts/aeo.json",
+]
+RETURNS = {
+    "keyword": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+                "next": "下一步提示", "keyword_count": "关键词条数（固定 1）"},
+    "audit": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+              "next": "下一步提示", "h2_count": "二级标题数",
+              "external_links": "外链条数", "data_points": "数据点个数",
+              "auth_hits": "命中的权威域"},
+}
+NOT_FOR = [
+    "需要真实搜索排名或外链抓取 → 本技能只做离线文本审计",
+    "要改写正文 → 用 copy article；要平台版本 → 用 platform adapt",
+    "需要统计检验 → 用 R06 统计技能",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

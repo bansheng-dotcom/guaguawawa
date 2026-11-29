@@ -31,6 +31,49 @@ from . import _common as c
 NAME = "procurement"
 DESC = "采购与供应商：supplier/rfq/quotation/purchase_order/receipt"
 
+EXAMPLES = [
+    "procurement supplier --input artifacts/suppliers.json",
+    "procurement purchase_order --input artifacts/po.json",
+    "procurement receipt --input artifacts/receipt.json",
+]
+RETURNS = {
+    "supplier": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "supplier_count": "供应商家数", "frozen_count": "冻结供应商数",
+        "narrative": "一句话摘要",
+    },
+    "rfq": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "supplier_count": "询价供应商家数", "rfq_count": "询价单数（恒为 1）",
+        "narrative": "一句话摘要",
+    },
+    "quotation": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "quotation_count": "报价单数（恒为 1）", "total": "Σ(qty×rate) 合计",
+        "line_item_count": "行项目数", "narrative": "一句话摘要",
+    },
+    "purchase_order": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "po_count": "订单数（恒为 1）", "total": "Σ(qty×rate) 合计",
+        "line_item_count": "行项目数", "narrative": "一句话摘要",
+    },
+    "receipt": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "receipt_count": "收货单数（恒为 1）", "total_qty": "收货总数量",
+        "line_item_count": "行项目数", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "需要真实写入或变更 ERP（建单/改状态/过账）→ 不在能力内，本技能只做只读门禁校验",
+    "供应商绩效、采购成本趋势与降本结论 → 用 R06 蛙得清经营分析",
+    "采购合同条款、合规与法务审查 → 用 R03 蛙守线",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

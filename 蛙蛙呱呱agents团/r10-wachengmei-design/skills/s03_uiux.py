@@ -20,6 +20,28 @@ from . import _common as c
 NAME = "uiux"
 DESC = "产品与UI/UX：screen/ux"
 
+EXAMPLES = [
+    "uiux screen --input artifacts/screen.json",
+    "uiux ux --input artifacts/ux.json",
+]
+RETURNS = {
+    "screen": {
+        "ok": "是否放行", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "修复建议", "zone_count": "信息分区数",
+        "component_count": "组件数", "states_covered": "已覆盖的状态集合",
+    },
+    "ux": {
+        "ok": "是否放行", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "修复建议", "cause_count": "原因条目数",
+        "improvement_count": "改进条目数",
+    },
+}
+NOT_FOR = [
+    "前端页面与组件工程实现 → r09 代码工程官",
+    "设计稿转可运行原型/代码 → r08 产品实现官",
+    "文案与界面话术撰写 → r11 内容主笔",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

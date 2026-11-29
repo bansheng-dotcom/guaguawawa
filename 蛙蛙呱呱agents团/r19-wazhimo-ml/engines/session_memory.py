@@ -1,25 +1,9 @@
 # -*- coding: utf-8 -*-
-"""L09 会话记忆层 —— 持久化记忆池 + 代词消歧 + 快照回滚。
+"""L09 会话记忆层（r19 薄适配器）——持久化记忆池 + 代词消歧 + 快照回滚。
 
-SOP v13.0 L09 体检病灶（R19 真实断点）：
-    1. 第二轮对话彻底失忆：「按刚才第二套方案调整」「把上次那个模型的阈值调高 0.05」
-       「换成上次的评估集」全部无法解析，人类只能把上下文重述一遍；
-    2. 没有持久化记忆池，进程一退出状态全丢；
-    3. 没有历史快照树与回滚能力，改错了无法退回。
-
-对标开源标杆（Stars > 1k）：
-    * MemGPT / letta (>15k)       —— 分层记忆与状态持久化
-    * langchain-ai/langgraph (>10k) —— State Store 与检查点回放
-
-落地的最低 3 项架构升级：
-    1. `workspace/session_state.json` 持久化记忆池（slots + entities 双向同步，
-       修掉 SOP §5.14「只写 slots 不写顶层实体」造成的代词消歧读到旧值）；
-    2. 自然语言代词/序数/增量消歧（第二套方案 / 上次那个模型 / 阈值调高 0.05）；
-    3. 历史版本快照树 + 一键回滚。
-
-用法：
-    python -m engines.session_memory --query "按刚才第二套方案调整" \
-        --out workspace/rounds/L09_session.json
+JSON 落盘 / 时间戳 / 角色路径由 `shared.engines.session_memory.SessionMemoryCore`
+承载；本文件保留原类名 `R19SessionMemory`、原方法签名、模块常量
+`_SCENARIO_ORDINAL` / `_DEFAULT_STATE` 与模型评测领域消歧规则。
 """
 from __future__ import annotations
 
@@ -27,11 +11,21 @@ import copy
 import datetime
 import json
 import os
+import sys
+
 from core.base.workspace import role_workspace  # noqa: E402
 
 import re
-import sys
 from typing import Any, Dict, List, Optional
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+_agents = os.path.dirname(_role)
+for _p in (_here, _role, _agents):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.session_memory import SessionMemoryCore  # noqa: E402
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROLE = os.path.dirname(_HERE)
@@ -66,9 +60,10 @@ _DEFAULT_STATE: Dict[str, Any] = {
 }
 
 
-class R19SessionMemory:
+class R19SessionMemory(SessionMemoryCore):
     """持久化会话记忆池：槽位同步、代词消歧、快照回滚。"""
 
+    ROLE = "r19"
     ENGINE = "R19SessionMemory"
     LAYER = "L09"
     CAPABILITIES = [
@@ -88,24 +83,17 @@ class R19SessionMemory:
 
     # ------------------------------------------------------------------ #
     def _load(self) -> Dict[str, Any]:
-        if os.path.exists(self.state_path):
-            try:
-                with open(self.state_path, encoding="utf-8") as f:
-                    data = json.load(f)
-                if isinstance(data, dict) and "slots" in data:
-                    data.setdefault("entities", dict(data["slots"]))
-                    data.setdefault("snapshots", {})
-                    data.setdefault("snapshot_order", [])
-                    data.setdefault("history", [])
-                    return data
-            except (OSError, ValueError):
-                pass
+        data = self._read_json_loose(self.state_path, None)
+        if isinstance(data, dict) and "slots" in data:
+            data.setdefault("entities", dict(data["slots"]))
+            data.setdefault("snapshots", {})
+            data.setdefault("snapshot_order", [])
+            data.setdefault("history", [])
+            return data
         return copy.deepcopy(_DEFAULT_STATE)
 
     def _save(self) -> None:
-        os.makedirs(os.path.dirname(os.path.abspath(self.state_path)), exist_ok=True)
-        with open(self.state_path, "w", encoding="utf-8") as f:
-            json.dump(self.state, f, ensure_ascii=False, indent=2)
+        self._write_json(self.state_path, self.state)
 
     # ------------------------------------------------------------------ #
     def update_slot(self, slot: str, value: Any, mirror: bool = True) -> Any:
@@ -115,7 +103,7 @@ class R19SessionMemory:
             self.state.setdefault("entities", {})[slot] = value
             self.state[slot] = value  # 顶层实体字段
         self.state.setdefault("history", []).append(
-            {"ts": datetime.datetime.now().isoformat(timespec="seconds"),
+            {"ts": self._iso_now("seconds"),
              "op": "update_slot", "slot": slot, "value": value})
         self._save()
         return value
@@ -130,15 +118,15 @@ class R19SessionMemory:
     # ------------------------------------------------------------------ #
     def record_snapshot(self, label: str, value: Any = None) -> str:
         n = len(self.state.get("snapshot_order", [])) + 1
-        snap_id = f"snap_{n:03d}_{datetime.datetime.now().strftime('%Y%m%d%H%M%S')}"
+        snap_id = f"snap_{n:03d}_{self._stamp('%Y%m%d%H%M%S')}"
         self.state.setdefault("snapshots", {})[snap_id] = {
             "label": label,
             "value": copy.deepcopy(value if value is not None else self.state.get("slots", {})),
-            "ts": datetime.datetime.now().isoformat(timespec="seconds"),
+            "ts": self._iso_now("seconds"),
         }
         self.state.setdefault("snapshot_order", []).append(snap_id)
         self.state.setdefault("history", []).append(
-            {"ts": datetime.datetime.now().isoformat(timespec="seconds"),
+            {"ts": self._iso_now("seconds"),
              "op": "record_snapshot", "snap_id": snap_id, "label": label})
         self._save()
         return snap_id
@@ -152,7 +140,7 @@ class R19SessionMemory:
             for k, v in val.items():
                 self.update_slot(k, v)
         self.state["restored_from"] = snap_id
-        self.state["restored_at"] = datetime.datetime.now().isoformat(timespec="seconds")
+        self.state["restored_at"] = self._iso_now("seconds")
         self.state.setdefault("history", []).append(
             {"ts": self.state["restored_at"], "op": "rollback", "snap_id": snap_id})
         self._save()
@@ -237,7 +225,7 @@ class R19SessionMemory:
             "confidence": confidence,
             "state_file": self.state_path,
             "capabilities": list(self.CAPABILITIES),
-            "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
+            "timestamp": self._iso_now("seconds"),
         }
 
     # ------------------------------------------------------------------ #
@@ -326,7 +314,7 @@ class R19SessionMemory:
         self.state["snapshot_order"] = order[-keep:] if keep else []
         if pruned:
             self.state.setdefault("history", []).append(
-                {"ts": datetime.datetime.now().isoformat(timespec="seconds"),
+                {"ts": self._iso_now("seconds"),
                  "op": "compact_snapshots", "pruned": pruned})
             self._save()
         return {"ok": True, "pruned": pruned, "pruned_count": len(pruned),

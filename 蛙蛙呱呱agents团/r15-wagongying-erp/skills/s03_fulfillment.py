@@ -26,6 +26,30 @@ from . import _common as c
 NAME = "fulfillment"
 DESC = "销售与履约记录：sales_order/delivery"
 
+EXAMPLES = [
+    "fulfillment sales_order --input artifacts/sales_order.json",
+    "fulfillment delivery --input artifacts/delivery.json",
+]
+RETURNS = {
+    "sales_order": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "sales_order_count": "订单数（恒为 1）", "total": "Σ(qty×rate) 合计",
+        "line_item_count": "行项目数", "narrative": "一句话摘要",
+    },
+    "delivery": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "delivery_count": "发货单数（恒为 1）", "total_qty": "发货总数量",
+        "line_item_count": "行项目数", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "真实发货、开票、收款写入 ERP → 不在能力内，只做单据一致性门禁",
+    "交付率趋势、渠道归因与履约改善分析 → 用 R06 蛙得清",
+    "销售合同与收款合规审查 → 用 R03 蛙守线",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

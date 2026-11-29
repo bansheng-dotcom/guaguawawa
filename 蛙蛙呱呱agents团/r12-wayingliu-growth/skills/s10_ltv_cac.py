@@ -15,6 +15,23 @@ from shared.methods import core  # noqa: E402
 NAME = "ltv-cac"
 DESC = "LTV/CAC：回收月数 + 健康判定"
 
+EXAMPLES = [
+    "ltv-cac --arpu 99 --gm 0.8 --churn 0.03 --cac 300",
+]
+RETURNS = {
+    "ok": "恒为 true", "checks": "空列表",
+    "ltv_cac": {
+        "ltv": "生命周期价值", "cac": "获客成本",
+        "ltv_cac": "LTV:CAC 比值", "payback_months": "回收月数",
+        "verdict": "健康/需改善",
+    },
+}
+NOT_FOR = [
+    "从明细数据算 ARPA/CAC → 先用 diagnose unit 或 revops roi",
+    "LTV/CAC 的行业基准与财务口径 → 交 r03 CFO",
+    "敏感性与概率分布建模 → 交 r06 分析",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

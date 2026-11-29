@@ -13,13 +13,30 @@
    同一输入永远得到同一结果，可被复现与审计；
 3. 输入驱动份额：obtainable_shares / serviceable_fractions 可由调用方覆盖，
    不再把三档份额写死在代码里；ranking + recommended 给出可解释推荐序。
+
+情景档位 / 排序 / 钳制与加权由 `shared.engines.scenario_matrix.ScenarioMatrixCore`
+承载，本文件只保留原类名、原方法签名与战略领域的经济模型。
 """
 from __future__ import annotations
+
+import os
+import sys
 from typing import Any, Dict, List, Sequence
 
+_here = os.path.dirname(os.path.abspath(__file__))
+_agents = os.path.dirname(os.path.dirname(_here))
+if _agents not in sys.path:
+    sys.path.append(_agents)
 
-class ScenarioMatrixExplorer:
+from shared.engines.scenario_matrix import ScenarioMatrixCore  # noqa: E402
+
+
+class ScenarioMatrixExplorer(ScenarioMatrixCore):
     """战略三维情景看板与 MCDA 横向决策引擎。"""
+
+    ROLE = "r05"
+    LEVELS = ("conservative", "benchmark", "aggressive")
+    BASE_KEY = "benchmark"
 
     # MCDA 权重（四维之和恒为 1.0）
     WEIGHTS: Dict[str, float] = {
@@ -62,7 +79,8 @@ class ScenarioMatrixExplorer:
     # ------------------------------------------------------------------
     @staticmethod
     def _clamp(value: float, low: float = 0.0, high: float = 100.0) -> float:
-        return round(max(low, min(high, value)), 2)
+        """薄委托：钳制逻辑由共享内核承载。"""
+        return ScenarioMatrixCore._clamp(value, low, high)
 
     @staticmethod
     def _resolve_vector(base_inputs: Dict[str, Any], key: str,
@@ -159,13 +177,13 @@ class ScenarioMatrixExplorer:
             }
             scenario.pop("_cac", None)
             scenario["dimension_scores"] = dimension_scores
-            scenario["score"] = self._clamp(sum(
-                self.WEIGHTS[key] * dimension_scores[key] for key in self.WEIGHTS))
+            scenario["score"] = self._clamp(
+                self._weighted_sum(dimension_scores, self.WEIGHTS))
             scenarios.append(scenario)
 
         ranking = [
             {"name": item["name"], "score": item["score"], "roi": item["roi"]}
-            for item in sorted(scenarios, key=lambda item: item["score"], reverse=True)
+            for item in self._rank(scenarios, "score", reverse=True)
         ]
         recommended = ranking[0]["name"] if ranking else ""
         board_md = self._render_board(scenarios, ranking, recommended, cac)

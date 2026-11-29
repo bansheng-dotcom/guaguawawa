@@ -106,3 +106,7 @@ keyword_map:
   - mmm
   - adstock
   - 留出验证
+knowledge_domains:
+- content
+- service
+knowledge_budget: 12000

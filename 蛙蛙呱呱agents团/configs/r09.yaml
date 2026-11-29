@@ -103,3 +103,6 @@ keyword_map:
   - slo
   - dora
   - 12-factor
+knowledge_domains:
+- engineering
+knowledge_budget: 12000

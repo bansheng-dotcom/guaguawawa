@@ -78,3 +78,6 @@ keyword_map:
   - 评审包
   - 批次回灌
   - 归档确认
+knowledge_domains:
+- review
+knowledge_budget: 12000

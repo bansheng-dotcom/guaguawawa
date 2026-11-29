@@ -18,6 +18,22 @@ from . import _common as c
 NAME = "power"
 DESC = "A/B 设计功效：样本量/MDE/达成功效（能力域5拆细）"
 
+EXAMPLES = [
+    "power --baseline 0.05 --mde 0.01 --alpha 0.05 --power 0.8",
+    "power --baseline 0.05 --n-per-group 5000 --power 0.8",
+]
+RETURNS = {
+    "power": {"mode": "proportion", "baseline": "基线率", "mde": "最小可检测提升（算样本量时）",
+              "n_per_group": "每组样本量（反解 MDE 时）",
+              "required_n_per_group": "每组所需样本量", "required_n_total": "总样本量",
+              "achieved_power_at_n": "该样本量下功效", "mde_solvable": "可检出最小提升（反解时）",
+              "note": "结论口径"},
+}
+NOT_FOR = [
+    "已有实验结果要判显著 → 用 abtest",
+    "均值类指标但无标准差 → 先估 sigma，别直接套比例口径",
+]
+
 
 def _norm_cdf(z: float) -> float:
     """标准正态 CDF（Abramowitz-Stegun 7.1.26 有理逼近，|ε|<7.5e-8）。"""

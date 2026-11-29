@@ -23,6 +23,40 @@ from skills import _common as c
 NAME = "tax"
 DESC = "税务与申报边界：iso/rmd/safeharbor"
 
+EXAMPLES = [
+    "tax iso --input artifacts/iso_exercises.json",
+    "tax rmd --input artifacts/retirement_accounts.json",
+    "tax safeharbor --input artifacts/estimated_tax.json",
+]
+RETURNS = {
+    "iso": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "exercises": "list[{label, holding_grant_years, holding_exercise_years, "
+                     "qualifying, amt_adjustment}]",
+        "amt_adjustment_total": "AMT 调整合计", "amt_base": "AMTI 减免税后基数",
+        "tmt": "暂定最低税", "amt_due": "增量 AMT",
+        "next": "下一步提示",
+    },
+    "rmd": {
+        "ok": "是否全部通过", "checks": "逐条检查项", "rmd_age": "适用起分年龄",
+        "accounts": "list[{label, age, divisor, balance, rmd, withdrawn, "
+                    "shortfall, excise_penalty}]",
+        "total_required": "应提合计", "total_withdrawn": "已提合计",
+        "next": "下一步提示",
+    },
+    "safeharbor": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "safe_harbor_target": "安全港应缴目标",
+        "rsu_shortfall_total": "RSU 预扣缺口合计",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "正式税务鉴证或法律意见 → 交持牌专业人士，本技能只做确定性口径校验",
+    "税务成本对经营的影响与结论 → 交 r06 分析师 / r01 主理人",
+    "账务分录与报表编制 → 用 financial rollforward/recon",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

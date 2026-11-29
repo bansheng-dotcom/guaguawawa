@@ -23,6 +23,26 @@ from growth_chain import (attribution, diagnose, experiment, mmm, paid,  # noqa:
 NAME = "growth_chain"
 DESC = "七段增长链：诊断/实验/归因/留存/付费/自媒体/MMM + 一键跑链 + 审计"
 
+EXAMPLES = [
+    "growth_chain diagnose --input artifacts/orders.csv --metric revenue",
+    "growth_chain run --spec artifacts/growth_spec.json --out-dir artifacts/chain",
+    "growth_chain audit --dir artifacts/chain",
+]
+RETURNS = {
+    "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+    "verdict": "PASS/FAIL", "next": "下一步建议",
+    "artifact": "该段工件（run 时同 manifest）",
+    "artifact_path": "工件落盘路径",
+    "action": "单段动作名（仅单段调用）",
+    "manifest": "全链清单（仅 run）",
+    "audit": "sha256 与跨段一致性审计结果（仅 audit）",
+}
+NOT_FOR = [
+    "单段方法细节与统计结论 → 交 r06 分析复核",
+    "内容素材与渠道文案成稿 → 归 r11 内容",
+    "报告成品与章节撰写 → 归 r01 报告产线；真实广告账户操作不在本角色能力内",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

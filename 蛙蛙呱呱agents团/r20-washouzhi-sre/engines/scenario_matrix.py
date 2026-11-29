@@ -33,6 +33,8 @@ for _p in (_HERE, _ROLE, _AGENTS):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from shared.engines.scenario_matrix import ScenarioMatrixCore  # noqa: E402
+
 _CRITERIA = [
     {"id": "speed", "name": "恢复速度", "weight": 0.30, "higher_better": True},
     {"id": "risk", "name": "风险控制", "weight": 0.30, "higher_better": True},
@@ -57,8 +59,12 @@ def _round(x: float) -> float:
     return round(float(x) + 1e-12, 4)
 
 
-class R20ScenarioMatrix:
+class R20ScenarioMatrix(ScenarioMatrixCore):
     """R20 三维处置方案与 MCDA 权衡矩阵。"""
+
+    ROLE = "r20"
+    LEVELS = ("SCN_A_RUSH", "SCN_B_STEADY", "SCN_C_HARDEN")
+    BASE_KEY = "SCN_B_STEADY"
 
     ENGINE = "R20ScenarioMatrix"
     LAYER = "L06"
@@ -115,9 +121,7 @@ class R20ScenarioMatrix:
         weights = self._weights(severity)
         for r in rows:
             r["score"] = _round(sum(r["norm"][k] * w for k, w in weights.items()))
-        ranked = sorted(rows, key=lambda r: (-r["score"], r["id"]))
-        for i, r in enumerate(ranked, start=1):
-            r["rank"] = i
+        ranked = self._rank_inplace(rows, "score", reverse=True, tie_key="id")
         recommended = ranked[0]
 
         sensitivity = []
@@ -178,13 +182,9 @@ def main(argv=None) -> int:
     eng = R20ScenarioMatrix()
     out = eng.compile_matrix(args.service, args.severity)
     if args.out:
-        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-        with open(args.out, "w", encoding="utf-8") as f:
-            json.dump(out, f, ensure_ascii=False, indent=2)
+        eng._write_json(args.out, out)
     if args.md:
-        os.makedirs(os.path.dirname(os.path.abspath(args.md)), exist_ok=True)
-        with open(args.md, "w", encoding="utf-8") as f:
-            f.write(eng.render_markdown(out))
+        eng._write_text(args.md, eng.render_markdown(out))
     print(json.dumps({"ok": out["ok"], "recommended": out["recommended"],
                       "stable": out["rank_stable"]}, ensure_ascii=False))
     return 0 if out["ok"] else 1

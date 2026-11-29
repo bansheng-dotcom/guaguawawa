@@ -14,6 +14,30 @@ from . import _common as c
 NAME = "ops"
 DESC = "迁移 CI/CD 安全：数据迁移、回滚、流水线、依赖与密钥审计"
 
+EXAMPLES = [
+    "ops migration --input artifacts/migration.json",
+    "ops security --input artifacts/security_audit.json",
+]
+RETURNS = {
+    "migration": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "step_count": "迁移步骤数", "irreversible_found": "命中的不可逆操作",
+        "rollback_steps": "回滚计划步数",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+    "security": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "dependency_count": "依赖数", "cve_counts": "按严重度统计的 CVE 数",
+        "leaked_key_count": "泄露密钥数",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+}
+NOT_FOR = [
+    "未授权的不可逆线上操作（drop/truncate/force_push 等）→ 不得执行，只产出计划与授权缺口",
+    "持续监控、备份与告警恢复 → 归 r20",
+    "快速 MVP 原型搭建 → 归 r08",
+]
+
 ACTIONS = {
     "migration": "迁移与回滚计划",
     "security": "依赖与密钥安全审计",

@@ -29,6 +29,29 @@ from . import _common as c
 NAME = "recruit"
 DESC = "招聘与入职：opening/applicant/offer"
 
+EXAMPLES = [
+    "recruit opening --input artifacts/opening.json",
+    "recruit applicant --input artifacts/applicant.json",
+    "recruit offer --input artifacts/offer.json",
+]
+RETURNS = {
+    "ok": "全部门禁是否通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条校验结果",
+    "verdict": "PASS/FAIL",
+    "next": "通过后的交接建议或修复提示",
+    "opening_count": "职位记录数（opening）",
+    "applicant_count": "候选人记录数（applicant）",
+    "offer_count": "录用记录数（offer）",
+    "status": "被校验对象的状态值",
+    "vacancies": "招聘人数（opening）",
+    "narrative": "一行摘要",
+}
+NOT_FOR = [
+    "真实发布职位、发送 Offer 或办理入职 → 本技能只做本地校验，实际动作交 HR 系统与授权人",
+    "招聘歧视、Offer 条款合法性等法律判断 → 归 r03",
+    "招聘漏斗转化与瓶颈分析 → 用 funnel",
+]
+
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 

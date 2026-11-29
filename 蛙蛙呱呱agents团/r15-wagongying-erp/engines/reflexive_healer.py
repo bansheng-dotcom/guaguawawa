@@ -22,9 +22,13 @@ from __future__ import annotations
 import copy
 from typing import Any, Dict, List, Optional, Tuple
 
+from shared.engines.reflexive_healer import ReflexiveHealerCore
 
-class ReflexiveHealer:
+
+class ReflexiveHealer(ReflexiveHealerCore):
     """供应链红线刚性拦截与自纠反思引擎。"""
+
+    ROLE = "r15-wagongying-erp"
 
     REDLINES = [
         {
@@ -58,11 +62,11 @@ class ReflexiveHealer:
 
     def check_redlines(self, action_or_query: str) -> Dict[str, Any]:
         """检查动作或文本是否触犯四大红线。触犯直接抛出 ValueError 或返回阻断信息。"""
-        lower = action_or_query.lower()
-        for red in self.REDLINES:
-            for kw in red["keywords"]:
-                if kw in lower:
-                    raise ValueError(f"触犯供应链刚性红线 [{red['id']} - {red['name']}]：检测到受限行为 '{kw}'，硬拦截阻断！")
+        hit = self._find_keyword_rule(action_or_query, self.REDLINES,
+                                      case_sensitive=False)
+        if hit is not None:
+            red, kw = hit
+            raise ValueError(f"触犯供应链刚性红线 [{red['id']} - {red['name']}]：检测到受限行为 '{kw}'，硬拦截阻断！")
         return {"ok": True, "compliant": True}
 
     def heal_inventory_record(self, record: Dict[str, Any]) -> Tuple[Dict[str, Any], List[str]]:

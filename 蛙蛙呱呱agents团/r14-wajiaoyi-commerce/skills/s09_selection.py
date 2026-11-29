@@ -18,6 +18,30 @@ from . import _common as c
 NAME = "selection"
 DESC = "选品评分：score/profit（五维加权 + 利润红线 + 假设卡门禁）"
 
+EXAMPLES = [
+    "selection score --input artifacts/selection.json",
+    "selection profit --input artifacts/profit.json",
+]
+RETURNS = {
+    "score": {
+        "ok": "是否通过", "checks": "list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "ranked": "list[{name,score,grade,dims}] 按分降序",
+        "weights_used": "归一化后的五维权重",
+    },
+    "profit": {
+        "ok": "是否通过", "checks": "检查项列表", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "price": "售价", "total_cost": "总成本",
+        "profit": "单件利润", "margin_pct": "毛利率", "roi_pct": "ROI",
+        "breakdown": "成本拆解", "disclaimer": "仅供参考声明",
+    },
+}
+NOT_FOR = [
+    "商品必填与状态校验 → 用 catalog product",
+    "价格弹性与销量回归 → 用 elasticity",
+    "利润入账与账单复算 → 用 billing",
+]
+
 DIMS = {"capacity": "市场容量", "growth": "增长趋势", "entry": "竞争可进入性",
         "margin": "利润空间", "supply": "供应链难度"}
 DOC_WEIGHTS = {"capacity": 30, "growth": 20, "entry": 25, "margin": 30, "supply": 15}

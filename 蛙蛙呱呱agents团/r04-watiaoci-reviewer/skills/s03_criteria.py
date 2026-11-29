@@ -17,6 +17,34 @@ from . import _common as c
 NAME = "criteria"
 DESC = "外置判据审查：review（三态 pass/warn/fail，PASS 仅当 0 fail）与 delta（复跑全查 + fixed/new/remaining 对照）"
 
+EXAMPLES = [
+    "criteria review --input artifacts/criteria.json",
+    "criteria delta --input artifacts/criteria.json --state artifacts/criteria_prev.json",
+]
+RETURNS = {
+    "review": {
+        "criteria_results": "逐条 {id, description, severity, status, reason, evidence, issues}",
+        "counts": "pass / warn / fail 计数",
+        "verdict": "PASS / FAIL",
+        "next": "下一步提示",
+    },
+    "delta": {
+        "current": "本轮 review 结果",
+        "delta": "{fixed, new, remaining} 判据 id 列表",
+        "fixed_count": "由 fail 转好的判据数",
+        "new_count": "本轮新增 fail 数",
+        "remaining_count": "仍为 fail 的判据数",
+        "previous_verdict": "上一态结论",
+        "verdict": "本轮 verdict",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "自动补齐证据或修改被审对象不是评审职责（归生产方）",
+    "生成判据本身不是本角色职责（判据由需求方外置提供）",
+    "没有可定位证据的主观打分",
+]
+
 ACTIONS = {
     "review": "逐条判据出 pass/warn/fail 三态，无证据即 fail",
     "delta": "全查复跑并对照上一态，输出 fixed/new/remaining",

@@ -18,6 +18,28 @@ from . import _common as c
 NAME = "paid"
 DESC = "付费投放与 CRO：media/cro"
 
+EXAMPLES = [
+    "paid media --input artifacts/paid_media.json",
+    "paid cro --input artifacts/cro_experiment.json",
+]
+RETURNS = {
+    "media": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "channel": "投放渠道", "roi": "(回报-花费)/花费",
+    },
+    "cro": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "significance": "实验显著性要求值",
+    },
+}
+NOT_FOR = [
+    "广告投放账户的开户、出价与预算操作不在本角色能力内",
+    "落地页的视觉与文案成稿 → 归 r10 设计 / r11 内容",
+    "实验结果的统计显著性复核 → 交 r06 分析",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

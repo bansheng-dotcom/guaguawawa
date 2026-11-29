@@ -17,6 +17,32 @@ from shared.methods import core, deep  # noqa: E402
 NAME = "elasticity"
 DESC = "价格弹性：log-log OLS / 面板 FE / 2SLS（带 CI 与诊断）"
 
+EXAMPLES = [
+    "elasticity --input artifacts/orders.csv --price price --qty qty",
+    "elasticity --input artifacts/orders.csv --price price --qty qty --unit sku --time month",
+    "elasticity --input artifacts/orders.csv --price price --qty qty --instrument cost",
+]
+RETURNS = {
+    "ok": "是否完成（空数据时改为 error）",
+    "checks": "固定空列表",
+    "elasticity": {
+        "method": "ols/panel_fe/2sls",
+        "elasticity": "价格弹性（log-log 斜率）",
+        "ci95": "95% 置信区间（FE/2SLS）",
+        "se_hc1": "HC1 稳健标准误（2SLS）",
+        "se_cluster": "聚类标准误（FE）",
+        "first_stage_F": "一阶段 F（2SLS）", "weak_iv": "弱工具变量标记（2SLS）",
+        "r2": "拟合优度", "n": "样本量", "n_units": "面板单元数",
+        "controls": "控制变量数", "note": "口径与限制说明",
+    },
+    "price": "价格列名", "qty": "销量列名",
+}
+NOT_FOR = [
+    "单点毛利与利润红线测算 → 用 selection profit",
+    "无时间/单元维度的混杂控制 → 先用 describe 判断分布与样本量",
+    "弹性结果出报告 → 交 R01，本技能只给估计值",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

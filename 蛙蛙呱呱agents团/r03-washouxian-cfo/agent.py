@@ -43,6 +43,7 @@ from typing import Any, Dict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from skills import SKILLS  # noqa: E402
+from shared.skill_contract import enrich  # noqa: E402
 from skills import _common as c  # noqa: E402
 from core.prompt_kernel import add_clarify_parser, clarify_cli, fallback_route  # noqa: E402
 
@@ -57,7 +58,7 @@ def manifest() -> Dict[str, Any]:
     except (ImportError, KeyError):
         role = {"id": ROLE, "name": "蛙守线", "title": "财务合规官 / 红线负责人",
                 "capabilities": [], "inputs": [], "outputs": []}
-    return {
+    return enrich({
         "role": role["id"], "name": role["name"], "title": role["title"],
         "capabilities": role["capabilities"], "inputs": role["inputs"],
         "outputs": role["outputs"],
@@ -65,7 +66,7 @@ def manifest() -> Dict[str, Any]:
                               "external_actions": "simulated"},
         "skills": [{"skill": m.NAME, "name": m.NAME, "description": m.DESC,
                     "desc": m.DESC} for m in SKILLS],
-    }
+    }, SKILLS)
 
 
 def emit_manifest() -> None:

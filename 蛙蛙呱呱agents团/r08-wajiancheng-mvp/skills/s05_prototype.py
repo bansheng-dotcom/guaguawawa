@@ -19,6 +19,28 @@ from . import _common as c
 NAME = "prototype"
 DESC = "跨平台原型：prototype/screen"
 
+EXAMPLES = [
+    "prototype prototype --input artifacts/prototype.json",
+    "prototype screen --input artifacts/screen.json",
+]
+RETURNS = {
+    "prototype": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "feature_count": "feature 模块数",
+    },
+    "screen": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "widget_type": "stateless/stateful",
+    },
+}
+NOT_FOR = [
+    "设计系统与视觉规范 → 归 r10 视觉设计官",
+    "跨端工程化实现与性能优化 → 归 r09 代码工程官",
+    "真机打包、上架与应用商店发布不在本角色能力内",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

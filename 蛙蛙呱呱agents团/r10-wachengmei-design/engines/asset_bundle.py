@@ -7,31 +7,38 @@
    - design_bundle.json: 完整设计工件清单与元数据
    - design_layer_ast.json: 物理级 Design-to-Code 图层树 AST（坐标、字阶、留白锚点）
    - design_audit.sarif.json: 符合 OASIS SARIF v2.1.0 国际标准的静态质量门禁审计报告。
+
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
 """
 from __future__ import annotations
 
 import datetime
-import json
 import os
 from core.base.workspace import role_workspace  # noqa: E402
 
 from typing import Any, Dict, List, Optional
 
+from shared.engines.asset_bundle import AssetBundleCore
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 AGENT_DIR = os.path.dirname(HERE)
 
 
-class VisualAssetBundle:
+class VisualAssetBundle(AssetBundleCore):
     """L07 视觉资产伴生消费打包器。"""
 
+    ROLE = "r10-wachengmei-design"
+    BUNDLE_DIR_NAME = "bundles"
+
     def __init__(self, workspace_bundles_dir: Optional[str] = None):
-        self.bundles_dir = workspace_bundles_dir or os.path.join(role_workspace(AGENT_DIR), "bundles")
-        os.makedirs(self.bundles_dir, exist_ok=True)
+        self.bundles_dir = workspace_bundles_dir or os.path.join(
+            role_workspace(AGENT_DIR), self.BUNDLE_DIR_NAME)
+        self._ensure_dir(self.bundles_dir)
 
     def export_bundle(self, bundle_id: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         """打包并导出下游可机器消费的三大标准资产工件。"""
         target_dir = os.path.join(self.bundles_dir, bundle_id)
-        os.makedirs(target_dir, exist_ok=True)
+        self._ensure_dir(target_dir)
 
         bundle_path = os.path.join(target_dir, "design_bundle.json")
         ast_path = os.path.join(target_dir, "design_layer_ast.json")
@@ -51,8 +58,7 @@ class VisualAssetBundle:
             "safe_margins": {"top": "25%", "bottom": "20%"},
             "exported_at": now_str,
         }
-        with open(ast_path, "w", encoding="utf-8") as f:
-            json.dump(layer_ast, f, ensure_ascii=False, indent=2)
+        self._dump_json(ast_path, layer_ast)
 
         # 2. OASIS SARIF v2.1.0 质检门禁规范
         sarif_log = {
@@ -95,8 +101,7 @@ class VisualAssetBundle:
                 }
             ]
         }
-        with open(sarif_path, "w", encoding="utf-8") as f:
-            json.dump(sarif_log, f, ensure_ascii=False, indent=2)
+        self._dump_json(sarif_path, sarif_log)
 
         # 3. 伴生资产全景清单 (Bundle Manifest)
         manifest = {
@@ -111,8 +116,7 @@ class VisualAssetBundle:
             "status": "READY_FOR_CONSUMPTION",
             "downstream_targets": ["r08-wajiancheng-mvp", "r09-wawenma-engineer"],
         }
-        with open(bundle_path, "w", encoding="utf-8") as f:
-            json.dump(manifest, f, ensure_ascii=False, indent=2)
+        self._dump_json(bundle_path, manifest)
 
         return {
             "ok": True,

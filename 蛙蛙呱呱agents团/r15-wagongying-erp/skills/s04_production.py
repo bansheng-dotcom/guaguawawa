@@ -25,6 +25,30 @@ from . import _common as c
 NAME = "production"
 DESC = "生产/服务资源：bom/material_request"
 
+EXAMPLES = [
+    "production bom --input artifacts/bom.json",
+    "production material_request --input artifacts/material_request.json",
+]
+RETURNS = {
+    "bom": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "bom_count": "BOM 数（恒为 1）", "line_item_count": "配方行项目数",
+        "narrative": "一句话摘要",
+    },
+    "material_request": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "material_request_count": "物料请求数（恒为 1）",
+        "line_item_count": "行项目数", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "真实工单下达、BOM 变更或生产过账 → 不在能力内，只做配方/请求门禁",
+    "产能、良率与生产效率分析 → 用 R06 蛙得清",
+    "工艺安全与质量合规审查 → 用 R03 蛙守线",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

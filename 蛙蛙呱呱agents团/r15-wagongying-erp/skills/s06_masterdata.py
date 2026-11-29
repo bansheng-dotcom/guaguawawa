@@ -26,6 +26,28 @@ from . import _common as c
 NAME = "masterdata"
 DESC = "主数据与权限：master_data/permission"
 
+EXAMPLES = [
+    "masterdata master_data --input artifacts/master_data.json",
+    "masterdata permission --input artifacts/permission_matrix.json",
+]
+RETURNS = {
+    "master_data": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "master_count": "主数据条数", "narrative": "一句话摘要",
+    },
+    "permission": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "matrix_count": "权限矩阵条数", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "真实授权变更、账号增删或 ERP 权限写入 → 不在能力内，只产出静态权限矩阵工件",
+    "权限审计与职责分离的合规结论 → 用 R03 蛙守线",
+    "组织架构与人员编制调整 → 用 R16 蛙人事",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

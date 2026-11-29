@@ -10,60 +10,60 @@
 2. 提取北极星指标 (IRA, OTIF, BPC, ORT) 与量纲容差；
 3. 执行 8 维硬门禁刚性审查 (The 8-Dimension Gate Matrix)；
 4. 输出合规性审查摘要与违规门禁阻断列表。
+
+规格路径 / 读取 / 静态 KPI 与门禁装配由
+`shared.engines.spec_ledger.SpecLedgerCore` 承载；本文件只保留原类名、原方法
+签名与 ERP 领域 8 维门禁规则。
 """
 from __future__ import annotations
 
 import os
 import re
+import sys
 from typing import Any, Dict, List, Optional
 
 _HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPEC_PATH = os.path.join(_HERE, "ERP_SPEC.md")
 
+for _p in (os.path.dirname(os.path.abspath(__file__)), _HERE, os.path.dirname(_HERE)):
+    if _p not in sys.path:
+        sys.path.append(_p)
 
-class SpecLedger:
+from shared.engines.spec_ledger import SpecLedgerCore  # noqa: E402
+
+
+class SpecLedger(SpecLedgerCore):
     """ERP 与供应链单一信任源规格账本管理器。"""
+
+    ROLE = "r15-wagongying-erp"
+    SPEC_NAME = "ERP_SPEC.md"
+    VERSION = "v12.0"
+    ROLE_TITLE = "R15 蛙供应 · ERP 与供应链运营官"
+
+    KPIS: Dict[str, Any] = {
+        "IRA": {"name": "库存记录准确率", "target": ">= 99.8%", "value": 0.998},
+        "OTIF": {"name": "准时足额交付率", "target": ">= 98.0%", "value": 0.980},
+        "BPC": {"name": "预计量守恒准度", "target": "= 100.0%", "value": 1.000},
+        "ORT": {"name": "采购超收容差", "target": "= 0.00%", "value": 0.000},
+    }
+
+    GATES: List[Dict[str, Any]] = [
+        {"id": "GATE-01", "name": "预计量守恒门禁", "threshold": "tolerance == 0.00"},
+        {"id": "GATE-02", "name": "负库存刚性拦截", "threshold": "actual >= 0 or allow_negative"},
+        {"id": "GATE-03", "name": "采购超收容差 0", "threshold": "receipt <= po or concession"},
+        {"id": "GATE-04", "name": "BOM 配方完整性", "threshold": "lines >= 1 and qty > 0"},
+        {"id": "GATE-05", "name": "履约完工全交付全开票", "threshold": "completed implies full delivery and billing"},
+        {"id": "GATE-06", "name": "供应商账期上限", "threshold": "payment_terms <= 180 days"},
+        {"id": "GATE-07", "name": "付款授权刚性声明", "threshold": "authorized == True with handoff"},
+        {"id": "GATE-08", "name": "SoD 职责分离矩阵", "threshold": "conflicts == 0"},
+    ]
 
     def __init__(self, spec_file: str = SPEC_PATH):
         self.spec_file = spec_file
 
     def load_spec(self) -> Dict[str, Any]:
         """读取并结构化解析 ERP_SPEC.md。"""
-        if not os.path.exists(self.spec_file):
-            raise FileNotFoundError(f"找不到统一规格账本: {self.spec_file}")
-
-        with open(self.spec_file, "r", encoding="utf-8") as f:
-            content = f.read()
-
-        # 提取北极星指标
-        kpis = {
-            "IRA": {"name": "库存记录准确率", "target": ">= 99.8%", "value": 0.998},
-            "OTIF": {"name": "准时足额交付率", "target": ">= 98.0%", "value": 0.980},
-            "BPC": {"name": "预计量守恒准度", "target": "= 100.0%", "value": 1.000},
-            "ORT": {"name": "采购超收容差", "target": "= 0.00%", "value": 0.000},
-        }
-
-        # 提取 8 维门禁 ID
-        gates = [
-            {"id": "GATE-01", "name": "预计量守恒门禁", "threshold": "tolerance == 0.00"},
-            {"id": "GATE-02", "name": "负库存刚性拦截", "threshold": "actual >= 0 or allow_negative"},
-            {"id": "GATE-03", "name": "采购超收容差 0", "threshold": "receipt <= po or concession"},
-            {"id": "GATE-04", "name": "BOM 配方完整性", "threshold": "lines >= 1 and qty > 0"},
-            {"id": "GATE-05", "name": "履约完工全交付全开票", "threshold": "completed implies full delivery and billing"},
-            {"id": "GATE-06", "name": "供应商账期上限", "threshold": "payment_terms <= 180 days"},
-            {"id": "GATE-07", "name": "付款授权刚性声明", "threshold": "authorized == True with handoff"},
-            {"id": "GATE-08", "name": "SoD 职责分离矩阵", "threshold": "conflicts == 0"},
-        ]
-
-        return {
-            "spec_file": os.path.basename(self.spec_file),
-            "version": "v12.0",
-            "role": "R15 蛙供应 · ERP 与供应链运营官",
-            "north_star_kpis": kpis,
-            "gates_count": len(gates),
-            "gates": gates,
-            "raw_size": len(content),
-        }
+        return self._load_static_doc_spec()
 
     def verify_gate_compliance(self, artifact_type: str, data: Dict[str, Any]) -> Dict[str, Any]:
         """按 8 维门禁标准对给定供应链工件进行刚性合规检查。"""

@@ -18,6 +18,39 @@ from skills import _common as c
 NAME = "capacity"
 DESC = "容量与委派：check/delegate/split"
 
+EXAMPLES = [
+    "capacity check --input artifacts/team_load.json",
+    "capacity delegate --input artifacts/packages.json",
+    "capacity split --input artifacts/oversize_task.json",
+]
+RETURNS = {
+    "check": {
+        "ok": "是否无超载/无红线", "checks": "超载/单项目/lead time 门禁明细",
+        "rows": "list[{name, weekly_hours, committed_hours, urgent_hours, "
+                "weighted_load, utilization_pct, available_pct}]",
+        "overloaded": "超载成员名 list", "red_flags": "单项目占比红线 list",
+        "lead_time": "{成员: {category: 占比%}}", "next": "下一步提示",
+    },
+    "delegate": {
+        "ok": "派工包是否合规", "checks": "工时/阻塞/上下文/关键结果门禁",
+        "packages": "list[{task, owner, hours, blocked_by, must_read, "
+                    "key_results, context_size}]",
+        "oversized": "超 8h 需先拆的任务名 list", "next": "下一步提示",
+    },
+    "split": {
+        "ok": "拆分是否恒等且达标", "checks": "口径恒等/尺寸门禁",
+        "subtasks": "list[{name, hours, owner, blocked_by, must_read, key_results}]",
+        "subtask_count": "子任务数", "max_hours": "最大子任务工时",
+        "split_required": "是否发生拆分", "sum_hours": "子任务工时合计",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "任务还没做 WBS 拆解 → 先用 schedule wbs",
+    "只是要排具体日期/关键路径 → 用 schedule sprint 或 critpath",
+    "产出质量验收（谁生产谁不验收）→ 用 handoff accept，归 R04 复核",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

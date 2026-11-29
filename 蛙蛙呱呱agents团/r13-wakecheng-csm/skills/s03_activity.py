@@ -19,6 +19,30 @@ from . import _common as c
 NAME = "activity"
 DESC = "销售活动与跟进：activity/log"
 
+EXAMPLES = [
+    "activity activity --input artifacts/activities.json",
+    "activity log --input artifacts/activity_log.json",
+]
+RETURNS = {
+    "activity": {
+        "ok": "是否通过跟进门禁", "checks": "类型/承诺三件套/逾期/覆盖逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "activity_count": "活动条数", "overdue_count": "逾期承诺数",
+        "next_due": "最近一条到期日", "narrative": "跟进一句话摘要",
+    },
+    "log": {
+        "ok": "单条活动是否完整", "checks": "类型/承诺三件套/日期/摘要逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "activity_count": "记录数（固定 1）", "type": "活动类型",
+        "narrative": "活动一句话摘要",
+    },
+}
+NOT_FOR = [
+    "要分析跟进投入与成交的相关性 → 交 R06 数据分析（rootcause/ttest）",
+    "要撰写跟进邮件、回访话术 → 交 R11 内容团队",
+    "要排期与调度具体任务日历 → 交 R17 自动化或 R02 流程",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

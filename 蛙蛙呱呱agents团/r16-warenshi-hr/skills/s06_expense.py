@@ -26,6 +26,29 @@ from . import _common as c
 NAME = "expense"
 DESC = "费用与福利：claim/benefit"
 
+EXAMPLES = [
+    "expense claim --input artifacts/claim.json",
+    "expense benefit --input artifacts/benefit.json",
+]
+RETURNS = {
+    "ok": "全部门禁是否通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条校验结果",
+    "verdict": "PASS/FAIL",
+    "next": "通过后的交接建议或修复提示",
+    "claim_count": "报销单数（claim）",
+    "benefit_count": "福利申领数（benefit）",
+    "total_amount": "报销总额（claim）",
+    "approval_status": "审批状态（claim）",
+    "amount": "福利金额（benefit）",
+    "payroll_period": "绑定薪酬周期（benefit）",
+    "narrative": "一行摘要",
+}
+NOT_FOR = [
+    "真实付款、打款、发票验真 → 不在能力内；本技能只校验凭证与金额恒等",
+    "报销制度、税务抵扣、福利合规的法律判断 → 归 r03",
+    "费用结构与福利成本趋势分析 → 归 r06",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

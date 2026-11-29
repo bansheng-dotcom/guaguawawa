@@ -14,6 +14,7 @@ import sys
 from typing import Any, Dict, List, Optional, Tuple
 
 from engines.vlm_critic import VLMCritic, get_vlm_critic
+from shared.engines.reflexive_healer import ReflexiveHealerCore
 
 # 红线触发关键词
 SCOPE_CREEP_KEYWORDS = [
@@ -25,8 +26,10 @@ AUTHORITY_CREEP_KEYWORDS = [
 ]
 
 
-class VisualReflexiveHealer:
+class VisualReflexiveHealer(ReflexiveHealerCore):
     """L03 视觉设计自愈反思与边界审查器。"""
+
+    ROLE = "r10-wachengmei-design"
 
     def __init__(self, critic: Optional[VLMCritic] = None):
         self.critic = critic or get_vlm_critic()
@@ -36,13 +39,11 @@ class VisualReflexiveHealer:
         violations: List[str] = []
         raw_text = str(data)
 
-        for kw in SCOPE_CREEP_KEYWORDS:
-            if kw in raw_text:
-                violations.append(f"职能越界：视觉设计官不得越界处理底层工程架构 [{kw}]")
+        for kw in self._find_keywords(raw_text, SCOPE_CREEP_KEYWORDS):
+            violations.append(f"职能越界：视觉设计官不得越界处理底层工程架构 [{kw}]")
 
-        for kw in AUTHORITY_CREEP_KEYWORDS:
-            if kw in raw_text:
-                violations.append(f"权限越界：视觉设计官不得代替决策者拍板业务定案 [{kw}]")
+        for kw in self._find_keywords(raw_text, AUTHORITY_CREEP_KEYWORDS):
+            violations.append(f"权限越界：视觉设计官不得代替决策者拍板业务定案 [{kw}]")
 
         return violations
 

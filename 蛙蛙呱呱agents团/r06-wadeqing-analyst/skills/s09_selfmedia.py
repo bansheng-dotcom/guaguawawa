@@ -17,6 +17,27 @@ from . import _common as c
 NAME = "selfmedia"
 DESC = "自媒体数据运营：normalize / dashboard / report"
 
+EXAMPLES = [
+    "selfmedia normalize --input artifacts/selfmedia_raw.json --output artifacts/normalized.json",
+    "selfmedia dashboard --input artifacts/normalized.json --output artifacts/dashboard.json",
+    "selfmedia report --input artifacts/dashboard.json --output artifacts/daily_report.md",
+]
+RETURNS = {
+    "normalize": {"normalized_path": "归一 JSON 路径", "platform_count": "平台数",
+                  "fields": "统一字段", "records": "归一记录"},
+    "dashboard": {"total_fans": "总粉丝（快照）", "total_new_fans": "新增粉丝（求和）",
+                  "total_revenue": "总收入", "hhi": "集中度", "hhi_grade": "集中度评级",
+                  "stale_count": "过期平台数", "status": "ready/partial/failed",
+                  "by_platform": "平台明细"},
+    "report": {"report_path": "日报路径", "status": "ready/partial/failed",
+               "platform_count": "平台数", "total_fans": "总粉丝",
+               "total_revenue": "总收入"},
+}
+NOT_FOR = [
+    "需要跨平台原始数据抓取 → 取数归 R05/R18",
+    "长期趋势与归因 → 用 explore/rootcause，本技能只做日报快照",
+]
+
 PLATFORMS = ["小红书", "抖音", "知乎", "B站", "公众号"]
 PLATFORM_ALIASES = {
     "douyin": "抖音",

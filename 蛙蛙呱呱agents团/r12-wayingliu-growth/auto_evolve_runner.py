@@ -2,64 +2,25 @@
 # -*- coding: utf-8 -*-
 """auto_evolve_runner.py - R12 蛙引流 · 增长运营官 十轮渐进式演进物理调度执行器。
 
-严格贯彻《SOP_AGENT_EVOLUTION_UNIVERSAL.md v9.0》要求：
-1. 真正的 10 轮分步执行状态机 (Round 1 -> Round 10) 与推荐 3 轮批次执行 (Batch 1~3 / Stage 1~3)；
-2. 每一轮包含完整的五步闭环：
-   - 步骤 1: 穿透体检 (Reality Audit)
-   - 步骤 2: 标杆对齐 (Benchmark Sourcing)
-   - 步骤 3: 架构跃迁与引擎加载 (Architectural Upgrade)
-   - 步骤 4: 物理工件生成与校验 (Physical Artifact Validation)
-   - 步骤 5: 双轨零破坏回归门禁 (Dual Zero-Regression Gate - 原基准测试 + L01-L10集成测试)
-3. 状态机记录落盘至 workspace/evolution_state.json，每轮独立打卡，失败强阻断熔断。
-
-用法：
-    python auto_evolve_runner.py --status           # 查看当前演进轮次状态
-    python auto_evolve_runner.py --round 1          # 仅执行指定第 N 轮演进 (1~10)
-    python auto_evolve_runner.py --stage 1          # 执行指定 Stage/Batch 1 (L01~L03 基石阶段)
-    python auto_evolve_runner.py --batch 1          # 等同于 --stage 1
-    python auto_evolve_runner.py --stage 2          # 执行指定 Stage/Batch 2 (L04~L06 深度阶段)
-    python auto_evolve_runner.py --stage 3          # 执行指定 Stage/Batch 3 (L07~L10 交付阶段)
-    python auto_evolve_runner.py --run-all          # 自动化驱动 10 轮全打卡
-    python auto_evolve_runner.py --reset            # 重置演进状态机
+共享实现：`shared/engines/auto_evolve_runner.AutoEvolveCore`（本文件仅保留该角色领域数据与薄适配）。
 """
 from __future__ import annotations
 
 import argparse
-import datetime
-import json
 import os
-
-import subprocess
 import sys
-# --- 引导仓库根入 sys.path：本文件可被直接 `python xxx.py` 执行 ---
-_boot = os.path.dirname(os.path.abspath(__file__))
-while _boot and not os.path.isdir(os.path.join(_boot, "core")):
-    _boot = os.path.dirname(_boot)
-if _boot and _boot not in sys.path:
-    sys.path.insert(0, _boot)
-from core.base.workspace import role_workspace  # noqa: E402
 import time
 from typing import Any, Dict, List, Optional
 
-# Windows 终端 Unicode 编码安全防御
-if hasattr(sys.stdout, "reconfigure"):
-    try:
-        sys.stdout.reconfigure(encoding="utf-8")
-    except Exception:
-        pass
-if hasattr(sys.stderr, "reconfigure"):
-    try:
-        sys.stderr.reconfigure(encoding="utf-8")
-    except Exception:
-        pass
+from core.base.workspace import role_workspace
+from shared.engines.auto_evolve_runner import (
+    NOW,
+    AutoEvolveCore,
+    RoundFlow,
+    bootstrap,
+)
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-AGENTS = os.path.dirname(HERE)
-REPO_ROOT = os.path.dirname(AGENTS)
-for p in (HERE, AGENTS, REPO_ROOT):
-    if p not in sys.path:
-        sys.path.insert(0, p)
-
+HERE, AGENTS, REPO_ROOT = bootstrap(__file__)
 WS = os.path.join(role_workspace(HERE))
 STATE_FILE = os.path.join(WS, "evolution_state.json")
 
@@ -167,129 +128,68 @@ EVOLUTION_STAGES = [
     },
 ]
 
-
-def load_state() -> Dict[str, Any]:
-    if os.path.exists(STATE_FILE):
-        try:
-            with open(STATE_FILE, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            pass
-    return {
+_CORE = AutoEvolveCore(
+    role="r12-wayingliu-growth",
+    here=HERE,
+    state_file=STATE_FILE,
+    stages=EVOLUTION_STAGES,
+    empty_state={
         "agent": "r12-wayingliu-growth",
-        "initialized_at": datetime.datetime.now().isoformat(),
+        "initialized_at": NOW,
         "stage": 1,
         "rounds_completed": 0,
         "current_round": 0,
         "completed_rounds": [],
         "round_history": [],
         "status": "INIT",
-    }
+    },
+    save_makedirs=True,
+    regression="pytest",
+    regression_baseline_any=("全绿", "通过"),
+)
+
+_FLOW = RoundFlow(
+    audit_caption="[步骤 1/5] 穿透体检 (Reality Audit)...",
+    audit_label="   审查要点: ",
+    bench_caption="[步骤 2/5] 标杆对齐 (Benchmark Sourcing)...",
+    bench_label="   对标库: ",
+    upgrade_mode="import",
+    upgrade_caption="[步骤 3/5] 架构跃迁与引擎加载...",
+    artifact_placement="step4",
+    cli_caption="[步骤 4/5] 物理工件生成与命令级探针校验...",
+    cli_fail_mode="either",
+    cli_fail="   ❌ 探针命令校验失败 (exit={rc}):\n{either}",
+    cli_ok="   ✅ 探针命令校验通过: {out}...",
+    cli_ok_mode="head100",
+    regression_caption="[步骤 5/5] 双轨零破坏回归门禁 (Dual Zero-Regression Gate)...",
+    regression_fail="   ❌ 回归门禁校验失败！存在破坏性变更或用例失败！",
+    regression_ok="   ✅ 回归门禁 100% 绿灯通过！",
+    record_mode="r12",
+    state_mode="r12",
+    final="\n🎉 [AUTO-EVOLVE] 第 {round:02d} 轮演进打卡成功！已持久化至 {state_file}\n",
+)
+
+
+def load_state() -> Dict[str, Any]:
+    return _CORE.load_state()
 
 
 def save_state(state: Dict[str, Any]) -> None:
-    os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(state, f, ensure_ascii=False, indent=2)
+    _CORE.save_state(state)
 
 
 def run_cmd(argv: List[str]) -> tuple[int, str, str]:
-    env = dict(os.environ)
-    env["PYTHONIOENCODING"] = "utf-8"
-    p = subprocess.run(argv, cwd=HERE, capture_output=True, text=True, encoding="utf-8", env=env)
-    return p.returncode, p.stdout, p.stderr
+    return _CORE.run_cmd(argv)
 
 
 def run_dual_regression() -> bool:
     """运行双轨零破坏回归门禁：全量基准测试 + 演进集成测试。"""
-    # 1. 运行原有基准测试套件
-    rc_base, stdout_base, stderr_base = run_cmd([sys.executable, "run_tests.py"])
-    if rc_base != 0 or ("全绿" not in stdout_base and "通过" not in stdout_base):
-        print(f"[REGRESSION FAIL] 基准测试未通过:\n{stdout_base}\n{stderr_base}")
-        return False
-
-    # 2. 运行 pytest 集成测试
-    rc_pytest, stdout_pytest, stderr_pytest = run_cmd([sys.executable, "-m", "pytest", "tests"])
-    if rc_pytest != 0 or "passed" not in stdout_pytest:
-        print(f"[REGRESSION FAIL] pytest 测试未通过:\n{stdout_pytest}\n{stderr_pytest}")
-        return False
-
-    return True
+    return _CORE.dual_regression()
 
 
 def execute_round(round_num: int) -> bool:
     """执行单个具体轮次的演进闭环。"""
-    if round_num < 1 or round_num > 10:
-        print(f"[ERROR] 轮次超限: {round_num} (有效范围 1~10)")
-        return False
-
-    stage = EVOLUTION_STAGES[round_num - 1]
-    print("\n" + "=" * 80)
-    print(f"🚀 [AUTO-EVOLVE] 正在启动第 {round_num:02d} / 10 轮升级演进...")
-    print(f"   阶梯定位: {stage['layer']} - {stage['name']}")
-    print(f"   开源对标: {stage['bench']}")
-    print("=" * 80)
-
-    # 步骤 1: 穿透体检 (Reality Audit)
-    print(f"[步骤 1/5] 穿透体检 (Reality Audit)...")
-    print(f"   审查要点: {stage['audit']}")
-
-    # 步骤 2: 标杆对齐 (Benchmark Sourcing)
-    print(f"[步骤 2/5] 标杆对齐 (Benchmark Sourcing)...")
-    print(f"   对标库: {stage['bench']}")
-
-    # 步骤 3: 架构跃迁与引擎加载 (Architectural Upgrade)
-    print(f"[步骤 3/5] 架构跃迁与引擎加载...")
-    module_name = stage["engine_module"]
-    try:
-        __import__(module_name)
-        print(f"   ✅ 核心引擎已成功装配: {module_name}")
-    except ImportError as e:
-        print(f"   ❌ 引擎加载失败: {module_name}, 错误: {e}")
-        return False
-
-    # 步骤 4: 物理工件生成与校验 (Physical Artifact Validation)
-    print(f"[步骤 4/5] 物理工件生成与命令级探针校验...")
-    expected_file = os.path.join(HERE, stage["artifact_expected"])
-    if not os.path.exists(expected_file):
-        print(f"   ❌ 关键物理工件缺失: {stage['artifact_expected']}")
-        return False
-    print(f"   ✅ 关键物理工件存在: {stage['artifact_expected']}")
-
-    rc, stdout, stderr = run_cmd(stage["verify_cmd"])
-    if rc != 0:
-        print(f"   ❌ 探针命令校验失败 (exit={rc}):\n{stderr or stdout}")
-        return False
-    print(f"   ✅ 探针命令校验通过: {stdout.strip()[:100]}...")
-
-    # 步骤 5: 双轨零破坏回归门禁 (Dual Zero-Regression Gate)
-    print(f"[步骤 5/5] 双轨零破坏回归门禁 (Dual Zero-Regression Gate)...")
-    if not run_dual_regression():
-        print(f"   ❌ 回归门禁校验失败！存在破坏性变更或用例失败！")
-        return False
-    print(f"   ✅ 回归门禁 100% 绿灯通过！")
-
-    # 状态机打卡落盘
-    state = load_state()
-    round_record = {
-        "round": round_num,
-        "layer": stage["layer"],
-        "name": stage["name"],
-        "bench": stage["bench"],
-        "completed_at": datetime.datetime.now().isoformat(),
-        "status": "PASSED",
-    }
-    state["current_round"] = round_num
-    if round_num not in state.get("completed_rounds", []):
-        state.setdefault("completed_rounds", []).append(round_num)
-    state["rounds_completed"] = len(state["completed_rounds"])
-    state["stage"] = 1 if round_num <= 3 else (2 if round_num <= 6 else 3)
-    state["status"] = "ALL_GREEN" if state["rounds_completed"] >= 10 else "IN_PROGRESS"
-    state.setdefault("round_history", []).append(round_record)
-    save_state(state)
-
-    print(f"\n🎉 [AUTO-EVOLVE] 第 {round_num:02d} 轮演进打卡成功！已持久化至 {STATE_FILE}\n")
-    return True
+    return _CORE.run_round(round_num, _FLOW)
 
 
 def execute_batch(batch_num: int) -> bool:

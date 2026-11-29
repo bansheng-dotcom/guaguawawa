@@ -86,3 +86,6 @@ keyword_map:
   - 依赖图
   - 波次
   - rag状态
+knowledge_domains:
+- operations
+knowledge_budget: 12000

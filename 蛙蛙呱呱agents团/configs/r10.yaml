@@ -83,3 +83,6 @@ keyword_map:
   - 字幕对齐
   - whisper
   - srt
+knowledge_domains:
+- product
+knowledge_budget: 12000

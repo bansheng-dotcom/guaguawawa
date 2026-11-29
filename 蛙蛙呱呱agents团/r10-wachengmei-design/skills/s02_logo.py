@@ -19,6 +19,27 @@ from . import _common as c
 NAME = "logo"
 DESC = "Logo图标与品牌VI：logo/favicon"
 
+EXAMPLES = [
+    "logo logo --input artifacts/logo.json",
+    "logo favicon --input artifacts/favicon.json",
+]
+RETURNS = {
+    "logo": {
+        "ok": "是否全部通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "mark_type": "命中的 mark 类型",
+        "concept_count": "概念数", "tests_passed": "通过的尺寸测试数",
+    },
+    "favicon": {
+        "ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "variant_count": "变体数", "source": "源 SVG 路径",
+    },
+}
+NOT_FOR = [
+    "AI 生图/插画出图 → imagegen",
+    "品牌定位、命名与语调文案 → r11 内容主笔",
+    "前端图标组件的落地实现 → r09 代码工程官",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "", sev: str = "OK") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": sev if ok else "BLOCKER"}

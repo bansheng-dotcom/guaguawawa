@@ -19,6 +19,36 @@ from . import _common as c
 NAME = "facts"
 DESC = "事实与来源检查：check（五维核查：可追溯/来源质量/引用/精度/覆盖）与 trace（单数字回溯）"
 
+EXAMPLES = [
+    "facts check --input artifacts/facts.json",
+    "facts trace --input artifacts/numbers.json --text artifacts/source.md",
+]
+RETURNS = {
+    "check": {
+        "dimension_results": "五维 {traceability, source_quality, citation, precision, coverage} 的 violations/checked",
+        "violations": "全部违例 [{fact_id, rule, detail, severity}]",
+        "violation_count": "违例总数",
+        "blocking_count": "critical/high 阻断数",
+        "warn_count": "非阻断违例数",
+        "verdict": "PASS / FAIL",
+        "next": "下一步提示",
+    },
+    "trace": {
+        "traces": "逐数字 {number, status, found_raw, found_compressed, source_snippet}",
+        "total": "数字总数",
+        "verified_count": "可逐字回溯数",
+        "drift_count": "精度漂移数",
+        "hallucinated_count": "查无此数数",
+        "verdict": "PASS / FAIL",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "替作者补来源或改数字不是评审职责（评审只记录不修复）",
+    "需要外部检索新来源/发现新事实不是本角色职责（本技能只核对已给 source）",
+    "主观观点、预测与立场的真伪判定",
+]
+
 ACTIONS = {
     "check": "五维事实核查：可追溯/来源质量/引用完整性/精度一致/覆盖",
     "trace": "单数字逐个回溯 source 文本，找原始片段",

@@ -21,13 +21,26 @@
 2. `evaluate` 按容差做确定性达标判定（≥ / ≤ / = 三类算子）；
 3. `export` 一键编译下游可直接消费的三件套：`dataeng_spec.json`、
    `dataeng_gates.sql`（DDL CHECK 约束）、`dbt_schema.yml`（generic tests）。
+
+路径定位 / 文本读取 / Markdown 表格解析 / 目标解析 / 落盘由
+`shared.engines.spec_ledger.SpecLedgerCore` 承载；本文件保留原类名、原模块级
+函数名与数据工程领域口径。
 """
 from __future__ import annotations
 
 import json
 import os
 import re
+import sys
 from typing import Any, Dict, List, Optional
+
+for _p in (os.path.dirname(os.path.abspath(__file__)),
+           os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+           os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.spec_ledger import SpecLedgerCore  # noqa: E402
 
 _SPEC_NAME = "DATAENG_SPEC.md"
 _EXPECTED_GATES = 8
@@ -36,61 +49,34 @@ _EXPECTED_REDLINES = 4
 
 
 def _split_row(line: str) -> List[str]:
-    return [c.strip() for c in line.strip().strip("|").split("|")]
+    return SpecLedgerCore._split_table_row(line)
 
 
 def _is_sep(line: str) -> bool:
-    return bool(re.match(r"^\|[\s:\-|]+\|$", line.strip()))
+    return SpecLedgerCore._is_table_sep(line)
 
 
 def _section_lines(text: str, heading: str) -> List[str]:
-    lines = text.splitlines()
-    out: List[str] = []
-    inside = False
-    for line in lines:
-        if line.startswith("## "):
-            inside = heading in line
-            continue
-        if inside:
-            out.append(line)
-    return out
+    return SpecLedgerCore._section_lines(text, heading)
 
 
 def _table_rows(lines: List[str]) -> List[List[str]]:
-    rows: List[List[str]] = []
-    seen_table = False
-    for line in lines:
-        if line.strip().startswith("|"):
-            if _is_sep(line):
-                seen_table = True
-                continue
-            cells = _split_row(line)
-            if not seen_table:
-                continue  # 表头
-            if cells and any(cells):
-                rows.append(cells)
-        else:
-            seen_table = False
-    return rows
+    return SpecLedgerCore._table_rows(lines)
 
 
 def parse_target(cell: str) -> Dict[str, Any]:
     """解析 `≥ 99.5%` / `≤ 15 min` / `= 100%` → 算子 + 数值 + 单位。"""
-    m = re.search(r"(≥|<=|≤|<|>|=)\s*([\d.]+)\s*(%|min|小时|h|天)?", cell)
-    if not m:
-        return {"op": "=", "value": 0.0, "unit": "", "raw": cell}
-    op = {"<=": "≤", "<": "≤", ">": "≥", ">=": "≥"}.get(m.group(1), m.group(1))
-    value = float(m.group(2))
-    unit = m.group(3) or ""
-    return {"op": op, "value": value, "unit": unit, "raw": cell.strip()}
+    return SpecLedgerCore._parse_target(cell)
 
 
-class DataEngSpecLedger:
+class DataEngSpecLedger(SpecLedgerCore):
     """L04 领域账本：唯一信任源 → 可执行门禁 + 跨端导出。"""
 
+    ROLE = "r18-washucang-dataeng"
+    SPEC_NAME = _SPEC_NAME
+
     def __init__(self, spec_path: Optional[str] = None):
-        here = os.path.dirname(os.path.abspath(__file__))
-        self.spec_path = spec_path or os.path.join(os.path.dirname(here), _SPEC_NAME)
+        self.spec_path = spec_path or self._default_spec_path()
 
     # ------------------------------------------------------------------ #
     # 解析
@@ -98,8 +84,7 @@ class DataEngSpecLedger:
     def load_spec(self) -> Dict[str, Any]:
         if not os.path.exists(self.spec_path):
             raise FileNotFoundError(f"[SPEC MISSING] 领域账本不存在：{self.spec_path}")
-        with open(self.spec_path, encoding="utf-8") as f:
-            text = f.read()
+        text = self._read_text(self.spec_path)
 
         m = re.search(r"版本：\s*(v[\d.]+)", text)
         if not m:
@@ -239,8 +224,7 @@ class DataEngSpecLedger:
         spec = self.load_spec()
         os.makedirs(export_dir, exist_ok=True)
         json_path = os.path.join(export_dir, "dataeng_spec.json")
-        with open(json_path, "w", encoding="utf-8") as f:
-            json.dump(spec, f, ensure_ascii=False, indent=2)
+        self._write_json(json_path, spec)
 
         th = spec["thresholds"]
         sql_path = os.path.join(export_dir, "dataeng_gates.sql")
@@ -261,8 +245,7 @@ class DataEngSpecLedger:
             f"-- {m['code']} {m['name']}: {m['definition']} → {m['target']['raw']}"
             for m in spec["metrics"].values()
         ])
-        with open(sql_path, "w", encoding="utf-8") as f:
-            f.write(sql + "\n")
+        self._write_text(sql_path, sql, newline=True)
 
         yml_path = os.path.join(export_dir, "dbt_schema.yml")
         yml = ["version: 2", "", "models:", "  - name: dataeng_pipeline_contract",
@@ -274,8 +257,7 @@ class DataEngSpecLedger:
         yml += ["    columns:",
                 f"      - name: null_ratio\n        tests:\n          - dbt_utils.accepted_range:\n              max_value: {th['max_null_ratio']}",
                 f"      - name: dup_ratio\n        tests:\n          - dbt_utils.accepted_range:\n              max_value: {th['max_dup_ratio']}"]
-        with open(yml_path, "w", encoding="utf-8") as f:
-            f.write("\n".join(yml) + "\n")
+        self._write_text(yml_path, "\n".join(yml), newline=True)
 
         return {"ok": True, "version": spec["version"], "export_dir": export_dir,
                 "json": json_path, "sql": sql_path, "dbt_schema": yml_path,

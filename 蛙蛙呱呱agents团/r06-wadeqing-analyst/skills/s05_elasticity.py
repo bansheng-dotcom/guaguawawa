@@ -21,6 +21,18 @@ from shared.methods import core  # noqa: E402
 NAME = "elasticity"
 DESC = "价格弹性：log-log OLS + R²（能力域5拆细·新增）"
 
+EXAMPLES = [
+    "elasticity --input artifacts/pricing.csv --price price --qty qty",
+]
+RETURNS = {
+    "elasticity": "价格弹性系数 b 与 R²（log-log OLS）",
+    "price": "价格列", "qty": "销量列",
+}
+NOT_FOR = [
+    "价格几乎不变或样本过少 → 弹性不可识别，先 describe 看分布",
+    "要估价格调整的因果效应 → 用 did/regression 控制混杂",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

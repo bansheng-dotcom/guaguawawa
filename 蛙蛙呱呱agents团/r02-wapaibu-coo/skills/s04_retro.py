@@ -17,6 +17,37 @@ from skills import _common as c
 NAME = "retro"
 DESC = "复盘与事故分析：postmortem/grade/action"
 
+EXAMPLES = [
+    "retro postmortem --input artifacts/incident.json",
+    "retro grade --input artifacts/retro_review.json",
+    "retro action --input artifacts/action_items.json",
+]
+RETURNS = {
+    "postmortem": {
+        "ok": "复盘是否达标", "checks": "分级/时间线/升级/根因/行动项门禁",
+        "severity": "严重度 1-5", "urgency": "紧急度 1-5",
+        "escalated": "是否在时限内升级", "action_count": "行动项数",
+        "timeline_ok": "时间线是否可解析且单调", "next": "下一步提示",
+    },
+    "grade": {
+        "ok": "是否无 LOSS 未闭环", "checks": "五维/说明/闭环门禁",
+        "grades": "list[{dim, met, note}]", "pass_count": "达标维度数",
+        "overall": "PASS/PARTIAL/FAIL", "unclosed_losses": "未闭环损失 list",
+        "next": "下一步提示",
+    },
+    "action": {
+        "ok": "是否无过期项", "checks": "owner/due/过期门禁",
+        "overdue": "list[{action, owner, due}]", "on_track_count": "未完成数",
+        "closure_rate": "闭环率 0-1", "done_count": "已完成数",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "只要日常项目群进度汇总 → 用 portfolio status",
+    "要做事后数据分析或根因贡献分解 → 用 R06 rootcause",
+    "事故正在发生的当下升级处置 → 先用 handoff 交接；复盘是事后动作",
+]
+
 _ESCALATION_TOKENS = ["升级", "通报", "escalat", "通知", "拉响"]
 
 

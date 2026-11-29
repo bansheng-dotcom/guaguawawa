@@ -36,6 +36,7 @@ for _p in (_HERE, _AGENTS, _REPO_ROOT):
 
 
 from shared import role_runtime
+from shared.skill_contract import enrich  # noqa: E402
 import argparse  # 统一元命令/报告
 import json
 import os
@@ -184,7 +185,7 @@ def make_manifest() -> Dict[str, Any]:
                "actions": [{"action": a, "help": h}
                             for a, h in m.ACTIONS.items()]}
               for m in SKILLS]
-    return {
+    return enrich({
         "role": role["id"], "dirs": DIRS,
         "name": "蛙稳码（代码工程官）", "title": role["title"],
         "capabilities": role["capabilities"], "inputs": role["inputs"],
@@ -210,7 +211,7 @@ def make_manifest() -> Dict[str, Any]:
         },
         "intent_routes": [{"keys": list(k), "skill": s, "action": a}
                           for k, s, a, _ in _INTENT_ROUTES],
-    }
+    }, SKILLS)
 
 
 def _run_demo() -> int:

@@ -5,6 +5,8 @@
 1. Bundle 清单化：schema 版本、逐工件 SHA256 指纹、字节数与数据血缘 (lineage)，下游可自校验；
 2. Vega-Lite 类型推断与规范校验：从真实数据列推断 nominal/quantitative/temporal，拒绝非法规范；
 3. SARIF 多规则注册：规则表驱动 level 映射、fingerprints 去重与 invocations 执行状态。
+
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
 """
 from __future__ import annotations
 
@@ -16,9 +18,15 @@ from core.base.workspace import role_workspace  # noqa: E402
 import time
 from typing import Any, Dict, List, Optional
 
+from shared.engines.asset_bundle import AssetBundleCore
 
-class AnalysisAssetBundle:
+
+class AnalysisAssetBundle(AssetBundleCore):
     """分析资产包导出器，让下游系统无需人肉转录直接机器解析。"""
+
+    ROLE = "r06-wadeqing-analyst"
+    BUNDLE_DIR_NAME = "bundles"
+    MANIFEST_NAME = "analysis_bundle"
 
     SCHEMA_VERSION = "2.0.0"
 
@@ -34,7 +42,7 @@ class AnalysisAssetBundle:
             here = os.path.dirname(os.path.abspath(__file__))
             workspace_dir = os.path.join(role_workspace(os.path.dirname(here)))
         self.workspace_dir = workspace_dir
-        os.makedirs(self.workspace_dir, exist_ok=True)
+        self._ensure_dir(self.workspace_dir)
 
     # ------------------------------------------------------------------ #
     # 导出
@@ -54,15 +62,9 @@ class AnalysisAssetBundle:
         artifacts = []
         for path, media_type in ((vega_path, "application/vnd.vega-lite+json"),
                                  (sarif_path, "application/sarif+json")):
-            with open(path, "rb") as f:
-                raw = f.read()
-            artifacts.append({
-                "name": os.path.basename(path),
-                "path": path,
-                "media_type": media_type,
-                "bytes": len(raw),
-                "sha256": hashlib.sha256(raw).hexdigest(),
-            })
+            artifacts.append(self._file_record(
+                path, name=os.path.basename(path),
+                extra={"media_type": media_type}))
 
         bundle_path = os.path.join(self.workspace_dir, f"analysis_bundle_{run_id}.json")
         bundle_content = {
@@ -88,8 +90,7 @@ class AnalysisAssetBundle:
         }
 
     def _write_json(self, path: str, payload: Dict[str, Any]) -> None:
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
+        AssetBundleCore._dump_json(path, payload)
 
     # ------------------------------------------------------------------ #
     # Vega-Lite
@@ -119,16 +120,16 @@ class AnalysisAssetBundle:
         if y_type != "quantitative":
             y_type = "quantitative"
 
-        return {
-            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-            "description": "R06 Auto-Generated Analysis Visual Specification",
-            "data": {"values": data_values},
-            "mark": report_data.get("mark", "bar"),
-            "encoding": {
+        return self._vega_document(
+            schema="https://vega.github.io/schema/vega-lite/v5.json",
+            description="R06 Auto-Generated Analysis Visual Specification",
+            data={"values": data_values},
+            mark=report_data.get("mark", "bar"),
+            encoding={
                 "x": {"field": x_field, "type": x_type, "axis": {"title": x_field}},
                 "y": {"field": y_field, "type": y_type, "axis": {"title": y_field}},
             },
-        }
+        )
 
     def validate_vega_spec(self, spec: Dict[str, Any]) -> Dict[str, Any]:
         """按 Vega-Lite 核心约束做最小规范校验。"""
@@ -178,25 +179,20 @@ class AnalysisAssetBundle:
                 "partialFingerprints": {"primaryLocationLineHash": fingerprint[:32]},
             })
 
-        return {
-            "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
-            "version": "2.1.0",
-            "runs": [{
-                "tool": {
-                    "driver": {
-                        "name": "R06-Wadeqing-Analyst",
-                        "semanticVersion": "8.0.0",
-                        "rules": [dict(r) for r in self.SARIF_RULES],
-                    }
-                },
-                "invocations": [{
-                    "executionSuccessful": True,
-                    "endTimeUtc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                    "workingDirectory": {"uri": "."},
-                }],
-                "results": results,
-            }],
+        driver = {
+            "name": "R06-Wadeqing-Analyst",
+            "semanticVersion": "8.0.0",
+            "rules": [dict(r) for r in self.SARIF_RULES],
         }
+        invocations = [{
+            "executionSuccessful": True,
+            "endTimeUtc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "workingDirectory": {"uri": "."},
+        }]
+        return self._sarif_document(
+            driver, results, invocations=invocations,
+            schema="https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+            version="2.1.0")
 
     # ------------------------------------------------------------------ #
     # 自校验
@@ -216,8 +212,7 @@ class AnalysisAssetBundle:
             if not os.path.exists(path):
                 missing.append(art.get("name", path))
                 continue
-            with open(path, "rb") as f:
-                actual = hashlib.sha256(f.read()).hexdigest()
+            actual = self._sha256_file(path)
             if actual != art.get("sha256"):
                 mismatches.append(art.get("name", path))
 

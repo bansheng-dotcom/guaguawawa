@@ -1,32 +1,39 @@
 # -*- coding: utf-8 -*-
-"""L09 会话记忆层 (Persistent Session State & Disambiguation Memory Layer)
-对标开源: MemGPT (Letta) / LangGraph State Store (Stars > 14k)
-架构跃迁设计:
-1. 记忆分层与槽位管理 (Hierarchical Memory & Multi-Slot State):
-   - 参考 MemGPT 分层架构设计：Core Memory (工作区活跃槽位/固定上下文) + Recall Memory (多轮交互历史链) + Archival Storage (快照树库)；
-   - 细粒度四槽位 (Metric / Dimension / TimeWindow / Filter) 状态管理，并支持动态槽位与置信度打标。
-2. 版本快照树与一键无损回滚 (Snapshot Tree & Safe Rollback):
-   - 参考 LangGraph State Store Checkpointing：每轮执行记录全量状态版本链 (snapshot_id, parent_id, timestamp, tags)；
-   - 支持根据 snapshot_id 或 turn 回滚，保留回滚历史线并支持多步撤销 (undo) / 重做 (redo) 与分支溯源。
-3. 多跳上下文追踪与代词/指代多重消歧 (Multi-Hop Disambiguation Engine):
-   - 解析“刚才的”、“前一次”、“上个月的口径”、“换成按省份看刚才的指标”、“回退到第一个方案”等长距离和局部代词；
-   - 局部重载机制：仅更新查询中明确变更的槽位，未变槽位精准继承上一轮状态。
+"""L09 会话记忆层（r06 薄适配器）：持久化会话状态、槽位/快照树与代词消歧。
+
+对标开源: MemGPT (Letta) / LangGraph State Store (Stars > 14k)。
+
+JSON 原子落盘 / 时间戳 / 角色路径由
+`shared.engines.session_memory.SessionMemoryCore` 承载；本文件保留原类名
+`AnalysisSessionMemoryPool`、原方法签名与分析领域消歧规则。
 """
 from __future__ import annotations
 import contextlib
 import copy
-import hashlib
 import json
 import os
+import sys
+
 from core.base.workspace import role_workspace  # noqa: E402
 
 import re
 import time
 from typing import Any, Dict, List, Optional, Tuple, Union
 
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+_agents = os.path.dirname(_role)
+for _p in (_here, _role, _agents):
+    if _p not in sys.path:
+        sys.path.append(_p)
 
-class AnalysisSessionMemoryPool:
+from shared.engines.session_memory import SessionMemoryCore  # noqa: E402
+
+
+class AnalysisSessionMemoryPool(SessionMemoryCore):
     """会话记忆池，支持上下文穿透、细粒度槽位记忆、快照树管理与自然语言指代消歧。"""
+
+    ROLE = "r06"
 
     DEFAULT_SLOTS = {
         "metric": "amount",
@@ -69,32 +76,27 @@ class AnalysisSessionMemoryPool:
 
     def load(self) -> None:
         """从持久化文件加载会话状态。若旧版本结构存在，平滑兼容迁移。"""
-        if os.path.exists(self.state_file):
-            try:
-                with open(self.state_file, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                    if isinstance(data, dict):
-                        # 兼容老数据结构并升级
-                        self.current_state.update(data)
-                        if "slots" not in self.current_state:
-                            self.current_state["slots"] = {
-                                "metric": self.current_state.get("last_active_metric", "amount"),
-                                "dimension": self.current_state.get("last_active_dimension", "channel"),
-                                "time_window": self.current_state.get("last_active_time_window", "2024-01"),
-                                "filters": {},
-                                "extra_slots": {},
-                            }
-                        if "branch_tree" not in self.current_state:
-                            self.current_state["branch_tree"] = {
-                                "root": "genesis",
-                                "current": self.current_state.get("current_snapshot_id", "genesis"),
-                                "nodes": {},
-                            }
-                        for key, default in (("slot_confidences", {}), ("schemes", {}),
-                                             ("redo_stack", []), ("active_turn", 0)):
-                            self.current_state.setdefault(key, default)
-            except Exception:
-                pass
+        data = self._read_json_loose(self.state_file, None)
+        if isinstance(data, dict):
+            # 兼容老数据结构并升级
+            self.current_state.update(data)
+            if "slots" not in self.current_state:
+                self.current_state["slots"] = {
+                    "metric": self.current_state.get("last_active_metric", "amount"),
+                    "dimension": self.current_state.get("last_active_dimension", "channel"),
+                    "time_window": self.current_state.get("last_active_time_window", "2024-01"),
+                    "filters": {},
+                    "extra_slots": {},
+                }
+            if "branch_tree" not in self.current_state:
+                self.current_state["branch_tree"] = {
+                    "root": "genesis",
+                    "current": self.current_state.get("current_snapshot_id", "genesis"),
+                    "nodes": {},
+                }
+            for key, default in (("slot_confidences", {}), ("schemes", {}),
+                                 ("redo_stack", []), ("active_turn", 0)):
+                self.current_state.setdefault(key, default)
 
     # ------------------------------------------------------------------ #
     # 跨进程文件锁（TTL 防死锁）
@@ -141,10 +143,7 @@ class AnalysisSessionMemoryPool:
         """在 TTL 文件锁保护下原子持久化会话状态至 JSON 文件。"""
         os.makedirs(os.path.dirname(self.state_file), exist_ok=True)
         with self._file_lock():
-            tmp_file = f"{self.state_file}.tmp_{os.getpid()}"
-            with open(tmp_file, "w", encoding="utf-8") as f:
-                json.dump(self.current_state, f, ensure_ascii=False, indent=2)
-            os.replace(tmp_file, self.state_file)
+            self._atomic_write_json(self.state_file, self.current_state)
 
     def record_turn(
         self,
@@ -231,7 +230,7 @@ class AnalysisSessionMemoryPool:
 
     def resolve_pronouns(self, query: str) -> Dict[str, Any]:
         """对模糊代词、相对时间与局部微调进行多跳上下文指代消歧。
-        
+
         支持代词识别：
         - “刚才的/之前的/上次的/同样/延续/照旧”
         - “把刚才的指标换成转化率” -> 继承 dimension/time_window，仅更新 metric
@@ -493,4 +492,3 @@ class AnalysisSessionMemoryPool:
             "redo_available": len(self.current_state.get("redo_stack", [])),
             "snapshots_count": len(self.current_state.get("snapshots", {})),
         }
-

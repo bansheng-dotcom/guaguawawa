@@ -19,6 +19,29 @@ from . import _common as c
 NAME = "xhs"
 DESC = "小红书发布包：note/score/compliance"
 
+EXAMPLES = [
+    "xhs note --input artifacts/xhs.json",
+    "xhs score --input artifacts/xhs.json",
+    "xhs compliance --input artifacts/xhs.json",
+]
+RETURNS = {
+    "note": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+             "next": "下一步提示", "title_len": "标题字数",
+             "body_len": "正文字数", "tag_count": "标签数"},
+    "score": {"ok": "是否通过", "checks": "8 项快检+附加检查",
+              "verdict": "PASS/FAIL", "next": "下一步提示",
+              "format": "格式名", "ces_reference": "CES 参考区间",
+              "passed": "8 项通过数", "total": "固定 8",
+              "keyword_counts": "关键词出现次数", "publish_time": "建议发布时间"},
+    "compliance": {"ok": "是否通过", "checks": "逐项检查",
+                   "verdict": "PASS/FAIL", "next": "下一步提示"},
+}
+NOT_FOR = [
+    "要校验通用长文（非小红书）→ 用 copy article",
+    "需要平台改写与发布授权 → 用 platform adapt/publish",
+    "需要正文生成 → 用 content_chain rewrite/final",
+]
+
 TITLE_MAX = 20          # 标题 ≤20 字（emoji 计 1 字）
 BODY_MIN, BODY_MAX = 550, 650
 TAGS_MIN, TAGS_MAX = 3, 8

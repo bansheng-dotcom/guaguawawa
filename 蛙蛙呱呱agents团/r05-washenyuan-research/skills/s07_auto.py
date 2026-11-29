@@ -19,6 +19,29 @@ ACTIONS = {
     "track": "研究运行追踪",
 }
 
+EXAMPLES = [
+    "auto plan --input artifacts/research_plan.json",
+    "auto track --input artifacts/research_runs.json",
+]
+RETURNS = {
+    "plan": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "question_count": "研究问题数", "coverage_matrix": "问题 × 来源覆盖计划",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+    "track": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "run_count": "运行次数", "completed_runs": "已完成运行数",
+        "completion_rate": "完成率", "coverage_gaps": "未被覆盖的计划问题",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "看板/自动化排程落地 → 交 r16 自动化角色",
+    "研究结论本身的统计检验 → 交 r06 分析师",
+    "替老板确定研究优先级 → 本角色只呈计划与缺口，拍板归 r01 主理人",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

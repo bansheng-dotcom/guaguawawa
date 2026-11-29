@@ -26,6 +26,23 @@ except ImportError:  # pragma: no cover
 NAME = "brandcheck"
 DESC = "品牌一致性检查：check（颜色/字体/对比度）"
 
+EXAMPLES = [
+    "brandcheck check --input artifacts/artifact.json",
+    "brandcheck check --input artifacts/artifact.json --design DESIGN.md",
+]
+RETURNS = {
+    "check": {
+        "ok": "是否一致", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "修复建议", "design": "DESIGN.md 路径",
+        "palette_size": "令牌色数", "outside_colors": "越界颜色",
+    },
+}
+NOT_FOR = [
+    "设计系统检索与九段式审计 → designsys",
+    "品牌定位与语调文案撰写 → r11 内容主笔",
+    "前端样式落地与主题切换实现 → r09 代码工程官",
+]
+
 _ROLE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_DESIGN = os.path.join(_ROLE, "DESIGN.md")
 CONTRAST_MIN = 4.5

@@ -16,9 +16,13 @@ import re
 import uuid
 from typing import Any, Dict, List, Optional, Tuple
 
+from shared.engines.reflexive_healer import ReflexiveHealerCore
 
-class ReflexiveHealer:
+
+class ReflexiveHealer(ReflexiveHealerCore):
     """交易合规安全红线拦截与反思自愈引擎。"""
+
+    ROLE = "r14-wajiaoyi-commerce"
 
     # 严禁红线关键词（越权财务与虚假改账移交 R03）
     ACCOUNTING_FRAUD_REDLINES = [
@@ -36,20 +40,20 @@ class ReflexiveHealer:
         text = str(action_or_text)
 
         # 1. 越权改账检查 (移交 R03)
-        for kw in self.ACCOUNTING_FRAUD_REDLINES:
-            if kw in text:
-                raise ValueError(
-                    f"[REDLINE BLOCKED] 触犯角色边界：检测到篡改历史财务记录行为 '{kw}'。"
-                    f"R14 仅负责交易与履约执行，财务调账与冲正必须移交 R03 (蛙守线 · 财务精算与合规官)。"
-                )
+        kw = self._find_keyword(text, self.ACCOUNTING_FRAUD_REDLINES)
+        if kw is not None:
+            raise ValueError(
+                f"[REDLINE BLOCKED] 触犯角色边界：检测到篡改历史财务记录行为 '{kw}'。"
+                f"R14 仅负责交易与履约执行，财务调账与冲正必须移交 R03 (蛙守线 · 财务精算与合规官)。"
+            )
 
         # 2. 负数与非法扣款检查
-        for kw in self.UNAUTHORIZED_NEGATIVE:
-            if kw in text:
-                raise ValueError(
-                    f"[REDLINE BLOCKED] 触犯交易合规红线：检测到非法金额操作 '{kw}'。"
-                    f"严禁未经有效优惠券授权生成负数或零元结算订单。"
-                )
+        kw = self._find_keyword(text, self.UNAUTHORIZED_NEGATIVE)
+        if kw is not None:
+            raise ValueError(
+                f"[REDLINE BLOCKED] 触犯交易合规红线：检测到非法金额操作 '{kw}'。"
+                f"严禁未经有效优惠券授权生成负数或零元结算订单。"
+            )
 
         return {"status": "passed", "action": action_or_text, "blocked": False}
 

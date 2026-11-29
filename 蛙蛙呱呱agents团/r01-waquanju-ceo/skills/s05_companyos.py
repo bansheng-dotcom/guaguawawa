@@ -17,6 +17,29 @@ from . import _common as c
 NAME = "companyos"
 DESC = "公司OS与治理：os/scorecard/ids/freeze"
 
+EXAMPLES = [
+    "companyos os --input examples/companyos.json",
+    "companyos freeze --input freeze.json",
+]
+RETURNS = {
+    "ok": "门禁是否全部通过",
+    "checks": "list[{ok, msg, dim, sev}]：逐条判据",
+    "components": "（仅 os）六大组件清单",
+    "metric_count": "（仅 scorecard）指标数量",
+    "red_items": "（仅 scorecard）状态为 red 的指标名",
+    "issue_count": "（仅 ids）问题数量",
+    "decision_type": "（仅 freeze）决策类型",
+    "freeze_days": "（仅 freeze）该类型冷却天数",
+    "days_elapsed": "（仅 freeze）距决策已过天数",
+    "in_lock": "（仅 freeze）是否仍在冷却期",
+    "re_decide_allowed": "（仅 freeze）是否允许重议",
+}
+NOT_FOR = [
+    "裁定某个具体经营决策 → 用 decide；本技能只管治理机制是否就位",
+    "统计记分卡数字、做趋势/归因 → 用 r06，R01 只校验指标结构",
+    "把治理结论写进董事会材料 → 用 boardroom memo",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "", sev: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim,

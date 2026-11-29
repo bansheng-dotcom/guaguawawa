@@ -23,6 +23,30 @@ from . import _common as c
 NAME = "tracking"
 DESC = "实验追踪：experiment/run"
 
+EXAMPLES = [
+    "tracking experiment --input examples/tracking_experiment.json",
+    "tracking run --input examples/tracking_run.json",
+]
+RETURNS = {
+    "experiment": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "experiment_id": "实验 ID", "use_case": "用例类型",
+        "experiment_kind": "实验类型标签", "narrative": "一句话说明",
+    },
+    "run": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "run_id": "运行 ID", "metric_count": "指标数",
+        "param_count": "参数数", "narrative": "一句话说明",
+    },
+}
+NOT_FOR = [
+    "模型注册入库与版本阶段流转 → registry",
+    "评估集、评分器与发布候选裁决 → evaluation / release",
+    "描述统计与假设检验 → r06 统计分析（describe/ttest/anova）",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

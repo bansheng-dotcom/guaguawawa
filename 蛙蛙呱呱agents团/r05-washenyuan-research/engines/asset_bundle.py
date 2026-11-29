@@ -11,14 +11,16 @@
   SHA256，verify_bundle 逐件复核存在性/大小/摘要，任何追加篡改或截断都会被判定；
 - Vega-Lite 声明式图表描述符：只交付数据与编码、不交付渲染实现，R06 直接消费。
 
-纯标准库实现，Windows 路径安全（全部 os.path.join / os.makedirs）。
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
 """
 from __future__ import annotations
+
 import datetime
-import hashlib
 import json
 import os
 from typing import Any, Dict, List, Optional, Tuple
+
+from shared.engines.asset_bundle import AssetBundleCore
 
 SARIF_SCHEMA = ("https://docs.oasis-open.org/sarif/sarif/v2.1.0/cs01/"
                 "schemas/sarif-schema-2.1.0.json")
@@ -58,15 +60,15 @@ SCENARIO_REQUIRED = 3
 
 def _sha256_file(path: str) -> str:
     """对磁盘上的真实文件内容计算 SHA256（分块读取，Windows 大文件安全）。"""
-    digest = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(65536), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    return AssetBundleCore._sha256_file(path)
 
 
-class ResearchAssetBundle:
+class ResearchAssetBundle(AssetBundleCore):
     """伴生资产包导出器：research_spec / Vega-Lite / SARIF / SHA256 清单。"""
+
+    ROLE = "r05-washenyuan-research"
+    BUNDLE_DIR_NAME = "bundles"
+    MANIFEST_NAME = "bundle.json"
 
     # ------------------------------------------------------------------
     # 内部：逐条规则的真实计算
@@ -203,19 +205,14 @@ class ResearchAssetBundle:
             "informationUri": PRODUCER_URI,
             "rules": _SARIF_RULES,
         }
-        return {
-            "$schema": SARIF_SCHEMA,
-            "version": SARIF_VERSION,
-            "runs": [{
-                "tool": {"driver": driver},
-                "results": results,
-                "properties": {
-                    "producer": PRODUCER,
-                    "artifact": artifact_uri,
-                    "finding_count": len(results),
-                },
-            }],
-        }
+        return self._sarif_document(
+            driver, results,
+            schema=SARIF_SCHEMA, version=SARIF_VERSION,
+            properties={
+                "producer": PRODUCER,
+                "artifact": artifact_uri,
+                "finding_count": len(results),
+            })
 
     # ------------------------------------------------------------------
     # 内部：asset spec / chart spec
@@ -252,28 +249,26 @@ class ResearchAssetBundle:
             tam = float(tam)
         except (TypeError, ValueError):
             tam = 120.0
-        return {
-            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-            "description": "R05 战略研究格局与规模图表描述符",
-            "data": {
+        return AssetBundleCore._vega_document(
+            schema="https://vega.github.io/schema/vega-lite/v5.json",
+            description="R05 战略研究格局与规模图表描述符",
+            data={
                 "values": [
                     {"category": "TAM", "value": tam},
                     {"category": "SAM", "value": tam * 0.4},
                     {"category": "SOM", "value": tam * 0.4 * 0.1},
                 ]
             },
-            "mark": "bar",
-            "encoding": {
+            mark="bar",
+            encoding={
                 "x": {"field": "category", "type": "nominal"},
                 "y": {"field": "value", "type": "quantitative"},
             },
-        }
+        )
 
     @staticmethod
     def _write_json(path: str, payload: Any) -> None:
-        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as fh:
-            json.dump(payload, fh, ensure_ascii=False, indent=2)
+        AssetBundleCore._dump_json(path, payload, ensure_dir=True)
 
     # ------------------------------------------------------------------
     # 对外：导出 / 校验
@@ -282,7 +277,7 @@ class ResearchAssetBundle:
                       output_dir: str) -> Dict[str, str]:
         """导出机器消费的伴生资产包（4 键，均为绝对路径）。"""
         output_dir = os.path.abspath(output_dir)
-        os.makedirs(output_dir, exist_ok=True)
+        self._ensure_dir(output_dir)
         spec_path = os.path.join(output_dir, "research_spec.json")
         chart_path = os.path.join(output_dir, "research_chart_spec.json")
         sarif_path = os.path.join(output_dir, "research_result.sarif.json")
@@ -298,19 +293,17 @@ class ResearchAssetBundle:
 
         artifacts: List[Dict[str, Any]] = []
         for path in (spec_path, chart_path, sarif_path):
-            artifacts.append({
-                "path": os.path.basename(path),
-                "bytes": os.path.getsize(path),
-                "sha256": _sha256_file(path),
-                "media_type": "application/json",
-            })
+            artifacts.append(self._file_record(
+                path, name_key=None, path_key="path",
+                extra={"media_type": "application/json"}))
 
-        manifest = {
-            "bundle_version": BUNDLE_VERSION,
-            "producer": PRODUCER,
-            "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
-            "artifacts": artifacts,
-        }
+        manifest = self._build_manifest(
+            {
+                "bundle_version": BUNDLE_VERSION,
+                "producer": PRODUCER,
+                "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
+            },
+            artifacts)
         self._write_json(manifest_path, manifest)
 
         return {
@@ -323,7 +316,6 @@ class ResearchAssetBundle:
     def verify_bundle(self, manifest_path: str) -> Dict[str, Any]:
         """读取 bundle.json 并逐件复核存在性/字节数/SHA256，返回不一致明细。"""
         manifest_path = os.path.abspath(manifest_path)
-        mismatches: List[Dict[str, Any]] = []
         base_dir = os.path.dirname(manifest_path)
 
         if not os.path.exists(manifest_path):
@@ -347,30 +339,6 @@ class ResearchAssetBundle:
         if not isinstance(artifacts, list):
             artifacts = []
 
-        checked = 0
-        for item in artifacts:
-            if not isinstance(item, dict):
-                continue
-            checked += 1
-            rel_path = str(item.get("path", ""))
-            target = os.path.join(base_dir, rel_path.replace("/", os.sep))
-            expected_sha = item.get("sha256")
-            expected_bytes = item.get("bytes")
-
-            if not rel_path or not os.path.exists(target):
-                mismatches.append({"path": rel_path, "reason": "missing",
-                                   "expected": "文件存在", "actual": "缺失"})
-                continue
-
-            actual_bytes = os.path.getsize(target)
-            if expected_bytes is not None and actual_bytes != expected_bytes:
-                mismatches.append({"path": rel_path, "reason": "size_mismatch",
-                                   "expected": expected_bytes,
-                                   "actual": actual_bytes})
-            actual_sha = _sha256_file(target)
-            if expected_sha is not None and actual_sha != expected_sha:
-                mismatches.append({"path": rel_path, "reason": "sha256_mismatch",
-                                   "expected": expected_sha, "actual": actual_sha})
-
+        checked, mismatches = self._verify_artifacts(base_dir, artifacts)
         return {"ok": not mismatches, "checked": checked,
                 "mismatches": mismatches, "manifest": manifest_path}

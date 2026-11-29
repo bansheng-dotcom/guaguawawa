@@ -23,6 +23,27 @@ from . import _common as c
 NAME = "semantics"
 DESC = "指标与语义建模：validate / tree / link / compute / reconcile"
 
+EXAMPLES = [
+    "semantics validate --input artifacts/semantic_model.json --strict",
+    "semantics link --input artifacts/semantic_model.json --data artifacts/orders.csv",
+    "semantics reconcile --a 12000 --b 11800 --domain finance --label gmv",
+]
+RETURNS = {
+    "validate": {"ok": "bool", "semantic_models": "模型数", "metrics": "指标数",
+                 "measures": "度量数", "errors": "错误列表"},
+    "tree": {"metric_tree": "按类型归类的指标树", "metric_count": "指标数"},
+    "link": {"ok": "bool", "links": "expr→数据列联动明细",
+             "hallucinated_count": "引用了不存在列的数量"},
+    "compute": {"computed_measures": "measure→聚合值", "measure_count": "度量数"},
+    "reconcile": {"metric": "指标名", "diff": "a-b", "pct_diff": "差异百分比",
+                  "within_tolerance": "bool", "possible_root_causes": "口径差异根因提示"},
+}
+NOT_FOR = [
+    "组间差异是否显著 → 用 ttest/anova，语义建模不做检验",
+    "直接产出对外报告 → 报告归 R01，本技能只校验与计算",
+    "字段脏缺未处理 → 先 quality clean 再建模",
+]
+
 # ---- dbt MetricFlow 白名单 -------------------------------------------------
 VALID_AGG = {"sum", "count", "count_distinct", "avg", "min", "max"}
 VALID_METRIC_TYPE = {"simple", "ratio", "cumulative", "derived"}

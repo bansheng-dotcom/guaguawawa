@@ -23,6 +23,31 @@ from . import _common as c
 NAME = "incremental"
 DESC = "批流与增量边界：strategy/backfill"
 
+EXAMPLES = [
+    "incremental strategy --input artifacts/incremental_strategy.json",
+    "incremental backfill --input artifacts/backfill.json",
+]
+RETURNS = {
+    "strategy": {
+        "ok": "是否通过", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "stream": "stream 名", "mode": "增量模式",
+        "conservation": "增量守恒实测（给 base_rows/incoming_rows 才有）",
+        "narrative": "一句话结论",
+    },
+    "backfill": {
+        "ok": "是否通过", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "operation": "操作类型", "authorized": "是否已授权",
+        "narrative": "一句话结论",
+    },
+}
+NOT_FOR = [
+    "校验 DAG 结构与运行状态 → 用 pipeline dag/run",
+    "真正执行回填 → 用 ops request 走审批，本技能只校验方案",
+    "校验表字段目录与血缘 → 用 catalog entry/lineage",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

@@ -17,6 +17,9 @@ SOP v13.0 L04 体检病灶（R20 真实断点）：
     2. 8 维发布硬门禁统一裁决 `verify_gate_compliance`（逐维给证据）；
     3. 一键导出 `sre_gates.json` / `sre_gate_matrix.md` 供下游机器消费。
 
+路径定位 / 字节读取 / SHA256 / 落盘由 `shared.engines.spec_ledger.SpecLedgerCore`
+承载；本文件保留原类名、原模块级常量与 SRE 领域 8 维门禁规则。
+
 用法：
     python agent.py evolve spec --out workspace/rounds/L04_spec.json \
         --export-dir workspace/bundles
@@ -38,6 +41,8 @@ for _p in (_HERE, _ROLE, _AGENTS):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from shared.engines.spec_ledger import SpecLedgerCore  # noqa: E402
+
 _SPEC_PATH = os.path.join(_ROLE, "SRE_SPEC.md")
 _CRED_WORDS = ("password", "passwd", "secret", "token", "api_key", "apikey",
                "private_key", "私钥", "密码", "access_key")
@@ -54,7 +59,7 @@ class SpecLedgerError(ValueError):
     """账本缺失或结构破损。"""
 
 
-class R20SpecLedger:
+class R20SpecLedger(SpecLedgerCore):
     """SRE_SPEC.md 账本加载、指纹、8 维门禁裁决与导出。"""
 
     ENGINE = "R20SpecLedger"
@@ -65,6 +70,9 @@ class R20SpecLedger:
         "账本一键导出 sre_gates.json / sre_gate_matrix.md 供下游消费",
     ]
 
+    ROLE = "r20-washouzhi-sre"
+    SPEC_NAME = "SRE_SPEC.md"
+
     def __init__(self, spec_path: str = _SPEC_PATH):
         self.spec_path = spec_path
 
@@ -74,8 +82,7 @@ class R20SpecLedger:
     def load_spec(self) -> Dict[str, Any]:
         if not os.path.isfile(self.spec_path):
             raise SpecLedgerError(f"账本不存在: {self.spec_path}")
-        with open(self.spec_path, "rb") as f:
-            raw = f.read()
+        raw = self._read_bytes(self.spec_path)
         text = raw.decode("utf-8")
         m = re.search(r"```json\s*(\{.*?\})\s*```", text, re.S)
         if not m:
@@ -94,7 +101,7 @@ class R20SpecLedger:
             "ok": len(gates) == 8 and len(kpis) >= 5 and not missing,
             "spec": body,
             "spec_version": body.get("spec_version"),
-            "sha256": hashlib.sha256(raw).hexdigest(),
+            "sha256": self._sha256_bytes(raw),
             "bytes": len(raw),
             "gates_count": len(gates),
             "kpis_count": len(kpis),
@@ -201,13 +208,13 @@ class R20SpecLedger:
         spec = self.load_spec()
         os.makedirs(out_dir, exist_ok=True)
         gates_path = os.path.join(out_dir, "sre_gates.json")
-        with open(gates_path, "w", encoding="utf-8") as f:
-            json.dump({"spec_version": spec["spec_version"],
-                       "sha256": spec["sha256"],
-                       "north_star": spec["north_star"],
-                       "kpis": spec["spec"].get("kpis", []),
-                       "release_gates": spec["spec"].get("release_gates", [])},
-                      f, ensure_ascii=False, indent=2)
+        self._write_json(gates_path, {
+            "spec_version": spec["spec_version"],
+            "sha256": spec["sha256"],
+            "north_star": spec["north_star"],
+            "kpis": spec["spec"].get("kpis", []),
+            "release_gates": spec["spec"].get("release_gates", []),
+        })
         md_path = os.path.join(out_dir, "sre_gate_matrix.md")
         lines = ["# R20 发布硬门禁矩阵", "",
                  f"- 账本版本：{spec['spec_version']}",
@@ -219,8 +226,7 @@ class R20SpecLedger:
                  "| 门禁 | 名称 | 维度 | 阈值 |", "| --- | --- | --- | --- |"]
         for g in spec["spec"].get("release_gates", []):
             lines.append(f"| {g['id']} | {g['name']} | {g['dim']} | {g['threshold']} |")
-        with open(md_path, "w", encoding="utf-8") as f:
-            f.write("\n".join(lines) + "\n")
+        self._write_text(md_path, "\n".join(lines), newline=True)
         return {"gates_path": gates_path, "matrix_path": md_path,
                 "gates_count": spec["gates_count"],
                 "spec_sha256": spec["sha256"]}

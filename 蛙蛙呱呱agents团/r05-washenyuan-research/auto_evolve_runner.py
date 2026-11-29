@@ -29,38 +29,25 @@ CLI：
 from __future__ import annotations
 
 import argparse
-import datetime
-import hashlib
 import json
 import os
-
-import subprocess
 import sys
-# --- 引导仓库根入 sys.path：本文件可被直接 `python xxx.py` 执行 ---
-_boot = os.path.dirname(os.path.abspath(__file__))
-while _boot and not os.path.isdir(os.path.join(_boot, "core")):
-    _boot = os.path.dirname(_boot)
-if _boot and _boot not in sys.path:
-    sys.path.insert(0, _boot)
-from core.base.workspace import role_workspace  # noqa: E402
 import time
 from typing import Any, Dict, List, Optional
 
-# ---------------------------------------------------------------------------
-# 运行时引导（SOP 五-1 / 五-9）：自身目录 + agents 根 + 仓库根统一注入 sys.path
-# ---------------------------------------------------------------------------
-HERE = os.path.dirname(os.path.abspath(__file__))
-AGENTS = os.path.dirname(HERE)
-REPO = os.path.dirname(AGENTS)
-for _p in (HERE, AGENTS, REPO):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
+from shared.engines.auto_evolve_runner import (
+    AutoEvolveCore,
+    bootstrap,
+    file_entry as _core_file_entry,
+    now_iso as _core_now_iso,
+    read_json as _core_read_json,
+    sha256_file as _core_sha256_file,
+    write_json as _core_write_json,
+)
 
-try:  # Windows GBK 终端 Unicode 崩溃防御（SOP 五-2）
-    sys.stdout.reconfigure(encoding="utf-8")
-    sys.stderr.reconfigure(encoding="utf-8")
-except Exception:
-    pass
+HERE, AGENTS, REPO_ROOT = bootstrap(__file__)
+REPO = REPO_ROOT
+from core.base.workspace import role_workspace  # noqa: E402
 
 WS = os.path.join(role_workspace(HERE))
 TMP = os.path.join(WS, "tmp")
@@ -263,57 +250,41 @@ LAYER_INDEX = {layer: r["round"] for r in ROUNDS for layer in r["layers"]}
 # ---------------------------------------------------------------------------
 # 基础工具
 # ---------------------------------------------------------------------------
+_CORE = AutoEvolveCore(
+    role=AGENT,
+    here=HERE,
+    state_file=STATE_FILE,
+    stages=[],
+    empty_state={},
+    cmd_mode="dict",
+    cmd_timeout=900,
+    cmd_errors="replace",
+    cmd_extra_env={"PYTHONDONTWRITEBYTECODE": "1"},
+)
+
+
 def now_iso() -> str:
-    return datetime.datetime.now().isoformat(timespec="seconds")
+    return _core_now_iso(timespec="seconds")
 
 
 def sha256_file(path: str) -> str:
-    digest = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(65536), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    return _core_sha256_file(path)
 
 
 def write_json(path: str, payload: Any) -> None:
-    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(payload, fh, ensure_ascii=False, indent=2)
+    _core_write_json(path, payload)
 
 
 def read_json(path: str) -> Optional[Any]:
-    try:
-        with open(path, "r", encoding="utf-8") as fh:
-            return json.load(fh)
-    except Exception:
-        return None
+    return _core_read_json(path)
 
 
 def run_cmd(argv: List[str], timeout: int = 900) -> Dict[str, Any]:
-    env = dict(os.environ)
-    env["PYTHONIOENCODING"] = "utf-8"
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-    started = time.time()
-    try:
-        proc = subprocess.run(argv, cwd=HERE, capture_output=True, text=True,
-                              encoding="utf-8", errors="replace", env=env,
-                              timeout=timeout)
-        return {
-            "argv": argv,
-            "returncode": proc.returncode,
-            "stdout": proc.stdout or "",
-            "stderr": proc.stderr or "",
-            "duration_sec": round(time.time() - started, 3),
-        }
-    except subprocess.TimeoutExpired:
-        return {"argv": argv, "returncode": 124, "stdout": "",
-                "stderr": f"timeout after {timeout}s",
-                "duration_sec": round(time.time() - started, 3)}
+    return _CORE.run_cmd(argv, timeout=timeout)
 
 
 def file_entry(path: str, base: Optional[str] = None) -> Dict[str, Any]:
-    rel = os.path.relpath(path, base or HERE).replace("\\", "/")
-    return {"path": rel, "bytes": os.path.getsize(path), "sha256": sha256_file(path)}
+    return _core_file_entry(path, base or HERE)
 
 
 # ---------------------------------------------------------------------------

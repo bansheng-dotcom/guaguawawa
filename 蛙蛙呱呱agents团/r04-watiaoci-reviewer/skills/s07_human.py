@@ -22,6 +22,46 @@ from . import _common as c
 NAME = "human"
 DESC = "人工评审工作流：package（评审包，reviewer≠producer 红线）/ ingest（批次契约校验+逐字回填计划）/ ack（staged_assets 全部 copied 才可确认）"
 
+EXAMPLES = [
+    "human package --input artifacts/review_package.json",
+    "human ingest --input artifacts/human_batch.json",
+    "human ack --input artifacts/staged_assets.json",
+]
+RETURNS = {
+    "package": {
+        "review_package": "评审包 {artifact, review_dimensions, criteria_ref, producer, reviewer, deadline, self_review_check}",
+        "producer": "生产者",
+        "reviewer": "评审者",
+        "self_review_blocked": "reviewer==producer 是否触发红线",
+        "package_valid": "评审包是否可用",
+        "next": "下一步提示",
+    },
+    "ingest": {
+        "batch_status": "批次状态",
+        "batch_pages": "页数",
+        "comments_total": "评论数",
+        "edits_total": "编辑数",
+        "edits_saved": "是否有已落盘改动（需回读文件）",
+        "violations": "批次契约违例 [{rule, detail, where}]",
+        "applied_plan": "逐字回填计划（交生产方执行）",
+        "human_overall_note": "批次总体备注",
+        "next": "下一步提示",
+    },
+    "ack": {
+        "staged_assets": "staged 资产及 copied 状态",
+        "copied_count": "已复制数",
+        "uncopied": "未复制资产列表",
+        "ack_status": "ACKED / BLOCKED",
+        "acknowledged": "是否允许 ack",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "代替人工评审者做判断或代填评审意见不是本角色职责",
+    "替作者执行 applied_plan 回填或修改稿件不是评审职责",
+    "在没有人工反馈批次时伪造评审意见",
+]
+
 ACTIONS = {
     "package": "生成人工评审包；评审者与生产者同体即 BLOCKED",
     "ingest": "校验人工评审批次契约并生成 applied_plan（after 逐字回填）",

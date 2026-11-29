@@ -16,6 +16,22 @@ from . import _common as c
 NAME = "quality"
 DESC = "数据清洗与质量：六维质检 / 脏数据清洗 / IQR 离群标记"
 
+EXAMPLES = [
+    "quality audit --input artifacts/orders.csv --pk order_id --date date",
+    "quality clean --input artifacts/orders.csv --output artifacts/orders_cleaned.csv --pk order_id",
+]
+RETURNS = {
+    "audit": {"rows": "行数", "missing": "缺失率>0 的列", "duplicate_rows": "整行重复数",
+              "findings": "按维度的问题清单", "dimension_score": "六维得分",
+              "violations": "规则违规明细", "overall_score": "加权总分", "grade": "评级"},
+    "clean": {"rows_before": "清洗前行数", "rows_after": "清洗后行数",
+              "duplicate_rows_removed": "去重行数", "cleaned_path": "清洗后 CSV 路径"},
+}
+NOT_FOR = [
+    "要看趋势/转化/分群 → 用 explore，质检不做业务分析",
+    "判断组间差异是否显著 → 用 ttest/anova",
+]
+
 DIM_WEIGHT = {"completeness": 20, "accuracy": 20, "consistency": 20,
               "timeliness": 15, "uniqueness": 15, "validity": 10}
 

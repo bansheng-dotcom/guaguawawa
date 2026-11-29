@@ -12,25 +12,31 @@
    - `automation_audit.sarif.json`: 符合 OASIS SARIF v2.1.0 国际标准的静态审计报告
    - `automation_chart.vega.json`: 供前端与 Grafana/Kibana 直接渲染的可视化图表规范
 2. 保证产物具备完全的机器消费能力，杜绝人肉看纯文本二次录入。
+
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
 """
 from __future__ import annotations
 
-import json
 import os
 from core.base.workspace import role_workspace  # noqa: E402
 
 from typing import Any, Dict, List, Optional
 
+from shared.engines.asset_bundle import AssetBundleCore
+
 _HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKSPACE_BUNDLES = os.path.join(role_workspace(_HERE), "bundles")
 
 
-class AutomationAssetBundle:
+class AutomationAssetBundle(AssetBundleCore):
     """自动化资产包与下游系统消费导出器。"""
+
+    ROLE = "r17-wazhiwang-automation"
+    BUNDLE_DIR_NAME = "bundles"
 
     def __init__(self, output_dir: str = WORKSPACE_BUNDLES):
         self.output_dir = output_dir
-        os.makedirs(self.output_dir, exist_ok=True)
+        self._ensure_dir(self.output_dir)
 
     def generate_bundle(self, run_id: str, artifact_data: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """构建标准化业务资产包。"""
@@ -63,24 +69,19 @@ class AutomationAssetBundle:
                 }]
             })
 
-        return {
-            "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
-            "version": "2.1.0",
-            "runs": [{
-                "tool": {
-                    "driver": {
-                        "name": "R17-Automation-Linter",
-                        "semanticVersion": "13.0.0",
-                        "rules": [
-                            {"id": "R17-GATE-01", "name": "ZeroDanglingEdgeRule", "shortDescription": {"text": "禁止工作流拓扑存在悬空边"}},
-                            {"id": "R17-GATE-02", "name": "NoPlaintextCredentialRule", "shortDescription": {"text": "禁止明文硬编码密钥凭据"}},
-                            {"id": "R17-GATE-03", "name": "IdempotencyEnforcedRule", "shortDescription": {"text": "写操作必须具备确定性幂等"}},
-                        ]
-                    }
-                },
-                "results": results,
-            }]
+        driver = {
+            "name": "R17-Automation-Linter",
+            "semanticVersion": "13.0.0",
+            "rules": [
+                {"id": "R17-GATE-01", "name": "ZeroDanglingEdgeRule", "shortDescription": {"text": "禁止工作流拓扑存在悬空边"}},
+                {"id": "R17-GATE-02", "name": "NoPlaintextCredentialRule", "shortDescription": {"text": "禁止明文硬编码密钥凭据"}},
+                {"id": "R17-GATE-03", "name": "IdempotencyEnforcedRule", "shortDescription": {"text": "写操作必须具备确定性幂等"}},
+            ]
         }
+        return self._sarif_document(
+            driver, results,
+            schema="https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+            version="2.1.0")
 
     def generate_vega_spec(self, run_id: str) -> Dict[str, Any]:
         """生成供前端直接渲染的执行耗时与健康分布 Vega-Lite 图表。"""
@@ -114,14 +115,9 @@ class AutomationAssetBundle:
         sarif_content = self.generate_sarif(run_id, violations)
         vega_content = self.generate_vega_spec(run_id)
 
-        with open(bundle_file, "w", encoding="utf-8") as f:
-            json.dump(bundle_content, f, ensure_ascii=False, indent=2)
-
-        with open(sarif_file, "w", encoding="utf-8") as f:
-            json.dump(sarif_content, f, ensure_ascii=False, indent=2)
-
-        with open(vega_file, "w", encoding="utf-8") as f:
-            json.dump(vega_content, f, ensure_ascii=False, indent=2)
+        self._dump_json(bundle_file, bundle_content)
+        self._dump_json(sarif_file, sarif_content)
+        self._dump_json(vega_file, vega_content)
 
         return {
             "bundle": bundle_file,

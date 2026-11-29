@@ -1,23 +1,9 @@
 # -*- coding: utf-8 -*-
-"""L10 工业容灾层 —— 三态熔断 + 全抖动退避 + 全链路遥测。
+"""r20 薄适配器 → shared.engines.telemetry_watchdog.TelemetryCore。
 
-SOP v13.0 L10 体检病灶（R20 真实断点）：
-    探测/备份/恢复调用一旦抖动就抛栈崩溃，或 `except: pass` 静默吞异常；
-    没有超时熔断，一个卡死的恢复任务能拖垮整条值班链；
-    无 TraceID/SpanID/耗时/SHA256 遥测，排障只能人肉翻日志。
-
-对标开源标杆（Stars > 1k）：
-    * temporalio/temporal (>12k) —— 长任务工作流与超时语义
-    * open-telemetry/opentelemetry-python (>2k) —— Trace/Span 模型
-    * jd/tenacity (>6k) —— 指数退避与重试策略
-
-落地的最低 3 项架构升级：
-    1. CLOSED/OPEN/HALF_OPEN 三态熔断器与恢复窗口；
-    2. 指数退避 + Full Jitter 重试（可注入 RNG，确定性可测）；
-    3. telemetry.jsonl 全链路遥测（TraceID/SpanID/SHA256/耗时/状态）。
-
-用法：
-    python agent.py evolve watchdog --out workspace/rounds/L10_telemetry.json
+L10 工业容灾层 —— 三态熔断 + 全抖动退避 + 全链路遥测。
+保留原类名（WatchdogBreaker / TelemetryTracer / R20TelemetryWatchdog）、
+模块常量与遥测字段，熔断与退避由共享内核承载。
 """
 from __future__ import annotations
 
@@ -33,6 +19,8 @@ import time
 import uuid
 from typing import Any, Callable, Dict, List, Optional
 
+from shared.engines.telemetry_watchdog import TelemetryCore
+
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROLE = os.path.dirname(_HERE)
 _AGENTS = os.path.dirname(_ROLE)
@@ -45,58 +33,45 @@ OPEN = "OPEN"
 HALF_OPEN = "HALF_OPEN"
 
 
-class WatchdogBreaker:
+class WatchdogBreaker(TelemetryCore):
     """三态熔断器（可注入时钟，确定性测试）。"""
 
+    STATE_FIELD = "state"
+    FAILURE_FIELD = "failures"
+    OPENED_FIELD = "opened_at"
+    OPENED_INIT = None
+    THRESHOLD_ATTR = "failure_threshold"
+    RECOVERY_ATTR = "recovery_timeout"
+    HALF_OPEN_MAX_ATTR = "half_open_max"
+    HALF_OPEN_CALLS_FIELD = "half_open_calls"
+    CLOCK = staticmethod(time.monotonic)
+    OPENED_ON_FAILURE = False
+    RECOVERY_INCLUSIVE = True
+    FAIL_ON_HALF_OPEN = True
+    SKIP_TRIP_IF_OPEN = False
+    SUCCESS_MODE = "always"
+    SUCCESS_TRANSITION = "if_not_closed"
+    HALF_OPEN_CALLS_RESET_ON_SUCCESS = True
+    TRACE_TRANSITIONS = True
+    TRANSITION_STYLE = "state_at"
+    TRANSITION_GUARD = False
+    REASON_SUCCESS = "probe_success"
+
     def __init__(self, failure_threshold: int = 3, recovery_timeout: float = 30.0,
-                 half_open_max: int = 2, clock: Optional[Callable[[], float]] = None):
+                 half_open_max: int = 2,
+                 clock: Optional[Callable[[], float]] = None):
         self.failure_threshold = int(failure_threshold)
         self.recovery_timeout = float(recovery_timeout)
         self.half_open_max = int(half_open_max)
         self._clock = clock or time.monotonic
-        self.state = CLOSED
-        self.failures = 0
-        self.opened_at: Optional[float] = None
-        self.half_open_calls = 0
-        self.transitions: List[Dict[str, Any]] = []
+        self._cb_reset_state()
 
-    def _set(self, state: str, reason: str) -> None:
-        self.state = state
-        self.transitions.append({"state": state, "reason": reason,
-                                 "at": round(self._clock(), 3)})
-
-    def allow(self) -> bool:
-        if self.state == OPEN:
-            if self.opened_at is not None and \
-                    (self._clock() - self.opened_at) >= self.recovery_timeout:
-                self.half_open_calls = 0
-                self._set(HALF_OPEN, "recovery_timeout_elapsed")
-            else:
-                return False
-        if self.state == HALF_OPEN:
-            if self.half_open_calls >= self.half_open_max:
-                return False
-            self.half_open_calls += 1
-        return True
-
-    def record_success(self) -> None:
-        self.failures = 0
-        if self.state in (HALF_OPEN, OPEN):
-            self._set(CLOSED, "probe_success")
-        self.half_open_calls = 0
-
-    def record_failure(self) -> None:
-        self.failures += 1
-        if self.state == HALF_OPEN:
-            self.opened_at = self._clock()
-            self._set(OPEN, "half_open_probe_failed")
-            return
-        if self.failures >= self.failure_threshold:
-            self.opened_at = self._clock()
-            self._set(OPEN, "failure_threshold_reached")
+    allow = TelemetryCore._cb_allow
+    record_success = TelemetryCore._cb_record_success
+    record_failure = TelemetryCore._cb_record_failure
 
 
-class TelemetryTracer:
+class TelemetryTracer(TelemetryCore):
     """JSONL 全链路遥测。"""
 
     def __init__(self, path: str):
@@ -119,12 +94,10 @@ class TelemetryTracer:
         raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
         payload["sha256"] = hashlib.sha256(raw.encode("utf-8")).hexdigest()
         os.makedirs(os.path.dirname(os.path.abspath(self.path)), exist_ok=True)
-        with open(self.path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(payload, ensure_ascii=False) + "\n")
-        return payload
+        return self._append_jsonl(self.path, payload)
 
 
-class R20TelemetryWatchdog:
+class R20TelemetryWatchdog(TelemetryCore):
     """R20 工业容灾：熔断 / 退避 / 遥测。"""
 
     ENGINE = "R20TelemetryWatchdog"
@@ -221,7 +194,8 @@ class R20TelemetryWatchdog:
         closed_ok = br.state == CLOSED
         checks.append({"ok": open_ok and half_ok and closed_ok,
                        "msg": "三态熔断 CLOSED→OPEN→HALF_OPEN→CLOSED 正确",
-                       "dim": "L10.breaker", "sev": "OK" if (open_ok and half_ok and closed_ok) else "BLOCKER"})
+                       "dim": "L10.breaker",
+                       "sev": "OK" if (open_ok and half_ok and closed_ok) else "BLOCKER"})
 
         rng = random.Random(7)
         vals = [self.compute_backoff(i, 0.5, 30.0, rng) for i in range(6)]

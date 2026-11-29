@@ -20,6 +20,32 @@ from . import _common as c
 NAME = "voc"
 DESC = "客户反馈与 VOC：survey/voc"
 
+EXAMPLES = [
+    "voc survey --input artifacts/survey.json",
+    "voc voc --input artifacts/voc_responses.json",
+]
+RETURNS = {
+    "survey": {
+        "ok": "问卷结构是否达标", "checks": "类型/状态/名称/题目/题型逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "element_count": "题目数", "survey_type": "问卷类型",
+        "narrative": "问卷一句话摘要",
+    },
+    "voc": {
+        "ok": "VOC 是否通过门禁", "checks": "响应/NPS 区间/样本量/响应率/主题逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "response_count": "响应条数", "nps_score": "NPS（promoter%-detractor%）",
+        "promoter_count": "推荐者数", "detractor_count": "贬损者数",
+        "theme_count": "主题数", "themes": "高频主题 [{theme,mentions}]",
+        "narrative": "VOC 一句话摘要",
+    },
+}
+NOT_FOR = [
+    "要对 NPS/满意度做显著性检验与分层归因 → 交 R06 数据分析",
+    "要编写问卷题目、邀请话术与回收文案 → 交 R11 内容团队",
+    "要评估调研预算与客户补偿成本 → 交 R03 财务合规",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

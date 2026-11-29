@@ -17,6 +17,20 @@ from shared.methods import advanced, deep  # noqa: E402
 NAME = "rdd"
 DESC = "断点回归：局部线性 / 敏感性（带宽+安慰剂+密度+二次校正+协变量）"
 
+EXAMPLES = [
+    "rdd --input artifacts/scores.csv --y outcome --running score --cutoff 60",
+    "rdd --input artifacts/scores.csv --y outcome --running score --cutoff 60 --sensitivity --covariates qty",
+]
+RETURNS = {
+    "ok": "bool", "checks": "门禁检查",
+    "rdd": "局部线性/敏感性估计（含带宽、安慰剂、密度检验）",
+    "y": "结局列", "running": "驱动变量列",
+}
+NOT_FOR = [
+    "驱动变量没有明确阈值 → 用 did/matched",
+    "断点附近样本过稀 → 结果不可信，先 describe 看分布",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

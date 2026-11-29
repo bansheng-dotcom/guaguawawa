@@ -23,6 +23,29 @@ from . import _common as c
 NAME = "postmortem"
 DESC = "运行复盘：postmortem/improvement"
 
+EXAMPLES = [
+    "postmortem postmortem --input artifacts/postmortem.json",
+    "postmortem improvement --input artifacts/improvement_actions.json",
+]
+RETURNS = {
+    "postmortem": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "postmortem_id": "复盘 ID", "severity": "sev1/sev2/sev3",
+        "narrative": "一句话摘要",
+    },
+    "improvement": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "action_count": "改进项条数", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "责任认定与绩效追责 → blameless，且归 R15 人事",
+    "业务影响金额与经营结论 → 归 R06/R01",
+    "代码缺陷的架构级修复方案 → 归 R09",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

@@ -30,6 +30,41 @@ from . import _common as c
 NAME = "inventory"
 DESC = "库存与仓库：item/warehouse/bin/stock_entry"
 
+EXAMPLES = [
+    "inventory item --input artifacts/items.json",
+    "inventory bin --input artifacts/bins.json",
+    "inventory stock_entry --input artifacts/stock_entry.json",
+]
+RETURNS = {
+    "item": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "item_count": "物料条数", "narrative": "一句话摘要",
+    },
+    "warehouse": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "warehouse_count": "仓库数量", "narrative": "一句话摘要",
+    },
+    "bin": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "bin_count": "Bin 条数", "stock_value": "库存总值",
+        "narrative": "一句话摘要",
+    },
+    "stock_entry": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "entry_count": "交易单数（恒为 1）", "total_qty": "交易总数量",
+        "line_item_count": "行项目数", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "真实库存调整、盘点过账或 ERP 库存变更 → 不在能力内，只做台账门禁校验",
+    "库存周转率、呆滞与资金占用分析 → 用 R06 蛙得清",
+    "存货计价与税务口径结论 → 用 R03 蛙守线",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

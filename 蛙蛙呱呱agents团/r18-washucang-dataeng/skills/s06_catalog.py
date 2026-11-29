@@ -23,6 +23,30 @@ from . import _common as c
 NAME = "catalog"
 DESC = "数据目录与口径接口：entry/lineage"
 
+EXAMPLES = [
+    "catalog entry --input artifacts/catalog_entry.json",
+    "catalog lineage --input artifacts/lineage.json",
+]
+RETURNS = {
+    "entry": {
+        "ok": "是否通过", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "table": "表名", "field_count": "字段数",
+        "narrative": "一句话结论",
+    },
+    "lineage": {
+        "ok": "是否通过", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "table_count": "表数", "edge_count": "血缘边数",
+        "narrative": "一句话结论",
+    },
+}
+NOT_FOR = [
+    "判定数据能否进分析环境 → 用 quality check",
+    "校验模型 ref 依赖完整性 → 用 transform model",
+    "给出指标口径结论 → 交 R06，本技能只登记目录与血缘",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

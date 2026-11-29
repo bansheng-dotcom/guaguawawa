@@ -23,6 +23,37 @@ from skills import _common as c
 NAME = "knowledge"
 DESC = "知识运营：digest/entry/search"
 
+EXAMPLES = [
+    "knowledge digest --input artifacts/book_digest.json",
+    "knowledge entry --input artifacts/knowledge_entry.json",
+    "knowledge search --input artifacts/knowledge_store.json",
+]
+RETURNS = {
+    "digest": {
+        "ok": "是否满足技能化门禁", "checks": "类型/命名/章节/token/指纹门禁",
+        "chapters": "章节数", "token_report": "{文件: token 数}",
+        "fingerprint": "来源指纹（12 位）", "duplicate": "是否重跑重复",
+        "next": "下一步提示",
+    },
+    "entry": {
+        "ok": "条目是否合规", "checks": "标题/标签/幂等/尺寸/过期门禁",
+        "sha": "条目幂等指纹", "duplicate": "是否已存在",
+        "too_large": "是否超存量均值 150%", "stale": "是否超过 90 天未更新",
+        "tokens": "条目 token 数", "next": "下一步提示",
+    },
+    "search": {
+        "ok": "是否命中", "checks": "检索词/语料/命中/排序门禁",
+        "results": "list[{title, collection, tags, local_score, rrf, stale, fused}]",
+        "top_k": "返回条数上限", "stale_count": "命中里过期的条数",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "要跑统计分析或业务诊断 → 交 R06 等执行角色",
+    "要汇总项目群执行状态 → 用 portfolio status",
+    "要生成文案/内容成品 → 交 R11 等内容角色",
+]
+
 _SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)+$")
 
 

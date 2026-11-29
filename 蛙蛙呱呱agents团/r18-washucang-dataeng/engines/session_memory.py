@@ -1,29 +1,30 @@
 # -*- coding: utf-8 -*-
-"""L09 会话记忆层 —— 持久化记忆池 + 代词消歧 + 快照回滚。
+"""L09 会话记忆层（r18 薄适配器）——持久化记忆池 + 代词消歧 + 快照回滚。
 
-病灶（体检结论）：升级前 R18 每轮对话从零开始，人类必须反复重述
-「按刚才第二套方案调整」「把上次的 SLA 改成 2 小时」；没有任何槽位持久化，
-也没有版本快照可回滚，跨轮协作等于失忆。
-
-对标标杆（Stars > 1k）：
-- `MemGPT / Letta`（> 15k）：分层记忆池（core / recall / archival）；
-- `langchain-ai/langgraph`（> 10k）：checkpoint 状态树与时间旅行回滚；
-- 槽位双向同步（SOP §5.14）：slots 与顶层活跃实体必须同时落盘，防状态漂移。
-
-本引擎落地：
-1. `workspace/session_state.json` 持久化槽位 / 历史轮次 / 方案矩阵；
-2. 代词消歧：第 N 套方案、上一版、SLA 改成 X 小时、该管道；
-3. 版本快照树 + 一键 rollback（版本号严格递增，可审计）。
+槽位/顶层实体三写防漂移、语料矩阵消歧、快照树与一键 rollback。
+JSON 落盘 / 时间戳 / 角色路径由 `shared.engines.session_memory.SessionMemoryCore`
+承载；本文件保留原类名 `DataEngSessionMemory`、原方法签名、模块常量与数据工程
+领域消歧规则。
 """
 from __future__ import annotations
 
 import json
 import os
+import sys
+
 from core.base.workspace import role_workspace  # noqa: E402
 
 import re
-import time
 from typing import Any, Dict, List, Optional
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+_agents = os.path.dirname(_role)
+for _p in (_here, _role, _agents):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.session_memory import SessionMemoryCore  # noqa: E402
 
 SCHEMA_VERSION = "1.0.0"
 _ORDINALS = {"一": 0, "1": 0, "二": 1, "2": 1, "三": 2, "3": 2,
@@ -33,8 +34,10 @@ _SCENARIO_RE = re.compile(r"第\s*([一二三四1-4])\s*套")
 _PREV_RE = re.compile(r"上一版|上一套|刚才那版|上次的方案|回滚到上一版")
 
 
-class DataEngSessionMemory:
+class DataEngSessionMemory(SessionMemoryCore):
     """L09 会话记忆池。"""
+
+    ROLE = "r18"
 
     def __init__(self, workspace_dir: Optional[str] = None,
                  session_id: str = "r18-default"):
@@ -62,21 +65,15 @@ class DataEngSessionMemory:
         }
 
     def _load_or_init(self, session_id: str) -> Dict[str, Any]:
-        if os.path.exists(self.path):
-            try:
-                with open(self.path, encoding="utf-8") as f:
-                    data = json.load(f)
-                if isinstance(data, dict) and data.get("session_id") == session_id:
-                    return data
-            except (OSError, ValueError):
-                pass
+        data = self._read_json_loose(self.path, None)
+        if isinstance(data, dict) and data.get("session_id") == session_id:
+            return data
         return self._blank(session_id)
 
     def save(self) -> None:
         self.state["version"] = int(self.state.get("version", 0)) + 1
-        self.state["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime())
-        with open(self.path, "w", encoding="utf-8") as f:
-            json.dump(self.state, f, ensure_ascii=False, indent=2)
+        self.state["updated_at"] = self._stamp()
+        self._write_json(self.path, self.state)
 
     # ------------------------------------------------------------------ #
     # 槽位（双向同步，SOP §5.14）
@@ -106,7 +103,7 @@ class DataEngSessionMemory:
             "user": str(user),
             "assistant": str(assistant),
             "context": dict(context or {}),
-            "ts": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime()),
+            "ts": self._stamp(),
         }
         self.state.setdefault("history", []).append(turn)
         self.save()
@@ -183,7 +180,7 @@ class DataEngSessionMemory:
     def snapshot(self, label: str) -> Dict[str, Any]:
         self.state.setdefault("snapshots", {})[label] = {
             "version": self.state.get("version", 0),
-            "captured_at": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime()),
+            "captured_at": self._stamp(),
             "slots": json.loads(json.dumps(self.state.get("slots", {}))),
             "active": json.loads(json.dumps(self.state.get("active", {}))),
         }

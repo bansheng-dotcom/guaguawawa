@@ -18,6 +18,22 @@ ACTIONS = {"jobstory": "校验 Job story（情境/动机/期望结果三段式�
            "discover": "校验发现计划（问题/人群/时机/假设/验证）",
            "interview": "校验访谈脚本（时间盒/Mom Test/记录字段）"}
 
+EXAMPLES = []
+RETURNS = {
+    "ok": "是否全部门禁通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+    "grade": "PASS/FAIL",
+    "assumption_count": "可归类的承重假设数（discover）",
+    "risk_types": "命中的风险类型（discover）",
+    "validation_count": "可执行验证计划数（discover）",
+    "sections_band": "四段访谈时间盒分钟数（interview）",
+}
+NOT_FOR = [
+    "本技能不是 CLI 入口，需通过 run --task 由意图路由调用",
+    "撰写访谈脚本或 Job story 正文 → 本技能只做结构门禁",
+    "商业价值或方案优劣判断 → 归 R04 评审",
+]
+
 # 四段式访谈时间盒：开场 / 暖场 / 核心 / 收尾
 _INTERVIEW_BANDS = ("opening", "warmup", "core", "wrapup")
 _MOM_TEST_RULES = ("no_pitching", "listen_ratio_80_20", "ask_why_deep")

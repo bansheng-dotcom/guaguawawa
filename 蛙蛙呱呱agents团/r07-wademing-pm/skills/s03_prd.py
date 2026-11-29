@@ -16,6 +16,24 @@ DESC = "用户故事与 PRD"
 ACTIONS = {"prd": "PRD 八门禁校验", "story": "用户故事与验收条目门禁",
            "acceptance": "验收准则 Given/When/Then 门禁"}
 
+EXAMPLES = []
+RETURNS = {
+    "ok": "是否全部门禁通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+    "grade": "PASS/FAIL",
+    "gates": "八门禁顺序（prd）",
+    "gate_ok": "各门禁是否通过（prd）",
+    "passed_gates": "通过的门禁数（prd）",
+    "ac_count": "验收条目数（story / acceptance）",
+    "kind": "故事类型 user/job（story）",
+    "ac_band": "验收条目数区间（story）",
+}
+NOT_FOR = [
+    "本技能不是 CLI 入口，需通过 run --task 由意图路由调用",
+    "从零撰写 PRD 正文 → 用 prdguard render 或人工撰写",
+    "判断需求是否值得做 → 归 R04 评审",
+]
+
 _GATE_ORDER = ("problem", "user", "value", "scope",
                "metric", "acceptance", "risk", "read")
 

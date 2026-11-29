@@ -11,23 +11,29 @@
 2. 伴生导出符合 OASIS SARIF v2.1.0 国际标准的静态审查报告 erp_audit.sarif.json；
 3. 伴生导出前端与看板可直接渲染的 Vega-Lite 柱状/折线图配置 erp_inventory_chart.vega.json；
 4. 物理落盘至 workspace/bundles/<run_id>/，供下游系统无感接入。
+
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
 """
 from __future__ import annotations
 
 import datetime
-import json
 import os
 from core.base.workspace import role_workspace  # noqa: E402
 
 from typing import Any, Dict, List, Optional
+
+from shared.engines.asset_bundle import AssetBundleCore
 
 _HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _WS = os.path.join(role_workspace(_HERE))
 BUNDLE_DIR = os.path.join(_WS, "bundles")
 
 
-class ERPAssetBundle:
+class ERPAssetBundle(AssetBundleCore):
     """ERP 与供应链伴生资产包编译器与 SARIF/Vega 导出器。"""
+
+    ROLE = "r15-wagongying-erp"
+    BUNDLE_DIR_NAME = "bundles"
 
     def __init__(self, output_root: str = BUNDLE_DIR):
         self.output_root = output_root
@@ -48,31 +54,25 @@ class ERPAssetBundle:
                 }],
             })
 
-        sarif_doc = {
-            "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
-            "version": "2.1.0",
-            "runs": [{
-                "tool": {
-                    "driver": {
-                        "name": "R15-SupplyChain-Auditor",
-                        "semanticVersion": "12.0.0",
-                        "informationUri": "https://github.com/wawa-guagua/r15-wagongying-erp",
-                        "rules": [
-                            {"id": "GATE-01", "shortDescription": {"text": "预计量守恒门禁"}},
-                            {"id": "GATE-02", "shortDescription": {"text": "负库存刚性拦截门禁"}},
-                            {"id": "GATE-03", "shortDescription": {"text": "采购超收容差门禁"}},
-                            {"id": "GATE-04", "shortDescription": {"text": "BOM配方有效性门禁"}},
-                        ],
-                    }
-                },
-                "invocations": [{
-                    "executionSuccessful": len(results) == 0,
-                    "endTimeUtc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                }],
-                "results": results,
-            }],
+        driver = {
+            "name": "R15-SupplyChain-Auditor",
+            "semanticVersion": "12.0.0",
+            "informationUri": "https://github.com/wawa-guagua/r15-wagongying-erp",
+            "rules": [
+                {"id": "GATE-01", "shortDescription": {"text": "预计量守恒门禁"}},
+                {"id": "GATE-02", "shortDescription": {"text": "负库存刚性拦截门禁"}},
+                {"id": "GATE-03", "shortDescription": {"text": "采购超收容差门禁"}},
+                {"id": "GATE-04", "shortDescription": {"text": "BOM配方有效性门禁"}},
+            ],
         }
-        return sarif_doc
+        invocations = [{
+            "executionSuccessful": len(results) == 0,
+            "endTimeUtc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        }]
+        return self._sarif_document(
+            driver, results, invocations=invocations,
+            schema="https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+            version="2.1.0")
 
     def export_vega_chart(self, item_code: str, actual: float, ordered: float, planned: float, reserved: float, projected: float) -> Dict[str, Any]:
         """生成 Vega-Lite 声明式图表规范。"""
@@ -105,7 +105,7 @@ class ERPAssetBundle:
     ) -> Dict[str, str]:
         """伴随导出全套资产包 (Bundle JSON, SARIF JSON, Vega JSON) 并物理落盘。"""
         target_dir = os.path.join(self.output_root, run_id)
-        os.makedirs(target_dir, exist_ok=True)
+        self._ensure_dir(target_dir)
 
         data = artifact_data or {
             "run_id": run_id,
@@ -127,14 +127,12 @@ class ERPAssetBundle:
             "role": "r15-wagongying-erp",
             "payload": data,
         }
-        with open(bundle_path, "w", encoding="utf-8") as f:
-            json.dump(bundle_content, f, ensure_ascii=False, indent=2)
+        self._dump_json(bundle_path, bundle_content)
 
         # 2. 伴生导出 erp_audit.sarif.json
         sarif_path = os.path.join(target_dir, "erp_audit.sarif.json")
         sarif_doc = self.export_sarif(run_id, violations or [])
-        with open(sarif_path, "w", encoding="utf-8") as f:
-            json.dump(sarif_doc, f, ensure_ascii=False, indent=2)
+        self._dump_json(sarif_path, sarif_doc)
 
         # 3. 伴生导出 erp_inventory_chart.vega.json
         vega_path = os.path.join(target_dir, "erp_inventory_chart.vega.json")
@@ -146,8 +144,7 @@ class ERPAssetBundle:
             reserved=float(data.get("reserved_qty", 150)),
             projected=float(data.get("projected_available", 650)),
         )
-        with open(vega_path, "w", encoding="utf-8") as f:
-            json.dump(vega_doc, f, ensure_ascii=False, indent=2)
+        self._dump_json(vega_path, vega_doc)
 
         return {
             "bundle_file": bundle_path,

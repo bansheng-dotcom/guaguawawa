@@ -14,6 +14,29 @@ from . import _common as c
 NAME = "debug"
 DESC = "调试性能重构：稳定复现、定位根因、剖析热点、测试保护重构"
 
+EXAMPLES = [
+    "debug debug --input artifacts/debug_case.json",
+    "debug refactor --input artifacts/refactor.json",
+]
+RETURNS = {
+    "debug": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "symptom": "症状描述", "repro_step_count": "复现步骤数",
+        "root_cause": "根因",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+    "refactor": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "hotspot_count": "性能热点数", "regression_count": "回归测试数",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+}
+NOT_FOR = [
+    "快速 MVP 原型搭建 → 归 r08",
+    "线上持续监控、告警与故障恢复 → 归 r20",
+    "产品方案与优先级 → 归 r07",
+]
+
 ACTIONS = {
     "debug": "复现与根因定位",
     "refactor": "性能剖析与测试保护重构",

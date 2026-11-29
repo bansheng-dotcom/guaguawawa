@@ -20,6 +20,30 @@ from . import _common as c
 NAME = "crm"
 DESC = "客户与联系人管理：person/company"
 
+EXAMPLES = [
+    "crm person --input artifacts/crm_person.json",
+    "crm company --input artifacts/crm_company.json",
+]
+RETURNS = {
+    "person": {
+        "ok": "是否通过全部人员门禁", "checks": "必填/生命周期/渠道/时间线逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示", "record_count": "记录数（固定 1）",
+        "channel_count": "联系方式条数", "timeline_count": "时间线条数",
+        "summary": "人员+生命周期+渠道/时间线摘要",
+    },
+    "company": {
+        "ok": "是否通过全部公司门禁", "checks": "必填/关联人员/关联商机逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示", "record_count": "记录数（固定 1）",
+        "person_count": "关联人员数", "opp_count": "关联商机数",
+        "summary": "公司+人员/商机摘要",
+    },
+}
+NOT_FOR = [
+    "要按客户/金额做贡献分解或显著性检验 → 交 R06 数据分析（rootcause/ttest）",
+    "要写客户沟通话术、邮件与营销文案 → 交 R11 内容团队",
+    "要审合同条款、账期与收款条件 → 交 R03 财务合规",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

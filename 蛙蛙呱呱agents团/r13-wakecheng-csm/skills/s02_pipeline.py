@@ -23,6 +23,33 @@ from . import _common as c
 NAME = "pipeline"
 DESC = "销售管道：pipeline/opp"
 
+EXAMPLES = [
+    "pipeline pipeline --input artifacts/pipeline.json",
+    "pipeline opp --input artifacts/opportunity.json",
+]
+RETURNS = {
+    "pipeline": {
+        "ok": "是否通过管道门禁", "checks": "阶段/金额/停滞/下一步/集中度逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "opp_count": "商机总数", "stage_count": "被使用的阶段数",
+        "open_count": "开放商机数", "weighted_value": "加权管道值 Σ(amount×stage_probability)",
+        "stale_count": "停滞商机数", "concentration_hhi": "客户集中度 HHI",
+        "stage_distribution": "各阶段商机数", "top_accounts": "金额前三客户 [{company,amount}]",
+        "narrative": "管道一句话摘要",
+    },
+    "opp": {
+        "ok": "单条商机是否完整", "checks": "名称/阶段/金额/成交日/负责人/下一步逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示", "opp_count": "记录数（固定 1）",
+        "stage": "商机阶段", "amount": "金额", "weighted_value": "该商机加权值",
+        "narrative": "商机一句话摘要",
+    },
+}
+NOT_FOR = [
+    "要核算营收、成本与利润口径 → 交 R03 财务或 R06 数据分析",
+    "要制定线索获取、投放与渠道增长计划 → 交 R12 增长",
+    "要生成销售话术、报价文案与邮件 → 交 R11 内容团队",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

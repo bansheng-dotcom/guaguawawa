@@ -25,6 +25,31 @@ from . import _common as c
 NAME = "elt"
 DESC = "数据连接与 ELT：connection/sync"
 
+EXAMPLES = [
+    "elt connection --input artifacts/connection.json",
+    "elt sync --input artifacts/sync.json",
+]
+RETURNS = {
+    "connection": {
+        "ok": "整体是否通过", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "connection_id": "连接 ID",
+        "source_connector": "来源连接器", "destination_connector": "目的地连接器",
+        "narrative": "一句话结论",
+    },
+    "sync": {
+        "ok": "整体是否通过", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "connection_id": "所属连接 ID", "stream_count": "stream 数",
+        "mode": "同步模式", "narrative": "一句话结论",
+    },
+}
+NOT_FOR = [
+    "判断数据能不能进分析环境 → 用 quality check，本技能只看连接/同步配置",
+    "分析指标变化与业务结论 → 交 R06，本技能不出业务口径",
+    "真正执行同步或回填 → 用 ops request 走审批，本技能不执行",
+]
+
 _CRED_WORDS = ["api_key", "apikey", "secret", "password", "token", "私钥",
                "密钥", "密码", "连接串", "connection_string", "client_secret"]
 

@@ -24,6 +24,29 @@ from . import _common as c
 NAME = "ops"
 DESC = "人工审批与运维接口：request/alert"
 
+EXAMPLES = [
+    "ops request --input artifacts/ops_request.json",
+    "ops alert --input artifacts/alert.json",
+]
+RETURNS = {
+    "request": {
+        "ok": "是否放行", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "operation": "操作类型", "authorized": "是否已授权",
+        "narrative": "一句话结论",
+    },
+    "alert": {
+        "ok": "是否通过", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "alert_count": "告警规则数", "narrative": "一句话结论",
+    },
+}
+NOT_FOR = [
+    "校验回填方案本身的水位与幂等 → 用 incremental backfill",
+    "真正执行回填/迁移/删除 → 本技能只出审批单，不执行",
+    "校验 DAG 运行失败状态 → 用 pipeline run",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

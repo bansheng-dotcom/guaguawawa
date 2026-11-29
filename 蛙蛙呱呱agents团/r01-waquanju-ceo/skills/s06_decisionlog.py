@@ -16,6 +16,26 @@ from . import _common as c
 NAME = "decisionlog"
 DESC = "决策留痕与复盘：entry/conflict/retro"
 
+EXAMPLES = [
+    "decisionlog entry --input examples/decisionlog.json",
+    "decisionlog conflict --input examples/decisionlog.json",
+]
+RETURNS = {
+    "ok": "门禁是否全部通过",
+    "checks": "list[{ok, msg, dim, sev}]：逐条判据",
+    "entry_fields": "（仅 entry）日志条目必填字段清单",
+    "dns_hits": "（仅 conflict）被否提案重提的命中项",
+    "contradictions": "（仅 conflict）同主题矛盾条目",
+    "trigger": "（仅 retro）复盘触发类型",
+    "has_loss": "（仅 retro）是否存在 LOSS 标准",
+    "retro_grades": "（仅 retro）允许的打分枚举",
+}
+NOT_FOR = [
+    "决策前的可逆性判断与决策卡 → 用 decide；本技能只在决策后留痕",
+    "重新做一次决策 → R01 编排新任务卡，本技能不重开决策",
+    "验收交付物是否合格 → 用 r04，留痕不等于验收",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "", sev: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim,

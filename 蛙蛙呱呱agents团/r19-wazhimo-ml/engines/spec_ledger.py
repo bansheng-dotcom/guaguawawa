@@ -18,6 +18,10 @@ SOP v13.0 L04 体检病灶（R19 真实断点）：
     2. 8 维发布硬门禁统一裁决 `verify_gate_compliance()`（唯一出入口）；
     3. 账本一键导出为下游可消费的 `ml_gates.json` 与门禁矩阵 Markdown。
 
+路径定位 / 文本读取 / SHA256 / 字符串遍历 / 落盘由
+`shared.engines.spec_ledger.SpecLedgerCore` 承载；本文件保留原类名、原模块级
+函数名与模型工程领域账本 / 门禁规则。
+
 用法：
     python -m engines.spec_ledger --out workspace/rounds/L04_spec.json \
         --export-dir workspace/bundles
@@ -38,6 +42,8 @@ _AGENTS = os.path.dirname(_ROLE)
 for _p in (_HERE, _ROLE, _AGENTS):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+
+from shared.engines.spec_ledger import SpecLedgerCore  # noqa: E402
 
 SPEC_FILE = os.path.join(_ROLE, "ML_SPEC.md")
 
@@ -85,11 +91,7 @@ _CRED_WORDS = ["api_key", "apikey", "secret", "password", "token", "private_key"
 
 
 def _sha256_file(path: str) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return SpecLedgerCore._sha256_file(path)
 
 
 def _parse_spec_md(text: str) -> Tuple[List[str], List[str]]:
@@ -100,19 +102,10 @@ def _parse_spec_md(text: str) -> Tuple[List[str], List[str]]:
 
 
 def _iter_strings(obj: Any):
-    if isinstance(obj, str):
-        yield obj
-    elif isinstance(obj, dict):
-        for k, v in obj.items():
-            if k in ("checks", "msg", "dim"):
-                continue
-            yield from _iter_strings(v)
-    elif isinstance(obj, (list, tuple)):
-        for v in obj:
-            yield from _iter_strings(v)
+    yield from SpecLedgerCore._scalar_strings(obj, ("checks", "msg", "dim"))
 
 
-class R19SpecLedger:
+class R19SpecLedger(SpecLedgerCore):
     """ML_SPEC.md 账本加载器 + 8 维发布硬门禁裁决器。"""
 
     ENGINE = "R19SpecLedger"
@@ -125,6 +118,9 @@ class R19SpecLedger:
         "[C2] 账本自洽 Lint (重复门禁/空阈值/口径漂移/指纹缺失)",
     ]
 
+    ROLE = "r19-wazhimo-ml"
+    SPEC_NAME = "ML_SPEC.md"
+
     def __init__(self, spec_path: Optional[str] = None):
         self.spec_path = spec_path or SPEC_FILE
 
@@ -136,8 +132,7 @@ class R19SpecLedger:
         text, spec_hash = "", ""
         parse_ok = False
         if os.path.exists(self.spec_path):
-            with open(self.spec_path, encoding="utf-8") as f:
-                text = f.read()
+            text = self._read_text(self.spec_path)
             spec_hash = _sha256_file(self.spec_path)
             kpis, gate_ids = _parse_spec_md(text)
             parse_ok = (len(gate_ids) >= 8 and len(kpis) >= 5)
@@ -217,8 +212,7 @@ class R19SpecLedger:
                   raw_text: Optional[str] = None) -> Dict[str, Any]:
         spec = spec or self.load_spec()
         if raw_text is None and os.path.exists(self.spec_path):
-            with open(self.spec_path, encoding="utf-8") as f:
-                raw_text = f.read()
+            raw_text = self._read_text(self.spec_path)
         raw_text = raw_text or ""
         findings: List[Dict[str, Any]] = []
         gate_ids = [g.strip() for g in (spec.get("gate_ids") or [])]
@@ -383,7 +377,7 @@ class R19SpecLedger:
             "gates_total": len(_GATES),
             "grade": "PASS" if compliant else (
                 "FAIL" if any(v["sev"] == "CRITICAL" for v in violations) else "WARN"),
-            "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
+            "timestamp": self._iso_now(timespec="seconds"),
         }
 
     # ------------------------------------------------------------------ #
@@ -410,11 +404,9 @@ class R19SpecLedger:
         json_path = os.path.join(out_dir, "ml_gates.json")
         md_path = os.path.join(out_dir, "ml_gate_matrix.md")
         payload = {"schema": "r19.ml_gates.v1", "spec": spec,
-                   "exported_at": datetime.datetime.now().isoformat(timespec="seconds")}
-        with open(json_path, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
-        with open(md_path, "w", encoding="utf-8") as f:
-            f.write(self.render_gate_matrix(spec))
+                   "exported_at": self._iso_now(timespec="seconds")}
+        self._write_json(json_path, payload)
+        self._write_text(md_path, self.render_gate_matrix(spec))
         return {"ok": True, "json": json_path, "markdown": md_path,
                 "bytes": os.path.getsize(json_path),
                 "sha256": _sha256_file(json_path)}

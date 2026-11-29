@@ -18,6 +18,8 @@ SOP v13.0 L07 体检病灶（R19 真实断点）：
     2. `ml_audit_<run>.sarif.json`：合规 SARIF 2.1.0（tool/rules/results/invocations/artifacts）；
     3. `ml_eval_chart_<run>.vega.json`：Vega-Lite v5 指标柱状图规格。
 
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
+
 用法：
     python -m engines.asset_bundle --run-id L07 --out-dir workspace/bundles \
         --out workspace/rounds/L07_bundle.json
@@ -33,6 +35,8 @@ from core.base.workspace import role_workspace  # noqa: E402
 import sys
 from typing import Any, Dict, List, Optional
 
+from shared.engines.asset_bundle import AssetBundleCore
+
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROLE = os.path.dirname(_HERE)
 _AGENTS = os.path.dirname(_ROLE)
@@ -47,15 +51,11 @@ except ImportError:  # pragma: no cover
 
 
 def _sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
+    return AssetBundleCore._sha256_bytes(data)
 
 
 def _sha256_file(path: str) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return AssetBundleCore._sha256_file(path)
 
 
 def _merkle_root(hashes: List[str]) -> str:
@@ -73,9 +73,11 @@ def _merkle_root(hashes: List[str]) -> str:
     return level[0]
 
 
-class R19AssetBundle:
+class R19AssetBundle(AssetBundleCore):
     """模型工程资产包编译器：bundle + SARIF + Vega-Lite。"""
 
+    ROLE = "r19-wazhimo-ml"
+    BUNDLE_DIR_NAME = "bundles"
     ENGINE = "R19AssetBundle"
     LAYER = "L07"
     SCHEMA = "r19.ml_bundle.v1"
@@ -89,7 +91,7 @@ class R19AssetBundle:
     ]
 
     def __init__(self, out_dir: Optional[str] = None):
-        self.out_dir = out_dir or os.path.join(role_workspace(_ROLE), "bundles")
+        self.out_dir = out_dir or os.path.join(role_workspace(_ROLE), self.BUNDLE_DIR_NAME)
         self.runtime = R19RuntimeEngine()
 
     # ------------------------------------------------------------------ #
@@ -173,19 +175,15 @@ class R19AssetBundle:
                                            "justification": str(c.get("suppressed_reason",
                                                                       "已人工复核豁免"))}]
             results.append(result)
-        sarif = {
-            "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
-            "version": "2.1.0",
-            "runs": [{
-                "tool": {"driver": {"name": "R19-ML-Auditor", "version": "13.0",
-                                    "informationUri": "https://github.com/mlflow/mlflow",
-                                    "rules": rules}},
-                "invocations": [{"executionSuccessful": all(c.get("ok") for c in checks),
-                                 "endTimeUtc": now + "Z"}],
-                "results": results,
-                "properties": {"run_id": run_id, "role": "r19"},
-            }],
-        }
+        driver = {"name": "R19-ML-Auditor", "version": "13.0",
+                  "informationUri": "https://github.com/mlflow/mlflow",
+                  "rules": rules}
+        invocations = [{"executionSuccessful": all(c.get("ok") for c in checks),
+                        "endTimeUtc": now + "Z"}]
+        sarif = self._sarif_document(
+            driver, results, invocations=invocations,
+            schema="https://json.schemastore.org/sarif-2.1.0.json", version="2.1.0",
+            properties={"run_id": run_id, "role": "r19"})
 
         # 3) Vega-Lite v5
         values = [{"metric": "accuracy", "value": metrics.get("accuracy", 0.0)},
@@ -232,8 +230,7 @@ class R19AssetBundle:
             "junit_file": os.path.join(self.out_dir, f"ml_junit_{run_id}.xml"),
         }
         for key, obj in (("bundle_file", bundle), ("sarif_file", sarif), ("vega_file", vega)):
-            with open(paths[key], "w", encoding="utf-8") as f:
-                json.dump(obj, f, ensure_ascii=False, indent=2)
+            self._dump_json(paths[key], obj)
         with open(paths["junit_file"], "w", encoding="utf-8") as f:
             f.write(junit_text)
 
@@ -256,8 +253,7 @@ class R19AssetBundle:
                                   "missing": missing,
                                   "lineage_ok": lineage_ok,
                                   "required": list(required)}
-        with open(paths["bundle_file"], "w", encoding="utf-8") as f:
-            json.dump(bundle, f, ensure_ascii=False, indent=2)
+        self._dump_json(paths["bundle_file"], bundle)
         files[os.path.basename(paths["bundle_file"])] = {
             "sha256": _sha256_file(paths["bundle_file"]),
             "bytes": os.path.getsize(paths["bundle_file"])}

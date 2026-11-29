@@ -42,6 +42,7 @@ from typing import Any, Dict, List, Optional
 from shared.chat_cli import add_chat_parser, handle_chat
 
 from core.base import protocol, registry, workspace  # noqa: E402
+from shared.skill_contract import enrich  # noqa: E402
 from core.prompt_kernel import add_clarify_parser, clarify_cli, fallback_route  # noqa: E402
 from shared import role_runtime  # noqa: E402
 from skills import SKILLS, _common as c  # noqa: E402
@@ -384,10 +385,10 @@ def make_demo(artifacts_dir: str) -> Dict[str, str]:
 
 def manifest() -> Dict[str, Any]:
     r = registry.by_id(ROLE)
-    return {"role": r["id"], "capability_status": CAPABILITY_STATUS, "name": r["name"], "title": r["title"],
+    return enrich({"role": r["id"], "capability_status": CAPABILITY_STATUS, "name": r["name"], "title": r["title"],
             "capabilities": r["capabilities"],
             "inputs": r["inputs"], "outputs": r["outputs"],
-            "skills": [(m.NAME, m.DESC) for m in SKILLS]}
+            "skills": [(m.NAME, m.DESC) for m in SKILLS]}, SKILLS)
 
 
 def _input_hash(args) -> str:

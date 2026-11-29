@@ -23,6 +23,30 @@ from . import _common as c
 NAME = "payment"
 DESC = "支付服务端集成：payment_intent/refund"
 
+EXAMPLES = [
+    "payment payment_intent --input artifacts/payment_intent.json",
+    "payment refund --input artifacts/refund.json",
+]
+RETURNS = {
+    "payment_intent": {
+        "ok": "是否通过", "checks": "list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "payment_count": "固定 1", "status": "意图状态",
+        "amount": "金额", "narrative": "一句话摘要",
+    },
+    "refund": {
+        "ok": "是否通过", "checks": "检查项列表", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "refund_count": "固定 1",
+        "amount": "退款金额", "refund_ratio": "退款比例",
+        "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "开通支付账户/配置密钥/真实扣款退款 → 本技能只出规格与校验，不做执行",
+    "订单状态迁移 → 用 workflow transition",
+    "账单与用量计费 → 用 billing",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

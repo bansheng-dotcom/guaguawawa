@@ -26,6 +26,27 @@ from . import _common as c
 NAME = "attendance"
 DESC = "考勤与休假：attendance/leave"
 
+EXAMPLES = [
+    "attendance attendance --input artifacts/attendance.json",
+    "attendance leave --input artifacts/leave.json",
+]
+RETURNS = {
+    "ok": "全部门禁是否通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条校验结果",
+    "verdict": "PASS/FAIL",
+    "next": "通过后的交接建议或修复提示",
+    "attendance_count": "出勤记录数（attendance）",
+    "leave_count": "请假记录数（leave）",
+    "status": "出勤/请假状态值",
+    "overlap_count": "重叠请假区间数（leave）",
+    "narrative": "一行摘要",
+}
+NOT_FOR = [
+    "薪酬扣款计算与真实发薪 → 用 payroll 做核算准备，发薪不在任何技能能力内",
+    "请假制度、加班费、年假折算的法律判断 → 归 r03",
+    "出勤率趋势与异常归因 → 归 r06",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

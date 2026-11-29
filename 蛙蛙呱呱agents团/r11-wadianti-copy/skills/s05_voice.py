@@ -18,6 +18,23 @@ from . import _common as c
 NAME = "voice"
 DESC = "品牌语调与编辑：guide/edit"
 
+EXAMPLES = [
+    "voice guide --input artifacts/voice.json",
+    "voice edit --input artifacts/edit.json",
+]
+RETURNS = {
+    "guide": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+              "next": "下一步提示", "dimension_count": "语调维度覆盖数"},
+    "edit": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+             "next": "下一步提示", "forbidden_count": "禁词命中数",
+             "fix_count": "术语修复条数"},
+}
+NOT_FOR = [
+    "要校验成稿字数与结论先行 → 用 copy article",
+    "需要广告/新闻稿合规 → 用 pr ad/press",
+    "要按平台调整语气与长度 → 用 platform adapt",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

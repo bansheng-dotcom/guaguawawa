@@ -1,5 +1,5 @@
 # R06 蛙得清 · 角色能力说明书
-> 蒸馏自: TBD: 待关联补充技能源文件
+> 来源：本角色技能清单与门禁判据（外部技能源尚未关联，不阻塞使用）
 >
 
 
@@ -46,8 +46,9 @@
 
 ## 四、典型交付样例（真实产出节选）
 
-> 来源：`examples/parking_report_v3.html`（停车场报告 v3 样张，
-> rootcause/abtest/time_series/quality/harness 全接线，由 `report_renderer.py` 确定性渲染）。
+> 角色匹配范文：`knowledge/analysis/golden/01-channel-decline.md`（渠道下滑分析，
+> 含驱动表、量价拆解、替代解释与边界，示例数据）。
+> 下方为历史样张，仅用于示意版式与字段，不代表当前分析对象。
 
 ```
 全文结论

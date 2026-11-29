@@ -22,6 +22,38 @@ from skills import _common as c
 NAME = "portfolio"
 DESC = "项目群与 Agent 编排：status/plan/graph"
 
+EXAMPLES = [
+    "portfolio status --input artifacts/projects.json",
+    "portfolio plan --input artifacts/orchestration.json",
+    "portfolio graph --input artifacts/graph.json",
+]
+RETURNS = {
+    "status": {
+        "ok": "项目状态是否合法", "checks": "状态/owner/missed 门禁",
+        "rag": "{G: [], A: [], R: []}", "counts": "{status: 数量}",
+        "attention": "list[{project, owner, status, blockers, cross_role_deps}]",
+        "next": "下一步提示",
+    },
+    "plan": {
+        "ok": "编排是否可执行", "checks": "id/依赖/角色/环/审批门/负载门禁",
+        "waves": "list[list[任务id]]（按波次）",
+        "human_gates": "list[{name, type, human_approval_required, approved, blocks}]",
+        "cycle": "依赖环（无环为 []）", "wave_load": "{wave_N: 工时}",
+        "next": "下一步提示",
+    },
+    "graph": {
+        "ok": "图谱是否合规", "checks": "引用完整性/置信/诚实/规模/深度门禁",
+        "node_count": "节点数", "edge_count": "边数",
+        "violations": "list[{edge, kind, msg}]", "god_nodes": "list[{node, degree, threshold}]",
+        "max_depth": "可达最大深度", "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "要做 WBS 拆解、排期或关键路径 → 用 schedule",
+    "要算个人/团队工时负载与派工 → 用 capacity",
+    "要产出具体分析结论、报告或创作 → 交对应执行角色",
+]
+
 _ROLE_RE = re.compile(r"\br\d{2}\b")
 
 

@@ -46,6 +46,7 @@ for _p in (_HERE, _AGENTS):
         sys.path.insert(0, _p)
 
 from core.base import protocol, registry, workspace
+from shared.skill_contract import enrich  # noqa: E402
 from core import runner  # noqa: E402
 from core.prompt_kernel import add_clarify_parser, clarify_cli, fallback_route  # noqa: E402
 from shared import role_runtime  # REP-001 报告引擎
@@ -505,14 +506,14 @@ def make_demo(artifacts_dir: str) -> Dict[str, str]:
 
 def manifest() -> Dict[str, Any]:
     r = registry.by_id(ROLE)
-    return {"role": r["id"], "name": r["name"], "title": r["title"],
+    return enrich({"role": r["id"], "name": r["name"], "title": r["title"],
             "capabilities": r["capabilities"],
             "inputs": r["inputs"], "outputs": r["outputs"],
             "skills": [{"skill": getattr(m, "NAME", ""), "description": getattr(m, "DESC", "")} for m in SKILLS],
             "capability_status": {"local_orchestration": "real",
                                   "external_delegation": "blocked"},
             "orchestrator": ["plan", "status", "run --all",
-                             "run --task（owner≠r01 时转发对应角色）"]}
+                             "run --task（owner≠r01 时转发对应角色）"]}, SKILLS)
 
 
 # --------------------------------------------------------------------------- #

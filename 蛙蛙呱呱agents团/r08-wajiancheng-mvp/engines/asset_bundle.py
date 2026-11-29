@@ -8,32 +8,36 @@
    - prototype_bundle.json: 包含技术栈、路由、依赖、Token 与资源清单的整包描述；
    - prototype_audit.sarif.json: 遵循 OASIS SARIF v2.1.0 标准的安全与质量审计报表。
 2. 消除人类二次录入成本，实现 CI/CD 与下游 R09 研发的无缝自动化消费。
+
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
 """
 from __future__ import annotations
 
-import hashlib
-import json
 import os
 import time
 from typing import Any, Dict, List, Optional
 
 from core.base.workspace import role_workspace
+from shared.engines.asset_bundle import AssetBundleCore
 
 
-class AssetBundle:
+class AssetBundle(AssetBundleCore):
     """R08 L07 伴生消费与资产包导出引擎。"""
+
+    ROLE = "r08-wajiancheng-mvp"
+    BUNDLE_DIR_NAME = "bundles"
 
     def __init__(self, workspace_dir: Optional[str] = None):
         if workspace_dir is None:
             workspace_dir = role_workspace(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         self.workspace_dir = workspace_dir
-        self.bundles_dir = os.path.join(self.workspace_dir, "bundles")
-        os.makedirs(self.bundles_dir, exist_ok=True)
+        self.bundles_dir = os.path.join(self.workspace_dir, self.BUNDLE_DIR_NAME)
+        self._ensure_dir(self.bundles_dir)
 
     def export_bundle(self, run_id: str, prototype_data: Dict[str, Any]) -> Dict[str, Any]:
         """导出全套伴生消费包：component_ast, bundle manifest 与 SARIF 报告。"""
         bundle_sub = os.path.join(self.bundles_dir, run_id)
-        os.makedirs(bundle_sub, exist_ok=True)
+        self._ensure_dir(bundle_sub)
 
         # 1. 抽取并导出 component_ast.json
         components = prototype_data.get("components", [])
@@ -51,8 +55,7 @@ class AssetBundle:
             "components": components,
         }
         ast_path = os.path.join(bundle_sub, "component_ast.json")
-        with open(ast_path, "w", encoding="utf-8") as f:
-            json.dump(ast_data, f, ensure_ascii=False, indent=2)
+        self._dump_json(ast_path, ast_data)
 
         # 2. 导出 SARIF v2.1.0 质量与合规报表 (OASIS 标准)
         sarif_data = {
@@ -83,8 +86,7 @@ class AssetBundle:
             ],
         }
         sarif_path = os.path.join(bundle_sub, "prototype_audit.sarif.json")
-        with open(sarif_path, "w", encoding="utf-8") as f:
-            json.dump(sarif_data, f, ensure_ascii=False, indent=2)
+        self._dump_json(sarif_path, sarif_data)
 
         # 3. 导出整包描述 prototype_bundle.json
         bundle_manifest = {
@@ -99,8 +101,7 @@ class AssetBundle:
             "readiness": "ready_for_production_scaffolding",
         }
         bundle_path = os.path.join(bundle_sub, "prototype_bundle.json")
-        with open(bundle_path, "w", encoding="utf-8") as f:
-            json.dump(bundle_manifest, f, ensure_ascii=False, indent=2)
+        self._dump_json(bundle_path, bundle_manifest)
 
         return {
             "ok": True,

@@ -17,6 +17,21 @@ from shared.methods import core, deep  # noqa: E402
 NAME = "matched"
 DESC = "匹配差分：原味 / PSM（协变量+平衡+卡尺）/ PSM+反驳"
 
+EXAMPLES = [
+    "matched --treat artifacts/treat.csv --control artifacts/control.csv --col revenue --covariates qty,discount_rate --refute",
+    "matched --treat artifacts/treat.csv --control artifacts/control.csv --col revenue",
+]
+RETURNS = {
+    "ok": "bool", "checks": "门禁检查",
+    "matched": "ATT/PSM 结果（含平衡与卡尺，由 shared.methods 计算）",
+    "treat": "处理组 CSV", "control": "对照组 CSV", "col": "结果列",
+    "refute": "安慰剂+子集反驳（仅 --refute）",
+}
+NOT_FOR = [
+    "同一张表已含处理/对照列 → 用 causal",
+    "有前后两期面板 → 用 did",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

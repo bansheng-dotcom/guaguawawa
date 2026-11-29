@@ -3,18 +3,27 @@
 
 对标高星标杆: onlook / Figma-Context-MCP (Design-to-Code Asset Bundle)
 在交付工件时，伴随结构化 AST / WBS 节点规格包 (operations_spec.json)，供下游研发/数据智能体直接消费。
+
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
 """
 from __future__ import annotations
-import json
+
 import os
 from typing import Any, Dict, List
 
-class OperationsAssetBundle:
+from shared.engines.asset_bundle import AssetBundleCore
+
+
+class OperationsAssetBundle(AssetBundleCore):
     """伴生结构化规格包生成器。"""
+
+    ROLE = "r02"
+    BUNDLE_DIR_NAME = "bundles"
+    MANIFEST_NAME = "operations_spec.json"
 
     @classmethod
     def bundle(cls, task_id: str, plan_data: Dict[str, Any], out_dir: str) -> Dict[str, Any]:
-        os.makedirs(out_dir, exist_ok=True)
+        cls._ensure_dir(out_dir)
         spec = {
             "spec_version": "2.0.0",
             "task_id": task_id,
@@ -29,8 +38,7 @@ class OperationsAssetBundle:
         }
 
         spec_file = os.path.join(out_dir, "operations_spec.json")
-        with open(spec_file, "w", encoding="utf-8") as f:
-            json.dump(spec, f, ensure_ascii=False, indent=2)
+        cls._dump_json(spec_file, spec)
 
         return {
             "spec_file": spec_file,

@@ -1,29 +1,19 @@
 # -*- coding: utf-8 -*-
-"""L09 会话记忆层：持久化研究会话状态、槽位双向同步、代词/数量指代消歧与真实回滚。
+"""L09 会话记忆层（r05 薄适配器）：持久化研究会话状态、槽位双向同步、
+代词/数量指代消歧与真实回滚。
 
 对标标杆:
 - cpacker/MemGPT (Letta 14k⭐) / langchain-ai/langgraph (11k⭐ checkpoint)
-吸收的机制:
-- MemGPT 的分层记忆池：session 级 state（focus / slots / entities）+ 历史轮次，
-  槽位写入同时落到顶层字段（SOP 五-14 双向同步），供下游按任一口径读取；
-- LangGraph checkpoint 的“先快照后变更”：每次 record_turn/update_slot 先把当前
-  state 深拷贝快照入 snapshots（含 version），rollback 整体恢复业务字段而不是
-  只弹空列表；
-- 检索式指代消歧：'刚才/上一轮/之前那个/上个' 解析到 current_focus /
-  slots.current_market / entities.last_topic；'第二套方案/方案2' 解析到最近
-  一条带 scenarios 的 history 的对应情景（中文数字支持到十）。
 
-纯标准库实现（copy/json/os/re/time/uuid），Windows 路径安全。
+JSON 落盘 / 时间戳 / 会话标识 / 角色路径由
+`shared.engines.session_memory.SessionMemoryCore` 承载；本文件保留原类名
+`ResearchSessionStore`、原方法签名、记忆池体积护栏与研究领域消歧规则。
 """
 from __future__ import annotations
 import copy
-import datetime
-import json
 import os
 import re
 import sys
-import time
-import uuid
 from typing import Any, Dict, List, Optional
 
 # 记忆池体积护栏（core/memory_guard.py）：仓库根不在 sys.path 时降级为无护栏。
@@ -40,6 +30,15 @@ except Exception:  # pragma: no cover
     _guard_enforce = None
     _guarded_load = None
     _trim_snapshots = None
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+_agents = os.path.dirname(_role)
+for _p in (_here, _role, _agents):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.session_memory import SessionMemoryCore, _UNSET  # noqa: E402
 
 # 中文数字到阿拉伯数字（SOP 只要求支持到十，额外兼容“两”）。
 _CN_NUMERALS: Dict[str, int] = {
@@ -61,7 +60,7 @@ def _default_storage_path() -> str:
 
 def _default_state() -> Dict[str, Any]:
     return {
-        "session_id": f"r05_session_{uuid.uuid4().hex[:8]}",
+        "session_id": SessionMemoryCore._make_session_id("r05_session_", 8),
         "version": 0,
         "current_focus": None,
         "slots": {},
@@ -71,8 +70,10 @@ def _default_state() -> Dict[str, Any]:
     }
 
 
-class ResearchSessionStore:
+class ResearchSessionStore(SessionMemoryCore):
     """多轮研究会话状态存储：槽位同步、指代消歧、快照回滚与 JSON 持久化。"""
+
+    ROLE = "r05"
 
     def __init__(self, storage_path: Optional[str] = None):
         self.storage_path = os.path.abspath(storage_path or _default_storage_path())
@@ -96,10 +97,8 @@ class ResearchSessionStore:
             if isinstance(notice, dict):
                 self.last_guard_notice = notice
         else:  # pragma: no cover - 护栏不可用时的降级路径
-            try:
-                with open(self.storage_path, "r", encoding="utf-8") as fh:
-                    loaded = json.load(fh)
-            except (OSError, ValueError):
+            loaded = self._read_json_loose(self.storage_path, _UNSET)
+            if loaded is _UNSET:
                 return self._state
         if not isinstance(loaded, dict):
             return self._state
@@ -123,9 +122,6 @@ class ResearchSessionStore:
 
     def save(self) -> str:
         """JSON 持久化（ensure_ascii=False，保持中文可读）。"""
-        directory = os.path.dirname(self.storage_path)
-        if directory:
-            os.makedirs(directory, exist_ok=True)
         self._write()
         # 体积护栏：文件超软上限（2 MB）时裁到最近 50 条快照后重写一次
         if _guard_enforce is not None and _guard_enforce(self.storage_path, self._state):
@@ -133,8 +129,7 @@ class ResearchSessionStore:
         return self.storage_path
 
     def _write(self) -> None:
-        with open(self.storage_path, "w", encoding="utf-8") as fh:
-            json.dump(self._state, fh, ensure_ascii=False, indent=2)
+        self._write_json(self.storage_path, self._state)
 
     # ------------------------------------------------------------------
     # 快照
@@ -153,7 +148,7 @@ class ResearchSessionStore:
         snapshot = {
             "version": self._state.get("version", 0),
             "reason": reason,
-            "at": datetime.datetime.now().isoformat(timespec="milliseconds"),
+            "at": self._iso_now("milliseconds"),
             "state": copy.deepcopy(payload),
         }
         snapshots = self._state.setdefault("snapshots", [])
@@ -178,7 +173,7 @@ class ResearchSessionStore:
             "user": user_query,
             "agent": copy.deepcopy(agent_output),
             "topic": topic,
-            "at": datetime.datetime.now().isoformat(timespec="milliseconds"),
+            "at": self._iso_now("milliseconds"),
         }
         history.append(entry)
 

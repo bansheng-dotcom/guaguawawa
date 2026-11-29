@@ -24,6 +24,29 @@ from . import _common as c
 NAME = "trace"
 DESC = "Agent Trace 与调试：analyze/retrieval"
 
+EXAMPLES = [
+    "trace analyze --input examples/trace_analyze.json",
+    "trace retrieval --input examples/trace_retrieval.json",
+]
+RETURNS = {
+    "analyze": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "trace_id": "Trace ID", "state": "trace 状态",
+        "span_count": "span 数", "narrative": "一句话说明",
+    },
+    "retrieval": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "trace_count": "命中 trace 数", "narrative": "一句话说明",
+    },
+}
+NOT_FOR = [
+    "修改应用代码或修复缺陷不在能力内 → 修交研发，回归验证用 release",
+    "持续监控与生产告警部署 → r20 蛙值守（本技能只给监控需求）",
+    "描述统计与假设检验 → r06 统计分析（describe/ttest/anova）",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

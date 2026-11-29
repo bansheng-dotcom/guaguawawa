@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from typing import Any, Dict, Optional
@@ -41,6 +42,49 @@ def add_chat_parser(subparsers: Any) -> Any:
     return chat_p
 
 
+# 角色 → 知识域（P1 方法库）。未登记的角色不注入域知识包。
+ROLE_DOMAINS = {
+    "r01": ("analysis", "research"),
+    "r03": ("review",),
+    "r04": ("review",),
+    "r05": ("research",),
+    "r06": ("analysis",),
+    "r11": ("content",),
+    "r12": ("content",),
+    "r14": ("commerce",),
+    "r15": ("supply",),
+    "r18": ("supply",),
+}
+
+
+def _load_domain_pack(role_id: str, intent: str, config: Optional[Dict[str, Any]] = None):
+    """按角色与意图加载 knowledge/<域>；失败时静默返回 None，不影响原 prompt。
+
+    域清单以 configs/rXX.yaml 的 knowledge_domains 为准（单一事实源），
+    未配置时回退到 ROLE_DOMAINS 内置表。
+    """
+    candidates = tuple((config or {}).get("knowledge_domains")
+                       or ROLE_DOMAINS.get(role_id) or ())
+    if not candidates:
+        return None
+    try:
+        from shared.knowledge_pack import DOMAIN_ROUTES, load
+    except Exception:  # noqa: BLE001
+        return None
+    budget = int((config or {}).get("knowledge_budget") or 12000)
+    if len(candidates) == 1:
+        domain = candidates[0]
+    else:
+        low = str(intent or "").lower()
+
+        def score(d: str) -> int:
+            return sum(1 for keys in DOMAIN_ROUTES.get(d, {}).values()
+                       for k in keys if k.lower() in low)
+
+        domain = max(candidates, key=score)
+    return load(domain, intent, budget_chars=budget)
+
+
 def handle_chat(args: argparse.Namespace, role_id: str, config_dir: Optional[str] = None) -> int:
     """处理 chat 命令并输出生成的 system prompt。"""
     if hasattr(sys.stdout, "reconfigure"):
@@ -66,10 +110,21 @@ def handle_chat(args: argparse.Namespace, role_id: str, config_dir: Optional[str
 
     prompt = kb.build_system_prompt(domains=domains, task_context=args.intent)
 
+    # P1：追加领域方法库（按意图选篇、带字符预算）；无对应域时行为与旧版一致
+    pack = _load_domain_pack(role_id, args.intent, config)
+    if pack and pack.get("text"):
+        prompt += (
+            "\n\n## 方法库（%s 域）\n\n"
+            "> 通用方法论，按意图选取；引用前须与本项目数据核对。\n\n%s"
+            % (pack["domain"], pack["text"])
+        )
+        domains = list(domains) + ["pack:" + pack["domain"]]
+
     if getattr(args, "output", None):
         with open(args.output, "w", encoding="utf-8") as f:
             f.write(prompt)
-        print(f'{{"ok": true, "output": "{args.output}", "domains": {domains}, "prompt_length": {len(prompt)}}}')
+        print(json.dumps({"ok": True, "output": args.output, "domains": domains,
+                          "prompt_length": len(prompt)}, ensure_ascii=False))
     else:
         print(prompt)
 

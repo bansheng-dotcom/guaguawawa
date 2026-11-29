@@ -25,6 +25,21 @@ from . import _common as c
 NAME = "report"
 DESC = "运营报表：report"
 
+EXAMPLES = [
+    "report report --input artifacts/report.json",
+]
+RETURNS = {
+    "ok": "全部门禁是否通过", "checks": "逐项检查 [{ok,msg,dim,sev}]",
+    "verdict": "PASS/FAIL", "next": "下一步建议",
+    "report_count": "报表数（恒为 1）", "kpi_count": "KPI 个数",
+    "narrative": "一句话摘要",
+}
+NOT_FOR = [
+    "报表结论、归因与经营建议 → 用 R06 蛙得清（本技能只校验结构与 KPI 可复算）",
+    "财务口径、税务与合规结论 → 用 R03 蛙守线",
+    "对外报告成文与排版 → 由 R01 蛙全局出具",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

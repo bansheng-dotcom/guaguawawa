@@ -19,6 +19,28 @@ from . import _common as c
 NAME = "transcribe"
 DESC = "转写与字幕素材：transcribe/probe"
 
+EXAMPLES = [
+    "transcribe transcribe --input artifacts/transcribe.json",
+    "transcribe probe",
+]
+RETURNS = {
+    "transcribe": {
+        "ok": "是否放行", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "修复建议", "model_size": "模型尺寸",
+        "segment_count": "片段数", "source": "音视频路径",
+    },
+    "probe": {
+        "ok": "固定 true", "checks": "依赖探测项", "verdict": "PASS",
+        "faster_whisper": "faster-whisper 是否可用",
+        "status": "ready/blocked", "next": "缺依赖说明",
+    },
+}
+NOT_FOR = [
+    "音视频转码与剪切 → media",
+    "字幕文案润色与改写 → r11 内容主笔",
+    "视频成片生成 → h3prompt / imagegen",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

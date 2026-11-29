@@ -45,6 +45,7 @@ import harness as harness_lib                                       # noqa: E402
 from core.base import protocol, workspace                 # noqa: E402
 from core.prompt_kernel import add_clarify_parser, clarify_cli, fallback_route  # noqa: E402
 from shared import role_runtime  # REP-001 报告引擎
+from shared.skill_contract import enrich  # noqa: E402
 
 ws = workspace.Workspace(os.path.join(_ROOT, "workspace"))
 
@@ -441,7 +442,7 @@ def make_manifest() -> Dict[str, Any]:
     skills = [{"name": m.NAME, "skill": m.NAME, "desc": m.DESC, "description": m.DESC,
                "actions": [{"action": a, "help": h} for a, h in m.ACTIONS.items()]}
               for m in SKILLS]
-    return {
+    return enrich({
         "role": role["id"], "dirs": DIRS, "name": "蛙深远（战略研究官）",
         "title": role["title"], "capabilities": role["capabilities"],
         "inputs": role["inputs"], "outputs": role["outputs"],
@@ -464,7 +465,7 @@ def make_manifest() -> Dict[str, Any]:
         },
         "intent_routes": [{"keys": list(k), "skill": s, "action": a}
                           for k, s, a, _ in _INTENT_ROUTES],
-    }
+    }, SKILLS)
 
 
 def _run_demo() -> int:

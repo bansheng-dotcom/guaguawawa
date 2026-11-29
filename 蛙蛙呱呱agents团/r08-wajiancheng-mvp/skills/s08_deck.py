@@ -18,6 +18,29 @@ from . import _common as c
 NAME = "deck"
 DESC = "单文件 HTML 幻灯片：plan/html"
 
+EXAMPLES = [
+    "deck plan --input artifacts/deck.json",
+    "deck html --input artifacts/deck.json --out artifacts/deck.html --accent #0F172A",
+]
+RETURNS = {
+    "plan": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "slide_count": "页数",
+    },
+    "html": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "out": "输出 html 路径", "size_bytes": "文件字节数",
+        "slide_count": "页数",
+    },
+}
+NOT_FOR = [
+    "正式经营报告与章节撰写 → 归 r01 报告出品（唯一出具人）",
+    "演示内容与叙事文案打磨 → 归 r11 内容主笔",
+    "云文档托管、在线协作与放映服务不在本角色能力内",
+]
+
 MIN_SLIDES, MAX_SLIDES = 6, 30
 TITLE_MAX = 20
 

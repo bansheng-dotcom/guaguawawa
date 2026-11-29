@@ -25,6 +25,29 @@ from . import _common as c
 NAME = "transform"
 DESC = "数仓转换：model/test"
 
+EXAMPLES = [
+    "transform model --input artifacts/model.json",
+    "transform test --input artifacts/test.json",
+]
+RETURNS = {
+    "model": {
+        "ok": "是否通过", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "model_name": "模型名", "mode": "物化方式",
+        "dep_count": "依赖数", "narrative": "一句话结论",
+    },
+    "test": {
+        "ok": "是否通过", "checks": "逐条检查项",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "test_count": "测试条数", "narrative": "一句话结论",
+    },
+}
+NOT_FOR = [
+    "校验表结构是否符合质量门禁 → 用 quality check",
+    "排查 DAG 调度是否成环 → 用 pipeline dag",
+    "解释指标为什么变化 → 交 R06，本技能只校验转换结构",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

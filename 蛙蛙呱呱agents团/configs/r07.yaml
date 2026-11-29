@@ -101,3 +101,6 @@ keyword_map:
   - 经验检索
   - rag
   - 端到端
+knowledge_domains:
+- product
+knowledge_budget: 12000

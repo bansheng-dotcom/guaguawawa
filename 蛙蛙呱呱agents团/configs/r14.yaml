@@ -81,3 +81,6 @@ keyword_map:
   - webhook幂等
   - 对账流水
   - 财务事件
+knowledge_domains:
+- commerce
+knowledge_budget: 12000

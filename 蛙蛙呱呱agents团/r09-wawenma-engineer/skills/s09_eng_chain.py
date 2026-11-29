@@ -20,6 +20,36 @@ from . import _common as c
 
 NAME = "eng_chain"
 DESC = "十段工程链：adr/api/feature/testing/debug/release/security/performance/incident/review/run/audit"
+
+EXAMPLES = [
+    "eng_chain adr --brief artifacts/eng_brief.json",
+    "eng_chain run --brief artifacts/eng_brief.json --out-dir workspace/eng",
+    "eng_chain audit --dir workspace/eng/run",
+]
+RETURNS = {
+    "adr/api/feature/testing/debug/release/security/performance/incident/review": {
+        "ok": "该段门禁是否通过", "artifact": "工件类型",
+        "artifact_path": "落盘路径", "grade": "PASS/WARN/FAIL",
+        "gate": "门禁明细 {ok,grade,errors,...}", "data": "完整工件对象",
+    },
+    "run": {
+        "ok": "整体门禁是否通过", "artifact": "工件类型",
+        "artifact_path": "eng_manifest.json 路径", "grade": "PASS/WARN/FAIL",
+        "gate": "门禁明细", "data": "10 段聚合后的完整工件",
+    },
+    "audit": {
+        "artifact": "eng_audit", "ok": "只读复核是否通过",
+        "grade": "PASS/FAIL", "stage": "audit",
+        "gate": "门禁明细", "errors": "错误列表",
+        "stages": "manifest 中的分段清单",
+    },
+}
+NOT_FOR = [
+    "快速 MVP 原型搭建 → 归 r08",
+    "持续监控、备份、告警与恢复 → 归 r20",
+    "产品方案与优先级 → 归 r07；未授权的不可逆线上操作不得执行",
+]
+
 ACTIONS = {
     "adr": "第1段：需求约束 → ADR + 模块边界 + 取舍",
     "api": "第2段：数据模型 → Schema + OpenAPI 3.1 + RFC 7807 + 迁移",

@@ -24,6 +24,30 @@ from . import _common as c
 NAME = "restore"
 DESC = "恢复演练：restore/drill"
 
+EXAMPLES = [
+    "restore restore --input artifacts/restore_request.json",
+    "restore drill --input artifacts/restore_drill.json",
+]
+RETURNS = {
+    "restore": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "restore_id": "恢复请求 ID", "target": "恢复目标",
+        "narrative": "一句话摘要",
+    },
+    "drill": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "drill_id": "演练 ID", "restored_count": "恢复文件数",
+        "result": "success/failure", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "直接恢复生产环境 → blocked，本地只允许恢复演练（drill）",
+    "仓库密码与凭据处理 → 红线，不在本技能范围",
+    "备份仓库结构与快照策略 → 用 backup",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

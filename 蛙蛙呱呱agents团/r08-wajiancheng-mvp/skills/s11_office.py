@@ -18,6 +18,35 @@ from . import _common as c
 NAME = "office"
 DESC = "Office 交付物：probe/xlsx/docx"
 
+EXAMPLES = [
+    "office probe",
+    "office xlsx --input artifacts/sheets.json --out artifacts/report.xlsx --force",
+    "office docx --input artifacts/doc.json --out artifacts/report.docx",
+]
+RETURNS = {
+    "probe": {
+        "ok": "恒为 True（探测结果看 checks）", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS", "next": "下一步提示", "status": "ready/blocked",
+    },
+    "xlsx": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "out": "输出路径", "size_bytes": "文件字节数",
+        "sheet_count": "工作表数", "status": "缺库时为 blocked",
+    },
+    "docx": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "out": "输出路径", "size_bytes": "文件字节数",
+        "section_count": "章节数", "status": "缺库时为 blocked",
+    },
+}
+NOT_FOR = [
+    "报告正文撰写与章节编排 → 归 r01 报告出品",
+    "正式报表的数据口径与指标计算 → 归 r06 数据分析师",
+    "PDF 转换、云端协同与文档权限管理不在本角色能力内",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": bool(ok), "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

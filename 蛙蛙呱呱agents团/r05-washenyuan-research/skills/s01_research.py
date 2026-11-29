@@ -19,6 +19,29 @@ ACTIONS = {
     "report": "生成研究报告脚手架",
 }
 
+EXAMPLES = [
+    "research ledger --input artifacts/claims.json",
+    "research report --input artifacts/claims.json",
+]
+RETURNS = {
+    "ledger": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "source_count": "source 数", "claim_count": "claim 数",
+        "orphan_claims": "无来源 claim 明细", "unverified_sources": "未被引用的 source id",
+        "coverage_rate": "有来源 claim 占比", "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+    "report": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "sections_checked": "section 数", "citation_coverage": "全引用 section 占比",
+        "orphan_claims": "悬空 claim id", "verdict": "PASS/FAIL", "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "统计分析结论（显著性/贡献分解）→ 交 r06 分析师，本技能只做证据台账与报告骨架",
+    "财务与法律合规判断（条款、税务、资金）→ 交 r03 财务法务角色",
+    "替老板决定投不投、投多少 → 本角色只呈证据与选项，拍板归 r01 主理人",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

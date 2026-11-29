@@ -345,6 +345,17 @@
   "role": "r04"
  },
  {
+  "role_path": "r04-watiaoci-reviewer",
+  "skill": "blind_audit",
+  "desc": "独立盲审：只读正文、不看作者自述，机械检出 10 类硬矛盾（数字/口径/因果/边界）",
+  "actions": [
+   "run"
+  ],
+  "required": [],
+  "file": "r04-watiaoci-reviewer/skills/s08_blind_audit.py",
+  "role": "r04"
+ },
+ {
   "role_path": "r05-washenyuan-research",
   "skill": "research",
   "desc": "深度研究：证据台账与研究报告",
@@ -432,7 +443,14 @@
   "role_path": "r05-washenyuan-research",
   "skill": "matched",
   "desc": "匹配差分：两组均值差 + 自助法 CI + 置换 p",
-  "actions": [],
+  "actions": [
+   "checks",
+   "col",
+   "control",
+   "matched",
+   "ok",
+   "treat"
+  ],
   "required": [
    "--treat",
    "--control",
@@ -443,9 +461,33 @@
  },
  {
   "role_path": "r05-washenyuan-research",
+  "skill": "chain",
+  "desc": "8 段研究链：scope→source→collect→verify→triangulate→size→compete→report",
+  "actions": [
+   "audit",
+   "collect",
+   "compete",
+   "report",
+   "run",
+   "scope",
+   "size",
+   "source",
+   "triangulate",
+   "verify"
+  ],
+  "required": [],
+  "file": "r05-washenyuan-research/skills/s10_research_chain.py",
+  "role": "r05"
+ },
+ {
+  "role_path": "r05-washenyuan-research",
   "skill": "tam-mc",
   "desc": "TAM 蒙特卡洛：渗透率×ARPU，输出 p10/p50/p90",
-  "actions": [],
+  "actions": [
+   "checks",
+   "ok",
+   "tam"
+  ],
   "required": [
    "--population",
    "--pen-low",
@@ -754,10 +796,69 @@
   "role": "r06"
  },
  {
+  "role_path": "r06-wadeqing-analyst",
+  "skill": "chain",
+  "desc": "分析链：frame/plan/profile/explore/explain/test/run/audit",
+  "actions": [
+   "audit",
+   "chart",
+   "deliver",
+   "explain",
+   "explore",
+   "frame",
+   "plan",
+   "profile",
+   "report",
+   "run",
+   "test",
+   "verify",
+   "write"
+  ],
+  "required": [
+   "--question",
+   "--frame",
+   "--before",
+   "--after",
+   "--split",
+   "--plan",
+   "--plan",
+   "--plan",
+   "--findings",
+   "--plan",
+   "--findings",
+   "--question",
+   "--before",
+   "--after",
+   "--split",
+   "--dir",
+   "--dir",
+   "--dir",
+   "--dir",
+   "--dir",
+   "--question",
+   "--before",
+   "--after",
+   "--split"
+  ],
+  "file": "r06-wadeqing-analyst/skills/s10_chain.py",
+  "role": "r06"
+ },
+ {
   "role_path": "r07-wademing-pm",
   "skill": "discover",
   "desc": "产品发现、JTBD 与用户访谈验证",
-  "actions": [],
+  "actions": [
+   "assumption_count",
+   "checks",
+   "discover",
+   "grade",
+   "interview",
+   "jobstory",
+   "ok",
+   "risk_types",
+   "sections_band",
+   "validation_count"
+  ],
   "required": [],
   "file": "r07-wademing-pm/skills/s01_discover.py",
   "role": "r07"
@@ -766,7 +867,26 @@
   "role_path": "r07-wademing-pm",
   "skill": "ost",
   "desc": "机会树与用户研究",
-  "actions": [],
+  "actions": [
+   "assumption",
+   "assumptions",
+   "checks",
+   "experiment_count",
+   "feature_request_count",
+   "focus_count",
+   "grade",
+   "note_fields",
+   "ok",
+   "opportunity_count",
+   "ost",
+   "poc",
+   "quadrants",
+   "recommend_threshold",
+   "recommended_poc",
+   "research",
+   "selected_count",
+   "solutions"
+  ],
   "required": [],
   "file": "r07-wademing-pm/skills/s02_ost.py",
   "role": "r07"
@@ -775,7 +895,20 @@
   "role_path": "r07-wademing-pm",
   "skill": "prd",
   "desc": "用户故事与 PRD",
-  "actions": [],
+  "actions": [
+   "ac_band",
+   "ac_count",
+   "acceptance",
+   "checks",
+   "gate_ok",
+   "gates",
+   "grade",
+   "kind",
+   "ok",
+   "passed_gates",
+   "prd",
+   "story"
+  ],
   "required": [],
   "file": "r07-wademing-pm/skills/s03_prd.py",
   "role": "r07"
@@ -784,7 +917,19 @@
   "role_path": "r07-wademing-pm",
   "skill": "priority",
   "desc": "优先级与 Backlog",
-  "actions": [],
+  "actions": [
+   "backlog",
+   "checks",
+   "formula",
+   "grade",
+   "ice",
+   "item_count",
+   "ok",
+   "opportunity",
+   "ordered",
+   "ranked",
+   "rice"
+  ],
   "required": [],
   "file": "r07-wademing-pm/skills/s04_priority.py",
   "role": "r07"
@@ -793,7 +938,18 @@
   "role_path": "r07-wademing-pm",
   "skill": "roadmap",
   "desc": "路线图与发布",
-  "actions": [],
+  "actions": [
+   "action_count",
+   "categories",
+   "checks",
+   "grade",
+   "item_count",
+   "ok",
+   "premortem",
+   "releasenotes",
+   "roadmap",
+   "tiger_count"
+  ],
   "required": [],
   "file": "r07-wademing-pm/skills/s05_roadmap.py",
   "role": "r07"
@@ -802,7 +958,26 @@
   "role_path": "r07-wademing-pm",
   "skill": "metrics",
   "desc": "产品愿景与指标",
-  "actions": [],
+  "actions": [
+   "canvas",
+   "canvas_sections",
+   "checks",
+   "confidence",
+   "grade",
+   "input_metric_count",
+   "kr_per_set",
+   "layers",
+   "metric_count",
+   "metrics",
+   "northstar",
+   "nsm_criteria",
+   "nsm_criteria_required",
+   "ok",
+   "okr",
+   "okr_sets",
+   "variant_count",
+   "vision"
+  ],
   "required": [],
   "file": "r07-wademing-pm/skills/s06_metrics.py",
   "role": "r07"
@@ -811,7 +986,23 @@
   "role_path": "r07-wademing-pm",
   "skill": "techbrief",
   "desc": "技术翻译与代码反推需求",
-  "actions": [],
+  "actions": [
+   "api_count",
+   "blocker_count",
+   "check_count",
+   "checks",
+   "codetoprd",
+   "decision",
+   "grade",
+   "modules",
+   "ok",
+   "page_count",
+   "releasegate",
+   "states_required",
+   "techbrief",
+   "ui_modules",
+   "uibrief"
+  ],
   "required": [],
   "file": "r07-wademing-pm/skills/s07_techbrief.py",
   "role": "r07"
@@ -820,7 +1011,18 @@
   "role_path": "r07-wademing-pm",
   "skill": "decision",
   "desc": "经验检索与决策汇报",
-  "actions": [],
+  "actions": [
+   "card_fields",
+   "checks",
+   "decision",
+   "demand",
+   "demand_field_count",
+   "demand_required_fields",
+   "experience",
+   "grade",
+   "layers",
+   "ok"
+  ],
   "required": [],
   "file": "r07-wademing-pm/skills/s08_decision.py",
   "role": "r07"
@@ -846,6 +1048,26 @@
   "actions": [],
   "required": [],
   "file": "r07-wademing-pm/skills/s10_rice.py",
+  "role": "r07"
+ },
+ {
+  "role_path": "r07-wademing-pm",
+  "skill": "workflows",
+  "desc": "产品工作流：discovery/prd/priority/acceptance/briefing/experience/run/audit",
+  "actions": [
+   "acceptance",
+   "audit",
+   "briefing",
+   "discovery",
+   "experience",
+   "prd",
+   "priority",
+   "run"
+  ],
+  "required": [
+   "--dir"
+  ],
+  "file": "r07-wademing-pm/skills/s11_workflows.py",
   "role": "r07"
  },
  {
@@ -1070,6 +1292,32 @@
   ],
   "required": [],
   "file": "r09-wawenma-engineer/skills/s08_special.py",
+  "role": "r09"
+ },
+ {
+  "role_path": "r09-wawenma-engineer",
+  "skill": "eng_chain",
+  "desc": "十段工程链：adr/api/feature/testing/debug/release/security/performance/incident/review/run/audit",
+  "actions": [
+   "adr",
+   "api",
+   "audit",
+   "debug",
+   "feature",
+   "incident",
+   "performance",
+   "release",
+   "review",
+   "run",
+   "security",
+   "testing"
+  ],
+  "required": [
+   "--brief",
+   "--brief",
+   "--dir"
+  ],
+  "file": "r09-wawenma-engineer/skills/s09_eng_chain.py",
   "role": "r09"
  },
  {
@@ -1370,6 +1618,40 @@
  },
  {
   "role_path": "r11-wadianti-copy",
+  "skill": "content_chain",
+  "desc": "内容生产线：topic/research/outline/draft/review/rewrite/final/run/audit",
+  "actions": [
+   "audit",
+   "draft",
+   "final",
+   "outline",
+   "research",
+   "review",
+   "rewrite",
+   "run",
+   "topic"
+  ],
+  "required": [
+   "--brief",
+   "--topic",
+   "--brief",
+   "--research",
+   "--brief",
+   "--outline",
+   "--research",
+   "--brief",
+   "--review",
+   "--brief",
+   "--outline",
+   "--research",
+   "--rewrite",
+   "--out"
+  ],
+  "file": "r11-wadianti-copy/skills/s09_content_chain.py",
+  "role": "r11"
+ },
+ {
+  "role_path": "r11-wadianti-copy",
   "skill": "xhs",
   "desc": "小红书发布包：note/score/compliance",
   "actions": [],
@@ -1511,6 +1793,22 @@
    "--channels"
   ],
   "file": "r12-wayingliu-growth/skills/s11_mmm.py",
+  "role": "r12"
+ },
+ {
+  "role_path": "r12-wayingliu-growth",
+  "skill": "growth_chain",
+  "desc": "七段增长链：诊断/实验/归因/留存/付费/自媒体/MMM + 一键跑链 + 审计",
+  "actions": [
+   "audit",
+   "run"
+  ],
+  "required": [
+   "--spec",
+   "--out-dir",
+   "--dir"
+  ],
+  "file": "r12-wayingliu-growth/skills/s12_growth_chain.py",
   "role": "r12"
  },
  {

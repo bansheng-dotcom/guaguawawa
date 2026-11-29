@@ -18,6 +18,28 @@ from . import _common as c
 NAME = "selfmedia"
 DESC = "自媒体运营：daily/probe"
 
+EXAMPLES = [
+    "selfmedia daily --input artifacts/selfmedia_daily.json",
+    "selfmedia probe",
+]
+RETURNS = {
+    "daily": {
+        "ok": "是否全部门禁通过", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "platform_count": "平台汇总行数",
+    },
+    "probe": {
+        "ok": "恒为 true（探测非门禁）", "checks": "逐项检查[{ok,msg,dim,sev}]",
+        "verdict": "PASS", "next": "数据接入下一步建议",
+        "status": "ready/blocked", "detected": "是否探测到数据目录",
+    },
+}
+NOT_FOR = [
+    "自媒体内容选题与成稿 → 归 r11 内容",
+    "平台账号的登录、发布与后台操作不在本角色能力内",
+    "平台数据的抓取与清洗管道 → 归 r18 数仓",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

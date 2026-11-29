@@ -1,31 +1,31 @@
 # -*- coding: utf-8 -*-
-"""engines/session_memory.py - L09 会话记忆层 (Persistent Session State & Disambiguation).
+"""engines/session_memory.py - L09 会话记忆层（r07 薄适配器）。
 
-对标开源标杆（Stars > 1k）：
-- MemGPT / Letta —— 分层记忆与持久化状态；
-- langgraph State Store —— 状态快照、可回放与恢复；
-- LangChain ConversationBufferMemory —— 槽位与指代消解。
-
-解决 R07 历史断点：多轮需求对话中「按刚才第二套方案写 PRD」「把它加上移动端适配」
-这类指代彻底失忆，跨进程重启后上下文归零。
-
-核心能力：
-1. 持久化记忆池 `workspace/session_state.json`（原子写 + 带 TTL 的文件锁，
-   临时文件强制落在 workspace/tmp，规避 Windows 全局临时目录权限陷阱）；
-2. 代词/序数消歧：第 N 套方案、刚才/上次、它/这个/该方案、渠道切换、追加特性；
-3. 版本快照树 + 一键回滚（v1 → v2 → ...，每版记录父版本）；
-4. 槽位与顶层实体字段双向同步（SOP §5.14），杜绝「读旧值」状态漂移。
+持久化记忆池、代词/序数消歧、版本快照树与一键回滚。
+原子落盘 / 角色路径 / 时间戳由 `shared.engines.session_memory.SessionMemoryCore`
+承载；本文件保留原类名 `SessionMemory`、模块常量 `SESSION_SCHEMA` /
+`CHINESE_ORDINALS`、原方法签名与 PM 领域消歧规则。
 """
 from __future__ import annotations
 
 import copy
-import json
 import os
+import sys
+
 from core.base.workspace import role_workspace  # noqa: E402
 
 import re
 import time
 from typing import Any, Dict, List, Optional, Tuple
+
+_here = os.path.dirname(os.path.abspath(__file__))
+_role = os.path.dirname(_here)
+_agents = os.path.dirname(_role)
+for _p in (_here, _role, _agents):
+    if _p not in sys.path:
+        sys.path.append(_p)
+
+from shared.engines.session_memory import SessionMemoryCore  # noqa: E402
 
 __all__ = ["SessionMemory", "CHINESE_ORDINALS"]
 
@@ -60,8 +60,10 @@ def _parse_ordinal(token: str) -> int:
     return _CN_DIGITS.get(token, 0)
 
 
-class SessionMemory:
+class SessionMemory(SessionMemoryCore):
     """R07 多轮会话记忆体（确定性、可测试、可回滚）。"""
+
+    ROLE = "r07"
 
     def __init__(self, path: Optional[str] = None, agent: str = "r07-wademing-pm",
                  clock=None) -> None:
@@ -96,18 +98,13 @@ class SessionMemory:
         return time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(self._clock()))
 
     def _load(self) -> Dict[str, Any]:
-        if os.path.exists(self.path):
-            try:
-                with open(self.path, "r", encoding="utf-8") as fh:
-                    data = json.load(fh)
-                if isinstance(data, dict) and data.get("schema") == SESSION_SCHEMA:
-                    data.setdefault("slots", {})
-                    data.setdefault("entities", {})
-                    data.setdefault("interactions", [])
-                    data.setdefault("snapshots", [])
-                    return data
-            except (OSError, ValueError):
-                pass
+        data = self._read_json_loose(self.path, None)
+        if isinstance(data, dict) and data.get("schema") == SESSION_SCHEMA:
+            data.setdefault("slots", {})
+            data.setdefault("entities", {})
+            data.setdefault("interactions", [])
+            data.setdefault("snapshots", [])
+            return data
         return self._empty()
 
     def _lock(self) -> str:
@@ -132,26 +129,10 @@ class SessionMemory:
     def save(self) -> Dict[str, Any]:
         lock_path = self._lock()
         self.data["updated_at"] = self._now()
-        target_dir = os.path.dirname(os.path.abspath(self.path)) or "."
-        os.makedirs(target_dir, exist_ok=True)
         # 原子替换要求临时文件与目标同目录（跨盘符 os.replace 会抛 WinError 17）；
         # 若目标目录不可写，退回角色 workspace/tmp 下并直接写目标文件。
-        tmp = os.path.join(target_dir, f".session_{os.getpid()}.json.tmp")
-        payload = json.dumps(self.data, ensure_ascii=False, indent=2) + "\n"
-        try:
-            with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write(payload)
-            os.replace(tmp, self.path)
-        except OSError:
-            tmp = os.path.join(self.tmp_dir, f"session_{os.getpid()}.json.tmp")
-            with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write(payload)
-            with open(self.path, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write(payload)
-            try:
-                os.remove(tmp)
-            except OSError:
-                pass
+        self._atomic_write_with_fallback(self.path, self.data,
+                                         fallback_dir=self.tmp_dir, newline=True)
         try:
             os.remove(lock_path)
         except OSError:

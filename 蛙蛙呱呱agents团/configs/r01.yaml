@@ -51,3 +51,7 @@ keyword_map:
   companyos: ["公司os", "记分卡", "ids", "冷却", "freeze", "治理"]
   decisionlog: ["决策日志", "留痕", "复盘", "retro"]
   boardroom: ["董事会", "汇报", "陪练", "board"]
+knowledge_domains:
+- analysis
+- research
+knowledge_budget: 12000

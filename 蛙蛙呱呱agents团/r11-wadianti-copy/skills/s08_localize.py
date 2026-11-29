@@ -20,6 +20,26 @@ from . import _common as c
 NAME = "localize"
 DESC = "持续本地化：term/review/probe"
 
+EXAMPLES = [
+    "localize term --input artifacts/terms.json",
+    "localize review --input artifacts/review.json",
+    "localize probe",
+]
+RETURNS = {
+    "term": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+             "next": "下一步提示", "glossary_count": "术语条目数"},
+    "review": {"ok": "是否通过", "checks": "逐项检查", "verdict": "PASS/FAIL",
+               "next": "下一步提示", "status": "审校状态"},
+    "probe": {"ok": "固定 true", "checks": "探测说明", "verdict": "PASS",
+              "next": "下一步提示", "status": "ready/blocked",
+              "languages": "支持语言白名单"},
+}
+NOT_FOR = [
+    "要执行真实翻译 → 用 weblate 服务，本技能只做项目管理校验",
+    "需要正文文案校验 → 用 copy article",
+    "需要平台本地化改写 → 用 platform adapt",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

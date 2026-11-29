@@ -1,19 +1,9 @@
 # -*- coding: utf-8 -*-
-"""engines/telemetry_watchdog.py - L10 工业容灾层 (Watchdog / Circuit Breaker / Telemetry).
+"""r07 薄适配器 → shared.engines.telemetry_watchdog.TelemetryCore。
 
-对标开源标杆（Stars > 1k）：
-- temporalio/temporal —— 长任务编排与超时治理；
-- open-telemetry/opentelemetry-python —— TraceID/SpanID 全链路遥测；
-- jd/tenacity —— 指数退避 + 全抖动重试（Exponential Backoff with Full Jitter）。
-
-解决 R07 历史断点：外部依赖抖动/超时即整条链路瘫痪，无三态熔断、无退避重试、
-无遥测可观测性，出故障只能靠人肉复现。
-
-核心能力：
-1. `CircuitBreaker`：CLOSED / OPEN / HALF_OPEN 三态熔断（可注入时钟，确定性可测）；
-2. `retry_with_backoff`：指数退避 + 全抖动（sleep 与 rng 可注入，测试零等待）；
-3. `Watchdog`：线程级软超时 + **子进程级硬隔离**（超时直接 kill，不污染主进程）；
-4. `TelemetryTracer`：JSONL 全链路遥测（TraceID/SpanID/ParentSpanID/SHA256/耗时/状态）。
+L10 工业容灾层 (Watchdog / Circuit Breaker / Telemetry)。
+保留原类名（CircuitBreaker / Watchdog / TelemetryTracer）、模块级函数
+retry_with_backoff / self_test 与常量 TELEMETRY_SCHEMA，熔断与退避由共享内核承载。
 """
 from __future__ import annotations
 
@@ -29,6 +19,8 @@ import threading
 import time
 from contextlib import contextmanager
 from typing import Any, Callable, Dict, List, Optional, Tuple
+
+from shared.engines.telemetry_watchdog import TelemetryCore
 
 __all__ = ["CircuitOpenError", "CircuitBreaker", "retry_with_backoff",
            "Watchdog", "TelemetryTracer", "TELEMETRY_SCHEMA"]
@@ -46,8 +38,32 @@ class CircuitOpenError(RuntimeError):
     """熔断器处于 OPEN 时拒绝调用。"""
 
 
-class CircuitBreaker:
+class CircuitBreaker(TelemetryCore):
     """三态熔断器：连续失败达阈值即 OPEN，冷却后 HALF_OPEN 试探，成功则 CLOSED。"""
+
+    STATE_FIELD = "_state"
+    FAILURE_FIELD = "_failures"
+    OPENED_FIELD = "_opened_at"
+    OPENED_INIT = 0.0
+    THRESHOLD_ATTR = "failure_threshold"
+    RECOVERY_ATTR = "recovery_timeout"
+    HALF_OPEN_MAX_ATTR = "half_open_max_calls"
+    HALF_OPEN_CALLS_FIELD = "_half_open_calls"
+    CLOCK = staticmethod(time.monotonic)
+    OPENED_ON_FAILURE = False
+    RECOVERY_INCLUSIVE = True
+    FAIL_ON_HALF_OPEN = True
+    SKIP_TRIP_IF_OPEN = True
+    SUCCESS_MODE = "always"
+    SUCCESS_TRANSITION = "always"
+    HALF_OPEN_CALLS_RESET_ON_SUCCESS = True
+    TRACE_TRANSITIONS = True
+    TRANSITION_FIELD = "_transitions"
+    TRANSITION_GUARD = True
+    TRANSITION_STYLE = "from_to"
+    OPEN_EXC = CircuitOpenError
+    OPEN_MESSAGE = "[{name}] 熔断 OPEN，拒绝调用（{remaining:.2f}s 后进入半开）"
+    QUOTA_MESSAGE = "[{name}] 半开态试探额度已用尽，拒绝调用"
 
     def __init__(self, name: str = "r07-breaker", failure_threshold: int = 3,
                  recovery_timeout: float = 30.0, half_open_max_calls: int = 1,
@@ -57,63 +73,27 @@ class CircuitBreaker:
         self.recovery_timeout = float(recovery_timeout)
         self.half_open_max_calls = max(1, int(half_open_max_calls))
         self._clock = clock or time.monotonic
-        self._state = CLOSED
-        self._failures = 0
-        self._opened_at = 0.0
-        self._half_open_calls = 0
-        self._transitions: List[Dict[str, Any]] = []
+        self._cb_reset_state()
 
     @property
     def state(self) -> str:
-        self._maybe_half_open()
-        return self._state
+        return self._cb_get_state()
 
-    def _transition(self, new_state: str, reason: str) -> None:
-        if new_state == self._state:
-            return
-        self._transitions.append({
-            "from": self._state, "to": new_state, "reason": reason,
-            "at": round(self._clock(), 6),
-        })
-        self._state = new_state
-        if new_state == OPEN:
-            self._opened_at = self._clock()
-        if new_state == HALF_OPEN:
-            self._half_open_calls = 0
-
-    def _maybe_half_open(self) -> None:
-        if (self._state == OPEN
-                and self._clock() - self._opened_at >= self.recovery_timeout):
-            self._transition(HALF_OPEN, "recovery_timeout_elapsed")
+    def _cb_reason(self, kind: str) -> str:
+        if kind == "threshold":
+            return f"failure_threshold({self.failure_threshold})_reached"
+        if kind == "half_open_fail":
+            return "half_open_trial_failed"
+        return super()._cb_reason(kind)
 
     def record_success(self) -> None:
-        self._failures = 0
-        self._transition(CLOSED, "success")
-        self._half_open_calls = 0
+        self._cb_record_success()
 
     def record_failure(self) -> None:
-        self._failures += 1
-        if self._state == HALF_OPEN:
-            self._transition(OPEN, "half_open_trial_failed")
-        elif self._failures >= self.failure_threshold:
-            self._transition(OPEN, f"failure_threshold({self.failure_threshold})_reached")
+        self._cb_record_failure()
 
     def call(self, fn: Callable[[], Any]) -> Any:
-        self._maybe_half_open()
-        if self._state == OPEN:
-            raise CircuitOpenError(
-                f"[{self.name}] 熔断 OPEN，拒绝调用（{(self.recovery_timeout - (self._clock() - self._opened_at)):.2f}s 后进入半开）")
-        if self._state == HALF_OPEN:
-            if self._half_open_calls >= self.half_open_max_calls:
-                raise CircuitOpenError(f"[{self.name}] 半开态试探额度已用尽，拒绝调用")
-            self._half_open_calls += 1
-        try:
-            value = fn()
-        except Exception:
-            self.record_failure()
-            raise
-        self.record_success()
-        return value
+        return self._cb_call(fn)
 
     def stats(self) -> Dict[str, Any]:
         return {"name": self.name, "state": self.state, "failures": self._failures,
@@ -129,29 +109,11 @@ def retry_with_backoff(fn: Callable[[], Any], attempts: int = 4,
                        sleep: Optional[Callable[[float], None]] = None,
                        retry_on: Tuple[type, ...] = (Exception,)) -> Dict[str, Any]:
     """指数退避 + 全抖动重试：delay_i = U(0, min(max, base * 2**i))。"""
-    rng = rng or random.Random(20261110)
-    sleep = sleep or time.sleep
-    delays: List[float] = []
-    last_error: Optional[str] = None
-    attempt_used = 0
-    for attempt in range(1, max(1, attempts) + 1):
-        attempt_used = attempt
-        try:
-            return {"ok": True, "attempts": attempt, "value": fn(),
-                    "delays": delays, "last_error": None}
-        except retry_on as exc:  # noqa: BLE001 - 重试需捕获调用方声明的异常族
-            last_error = f"{type(exc).__name__}: {exc}"
-            if attempt == attempts:
-                break
-            ceiling = min(max_delay, base_delay * (2 ** (attempt - 1)))
-            delay = rng.uniform(0.0, ceiling) if jitter else ceiling
-            delays.append(round(delay, 6))
-            sleep(delay)
-    return {"ok": False, "attempts": attempt_used, "value": None,
-            "delays": delays, "last_error": last_error}
+    return TelemetryCore._retry_envelope(fn, attempts, base_delay, max_delay,
+                                         jitter, rng, sleep, retry_on)
 
 
-class Watchdog:
+class Watchdog(TelemetryCore):
     """长任务看门狗：线程软超时 + 子进程硬隔离（超时 kill，不留僵尸）。"""
 
     def __init__(self, default_timeout: float = 2.0,
@@ -210,7 +172,8 @@ class Watchdog:
         elapsed_ms = round((self._clock() - started) * 1000.0, 3)
         out = (proc.stdout or b"").decode("utf-8", "replace").strip()
         err = (proc.stderr or b"").decode("utf-8", "replace").strip()
-        return {"ok": proc.returncode == 0, "status": "SUCCESS" if proc.returncode == 0 else "ERROR",
+        return {"ok": proc.returncode == 0,
+                "status": "SUCCESS" if proc.returncode == 0 else "ERROR",
                 "duration_ms": elapsed_ms, "budget_ms": round(budget * 1000.0, 3),
                 "process_isolated": True, "killed": False,
                 "stdout": out[-500:], "error": err[-500:] or None}
@@ -235,14 +198,13 @@ def _safe_attributes(attributes: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     return out
 
 
-class TelemetryTracer:
+class TelemetryTracer(TelemetryCore):
     """全链路遥测：把 operation 写成 JSONL span，供离线审计与链路重建。"""
 
     def __init__(self, path: Optional[str] = None, service: str = "r07-wademing-pm",
                  clock: Optional[Callable[[], float]] = None) -> None:
-        here = os.path.dirname(os.path.abspath(__file__))
-        self.path = path or os.path.join(role_workspace(os.path.dirname(here)),
-                                         "telemetry.jsonl")
+        self.path = path or self._role_default_path(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         self.service = service
         self._clock = clock or time.time
         self._lock = threading.Lock()
@@ -255,9 +217,10 @@ class TelemetryTracer:
         with self._lock:
             self._seq += 1
             seq = self._seq
-        # trace/span id 必须全局唯一：混入进程级随机盐，避免跨进程/跨轮次撞号
-        trace_id = hashlib.sha256(f"{self.service}:trace:{seq}:{self._salt}".encode()).hexdigest()[:32]
-        span_id = hashlib.sha256(f"{self.service}:span:{seq}:{self._salt}".encode()).hexdigest()[:16]
+        trace_id = hashlib.sha256(
+            f"{self.service}:trace:{seq}:{self._salt}".encode()).hexdigest()[:32]
+        span_id = hashlib.sha256(
+            f"{self.service}:span:{seq}:{self._salt}".encode()).hexdigest()[:16]
         return trace_id, span_id
 
     def _append(self, record: Dict[str, Any]) -> None:
@@ -268,7 +231,8 @@ class TelemetryTracer:
 
     def _emit(self, trace_id: str, span_id: str, parent_span_id: Optional[str],
               name: str, status: str, payload: Any, duration_ms: float,
-              attributes: Optional[Dict[str, Any]], error: Optional[str]) -> Dict[str, Any]:
+              attributes: Optional[Dict[str, Any]],
+              error: Optional[str]) -> Dict[str, Any]:
         raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str) \
             if payload is not None else ""
         record = {
@@ -362,7 +326,6 @@ class TelemetryTracer:
             spans.append(rec["span_id"])
             parents.append(rec.get("parent_span_id"))
             span_trace[rec["span_id"]] = rec["trace_id"]
-        # 引用完整性：父 span 必须存在且同一 trace
         dangling = [p for p in parents if p and p not in set(spans)]
         cross_trace = []
         for rec in window:
@@ -387,8 +350,8 @@ def self_test(telemetry_path: Optional[str] = None,
     agent_dir = os.path.dirname(here)
     tmp_dir = tmp_dir or os.path.join(role_workspace(agent_dir), "tmp")
     os.makedirs(tmp_dir, exist_ok=True)
-    telemetry_path = telemetry_path or os.path.join(role_workspace(agent_dir), "telemetry.jsonl")
-    # 遥测是 append-only 审计日志：探针不清空历史，只校验「最近 4 条」自洽
+    telemetry_path = telemetry_path or os.path.join(
+        role_workspace(agent_dir), "telemetry.jsonl")
     os.makedirs(os.path.dirname(telemetry_path), exist_ok=True)
     tracer = TelemetryTracer(path=telemetry_path)
     steps: List[Dict[str, Any]] = []
@@ -458,7 +421,8 @@ def self_test(telemetry_path: Optional[str] = None,
                    status="OK" if retry["ok"] and retry["attempts"] == 3 else "ERROR",
                    payload={"attempts": retry["attempts"], "delays": retry["delays"]},
                    attributes={"round": 10})
-        tracer.log("breaker.state", status="OK" if breaker.state == CLOSED else "ERROR",
+        tracer.log("breaker.state",
+                   status="OK" if breaker.state == CLOSED else "ERROR",
                    payload={"state": breaker.state,
                             "transitions": len(breaker.stats()["transitions"])})
         tracer.log("watchdog.isolated",

@@ -24,6 +24,31 @@ from . import _common as c
 NAME = "order"
 DESC = "购物车与订单编排：cart/order"
 
+EXAMPLES = [
+    "order cart --input artifacts/cart.json",
+    "order order --input artifacts/order.json",
+]
+RETURNS = {
+    "cart": {
+        "ok": "是否通过", "checks": "list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "line_item_count": "行项目数", "cart_total": "实算小计",
+        "narrative": "一句话摘要",
+    },
+    "order": {
+        "ok": "是否通过", "checks": "检查项列表", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "order_count": "固定 1",
+        "status": "订单状态", "payment_status": "支付状态",
+        "fulfillment_status": "履约状态", "total": "订单总额",
+        "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "商品目录与定价校验 → 用 catalog",
+    "状态迁移合法性 → 用 workflow transition",
+    "账单与计量计费 → 用 billing",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

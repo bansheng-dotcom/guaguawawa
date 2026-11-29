@@ -1,27 +1,25 @@
 # -*- coding: utf-8 -*-
-"""engines/diff_patch_engine.py - L08 局部差量层 (RFC 6902 JSON Patch for PRD).
+"""engines/diff_patch_engine.py - R07 薄适配器 → shared.engines.diff_patch_engine。
 
-对标开源标杆（Stars > 1k）：
-- RFC 6902 / RFC 6901 —— JSON Patch 与 JSON Pointer 规范（IETF 标准）；
-- google/diff-match-patch —— 最小编辑差量思想。
-
-解决 R07 历史断点：改一条验收标准即全量重生成整份 PRD，已评审通过的部分被冲掉。
-本引擎把 PRD 视为可寻址文档，用 JSON Pointer 定位、用 JSON Patch 做条目级热修：
-1. `JSONPointer`：RFC 6901 解析（~0/~1 转义、数组下标、`-` 追加）；
-2. `PRDPatchEngine.apply()`：严格实现 add/remove/replace/move/copy/test 六算子，
-   任何 test 失败即 `PatchTestFailed`，绝不「带病落盘」；
-3. `PRDPatchEngine.diff()`：递归生成最小差量（replace/add/remove）；
-4. `PRDPatchEngine.patch_and_export()`：落盘 `prd_patched.json` + `prd_patch.diff.json`
-   （含前后 SHA256、改动路径、未改动占比、门禁复检结果），证明「局部热修、零漂移」。
+L08 局部差量层 (RFC 6902 JSON Patch for PRD)。
+保留 `JSONPointer` / `PRDPatchEngine` / `PatchError` / `PatchTestFailed` 与
+模块级工具函数；指针与补丁应用机制已收敛到 `JSONPointerCore` / `DiffPatchCore`。
 """
 from __future__ import annotations
 
-import copy
 import hashlib
 import json
 import os
 import time
 from typing import Any, Callable, Dict, List, Optional, Tuple
+
+from shared.engines.diff_patch_engine import (
+    DiffPatchCore,
+    JSONPointerCore,
+    apply_json_pointer_ops,
+    escape_token,
+    write_json_atomic,
+)
 
 __all__ = ["JSONPointer", "PatchTestFailed", "PatchError", "PRDPatchEngine"]
 
@@ -37,172 +35,34 @@ class PatchTestFailed(PatchError):
     """RFC 6902 `test` 算子失败：文档与期望值不符，必须阻断。"""
 
 
-class JSONPointer:
+class JSONPointer(JSONPointerCore):
     """RFC 6901 JSON Pointer：解析、取值、写值、删值。"""
 
-    def __init__(self, pointer: str = "") -> None:
-        if pointer == "":
-            self.tokens: List[str] = []
-            return
-        if not isinstance(pointer, str) or not pointer.startswith("/"):
-            raise PatchError(f"非法 JSON Pointer（必须以 / 开头）：{pointer!r}")
-        self.tokens = [t.replace("~1", "/").replace("~0", "~")
-                       for t in pointer.split("/")[1:]]
-
-    def __str__(self) -> str:
-        return "/" + "/".join(t.replace("~", "~0").replace("/", "~1")
-                              for t in self.tokens)
-
-    @staticmethod
-    def _index(token: str, length: int, allow_end: bool = False) -> int:
-        if token == "-":
-            if allow_end:
-                return length
-            raise PatchError("`-` 只能用于 add 的数组末尾")
-        try:
-            idx = int(token)
-        except ValueError as exc:
-            raise PatchError(f"数组下标非法：{token!r}") from exc
-        if idx < 0 or idx > (length if allow_end else length - 1):
-            raise PatchError(f"数组下标越界：{idx} (长度 {length})")
-        return idx
-
-    def resolve(self, document: Any) -> Any:
-        node = document
-        for token in self.tokens:
-            if isinstance(node, dict):
-                if token not in node:
-                    raise PatchError(f"路径不存在：{self}（缺键 {token!r}）")
-                node = node[token]
-            elif isinstance(node, list):
-                node = node[self._index(token, len(node))]
-            else:
-                raise PatchError(f"路径穿透到标量：{self}（在 {token!r} 处）")
-        return node
-
-    def parent_and_token(self, document: Any) -> Tuple[Any, str]:
-        if not self.tokens:
-            return None, ""
-        token = self.tokens[-1]
-        if len(self.tokens) == 1:
-            return document, token
-        parent_pointer = "".join("/" + _escape(t) for t in self.tokens[:-1])
-        return JSONPointer(parent_pointer).resolve(document), token
-
-    def add(self, document: Any, value: Any) -> None:
-        if not self.tokens:
-            raise PatchError("add 不支持根路径替换，请用 replace")
-        parent, token = self.parent_and_token(document)
-        if isinstance(parent, dict):
-            parent[token] = value
-        elif isinstance(parent, list):
-            if token == "-":
-                parent.append(value)
-            else:
-                parent.insert(self._index(token, len(parent), allow_end=True), value)
-        else:
-            raise PatchError(f"无法在标量上 add：{self}")
-
-    def remove(self, document: Any) -> Any:
-        parent, token = self.parent_and_token(document)
-        if isinstance(parent, dict):
-            if token not in parent:
-                raise PatchError(f"remove 路径不存在：{self}")
-            return parent.pop(token)
-        if isinstance(parent, list):
-            return parent.pop(self._index(token, len(parent)))
-        raise PatchError(f"无法在标量上 remove：{self}")
-
-    def replace(self, document: Any, value: Any) -> None:
-        parent, token = self.parent_and_token(document)
-        if isinstance(parent, dict):
-            if token not in parent:
-                raise PatchError(f"replace 目标不存在：{self}")
-            parent[token] = value
-        elif isinstance(parent, list):
-            parent[self._index(token, len(parent))] = value
-        else:
-            raise PatchError(f"无法在标量上 replace：{self}")
+    ERROR_CLASS = PatchError
 
 
-class PRDPatchEngine:
+class PRDPatchEngine(DiffPatchCore):
     """RFC 6902 增量热修引擎（PRD 条目级）。"""
 
+    ROLE = "r07-wademing-pm"
+    ENGINE = "PRDPatchEngine"
+    DIFF_STYLE = "r07"
+    APPLY_STYLE = "pointer_r07"
+    STRATEGY = "rfc6902_prd"
+    ERROR_CLASS = PatchError
+    TEST_ERROR_CLASS = PatchTestFailed
     OPS = ("add", "remove", "replace", "move", "copy", "test")
 
     def apply(self, document: Any, operations: List[Dict[str, Any]],
               strict: bool = True) -> Tuple[Any, List[Dict[str, Any]]]:
         """应用 JSON Patch，返回 (新文档, 执行日志)。原文档不被修改。"""
-        doc = copy.deepcopy(document)
-        log: List[Dict[str, Any]] = []
-        for idx, op in enumerate(operations or []):
-            if not isinstance(op, dict):
-                raise PatchError(f"第 {idx} 个算子不是对象：{op!r}")
-            name = op.get("op")
-            path = op.get("path", "")
-            if name not in self.OPS:
-                raise PatchError(f"第 {idx} 个算子不支持：{name!r}")
-            pointer = JSONPointer(path)
-            try:
-                if name == "add":
-                    pointer.add(doc, copy.deepcopy(op.get("value")))
-                elif name == "remove":
-                    pointer.remove(doc)
-                elif name == "replace":
-                    pointer.replace(doc, copy.deepcopy(op.get("value")))
-                elif name == "test":
-                    actual = pointer.resolve(doc)
-                    if actual != op.get("value"):
-                        raise PatchTestFailed(
-                            f"test 失败：{path} 期望 {op.get('value')!r} 实际 {actual!r}")
-                elif name == "move":
-                    src = JSONPointer(op.get("from", ""))
-                    value = src.remove(doc)
-                    pointer.add(doc, value)
-                elif name == "copy":
-                    src = JSONPointer(op.get("from", ""))
-                    pointer.add(doc, copy.deepcopy(src.resolve(doc)))
-                log.append({"index": idx, "op": name, "path": str(pointer),
-                            "ok": True})
-            except PatchError as exc:
-                log.append({"index": idx, "op": name, "path": str(pointer),
-                            "ok": False, "error": str(exc)})
-                if strict:
-                    raise
-        return doc, log
+        return apply_json_pointer_ops(document, operations, JSONPointer, self.ERROR_CLASS,
+                                      strict, PatchTestFailed)
 
     def diff(self, original: Any, modified: Any,
              pointer: str = "") -> List[Dict[str, Any]]:
         """递归求最小差量（对象按 key，数组按下标 + 末尾增删）。"""
-        if type(original) is not type(modified):
-            return [{"op": "replace", "path": pointer or "", "value": modified}]
-        if isinstance(original, dict):
-            ops: List[Dict[str, Any]] = []
-            for key in original:
-                child = f"{pointer}/{_escape(key)}"
-                if key not in modified:
-                    ops.append({"op": "remove", "path": child})
-                else:
-                    ops.extend(self.diff(original[key], modified[key], child))
-            for key in modified:
-                if key not in original:
-                    ops.append({"op": "add", "path": f"{pointer}/{_escape(key)}",
-                                "value": modified[key]})
-            return ops
-        if isinstance(original, list):
-            ops = []
-            for idx in range(min(len(original), len(modified))):
-                ops.extend(self.diff(original[idx], modified[idx],
-                                     f"{pointer}/{idx}"))
-            for idx in range(len(original), len(modified)):
-                ops.append({"op": "add", "path": f"{pointer}/-",
-                            "value": modified[idx]})
-            for idx in range(len(original) - 1, len(modified) - 1, -1):
-                ops.append({"op": "remove", "path": f"{pointer}/{idx}"})
-            return ops
-        if original != modified:
-            return [{"op": "replace", "path": pointer or "", "value": modified}]
-        return []
+        return self._diff_r07(original, modified, pointer)
 
     # ------------------------------------------------------------------ #
     # 统计与导出
@@ -314,7 +174,7 @@ class PRDPatchEngine:
 
 
 def _escape(token: str) -> str:
-    return str(token).replace("~", "~0").replace("/", "~1")
+    return escape_token(token)
 
 
 def _now_iso() -> str:
@@ -330,6 +190,4 @@ def _sha256(text: str) -> str:
 
 
 def _write_json(path: str, payload: Any) -> None:
-    os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+    write_json_atomic(path, payload)

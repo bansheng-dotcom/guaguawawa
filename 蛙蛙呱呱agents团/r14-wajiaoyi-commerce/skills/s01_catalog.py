@@ -25,6 +25,37 @@ from . import _common as c
 NAME = "catalog"
 DESC = "商品与电商后端：product/price/image"
 
+EXAMPLES = [
+    "catalog product --input artifacts/products.json",
+    "catalog price --input artifacts/product_one.json",
+    "catalog image --need 冷凉蔬菜礼盒白底主图 --style studio-still --media image",
+]
+RETURNS = {
+    "product": {
+        "ok": "全部门禁是否通过", "checks": "list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "product_count": "商品数", "sellable_count": "published 可售数",
+        "narrative": "一句话摘要",
+    },
+    "price": {
+        "ok": "是否通过", "checks": "检查项列表", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "product_count": "固定 1",
+        "status": "商品状态", "price": "归一后价格", "narrative": "一句话摘要",
+    },
+    "image": {
+        "ok": "R10 是否受理", "checks": "检查项列表", "verdict": "PASS/FAIL",
+        "next": "交付说明", "delegated_to": "固定 r10",
+        "prompt": "正向提示词", "negative_prompt": "负向提示词",
+        "image_size": "画幅", "text_policy": "文字策略",
+        "risks": "风险列表", "hard_limits": "硬限制列表", "artifacts": "产物路径",
+    },
+}
+NOT_FOR = [
+    "购物车/订单校验 → 用 order",
+    "支付意图与退款 → 用 payment",
+    "选品评分与利润测算 → 用 selection",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

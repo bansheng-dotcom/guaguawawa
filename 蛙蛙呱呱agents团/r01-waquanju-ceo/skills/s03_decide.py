@@ -16,6 +16,31 @@ from . import _common as c
 NAME = "decide"
 DESC = "经营与硬决策：reversibility/card/escalate"
 
+EXAMPLES = [
+    "decide reversibility --input examples/decision_card.json",
+    "decide card --input examples/decision_card.json",
+    "decide escalate --input escalate.json",
+]
+RETURNS = {
+    "ok": "门禁是否全部通过",
+    "checks": "list[{ok, msg, dim, sev}]：逐条判据",
+    "topic": "（仅 reversibility）决策主题",
+    "reversibility": "可逆性等级：可逆/难逆/不可逆",
+    "cost_if_wrong": "（仅 reversibility）判错代价：低/中/高",
+    "action": "（仅 reversibility）该等级允许的动作边界",
+    "before_decide": "（仅 reversibility）决策前五问清单",
+    "card_fields": "（仅 card）决策卡必填字段清单",
+    "must_escalate": "（仅 escalate）是否必须人工签发",
+    "reasons": "（仅 escalate）触发升级的原因列表",
+    "human_signoff_required": "（仅 escalate）要求的签发状态，与 must_escalate 一致",
+    "rule": "（仅 escalate）升级规则文案（含 6 个月公司时间阈值）",
+}
+NOT_FOR = [
+    "纯统计/数据事实（涨跌多少、是否显著）→ 用 r06 数据技能，R01 不代算",
+    "决策后的执行落地（投放/开发/交付）→ 拆卡后交对应角色",
+    "已签字的决策留痕与复盘 → 用 decisionlog",
+]
+
 _BEFORE_DECIDE = [
     "最弱假设是什么？",
     "证据是否可复现？",

@@ -97,3 +97,6 @@ keyword_map:
   - 广告合规
   - 洗钱
   - 风控
+knowledge_domains:
+- review
+knowledge_budget: 12000

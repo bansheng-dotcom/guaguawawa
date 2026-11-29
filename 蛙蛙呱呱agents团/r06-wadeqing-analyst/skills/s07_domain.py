@@ -18,6 +18,22 @@ from . import _common as c
 NAME = "domain"
 DESC = "专业领域分析：omicverse 生信技能注册表 / 后端门禁 / 管线脚手架"
 
+EXAMPLES = [
+    "domain list --filter single",
+    "domain run --data artifacts/sc_rna.h5ad --pipeline preprocess",
+]
+RETURNS = {
+    "list": {"domain": "bioinformatics", "backend": "omicverse",
+             "skill_count": "技能数", "skills": "技能名列表"},
+    "run": {"status": "blocked/scaffold", "backends": "omicverse/anndata/scanpy 可用性",
+            "pipeline": "管线类型", "stages": "阶段顺序",
+            "note": "是否产出结论的声明"},
+}
+NOT_FOR = [
+    "普通业务数据分析 → 用 explore/statistics 技能",
+    "重依赖未装却要结论 → 本技能只返回 blocked，不产出结论",
+]
+
 # omicverse `.claude/skills/` 里的真实技能名（去重后的核心清单）
 OMICVERSE_SKILLS = [
     "datasets-loading", "data-io-loading", "data-transform", "data-export-excel",

@@ -23,6 +23,37 @@ from skills import _common as c
 NAME = "risk"
 DESC = "广告/KYC-AML/投资风控：kyc/aml/adreview"
 
+EXAMPLES = [
+    "risk kyc --input artifacts/kyc_applicant.json",
+    "risk aml --input artifacts/transactions.json",
+    "risk adreview --input artifacts/ad_copy.json",
+]
+RETURNS = {
+    "kyc": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "risk_score": "六因子加权分", "rating": "low/medium/high",
+        "factors": "list[{factor, value}]",
+        "documents": "CIP 四要素状态 {identity,address,tax_id,sof}",
+        "disposition": "clear/request-docs/escalate-edd/decline-recommend",
+        "missing_docs": "缺失文档项", "unverified_ubos": "未核实的受益所有人",
+        "approved": "恒为 false（批准权在人工）",
+        "next": "下一步提示",
+    },
+    "aml": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "alerts": "list[{type, date, txn_count, total}] 结构化拆分红旗",
+        "filings_due": "list[{form, date, amount, deadline_days}] 待申报",
+        "next": "下一步提示",
+    },
+    "adreview": {"ok": "是否全部通过", "checks": "逐条检查项",
+                 "claim_count": "业绩宣传条数", "next": "下一步提示"},
+}
+NOT_FOR = [
+    "开户/放款批准 → 人工签字，本技能只出处置建议（approved 恒为 false）",
+    "风险事件对经营指标的影响与结论 → 交 r06 分析师 / r01 主理人",
+    "实际报送 CTR/SAR → 人工提交监管系统，本技能只算申报时钟",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

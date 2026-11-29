@@ -17,6 +17,25 @@ from shared.methods import advanced, deep  # noqa: E402
 NAME = "mmm"
 DESC = "MMM：OLS / 深度（adstock+饱和+ridge+留出）/ 预算分配 / 贡献 CI"
 
+EXAMPLES = [
+    "mmm --input artifacts/channel_weekly.csv --y revenue "
+    "--channels tv,social,search",
+    "mmm --input artifacts/channel_weekly.csv --y revenue "
+    "--channels tv,social --deep --budget 500000 --bootstrap 200",
+]
+RETURNS = {
+    "ok": "恒为 true", "checks": "空列表",
+    "mmm": "模型结果（OLS：intercept/coef/r2/n/contribution_pct；深度另含 adstock/饱和参数与留出指标）",
+    "y": "因变量列名", "channels": "渠道名列表",
+    "budget": "预算分配（仅 --deep 且 --budget>0）",
+    "contribution_ci": "贡献占比自助 CI（仅 --deep 且 --bootstrap>0）",
+}
+NOT_FOR = [
+    "预算落地与投放账户调整不在本角色能力内",
+    "因果增量实验（A/B、地理实验）→ 用 growth_chain experiment 或交 r06",
+    "渠道数据的采集与 ETL → 归 r18 数仓",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

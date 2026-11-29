@@ -14,6 +14,30 @@ from . import _common as c
 NAME = "testing"
 DESC = "测试与浏览器验证：单元/集成/契约/E2E 与真实浏览器关键路径"
 
+EXAMPLES = [
+    "testing suites --input artifacts/test_suites.json",
+    "testing browser --input artifacts/browser_flows.json",
+]
+RETURNS = {
+    "suites": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "suite_count": "套件数", "skipped": "跳过测试总数",
+        "coverage": "覆盖率数值",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+    "browser": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "flow_count": "流程数", "passed": "通过数", "flaky": "flaky 数",
+        "failed": "失败数", "playwright_trace": "轨迹路径",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+    },
+}
+NOT_FOR = [
+    "实际执行测试或驱动浏览器 → 本技能只校验测试/浏览器验证工件",
+    "快速 MVP 原型搭建 → 归 r08",
+    "线上持续监控、告警与恢复 → 归 r20",
+]
+
 ACTIONS = {
     "suites": "测试套件与覆盖率",
     "browser": "浏览器关键路径验证",

@@ -19,6 +19,28 @@ from . import _common as c
 NAME = "motion"
 DESC = "交互原型与动效：motion/prototype"
 
+EXAMPLES = [
+    "motion motion --input artifacts/motion.json",
+    "motion prototype --input artifacts/prototype.json",
+]
+RETURNS = {
+    "motion": {
+        "ok": "是否放行", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "修复建议", "personality": "动效人格",
+        "duration_ms": "时长（非数字时为 null）",
+    },
+    "prototype": {
+        "ok": "是否放行", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "修复建议", "flow_count": "流程条数",
+        "screen_count": "屏幕数",
+    },
+}
+NOT_FOR = [
+    "动效的代码实现与前端联调 → r09 代码工程官",
+    "视频剪辑与转码 → media",
+    "文案与旁白脚本撰写 → r11 内容主笔",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

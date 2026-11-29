@@ -24,44 +24,39 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import importlib.util
 import json
 import os
-
-import subprocess
 import sys
-# --- 引导仓库根入 sys.path：本文件可被直接 `python xxx.py` 执行 ---
-_boot = os.path.dirname(os.path.abspath(__file__))
-while _boot and not os.path.isdir(os.path.join(_boot, "core")):
-    _boot = os.path.dirname(_boot)
-if _boot and _boot not in sys.path:
-    sys.path.insert(0, _boot)
-from core.base.workspace import role_workspace  # noqa: E402
 import time
 from typing import Any, Dict, List, Optional, Tuple
 
-# Windows 终端 Unicode 编码安全防御
-if hasattr(sys.stdout, "reconfigure"):
-    try:
-        sys.stdout.reconfigure(encoding="utf-8")
-    except Exception:
-        pass
-if hasattr(sys.stderr, "reconfigure"):
-    try:
-        sys.stderr.reconfigure(encoding="utf-8")
-    except Exception:
-        pass
+from shared.engines.auto_evolve_runner import (
+    AutoEvolveCore,
+    bootstrap,
+)
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-AGENTS = os.path.dirname(HERE)
-REPO_ROOT = os.path.dirname(AGENTS)
-for p in (HERE, AGENTS, REPO_ROOT):
-    if p not in sys.path:
-        sys.path.insert(0, p)
+HERE, AGENTS, REPO_ROOT = bootstrap(__file__)
+from core.base.workspace import role_workspace  # noqa: E402
 
 WS = os.path.join(role_workspace(HERE))
 STATE_FILE = os.path.join(WS, "evolution_state.json")
 TMP_DIR = os.path.join(WS, "tmp")
 BUNDLES_DIR = os.path.join(WS, "bundles")
+
+_CORE = AutoEvolveCore(
+    role="r07-wademing-pm",
+    here=HERE,
+    state_file=STATE_FILE,
+    stages=[],
+    empty_state={},
+    save_makedirs=True,
+    save_newline=True,
+    cmd_timeout=300,
+    cmd_errors="replace",
+    cmd_extra_env={"PYTHONUTF8": "1"},
+    cmd_timeout_fmt="探针超时 {timeout}s: {argv}",
+)
 
 STAGE_BATCHES = {
     1: {"name": "执行基石 (L01~L03)", "rounds": [1, 2, 3]},
@@ -269,26 +264,14 @@ def load_state() -> Dict[str, Any]:
 
 
 def save_state(state: Dict[str, Any]) -> None:
-    os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(state, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    _CORE.save_state(state)
 
 
 # --------------------------------------------------------------------------- #
 # 子进程执行与门禁
 # --------------------------------------------------------------------------- #
 def run_cmd(argv: List[str], timeout: int = 300) -> Tuple[int, str, str]:
-    env = dict(os.environ)
-    env["PYTHONIOENCODING"] = "utf-8"
-    env["PYTHONUTF8"] = "1"
-    try:
-        proc = subprocess.run(argv, cwd=HERE, capture_output=True, text=True,
-                              encoding="utf-8", errors="replace", env=env,
-                              timeout=timeout)
-    except subprocess.TimeoutExpired:
-        return 124, "", f"探针超时 {timeout}s: {' '.join(argv)}"
-    return proc.returncode, proc.stdout or "", proc.stderr or ""
+    return _CORE.run_cmd(argv, timeout=timeout)
 
 
 def _tail(text: str, lines: int = 6) -> str:

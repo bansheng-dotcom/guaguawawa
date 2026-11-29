@@ -18,6 +18,33 @@ from . import _common as c
 NAME = "health"
 DESC = "客户健康与续约输入：health/risk"
 
+EXAMPLES = [
+    "health health --input artifacts/customer_health.json",
+    "health risk --input artifacts/customer_risk.json",
+]
+RETURNS = {
+    "health": {
+        "ok": "健康表是否达标", "checks": "匿名行/权重和/续约窗口/风险归因逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "customer_count": "客户数", "avg_health": "平均健康分",
+        "at_risk_count": "at_risk 客户数",
+        "renewal_candidates": "续约候选名单 list",
+        "health_rows": "逐客户 {name,score,band,renewal_in_days}",
+        "narrative": "健康表一句话摘要",
+    },
+    "risk": {
+        "ok": "单客户是否达标", "checks": "名称/分数/分带一致性/归因逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "customer_count": "记录数（固定 1）", "health_score": "加权健康分",
+        "band": "healthy/watch/at_risk", "narrative": "客户健康一句话摘要",
+    },
+}
+NOT_FOR = [
+    "要重算健康分权重或做流失预测建模 → 交 R06 数据分析/R19 模型",
+    "要撰写续约方案、客户关怀文案 → 交 R11 内容团队",
+    "要审续约合同价格、折扣与回款条件 → 交 R03 财务合规",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

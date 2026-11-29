@@ -18,6 +18,28 @@ from . import _common as c
 NAME = "saas"
 DESC = "SaaS与邮件脚手架：saas/email"
 
+EXAMPLES = [
+    "saas saas --input artifacts/saas.json",
+    "saas email --input artifacts/email.json",
+]
+RETURNS = {
+    "saas": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "page_count": "页面数量",
+    },
+    "email": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "template_count": "邮件模板数",
+    },
+}
+NOT_FOR = [
+    "SaaS 定价策略与商业模式设计 → 归 r07 产品经理",
+    "多页应用的组件实现与代码审查 → 归 r09 代码工程官",
+    "真实发送邮件、账号鉴权服务接入不在本角色能力内",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

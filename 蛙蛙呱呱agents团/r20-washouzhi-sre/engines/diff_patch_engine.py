@@ -1,23 +1,9 @@
 # -*- coding: utf-8 -*-
-"""L08 局部差量层 —— RFC 6902 JSON Patch + 监控/告警配置不变量复核。
+"""L08 局部差量层 —— R20 薄适配器 → shared.engines.diff_patch_engine。
 
-SOP v13.0 L08 体检病灶（R20 真实断点）：
-    调整单个告警阈值或新增一个监控项，必须整份配置重生成、整轮门禁重跑，
-    原有已满足的规则被冲掉；没有标准 Patch 可机器应用/回放；
-    改完也不复核「升级链仍单调、监控 ID 不重复、阈值仍在白名单」。
-
-对标开源标杆（Stars > 1k）：
-    * RFC 6902 (JSON Patch) —— 标准增量补丁算子
-    * google/diff-match-patch (>7k) —— 差量生成与语义
-    * jsonpatch / python-json-patch (>1k) —— 引用实现与指针转义
-
-落地的最低 3 项架构升级：
-    1. RFC 6902 递归 diff（add/remove/replace + `~0`/`~1` 转义）；
-    2. apply_patch 深拷贝无损应用（add/remove/replace/test 语义）；
-    3. 配置不变量复核（告警严重度白名单/升级链单调/监控 ID 唯一/间隔下限）。
-
-用法：
-    python agent.py evolve patch --out workspace/rounds/L08_patch.json
+RFC 6902 JSON Patch + 监控/告警配置不变量复核。
+保留原类名 R20DiffPatchEngine、原函数名 / 方法名 / 构造签名 / 返回结构；
+diff / apply 收敛到 `DiffPatchCore`，SRE 不变量复核等领域方法留在本文件。
 """
 from __future__ import annotations
 
@@ -25,6 +11,13 @@ import copy
 import os
 import sys
 from typing import Any, Dict, List
+
+from shared.engines.diff_patch_engine import (
+    DiffPatchCore,
+    escape_token,
+    pointer_r20,
+    unescape_token,
+)
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROLE = os.path.dirname(_HERE)
@@ -39,26 +32,27 @@ class PatchError(ValueError):
 
 
 def _escape(token: Any) -> str:
-    return str(token).replace("~", "~0").replace("/", "~1")
+    return escape_token(token)
 
 
 def _unescape(token: str) -> str:
-    return token.replace("~1", "/").replace("~0", "~")
+    return unescape_token(token)
 
 
 def _pointer(path: str) -> List[str]:
-    if not path:
-        return []
-    if not path.startswith("/"):
-        raise PatchError(f"JSON Pointer 必须以 / 开头: {path}")
-    return [_unescape(t) for t in path.split("/")[1:]]
+    return pointer_r20(path, PatchError)
 
 
-class R20DiffPatchEngine:
+class R20DiffPatchEngine(DiffPatchCore):
     """RFC 6902 差量热修 + SRE 配置不变量复核。"""
 
+    ROLE = "r20-washouzhi-sre"
     ENGINE = "R20DiffPatchEngine"
     LAYER = "L08"
+    DIFF_STYLE = "r20"
+    APPLY_STYLE = "pointer_r20"
+    STRATEGY = "rfc6902_sre"
+    ERROR_CLASS = PatchError
     CAPABILITIES = [
         "RFC 6902 递归 diff (add/remove/replace + ~0/~1 指针转义)",
         "apply_patch 深拷贝无损应用 (test/remove/add/replace 语义)",
@@ -69,93 +63,13 @@ class R20DiffPatchEngine:
     # diff
     # ------------------------------------------------------------------ #
     def diff(self, old: Any, new: Any, path: str = "") -> List[Dict[str, Any]]:
-        ops: List[Dict[str, Any]] = []
-        if type(old) is not type(new) and not (isinstance(old, (int, float))
-                                              and isinstance(new, (int, float))):
-            ops.append({"op": "replace", "path": path or "/", "value": new})
-            return ops
-        if isinstance(old, dict) and isinstance(new, dict):
-            for k in old:
-                if k not in new:
-                    ops.append({"op": "remove", "path": f"{path}/{_escape(k)}"})
-            for k in new:
-                sub = f"{path}/{_escape(k)}"
-                if k not in old:
-                    ops.append({"op": "add", "path": sub, "value": new[k]})
-                else:
-                    ops.extend(self.diff(old[k], new[k], sub))
-            return ops
-        if isinstance(old, list) and isinstance(new, list):
-            for i in range(min(len(old), len(new))):
-                ops.extend(self.diff(old[i], new[i], f"{path}/{i}"))
-            if len(new) > len(old):
-                for i in range(len(old), len(new)):
-                    ops.append({"op": "add", "path": f"{path}/{i}", "value": new[i]})
-            elif len(old) > len(new):
-                for i in range(len(old) - 1, len(new) - 1, -1):
-                    ops.append({"op": "remove", "path": f"{path}/{i}"})
-            return ops
-        if old != new:
-            ops.append({"op": "replace", "path": path or "/", "value": new})
-        return ops
+        return self._diff_r20(old, new, path)
 
     # ------------------------------------------------------------------ #
     # apply
     # ------------------------------------------------------------------ #
     def apply_patch(self, doc: Any, ops: List[Dict[str, Any]]) -> Any:
-        cur = copy.deepcopy(doc)
-        for op in ops or []:
-            kind = op.get("op")
-            parts = _pointer(op.get("path", ""))
-            if not parts:
-                if kind in ("replace", "add"):
-                    cur = copy.deepcopy(op.get("value"))
-                    continue
-                if kind == "remove":
-                    cur = None
-                    continue
-            parent = cur
-            for token in parts[:-1]:
-                if isinstance(parent, list):
-                    try:
-                        parent = parent[int(token)]
-                    except (IndexError, ValueError):
-                        raise PatchError(f"数组下标越界: {op.get('path')}")
-                elif isinstance(parent, dict):
-                    if token not in parent:
-                        raise PatchError(f"路径不存在: {op.get('path')}")
-                    parent = parent[token]
-                else:
-                    raise PatchError(f"路径父节点不可达: {op.get('path')}")
-            last = parts[-1]
-            if isinstance(parent, list):
-                idx = len(parent) if kind == "add" and last == "-" else int(last)
-                if kind == "add":
-                    parent.insert(idx, copy.deepcopy(op.get("value")))
-                elif kind == "replace":
-                    parent[idx] = copy.deepcopy(op.get("value"))
-                elif kind == "remove":
-                    parent.pop(idx)
-                elif kind == "test":
-                    if parent[idx] != op.get("value"):
-                        raise PatchError(f"test 失败: {op.get('path')}")
-                else:
-                    raise PatchError(f"未知 op: {kind}")
-            elif isinstance(parent, dict):
-                if kind == "add" or kind == "replace":
-                    parent[last] = copy.deepcopy(op.get("value"))
-                elif kind == "remove":
-                    if last not in parent:
-                        raise PatchError(f"删除不存在的键: {last}")
-                    del parent[last]
-                elif kind == "test":
-                    if parent.get(last) != op.get("value"):
-                        raise PatchError(f"test 失败: {op.get('path')}")
-                else:
-                    raise PatchError(f"未知 op: {kind}")
-            else:
-                raise PatchError(f"父节点不是容器: {op.get('path')}")
-        return cur
+        return self._apply_r20(doc, ops)
 
     # ------------------------------------------------------------------ #
     # 不变量复核

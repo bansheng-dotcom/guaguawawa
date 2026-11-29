@@ -24,6 +24,31 @@ from . import _common as c
 NAME = "monitor"
 DESC = "模型监控接口：metrics/drift"
 
+EXAMPLES = [
+    "monitor metrics --input examples/monitor_metrics.json",
+    "monitor drift --input examples/monitor_drift.json",
+]
+RETURNS = {
+    "metrics": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "metric_name": "指标名", "view": "指标视图",
+        "aggregation": "聚合方式", "metric_count": "指标数",
+        "narrative": "一句话说明",
+    },
+    "drift": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "metric": "漂移指标", "alert_count": "告警项数",
+        "narrative": "一句话说明",
+    },
+}
+NOT_FOR = [
+    "实际部署监控、配置生产告警与值守 → r20 蛙值守",
+    "漂移的统计检验与分布比较 → r06 统计分析（describe/ttest/anova）",
+    "模型注册与版本阶段流转 → registry",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

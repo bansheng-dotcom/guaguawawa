@@ -41,6 +41,7 @@ AGENTS = os.path.dirname(AGENT_DIR)
 sys.path.insert(0, AGENTS)
 
 from core.base import workspace
+from shared.skill_contract import enrich  # noqa: E402
 from core.prompt_kernel import add_clarify_parser, clarify_cli, fallback_route
 from shared import role_runtime  # REP-001 报告引擎
 from core.base import protocol
@@ -60,7 +61,7 @@ def manifest() -> Dict[str, Any]:
     role = registry.by_id(ROLE)
     skills = [{"skill": s.NAME, "name": s.NAME, "description": s.DESC,
                "desc": s.DESC, "actions": _actions(s)} for s in SKILLS]
-    return {"role": role["id"], "name": "蛙排布 · COO",
+    return enrich({"role": role["id"], "name": "蛙排布 · COO",
             "title": role["title"],
             "desc": "首席运营官：排期 / 容量 / 交接验收 / 复盘 / SOP / 知识 / 项目群编排",
             "capabilities": role["capabilities"], "inputs": role["inputs"],
@@ -68,7 +69,7 @@ def manifest() -> Dict[str, Any]:
             "capability_status": {"default": "real",
                                   "reason": "本地确定性技能可执行；外部系统操作不代执行",
                                   "external_actions": "simulated"},
-            "skills": skills}
+            "skills": skills}, SKILLS)
 
 
 def _actions(s) -> List[str]:

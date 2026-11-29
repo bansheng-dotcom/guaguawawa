@@ -27,6 +27,29 @@ from . import _common as c
 NAME = "people"
 DESC = "人员与合同档案：employee/profile/contract"
 
+EXAMPLES = [
+    "people employee --input artifacts/employee.json",
+    "people profile --input artifacts/profile.json",
+    "people contract --input artifacts/contract.json",
+]
+RETURNS = {
+    "ok": "全部门禁是否通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条校验结果",
+    "verdict": "PASS/FAIL",
+    "next": "通过后的交接建议或修复提示",
+    "employee_count": "人员记录数（employee/profile）",
+    "contract_count": "合同记录数（contract）",
+    "status": "在职状态（employee）",
+    "contact_count": "紧急联系人数量（profile）",
+    "days_left": "距合同到期天数（contract，未给 as_of 时为 null）",
+    "narrative": "一行摘要",
+}
+NOT_FOR = [
+    "真实社保/个税档案申报与合同签署 → 不在能力内，只做本地字段与期限校验",
+    "合同条款、竞业限制等法律判断 → 归 r03",
+    "人员流动率与组织结构分析 → 用 report，或交 r06",
+]
+
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 # 超必要个人信息（PII 最小化红线，档案层直接拒绝落库）
 _PII_FIELDS = ["id_card", "id_number", "bank_account", "bank_card",

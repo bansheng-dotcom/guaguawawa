@@ -132,3 +132,6 @@ keyword_map:
   - CoV
   - 文字包
   - 运行账本
+knowledge_domains:
+- analysis
+knowledge_budget: 12000

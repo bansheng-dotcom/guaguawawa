@@ -21,6 +21,29 @@ from . import _common as c
 NAME = "workflow"
 DESC = "交易状态编排：state/transition"
 
+EXAMPLES = [
+    "workflow state --input artifacts/workflow_state.json",
+    "workflow transition --input artifacts/transition.json",
+]
+RETURNS = {
+    "state": {
+        "ok": "是否通过", "checks": "list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "event_count": "实体数", "narrative": "一句话摘要",
+    },
+    "transition": {
+        "ok": "是否通过", "checks": "检查项列表", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "event_count": "固定 1",
+        "kind": "实体类型", "from_status": "起始状态",
+        "to_status": "目标状态", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "单域字段完整性校验 → 用 catalog/order/billing 等专用技能",
+    "支付意图与退款规则细节 → 用 payment",
+    "签署完成判定 → 用 signature signing",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

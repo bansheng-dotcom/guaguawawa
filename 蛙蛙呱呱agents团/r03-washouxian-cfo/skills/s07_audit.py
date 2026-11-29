@@ -20,6 +20,35 @@ from skills import _common as c
 NAME = "audit"
 DESC = "认证与审计留痕：retention/mockaudit/evidence"
 
+EXAMPLES = [
+    "audit retention --input artifacts/records.json",
+    "audit mockaudit --input artifacts/audit_findings.json",
+    "audit evidence --input artifacts/control_evidence.json",
+]
+RETURNS = {
+    "retention": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "violations": "违规明细（最多 15 条）", "violation_count": "违规总数",
+        "next": "下一步提示",
+    },
+    "mockaudit": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "total": "findings 总数",
+        "severity_pct": "各 severity 占比 {observation, minor, major, critical}",
+        "next": "下一步提示",
+    },
+    "evidence": {
+        "ok": "是否全部通过", "checks": "逐条检查项",
+        "gaps": "缺口明细（最多 15 条）", "gap_count": "缺口总数",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "正式审计意见或审计报告签署 → 交外部审计机构，本技能只做留痕自查",
+    "审计发现对经营的财务影响测算 → 交 r06 分析师 / r01 主理人",
+    "整改项目排期与资源安排 → 交 r01 主理人编排",
+]
+
 _TOPICS = ["access_control", "change_management", "risk_assessment",
            "monitoring", "vendor_management", "incident_response",
            "data_governance"]

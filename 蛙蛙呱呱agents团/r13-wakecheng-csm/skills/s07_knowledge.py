@@ -19,6 +19,29 @@ from . import _common as c
 NAME = "knowledge"
 DESC = "服务知识与升级：faq/escalation"
 
+EXAMPLES = [
+    "knowledge faq --input artifacts/faq.json",
+    "knowledge escalation --input artifacts/escalation.json",
+]
+RETURNS = {
+    "faq": {
+        "ok": "FAQ 是否达标", "checks": "三件套/答案长度/重复检测逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "faq_count": "FAQ 条数", "narrative": "FAQ 一句话摘要",
+    },
+    "escalation": {
+        "ok": "升级单是否达标", "checks": "四要素/路由白名单/证据逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "escalation_count": "记录数（固定 1）", "route": "升级路由",
+        "narrative": "升级单一句话摘要",
+    },
+}
+NOT_FOR = [
+    "要分析问题工单的分布与根因贡献 → 交 R06 数据分析",
+    "要撰写帮助文章、FAQ 对外文案 → 交 R11 内容团队",
+    "要判断合规/法务风险定级与对外承诺 → 交 R03 财务合规",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

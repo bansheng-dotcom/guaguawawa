@@ -28,6 +28,35 @@ from . import _common as c
 NAME = "billing"
 DESC = "订阅与计量计费：plan/usage/invoice"
 
+EXAMPLES = [
+    "billing plan --input artifacts/plan.json",
+    "billing usage --input artifacts/usage.json",
+    "billing invoice --input artifacts/invoice.json",
+]
+RETURNS = {
+    "plan": {
+        "ok": "是否通过", "checks": "list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "plan_count": "固定 1", "charge_count": "计费规则数",
+        "interval": "计费周期", "narrative": "一句话摘要",
+    },
+    "usage": {
+        "ok": "是否通过", "checks": "检查项列表", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "usage_count": "用量事件数",
+        "total_quantity": "用量合计", "narrative": "一句话摘要",
+    },
+    "invoice": {
+        "ok": "是否通过", "checks": "检查项列表", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "invoice_count": "固定 1",
+        "status": "账单状态", "total": "账单总额", "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "支付扣款与退款 → 用 payment",
+    "订单三态一致性 → 用 order",
+    "收入事件表校验 → 用 revenue events",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

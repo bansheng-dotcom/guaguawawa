@@ -30,6 +30,34 @@ except ImportError:  # pragma: no cover
 NAME = "design"
 DESC = "组件与设计实现：design/token/from-md"
 
+EXAMPLES = [
+    "design design --input artifacts/design.json",
+    "design token --input artifacts/token.json",
+    "design from-md --input DESIGN.md --out artifacts/design_tokens.json --brand linear.app",
+]
+RETURNS = {
+    "design": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "token_count": "令牌总数", "component_count": "组件数",
+    },
+    "token": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示", "scale_count": "阶梯档位数",
+    },
+    "from-md": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "token_count": "令牌总数", "component_count": "组件数",
+        "source": "{input,brand,out,palette_count} 溯源",
+    },
+}
+NOT_FOR = [
+    "品牌视觉方向与设计稿创作 → 归 r10 视觉设计官",
+    "前端组件落地实现与代码审查 → 归 r09 代码工程官",
+    "设计系统对外发布与版本托管不在本角色能力内",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

@@ -14,6 +14,20 @@ from . import _stats
 NAME = "abtest"
 DESC = "A/B 实验：lift + 显著性 + SRM 失配检测（能力域5拆细）"
 
+EXAMPLES = [
+    "abtest --input artifacts/experiment.csv --group variant --control A --treatment B --metric amount",
+]
+RETURNS = {
+    "abtest": {"control_mean": "对照均值/转化率", "treatment_mean": "处理均值/转化率",
+               "lift_pct": "相对提升%", "significant": "bool",
+               "srm_chi2": "SRM 卡方", "srm_flag": "样本比例是否失配",
+               "decision": "ship/no_ship/srm_rerun", "note": "决策规则"},
+}
+NOT_FOR = [
+    "实验尚未开始 → 用 power 先算每组样本量",
+    "三组及以上同时比较 → 用 anova",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

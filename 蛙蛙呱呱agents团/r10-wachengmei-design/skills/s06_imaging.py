@@ -20,6 +20,27 @@ from . import _common as c
 NAME = "imaging"
 DESC = "修图与图像工程：edit/probe"
 
+EXAMPLES = [
+    "imaging edit --input artifacts/edit.json",
+    "imaging probe",
+]
+RETURNS = {
+    "edit": {
+        "ok": "是否放行", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "修复建议", "operation_count": "操作条数", "source": "源文件路径",
+    },
+    "probe": {
+        "ok": "固定 true", "checks": "依赖探测项", "verdict": "PASS",
+        "pillow": "Pillow 是否可用", "opencv": "OpenCV 是否可用",
+        "rembg": "rembg 是否可用", "status": "ready/blocked", "next": "缺依赖说明",
+    },
+}
+NOT_FOR = [
+    "本地实际执行缩放/裁剪/压缩/水印 → imgops",
+    "AI 生图或对话式重绘 → imagegen",
+    "前端图片组件的实现 → r09 代码工程官",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

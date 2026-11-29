@@ -1,55 +1,32 @@
 # -*- coding: utf-8 -*-
-"""engines/diff_patch_engine.py - L08 局部差量层 (RFC 6902 Content Differential Patch).
+"""engines/diff_patch_engine.py - R11 薄适配器 → shared.engines.diff_patch_engine。
 
-对标标杆: RFC 6902 (JSON Patch) / diff-match-patch (Stars > 8k)
-核心功能:
-1. 计算文案/策略快照之间的 RFC 6902 标准 JSON Patch 差量补丁
-2. 局部段落与核心字段无损增量热修，避免全篇重写
-3. 局部切片差量重算与字数/阅读时长增量校准
+[L08] 局部差量层：文案/策略快照的 RFC 6902 差量补丁、段落热修与切片重算。
+保留原类名 ContentDiffPatchEngine、原方法名 / 构造签名 / 返回结构。
 """
 from __future__ import annotations
 
-import copy
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
+
+from shared.engines.diff_patch_engine import DiffPatchCore
 
 
-class ContentDiffPatchEngine:
+class ContentDiffPatchEngine(DiffPatchCore):
     """文案运营 RFC 6902 局部差量补丁与热修引擎。"""
+
+    ROLE = "r11-wadianti-copy"
+    ENGINE = "ContentDiffPatchEngine"
+    DIFF_STYLE = "shallow"
+    APPLY_STYLE = "flat"
+    PREV_VALUE = True
 
     def create_patch(self, old_state: Dict[str, Any], new_state: Dict[str, Any]) -> List[Dict[str, Any]]:
         """依据 RFC 6902 生成标准增量补丁序列。"""
-        patches: List[Dict[str, Any]] = []
-
-        # 检查修改与新增
-        for k, v in new_state.items():
-            if k not in old_state:
-                patches.append({"op": "add", "path": f"/{k}", "value": v})
-            elif old_state[k] != v:
-                patches.append({
-                    "op": "replace",
-                    "path": f"/{k}",
-                    "value": v,
-                    "prev_value": old_state[k],
-                })
-
-        # 检查删除
-        for k in old_state:
-            if k not in new_state:
-                patches.append({"op": "remove", "path": f"/{k}"})
-
-        return patches
+        return self._diff_shallow(old_state, new_state, prev_value=True)
 
     def apply_patch(self, target: Dict[str, Any], patches: List[Dict[str, Any]]) -> Dict[str, Any]:
         """将 JSON Patch 规范补丁应用到目标文案对象上。"""
-        res = copy.deepcopy(target)
-        for p in patches:
-            op = p["op"]
-            path = p["path"].lstrip("/")
-            if op in ("add", "replace"):
-                res[path] = p["value"]
-            elif op == "remove" and path in res:
-                del res[path]
-        return res
+        return self._apply_flat(target, patches, direct_key=True)
 
     def patch_paragraph(self, full_text: str, target_idx: int, replacement: str) -> str:
         """段落级局部热修：仅替换指定段落，不破坏上下文结构。"""

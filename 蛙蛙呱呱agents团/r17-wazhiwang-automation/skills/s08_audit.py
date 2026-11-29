@@ -22,6 +22,29 @@ from . import _common as c
 NAME = "audit"
 DESC = "自动化审计：audit/runlog"
 
+EXAMPLES = [
+    "audit audit --input artifacts/audit_records.json",
+    "audit runlog --input artifacts/executions.json",
+]
+RETURNS = {
+    "audit": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "audit_count": "审计记录数", "narrative": "结论摘要",
+    },
+    "runlog": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "execution_count": "执行次数", "failed_count": "error+crashed 次数",
+        "success_rate": "成功率", "narrative": "结论摘要",
+    },
+}
+NOT_FOR = [
+    "真实采集执行日志或写审计库 → blocked，本技能只做结构 dry-run 校验",
+    "日志存储、检索与数据平台建设 → 归 r18 蛙数仓",
+    "生产可用性告警与事件响应 → 归 r20 蛙值守",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

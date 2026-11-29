@@ -10,6 +10,24 @@ from ._common import make_result
 NAME = "redteam"
 DESC = "反方质询：devil/crosseval/grove"
 
+EXAMPLES = [
+    "redteam devil --input examples/redteam.json",
+    "redteam crosseval --input crosseval.json",
+]
+RETURNS = {
+    "ok": "门禁是否全部通过",
+    "skill": "固定为 redteam",
+    "action": "本次执行的 action（devil/crosseval/grove）",
+    "checks": "list[{ok, msg}]：未通过项（全过时为 Passed）",
+    "grade": "100=通过 / 0=不通过",
+    "verdict": "（仅 crosseval）GO/PAUSE/STOP 裁决",
+}
+NOT_FOR = [
+    "正式验收他人交付物、下 pass/fail → 用 r04 评审角色，R01 的 redteam 只做决策前的自检",
+    "需要补充市场/竞品/数据证据 → 用 r05/r06；本技能只压测已有论证",
+    "把结论写成对外报告 → 用 interpret 出判断，再由报告产线渲染",
+]
+
 
 def _validate_devil(input_data: Dict[str, Any]) -> Dict[str, Any]:
     res = make_result(True, "redteam", "devil", [])

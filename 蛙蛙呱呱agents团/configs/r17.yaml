@@ -82,3 +82,7 @@ keyword_map:
   - 执行日志
   - 运行留痕
   - 成功率监控
+knowledge_domains:
+- operations
+- engineering
+knowledge_budget: 12000

@@ -84,3 +84,6 @@ keyword_map:
   - 客户运营自动化
   - 自动化触发
   - 生命周期旅程
+knowledge_domains:
+- service
+knowledge_budget: 12000

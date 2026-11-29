@@ -21,6 +21,33 @@ from . import _common as c
 NAME = "tco"
 DESC = "采购总拥有成本：compare/lifecycle（landed cost + TCO）"
 
+EXAMPLES = [
+    "tco compare --input artifacts/quotes.json",
+    "tco lifecycle --input artifacts/lifecycle_tco.json",
+]
+RETURNS = {
+    "compare": {
+        "ok": "BLOCKER 级检查是否全通过", "checks": "逐项检查 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "排序与谈判建议",
+        "ranked": "按 effective_unit_cost 升序的报价行 "
+                  "[{supplier,currency,goods,duty,landed_cost,usable_qty,"
+                  "landed_unit_cost,financing_cost,effective_unit_cost,lead_days}]",
+        "best": "最优报价行（同 ranked 元素）",
+    },
+    "lifecycle": {
+        "ok": "全部门禁是否通过", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "审批件与 baseline/savings 建议",
+        "tco": "生命周期 TCO 合计", "components": "各类正成本构成",
+        "offsets": "credits/rebates/residual 抵扣构成",
+        "note": "VAT/GST 与闲置容量口径说明",
+    },
+}
+NOT_FOR = [
+    "供应商最终选择与谈判决策 → 用 R06 蛙得清做分析，本技能只给可复算口径",
+    "真实采购下单与合同变更 → 不在能力内",
+    "采购合规与合同风险审查 → 用 R03 蛙守线",
+]
+
 DUTY_MAX = 50.0
 LEAD_DAYS_WARN = 60
 DEFECT_WARN = 2.0

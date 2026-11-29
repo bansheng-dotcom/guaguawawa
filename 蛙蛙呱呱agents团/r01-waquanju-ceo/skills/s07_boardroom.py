@@ -16,6 +16,25 @@ from . import _common as c
 NAME = "boardroom"
 DESC = "高层汇报与创始人陪练：memo/coach"
 
+EXAMPLES = [
+    "boardroom memo --input examples/board.json",
+    "boardroom coach --input coach.json",
+]
+RETURNS = {
+    "ok": "门禁是否全部通过",
+    "checks": "list[{ok, msg, dim, sev}]：逐条判据",
+    "sections": "（仅 memo）董事会材料四段清单",
+    "win_count": "（仅 memo）成绩条数",
+    "miss_count": "（仅 memo）问题条数",
+    "coach_fields": "（仅 coach）陪练卡必填字段清单",
+    "action_count": "（仅 coach）行动项条数",
+}
+NOT_FOR = [
+    "生成对外经营分析报告 → 用 interpret + 报告产线；本技能只校验材料结构",
+    "提供数据、趋势、归因内容 → 用 r05/r06，R01 不代写执行层分析",
+    "替创始人拍板 → 陪练只给视角与行动项，决策仍走 decide/escalate",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "", sev: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim,

@@ -14,17 +14,18 @@
    `prd_audit.sarif.json` / `prd_gates_chart.vega.json`，并给出每个工件的 SHA256，
    供下游做内容寻址与幂等装配。
 
-设计约束：纯标准库、零网络、确定性（同一输入 → 同一字节流，时间戳可注入）。
+实现已收敛到 `shared.engines.asset_bundle.AssetBundleCore`，本文件只保留角色 API。
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 from core.base.workspace import role_workspace  # noqa: E402
 
 import time
 from typing import Any, Dict, List, Optional
+
+from shared.engines.asset_bundle import AssetBundleCore
 
 __all__ = ["PRDASTBuilder", "SARIFReporter", "VegaChartBuilder", "AssetBundleExporter"]
 
@@ -54,29 +55,28 @@ _RULE_ORDER = list(_RULES)
 
 
 def _sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
+    return AssetBundleCore._sha256_bytes(data)
 
 
 def _sha256_text(text: str) -> str:
-    return _sha256_bytes(text.encode("utf-8"))
+    return AssetBundleCore._sha256_text(text)
 
 
 def _canonical(obj: Any) -> str:
     """确定性 JSON 序列化（键排序、无空格、保留中文），用于内容寻址。"""
-    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return AssetBundleCore._canonical_json(obj)
 
 
 def _write_json(path: str, payload: Any) -> Dict[str, Any]:
-    os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
-    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(text)
-    return {"path": path, "sha256": _sha256_text(text),
-            "bytes": len(text.encode("utf-8"))}
+    return AssetBundleCore._dump_json(path, payload, raw_newline=True,
+                                      ensure_dir=True)
 
 
-class PRDASTBuilder:
+class PRDASTBuilder(AssetBundleCore):
     """PRD → 机器可读 AST（gate 节点携带状态、证据与判据明细）。"""
+
+    ROLE = "r07-wademing-pm"
+    BUNDLE_DIR_NAME = "bundles"
 
     def build(self, prd: Dict[str, Any], gate_ok: Optional[Dict[str, bool]] = None,
               checks: Optional[List[Dict[str, Any]]] = None,
@@ -133,8 +133,10 @@ class PRDASTBuilder:
         return ast
 
 
-class SARIFReporter:
+class SARIFReporter(AssetBundleCore):
     """八门禁判据 → OASIS SARIF v2.1.0（失败项即 finding，含规则映射与逻辑定位）。"""
+
+    ROLE = "r07-wademing-pm"
 
     def build(self, result: Dict[str, Any], artifact_uri: str = "examples/prd.json") -> Dict[str, Any]:
         result = result if isinstance(result, dict) else {}
@@ -196,8 +198,10 @@ class SARIFReporter:
         return sarif
 
 
-class VegaChartBuilder:
+class VegaChartBuilder(AssetBundleCore):
     """门禁结果 → Vega-Lite v5 柱状图（前端图表引擎可直接渲染）。"""
+
+    ROLE = "r07-wademing-pm"
 
     def build(self, result: Dict[str, Any], title: str = "R07 PRD 八门禁得分") -> Dict[str, Any]:
         result = result if isinstance(result, dict) else {}
@@ -222,12 +226,17 @@ class VegaChartBuilder:
         }
 
 
-class AssetBundleExporter:
+class AssetBundleExporter(AssetBundleCore):
     """L07 主引擎：一次性导出四件套工件 + 内容寻址清单。"""
+
+    ROLE = "r07-wademing-pm"
+    BUNDLE_DIR_NAME = "bundles"
+    MANIFEST_NAME = "artifact_manifest.json"
 
     def __init__(self, out_dir: Optional[str] = None) -> None:
         here = os.path.dirname(os.path.abspath(__file__))
-        self.default_out_dir = out_dir or os.path.join(role_workspace(os.path.dirname(here)), "bundles")
+        self.default_out_dir = out_dir or os.path.join(
+            role_workspace(os.path.dirname(here)), self.BUNDLE_DIR_NAME)
         self.ast_builder = PRDASTBuilder()
         self.sarif_reporter = SARIFReporter()
         self.vega_builder = VegaChartBuilder()
@@ -239,7 +248,7 @@ class AssetBundleExporter:
         prd = prd if isinstance(prd, dict) else {}
         result = result if isinstance(result, dict) else {}
         target = out_dir or self.default_out_dir
-        os.makedirs(target, exist_ok=True)
+        self._ensure_dir(target)
         generated_at = generated_at or time.strftime("%Y-%m-%dT%H:%M:%S")
 
         ast = self.ast_builder.build(prd, gate_ok=result.get("gate_ok"),

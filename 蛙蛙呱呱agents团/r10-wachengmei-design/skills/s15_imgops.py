@@ -21,6 +21,29 @@ from . import _common as c
 NAME = "imgops"
 DESC = "本地图片处理：info/resize/crop/compress/pad/watermark"
 
+EXAMPLES = [
+    "imgops info --input artifacts/raw.png",
+    "imgops resize --input artifacts/raw.png --out artifacts/raw_800.png --width 800",
+    "imgops pad --input artifacts/raw.png --out artifacts/raw_1x1.png --ratio 1:1",
+]
+RETURNS = {
+    "info": {
+        "ok": "是否成功", "checks": "检查项", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "width": "宽", "height": "高", "format": "格式",
+        "size_bytes": "体积（字节）", "ratio": "宽高比", "status": "缺 Pillow 时为 blocked",
+    },
+    "mutate": {
+        "ok": "是否成功", "checks": "检查项", "verdict": "PASS/FAIL",
+        "next": "下一步建议", "out": "输出路径", "size_bytes": "输出体积（字节）",
+        "width": "输出宽", "height": "输出高", "status": "缺 Pillow 时为 blocked",
+    },
+}
+NOT_FOR = [
+    "图像工程任务单的门禁校验 → imaging",
+    "AI 生图与对话式重绘 → imagegen / aihive",
+    "网页端图片懒加载/组件 → r09 代码工程官",
+]
+
 FORMATS = {".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG", ".webp": "WEBP"}
 MAX_PIXELS = 40_000_000
 

@@ -39,6 +39,7 @@ for _p in (_ROOT, _HERE):
 
 from skills import SKILLS, SKILL_BY_NAME                          # noqa: E402
 from skills import _common as c                                    # noqa: E402
+from skills import s08_blind_audit as blind_audit                   # noqa: E402
 import contracts                                                    # noqa: E402
 import cases as cases_lib                                           # noqa: E402
 import review as review_lib                                        # noqa: E402
@@ -47,6 +48,7 @@ import harness as harness_lib                                       # noqa: E402
 from core.base import protocol, workspace                 # noqa: E402
 from core.prompt_kernel import add_clarify_parser, clarify_cli, fallback_route  # noqa: E402
 from shared import role_runtime  # REP-001 报告引擎
+from shared.skill_contract import enrich  # noqa: E402
 
 ws = workspace.Workspace(os.path.join(_ROOT, "workspace"))
 
@@ -123,6 +125,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     rvp = sub.add_parser("review", help="对抗评审（T7）：对评审产出本身再评审")
     rvp.add_argument("--packet", required=True, help="产出包 JSON（{skill,action,result}）")
+    rvp.add_argument("--judge", action="store_true",
+                     help="追加独立盲审并写 r04_signoff.json（默认不开启，输出不变）")
+    rvp.add_argument("--signoff-out", default="r04_signoff.json",
+                     help="--judge 的签发结果路径（默认 r04_signoff.json）")
 
     cap = sub.add_parser("case", help="案例库")
     cap.add_argument("case_id", nargs="?", default=None,
@@ -141,6 +147,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     for m in SKILLS:
         m.add_parser(sub)
+    # 盲审技能只有 1 个动作，不并入 SKILLS（角色级技能要求 ≥2 动作），单独挂 CLI。
+    blind_audit.add_parser(sub)
     return ap
 
 
@@ -148,13 +156,16 @@ def build_parser() -> argparse.ArgumentParser:
 # manifest / demo
 # ---------------------------------------------------------------------------
 def make_manifest() -> Dict[str, Any]:
+    # blind_audit 只有 1 个动作，不并入 SKILLS（角色级技能要求 ≥2 动作），
+    # 但它必须可被发现，所以单独并入 manifest 的技能清单。
+    all_skills = list(SKILLS) + [blind_audit]
     skills = [{"name": m.NAME, "skill": m.NAME, "desc": m.DESC, "description": m.DESC,
                "actions": [{"action": a, "help": h}
                            for a, h in m.ACTIONS.items()]}
-              for m in SKILLS]
+              for m in all_skills]
     from core.base import registry
     role = registry.by_id(ROLE)
-    return {
+    return enrich({
         "role": role["id"],
         "dirs": DIRS,
         "name": "蛙挑刺（独立评审官）",
@@ -179,7 +190,7 @@ def make_manifest() -> Dict[str, Any]:
         },
         "intent_routes": [{"keys": list(k), "skill": s, "action": a}
                           for k, s, a, _ in _INTENT_ROUTES],
-    }
+    }, all_skills)
 
 
 def _run_demo() -> int:
@@ -287,6 +298,28 @@ def run_task(task_id: str) -> int:
 
 
 # ---------------------------------------------------------------------------
+# review --judge：规则评审 + 独立盲审 → 签发文件
+# ---------------------------------------------------------------------------
+def _review_signoff(packet: Dict[str, Any], rules_out: Dict[str, Any]) -> Dict[str, Any]:
+    """盲审只看正文本身：从产出包 result 里取正文，取不到则序列化 result。"""
+    draft_obj = packet.get("result") if isinstance(packet.get("result"), dict) else packet
+    text = blind_audit.extract_text(draft_obj)
+    if not text.strip():
+        text = json.dumps(draft_obj, ensure_ascii=False, sort_keys=True)
+    judge = blind_audit.audit_text(text)
+    return {
+        "schema": "r04_signoff.v1",
+        "rules": rules_out,
+        "judge": {
+            "findings": judge["findings"],
+            "by_code": judge["by_code"],
+            "verdict": judge["verdict"],
+            "judge_request": judge["judge_request"],
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
 def main(argv: Optional[List[str]] = None) -> int:
@@ -297,7 +330,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = build_parser().parse_args(argv)
     cmd = args.cmd
     if cmd == "manifest":
-        print(json.dumps(make_manifest(), ensure_ascii=False))
+        c.emit(make_manifest())
         return 0
     if cmd == "demo":
         return _run_demo()
@@ -318,8 +351,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     if cmd == "review":
         packet = json.load(open(args.packet, encoding="utf-8"))
         out = review_lib.review_packet(packet)
-        print(json.dumps(out, ensure_ascii=False, indent=2))
-        return 0 if out["ok"] else 1
+        if not args.judge:
+            print(json.dumps(out, ensure_ascii=False, indent=2))
+            return 0 if out["ok"] else 1
+        signoff = _review_signoff(packet, out)
+        c.write_json(args.signoff_out, signoff)
+        print(json.dumps(signoff, ensure_ascii=False, indent=2))
+        ok = bool(out.get("ok")) and signoff["judge"]["verdict"] != "BLOCK"
+        return 0 if ok else 1
     if cmd == "case":
         if not args.case_id:
             print(json.dumps(cases_lib.list_cases(), ensure_ascii=False, indent=2))
@@ -344,6 +383,19 @@ def main(argv: Optional[List[str]] = None) -> int:
         except (KeyError, ValueError, TypeError) as e:
             out = {"ok": False, "error": f"{type(e).__name__}: {e}"}
         print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 0 if out.get("ok") else 1
+    if cmd == "blind_audit":
+        try:
+            out = blind_audit.run(args)
+        except FileNotFoundError as e:
+            out = {"ok": False, "checks": [],
+                   "error": f"input not found: {e.filename or e}"}
+        except (KeyError, ValueError, TypeError) as e:
+            out = {"ok": False, "checks": [], "error": f"{type(e).__name__}: {e}"}
+        c.emit(out)
+        ws.log_run(ROLE, {"skill": f"blind_audit/{args.action}",
+                          "ok": bool(out.get("ok")),
+                          "verdict": out.get("verdict")})
         return 0 if out.get("ok") else 1
     m = SKILL_BY_NAME.get(cmd)
     if m is None:

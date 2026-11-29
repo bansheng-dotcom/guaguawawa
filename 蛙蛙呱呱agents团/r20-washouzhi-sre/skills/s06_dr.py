@@ -23,6 +23,31 @@ from . import _common as c
 NAME = "dr"
 DESC = "灾难恢复与回滚接口：rpo_rto/rollback"
 
+EXAMPLES = [
+    "dr rpo_rto --input artifacts/dr_plan.json",
+    "dr rollback --input artifacts/rollback_plan.json",
+]
+RETURNS = {
+    "rpo_rto": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "rpo_hours": "RPO 小时数", "rto_hours": "RTO 小时数",
+        "recovery_type": "hot/warm/cold", "rollback_plan": "回滚计划非空（bool）",
+        "narrative": "一句话摘要",
+    },
+    "rollback": {
+        "ok": "全部门禁是否通过", "checks": "逐项门禁 list[{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步处置建议",
+        "rollback_plan": "回滚计划文本", "step_count": "回滚步骤数",
+        "narrative": "一句话摘要",
+    },
+}
+NOT_FOR = [
+    "擅自执行灾难切换 → 红线，本技能只校验预案结构",
+    "生产环境实际恢复与回滚 → blocked，本地只做演练",
+    "恢复任务的跨角色排期与拆解 → 归 R01",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

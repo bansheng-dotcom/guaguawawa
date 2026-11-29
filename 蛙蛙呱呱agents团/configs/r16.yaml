@@ -77,3 +77,6 @@ keyword_map:
   - 人效分析
   - 离职率
   - 编制管理
+knowledge_domains:
+- operations
+knowledge_budget: 12000

@@ -27,6 +27,28 @@ from . import _common as c
 NAME = "performance"
 DESC = "绩效与目标：appraisal/goal"
 
+EXAMPLES = [
+    "performance appraisal --input artifacts/appraisal.json",
+    "performance goal --input artifacts/goal.json",
+]
+RETURNS = {
+    "ok": "全部门禁是否通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条校验结果",
+    "verdict": "PASS/FAIL",
+    "next": "通过后的交接建议或修复提示",
+    "appraisal_count": "评估记录数（appraisal）",
+    "goal_count": "目标记录数（goal）",
+    "cycle": "评估周期（appraisal）",
+    "status": "目标状态（goal）",
+    "progress": "目标进度百分值（goal）",
+    "narrative": "一行摘要",
+}
+NOT_FOR = [
+    "绩效结果的分布、相关性、组间差异分析 → 归 r06",
+    "评级定档、晋升或淘汰结论 → R01 决策 + r03 合规，本技能不下结论",
+    "真实绩效系统写入或打分审批 → 不在能力内，只做本地校验",
+]
+
 _CYCLE_STATUSES = ["Not Started", "In Progress", "Completed"]
 
 

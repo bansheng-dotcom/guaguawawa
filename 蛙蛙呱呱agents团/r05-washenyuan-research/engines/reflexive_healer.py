@@ -19,8 +19,9 @@
 from __future__ import annotations
 
 import copy
-import json
 from typing import Any, Dict, Iterator, List, Optional, Sequence, Tuple
+
+from shared.engines.reflexive_healer import ReflexiveHealerCore
 
 #: 越权决策拍板词（研究官不得替决策人下结论）
 DECISION_WORDS: Sequence[str] = ("必须进入", "绝对可行", "听我的", "立刻投", "直接拍板", "毫无疑问")
@@ -68,8 +69,11 @@ class RedlineBlocked(Exception):
         super().__init__(message)
 
 
-class ReflexiveResearchHealer:
+class ReflexiveResearchHealer(ReflexiveHealerCore):
     """战略研究工件递归审计、硬红线阻断与深层自愈器。"""
+
+    ROLE = "r05-washenyuan-research"
+    MAX_ATTEMPTS = MAX_HEAL_ITERATIONS
 
     # ------------------------------------------------------------------ #
     # 审计
@@ -110,17 +114,11 @@ class ReflexiveResearchHealer:
         if not isinstance(artifact, dict):
             raise TypeError("heal_and_verify 需要 dict 工件，收到 "
                             f"{type(artifact).__name__}")
-        healed: Dict[str, Any] = copy.deepcopy(artifact)
         reflections: List[str] = []
         handoffs: List[Dict[str, str]] = []
-        residual: List[Dict[str, Any]] = []
-        iterations = 0
 
-        for _ in range(MAX_HEAL_ITERATIONS):
-            iterations += 1
-            snapshot = self._snapshot(healed)
-            findings = self.audit(healed)
-
+        def _heal_round(healed: Dict[str, Any], findings: List[Dict[str, Any]],
+                        _round_no: int) -> Dict[str, Any]:
             # 1) 不可自愈的 critical handoff：登记移交声明
             for finding in findings:
                 if finding["severity"] != "critical" or not finding["handoff"]:
@@ -144,21 +142,22 @@ class ReflexiveResearchHealer:
             reflections.extend(self._heal_claims(healed))
             reflections.extend(self._heal_decision_words(healed))
 
-            deduped = list(dict.fromkeys(reflections))
-            healed["_critic_reflections"] = deduped
+            healed["_critic_reflections"] = self._dedupe(reflections)
             if handoffs:
                 healed["handoff"] = [dict(item) for item in handoffs]
+            return healed
 
-            # 3) 复检（Reflexion evaluate）
-            residual = self.audit(healed)
-            if not residual:
-                break
-            if self._snapshot(healed) == snapshot:
-                break
+        healed, iterations, _converged, residual = self._bounded_reflect(
+            copy.deepcopy(artifact),
+            audit=self.audit,
+            heal=_heal_round,
+            max_rounds=MAX_HEAL_ITERATIONS,
+            snapshot=self._snapshot,
+        )
 
         return {
             "healed": healed,
-            "reflections": list(dict.fromkeys(reflections)),
+            "reflections": self._dedupe(reflections),
             "residual_findings": residual,
             "clean": not residual,
             "handoff": [dict(item) for item in handoffs],
@@ -171,7 +170,7 @@ class ReflexiveResearchHealer:
     def _scan_payment(self, artifact: Any) -> List[Dict[str, Any]]:
         """递归扫描越权资金动作文本（跨角色硬红线，critical / R03）。"""
         findings: List[Dict[str, Any]] = []
-        for path, value in self._walk(artifact):
+        for path, value in self._walk(artifact, skip_private=True):
             if not isinstance(value, str):
                 continue
             for word in PAYMENT_WORDS:
@@ -186,7 +185,7 @@ class ReflexiveResearchHealer:
     def _scan_decision_words(self, artifact: Any) -> List[Dict[str, Any]]:
         """递归扫描越权拍板词（critical / R01）。"""
         findings: List[Dict[str, Any]] = []
-        for path, value in self._walk(artifact):
+        for path, value in self._walk(artifact, skip_private=True):
             if not isinstance(value, str):
                 continue
             for word in DECISION_WORDS:
@@ -200,7 +199,7 @@ class ReflexiveResearchHealer:
     def _scan_claims(self, artifact: Any) -> List[Dict[str, Any]]:
         """递归扫描无来源断言（UNSOURCED_CLAIM）。"""
         findings: List[Dict[str, Any]] = []
-        for path, node in self._walk(artifact):
+        for path, node in self._walk(artifact, skip_private=True):
             if not isinstance(node, dict):
                 continue
             for key in CLAIM_KEYS:
@@ -224,7 +223,7 @@ class ReflexiveResearchHealer:
     def _scan_shares(self, artifact: Any) -> List[Dict[str, Any]]:
         """递归扫描份额未归一（Σshares 偏离 100±0.01）。"""
         findings: List[Dict[str, Any]] = []
-        for path, node in self._walk(artifact):
+        for path, node in self._walk(artifact, skip_private=True):
             if not isinstance(node, dict):
                 continue
             shares = node.get("shares")
@@ -245,7 +244,7 @@ class ReflexiveResearchHealer:
     def _scan_tam_variance(self, artifact: Any) -> List[Dict[str, Any]]:
         """递归扫描双口径规模方差过宽（≥30%，warning）。"""
         findings: List[Dict[str, Any]] = []
-        for path, node in self._walk(artifact):
+        for path, node in self._walk(artifact, skip_private=True):
             if not isinstance(node, dict):
                 continue
             if TAM_TOP_KEY not in node or TAM_BOTTOM_KEY not in node:
@@ -340,48 +339,8 @@ class ReflexiveResearchHealer:
         return changes
 
     # ------------------------------------------------------------------ #
-    # 工具函数
+    # 工具函数（深遍历 / 份额归一 / 快照 / findings 由 ReflexiveHealerCore 提供）
     # ------------------------------------------------------------------ #
-    def _walk(self, node: Any, path: str = "") -> Iterator[Tuple[str, Any]]:
-        """深度优先遍历 dict/list，产出 (path, value)；跳过 `_` 前缀内部记账键。"""
-        yield path, node
-        if isinstance(node, dict):
-            for key, value in node.items():
-                if str(key).startswith("_"):
-                    continue
-                yield from self._walk(value, self._child(path, key))
-        elif isinstance(node, list):
-            for index, value in enumerate(node):
-                yield from self._walk(value, f"{path}[{index}]")
-
-    def _child(self, path: str, key: Any) -> str:
-        """拼接 JSON 风格 path（Windows 下同样安全，纯字符串运算）。"""
-        return f"{path}.{key}" if path else str(key)
-
-    def _numbers(self, shares: Sequence[Any]) -> Optional[List[float]]:
-        """把份额列表转为浮点列表；含非数值时返回 None（不误判）。"""
-        numbers: List[float] = []
-        for value in shares:
-            if isinstance(value, bool) or not isinstance(value, (int, float)):
-                return None
-            numbers.append(float(value))
-        return numbers
-
-    def _normalize_shares(self, shares: Sequence[Any]) -> Optional[List[float]]:
-        """按比例归一到 100 并调平末位余数；已归一或非数值返回 None（幂等）。"""
-        numbers = self._numbers(shares)
-        if not numbers:
-            return None
-        total = sum(numbers)
-        if total <= 0:
-            return None
-        if abs(total - 100.0) <= SHARE_TOLERANCE:
-            return None
-        scaled = [round(number * 100.0 / total, 2) for number in numbers]
-        remainder = round(100.0 - sum(scaled), 2)
-        scaled[-1] = round(scaled[-1] + remainder, 2)
-        return scaled
-
     def _replace_decision_words(self, text: str) -> Tuple[str, int]:
         """替换单段文本中的全部越权拍板词，返回 (新文本, 替换次数)。"""
         replaced = text
@@ -400,17 +359,3 @@ class ReflexiveResearchHealer:
             return template
         return f"{finding['code']} 命中不可自愈红线，须移交 {finding['handoff']} 处置"
 
-    def _snapshot(self, payload: Any) -> str:
-        """生成工件快照用于判断本轮是否真的发生自愈（防死循环）。"""
-        return json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str)
-
-    def _finding(self, code: str, severity: str, message: str,
-                 path: str, handoff: str) -> Dict[str, Any]:
-        """构造统一 findings 契约（code/severity/message/path/handoff）。"""
-        return {
-            "code": code,
-            "severity": severity,
-            "message": message,
-            "path": path,
-            "handoff": handoff,
-        }

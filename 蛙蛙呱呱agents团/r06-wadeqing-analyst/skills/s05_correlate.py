@@ -13,6 +13,18 @@ from . import _common as c
 NAME = "correlate"
 DESC = "Pearson 相关：两数值列线性相关强度（能力域5拆细）"
 
+EXAMPLES = [
+    "correlate --input artifacts/retail.csv --col-a revenue --col-b cost",
+]
+RETURNS = {
+    "correlation": {"col_a": "列 A", "col_b": "列 B", "pearson_r": "相关系数",
+                    "strength": "强/中/弱", "note": "相关≠因果提示"},
+}
+NOT_FOR = [
+    "要比较组间差异 → 用 ttest/anova，相关只给强度",
+    "想估计因果效应 → 用 causal/regression，相关≠因果",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

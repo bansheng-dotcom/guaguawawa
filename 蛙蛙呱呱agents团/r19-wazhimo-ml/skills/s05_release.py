@@ -24,6 +24,30 @@ from . import _common as c
 NAME = "release"
 DESC = "回归与发布候选：regression/candidate"
 
+EXAMPLES = [
+    "release regression --input examples/release_regression.json",
+    "release candidate --input examples/release_candidate.json",
+]
+RETURNS = {
+    "regression": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "candidate_id": "候选 ID", "diagnosis_layer": "诊断层",
+        "check_count": "检查项数", "narrative": "一句话说明",
+    },
+    "candidate": {
+        "ok": "是否通过全部门禁", "checks": "逐项检查",
+        "verdict": "PASS/BLOCK/NEEDS_REVIEW（未通过为 FAIL）",
+        "next": "下一步建议", "candidate_id": "候选 ID",
+        "narrative": "一句话说明",
+    },
+}
+NOT_FOR = [
+    "生产部署与模型上线发布不在能力内 → 交创始人/运维，本技能只出候选裁决",
+    "评估集与评分器设计 → evaluation",
+    "业务归因与经营结论 → r06 分析师 / r01 主理人",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

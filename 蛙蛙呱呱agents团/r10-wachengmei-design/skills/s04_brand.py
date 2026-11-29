@@ -20,6 +20,27 @@ from . import _common as c
 NAME = "brand"
 DESC = "品牌VI与设计令牌：vi/token"
 
+EXAMPLES = [
+    "brand vi --input artifacts/vi.json",
+    "brand token --input artifacts/tokens.json",
+]
+RETURNS = {
+    "vi": {
+        "ok": "是否放行", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "修复建议", "direction_count": "风格方向数",
+    },
+    "token": {
+        "ok": "是否放行", "checks": "逐项门禁", "verdict": "PASS/FAIL",
+        "next": "修复建议", "token_count": "令牌总数",
+        "primary": "校验通过的主色 hex（不合法为 null）",
+    },
+}
+NOT_FOR = [
+    "品牌策略定位与品牌故事撰写 → r11 内容主笔",
+    "设计系统的检索/落盘与九段式审计 → designsys",
+    "前端令牌落地到代码 → r09 代码工程官",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

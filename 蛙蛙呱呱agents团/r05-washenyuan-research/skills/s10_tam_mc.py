@@ -20,6 +20,20 @@ DESC = "TAM 蒙特卡洛：渗透率×ARPU，输出 p10/p50/p90"
 # manifest 依赖 ACTIONS（与其它技能一致）；单动作技能用动作名作键
 ACTIONS = {NAME: DESC}
 
+EXAMPLES = [
+    "tam-mc --population 80000000 --pen-low 0.02 --pen-high 0.08 "
+    "--arpu-low 99 --arpu-high 299 --n 10000",
+]
+RETURNS = {
+    "ok": "是否成功执行", "checks": "检查项（本技能恒为空）",
+    "tam": "蒙特卡洛结果（含 p10/p50/p90 区间）",
+}
+NOT_FOR = [
+    "TAM/SAM/SOM 双口径互证与场景测算 → 用 sizing size",
+    "渗透率/ARPU 历史数据的统计检验 → 交 r06 分析师",
+    "替客户选定一个 TAM 数字去对外承诺 → 本角色只呈区间，拍板归 r01 主理人",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

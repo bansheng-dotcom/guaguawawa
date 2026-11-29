@@ -169,6 +169,9 @@ class KnowledgeBase:
 
         # 2. 按域加载 references
         loaded_files = set()
+        if include_charter:
+            # charter 已在第 1 步注入；若 knowledge_map 也映射到它，跳过以免重复
+            loaded_files.add("references/00-capability-charter.md")
         for domain in domains:
             for rel_path in self.knowledge_map.get(domain, []):
                 if rel_path in loaded_files:

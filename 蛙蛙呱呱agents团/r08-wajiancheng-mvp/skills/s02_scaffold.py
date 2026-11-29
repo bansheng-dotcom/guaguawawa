@@ -19,6 +19,27 @@ from . import _common as c
 NAME = "scaffold"
 DESC = "Spec转仓库：scaffold/spec"
 
+EXAMPLES = [
+    "scaffold scaffold --input artifacts/scaffold.json",
+    "scaffold spec --input artifacts/spec.json",
+]
+RETURNS = {
+    "scaffold": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示",
+        "file_count": "文件清单条数", "stack": "技术栈",
+    },
+    "spec": {
+        "ok": "门禁是否全绿", "checks": "逐项 [{ok,msg,dim,sev}]",
+        "verdict": "PASS/FAIL", "next": "下一步提示", "stack": "技术栈",
+    },
+}
+NOT_FOR = [
+    "已有生产代码库的重构与代码评审 → 归 r09 代码工程官",
+    "产品需求取舍与优先级 → 归 r07 产品经理",
+    "真正拉依赖、部署上线与 CI 运维不在本角色能力内（只校验仓库骨架契约）",
+]
+
 
 def _ck(ok: bool, msg: str, dim: str = "") -> Dict[str, Any]:
     return {"ok": ok, "msg": msg, "dim": dim, "sev": "OK" if ok else "BLOCKER"}

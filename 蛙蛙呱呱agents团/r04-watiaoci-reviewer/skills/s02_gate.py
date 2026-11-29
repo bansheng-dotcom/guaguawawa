@@ -23,6 +23,38 @@ from . import _common as c
 NAME = "gate"
 DESC = "硬门禁复核：run（逐命令真实执行、退出码是唯一信号）与 audit（STRENGTH-001..007 门禁强度审计）"
 
+EXAMPLES = [
+    "gate run --input artifacts/gates.json",
+    "gate audit --input artifacts/strength_evidence.json",
+]
+RETURNS = {
+    "run": {
+        "records": "逐命令 {name, command, status, exit_code, stdout, stderr, elapsed_ms, timeout_s}",
+        "overall": "PASS / FAIL（全体执行命令）",
+        "pass_count": "PASS 数",
+        "fail_count": "FAIL 数",
+        "skipped_count": "SKIPPED 数",
+        "executed_count": "实际执行数",
+        "default_timeout_s": "默认超时秒数",
+        "next": "下一步提示",
+    },
+    "audit": {
+        "findings": "命中的 STRENGTH 模式 [{id, pattern, severity, evidence, remediation}]",
+        "error_count": "error 条数",
+        "warning_count": "warning 条数",
+        "score": "门禁强度 0-100 分",
+        "tier": "solid / at-risk / theatre",
+        "verdict": "PASS / FAIL / NOT_EVALUABLE",
+        "evaluated_patterns": "逐模式是否触发与严重级",
+        "next": "下一步提示",
+    },
+}
+NOT_FOR = [
+    "自行修复失败门禁或改动门禁命令不是评审职责（归执行角色）",
+    "生成门禁脚本/测试用例不是本角色职责",
+    "没有可执行命令或证据的主观判断 → 先用 artifact 或 criteria",
+]
+
 ACTIONS = {
     "run": "逐命令真实执行并记录 exit_code/stdout/stderr/elapsed_ms，零判断调用",
     "audit": "按 STRENGTH-001..007 审计门禁强度证据，出 0-100 评分与 solid/at-risk/theatre 分层",

@@ -13,6 +13,17 @@ from . import _common as c
 NAME = "describe"
 DESC = "描述统计：均值/中位数/分位/极值/离散（能力域5拆细）"
 
+EXAMPLES = [
+    "describe --input artifacts/orders.csv --col amount",
+]
+RETURNS = {
+    "describe": {"<col>": "均值/中位数/分位/极值/离散度"},
+}
+NOT_FOR = [
+    "分组对比或多列对照 → 用 explore groupby",
+    "判断组间差异是否显著 → 用 ttest/anova",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)

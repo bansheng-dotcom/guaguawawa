@@ -36,12 +36,18 @@ for _p in (_HERE, _ROLE, _AGENTS):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from shared.engines.scenario_matrix import ScenarioMatrixCore  # noqa: E402
+
 WEIGHTS: Dict[str, float] = {"speed": 0.20, "evidence": 0.35,
                              "risk": 0.30, "cost": 0.15}
 
 
-class R19ScenarioMatrix:
+class R19ScenarioMatrix(ScenarioMatrixCore):
     """三维发布方案裂变 + MCDA ROI 权衡矩阵。"""
+
+    ROLE = "r19"
+    LEVELS = ("SCN_A_QUICK", "SCN_B_STEADY", "SCN_C_STRICT")
+    BASE_KEY = "SCN_B_STEADY"
 
     ENGINE = "R19ScenarioMatrix"
     LAYER = "L06"
@@ -96,14 +102,13 @@ class R19ScenarioMatrix:
             },
         ]
         scenarios: List[Dict[str, Any]] = []
-        for s in specs:
-            s = dict(s)
+        for s in self._expand(specs):
             s["model_name"] = model_name
             s["target_metric"] = target_metric
             s["risk_tier_hint"] = risk_tier
             s["roi_score"] = self._weighted(s["scores"])
             scenarios.append(s)
-        best = max(scenarios, key=lambda x: x["roi_score"])
+        best = self._pick(scenarios, "roi_score")
         for s in scenarios:
             s["is_recommended"] = s["id"] == best["id"]
         return scenarios
@@ -158,9 +163,7 @@ class R19ScenarioMatrix:
             rows.append({"id": sid, "d_best": round(d_best, 6),
                          "d_worst": round(d_worst, 6),
                          "closeness": round(closeness, 4)})
-        rows.sort(key=lambda x: -x["closeness"])
-        for i, row in enumerate(rows, 1):
-            row["rank"] = i
+        rows = self._rank_inplace(rows, "closeness", reverse=True)
         return {"ok": True, "weights": {k: round(v, 4) for k, v in w.items()},
                 "ranking": [r["id"] for r in rows], "rows": rows,
                 "winner": rows[0]["id"] if rows else None}
@@ -258,13 +261,9 @@ def main(argv=None) -> int:
     eng = R19ScenarioMatrix()
     out = eng.compile_matrix(args.model_name, args.dataset_size, args.target_metric)
     if args.out:
-        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-        with open(args.out, "w", encoding="utf-8") as f:
-            json.dump(out, f, ensure_ascii=False, indent=2)
+        eng._write_json(args.out, out)
     if args.md:
-        os.makedirs(os.path.dirname(os.path.abspath(args.md)), exist_ok=True)
-        with open(args.md, "w", encoding="utf-8") as f:
-            f.write(eng.render_markdown(out))
+        eng._write_text(args.md, eng.render_markdown(out))
     print(json.dumps({"ok": out["ok"], "scenarios": len(out["scenarios"]),
                       "recommended": out["recommended"],
                       "stable": out["sensitivity"]["ranking_stable"],

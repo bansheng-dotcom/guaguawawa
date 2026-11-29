@@ -1,16 +1,8 @@
 # -*- coding: utf-8 -*-
-"""engines/telemetry_watchdog.py - [L10] 工业容灾层：三态看门狗熔断、指数抖动重试与全链路遥测追踪。
+"""r17 薄适配器 → shared.engines.telemetry_watchdog.TelemetryCore。
 
-对标开源标杆：
-- Temporal / OpenTelemetry / Tenacity (Stars > 25k)
-- 工业级看门狗熔断器 (CLOSED -> OPEN -> HALF_OPEN)
-- 指数退避带全抖动 (Full Jitter) 重试
-- JSON Lines 全链路遥测追踪落盘 (workspace/telemetry.jsonl)
-
-核心职责：
-1. 三态熔断器 WatchdogBreaker：短时间内连续失败达到阈值立即切入 OPEN 状态，阻断雪崩；
-2. 指数退避全抖动重试器：实现优雅退避重试，防止惊群效应；
-3. 全链路遥测 TelemetryTracer：记录每次执行的 trace_id、span_id、耗时、状态与 SHA256 审计指纹。
+[L10] 工业容灾层：三态看门狗熔断、指数抖动重试与全链路遥测追踪。
+保留原类名 AutomationTelemetryWatchdog / WatchdogBreaker / TelemetryTracer 与遥测字段。
 """
 from __future__ import annotations
 
@@ -22,64 +14,53 @@ from core.base.workspace import role_workspace  # noqa: E402
 
 import random
 import time
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, Optional
+
+from shared.engines.telemetry_watchdog import TelemetryCore
 
 _HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _WS = os.path.join(role_workspace(_HERE))
 TELEMETRY_LOG = os.path.join(_WS, "telemetry.jsonl")
 
 
-class WatchdogBreaker:
+class WatchdogBreaker(TelemetryCore):
     """工业级三态熔断看门狗 (CLOSED / OPEN / HALF_OPEN)。"""
 
     CLOSED = "CLOSED"
     OPEN = "OPEN"
     HALF_OPEN = "HALF_OPEN"
 
+    STATE_FIELD = "state"
+    FAILURE_FIELD = "failure_count"
+    OPENED_FIELD = "last_state_change"
+    THRESHOLD_ATTR = "failure_threshold"
+    RECOVERY_ATTR = "recovery_timeout_sec"
+    CLOCK = staticmethod(time.time)
+    OPENED_ON_FAILURE = False
+    RECOVERY_INCLUSIVE = False
+    SUCCESS_MODE = "always"
+    SUCCESS_TRANSITION = "always"
+    SUCCESS_TOUCH_OPENED = True
+
     def __init__(self, failure_threshold: int = 3, recovery_timeout_sec: float = 2.0):
         self.failure_threshold = failure_threshold
         self.recovery_timeout_sec = recovery_timeout_sec
-        self.state = self.CLOSED
-        self.failure_count = 0
-        self.last_state_change = time.time()
+        self._cb_reset_state(opened=time.time())
 
-    def record_success(self) -> None:
-        """记录成功调用：重置计数并恢复为 CLOSED。"""
-        self.failure_count = 0
-        self.state = self.CLOSED
-        self.last_state_change = time.time()
-
-    def record_failure(self) -> None:
-        """记录失败调用：达到阈值直接触发熔断 (OPEN)。"""
-        self.failure_count += 1
-        if self.failure_count >= self.failure_threshold:
-            self.state = self.OPEN
-            self.last_state_change = time.time()
-
-    def can_execute(self) -> bool:
-        """判断当前是否允许执行。OPEN 状态若超期则转为 HALF_OPEN 试探。"""
-        now = time.time()
-        if self.state == self.CLOSED:
-            return True
-        elif self.state == self.OPEN:
-            if now - self.last_state_change > self.recovery_timeout_sec:
-                self.state = self.HALF_OPEN
-                self.last_state_change = now
-                return True
-            return False
-        elif self.state == self.HALF_OPEN:
-            return True
-        return False
+    record_success = TelemetryCore._cb_record_success
+    record_failure = TelemetryCore._cb_record_failure
+    can_execute = TelemetryCore._cb_can_execute
 
 
-class TelemetryTracer:
+class TelemetryTracer(TelemetryCore):
     """全链路遥测追踪日志记录器 (落盘至 workspace/telemetry.jsonl)。"""
 
     def __init__(self, log_path: str = TELEMETRY_LOG):
         self.log_path = log_path
         os.makedirs(os.path.dirname(self.log_path), exist_ok=True)
 
-    def log_event(self, trace_id: str, action: str, status: str, elapsed_ms: int, payload_snippet: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    def log_event(self, trace_id: str, action: str, status: str, elapsed_ms: int,
+                  payload_snippet: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """记录一条结构化遥测事件。"""
         entry = {
             "trace_id": trace_id,
@@ -89,14 +70,14 @@ class TelemetryTracer:
             "action": action,
             "status": status,
             "elapsed_ms": elapsed_ms,
-            "sha256": hashlib.sha256(json.dumps(payload_snippet or {}, sort_keys=True).encode("utf-8")).hexdigest()[:16],
+            "sha256": hashlib.sha256(
+                json.dumps(payload_snippet or {}, sort_keys=True).encode("utf-8")
+            ).hexdigest()[:16],
         }
-        with open(self.log_path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
-        return entry
+        return self._append_jsonl(self.log_path, entry)
 
 
-class AutomationTelemetryWatchdog:
+class AutomationTelemetryWatchdog(TelemetryCore):
     """自动化容灾管理总成。"""
 
     def __init__(self, log_path: str = TELEMETRY_LOG):
@@ -133,11 +114,12 @@ class AutomationTelemetryWatchdog:
                 last_err = e
                 self.breaker.record_failure()
                 if attempt <= max_retries:
-                    # Full Jitter: Uniform(0, min(cap, base * 2^(attempt-1)))
                     cap = 1.0
-                    sleep_time = random.uniform(0, min(cap, base_delay_sec * (2 ** (attempt - 1))))
+                    sleep_time = random.uniform(
+                        0, min(cap, base_delay_sec * (2 ** (attempt - 1))))
                     time.sleep(sleep_time)
 
         elapsed = int((time.time() - t0) * 1000)
-        self.tracer.log_event(trace_id, action_name, "FAILED_EXHAUSTED", elapsed, {"error": str(last_err)})
+        self.tracer.log_event(trace_id, action_name, "FAILED_EXHAUSTED", elapsed,
+                              {"error": str(last_err)})
         raise RuntimeError(f"在 {max_retries} 次重试后执行依然失败: {last_err}") from last_err

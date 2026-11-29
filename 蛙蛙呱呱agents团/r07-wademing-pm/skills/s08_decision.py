@@ -15,6 +15,22 @@ DESC = "经验检索与决策汇报"
 ACTIONS = {"decision": "决策三层门禁", "demand": "需求卡七字段门禁",
            "experience": "经验卡五要素门禁"}
 
+EXAMPLES = []
+RETURNS = {
+    "ok": "是否全部门禁通过",
+    "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+    "grade": "PASS/FAIL",
+    "layers": "已具备的决策层（decision）",
+    "demand_required_fields": "已齐备的需求卡字段（demand）",
+    "demand_field_count": "需求卡必填字段总数（demand）",
+    "card_fields": "已齐备的经验卡要素（experience）",
+}
+NOT_FOR = [
+    "本技能不是 CLI 入口，需通过 run --task 由意图路由调用",
+    "检索或生成经验卡内容 → 本技能只校验五要素",
+    "最终决策拍板 → 归 R01（不可逆动作需创始人签字）",
+]
+
 _DEMAND_FIELDS = ("demand_id", "problem", "scope", "non_goals",
                   "success_metric", "acceptance", "review_status")
 _REVIEW_OK = ("已复核", "approved", "reviewed", "pass")

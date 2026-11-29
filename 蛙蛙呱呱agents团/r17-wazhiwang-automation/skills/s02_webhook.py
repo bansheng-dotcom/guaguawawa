@@ -22,6 +22,30 @@ from . import _common as c
 NAME = "webhook"
 DESC = "Webhook 与事件处理：webhook/event"
 
+EXAMPLES = [
+    "webhook webhook --input artifacts/webhook.json",
+    "webhook event --input artifacts/events.json",
+]
+RETURNS = {
+    "webhook": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "webhook_count": "触发流程数（通过时恒为 1）",
+        "path": "Webhook 路径", "method": "HTTP 方法", "narrative": "结论摘要",
+    },
+    "event": {
+        "ok": "是否全部门禁通过", "checks": "list[{ok, msg, dim, sev}] 逐条判据",
+        "verdict": "PASS/FAIL", "next": "下一步建议",
+        "event_count": "事件条数", "route_count": "路由规则数",
+        "narrative": "结论摘要",
+    },
+}
+NOT_FOR = [
+    "真实接收/重放 Webhook 请求 → blocked，本技能只做结构 dry-run 校验",
+    "生产发布/上线动作 → 归 r20 蛙值守（本技能只出 PASS/FAIL，不执行）",
+    "业务事件语义与路由策略定义 → 归对应业务角色（如 r13 客户成功 / r14 交易）",
+]
+
 
 def add_parser(sp) -> None:
     p = sp.add_parser(NAME, help=DESC)
