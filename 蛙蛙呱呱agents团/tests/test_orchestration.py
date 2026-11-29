@@ -229,10 +229,39 @@ def test_collect_accepts_signed_card():
 
 
 def test_clarify_reports_coverage_gaps():
-    # 只管"有什么/多少"，没问"在什么条件下不成立"→ 边界维必须报缺
+    # 只管"有什么/多少"，没问"在什么条件下不成立"→ 边界维必须报缺（不自动补）
     c = report_clarify.draft("内蒙个护有哪些品类，规模多少，哪些品牌卖得好")
     assert "边界" in (c.get("coverage") or {}).get("missing", [])
     assert c["coverage"]["covered"]
+    # 短问不能被静默丢掉
+    assert any("规模多少" in a["text"] for a in c["asks"])
+
+
+def test_clarify_has_decision_frame_and_proposed_branches():
+    c = report_clarify.draft("内蒙个护有哪些品类，规模多少，哪些品牌卖得好")
+    f = c["decision_frame"]
+    assert f["status"] == "detected" and f["kind"]
+    assert 3 <= len(c["branches"]) <= 5
+    assert sum(1 for b in c["branches"] if b["critical"]) == 1
+    # 问题树是提议态：不能自动混进正文问句
+    assert not ({a["id"] for a in c["asks"]} & {b["id"] for b in c["branches"]})
+
+
+def test_clarify_vague_input_does_not_invent_asks():
+    c = report_clarify.draft("个护")
+    assert c["decision_frame"]["status"] == "needs_decision"
+    assert c["branches"] == []
+    assert len(c["asks"]) == 1
+    assert not any("整体规模" in a["text"] for a in c["asks"])
+
+
+def test_clarify_promote_branch_enters_asks():
+    base = _tmp()
+    assert report_clarify.write(INTENT, str(base))["ok"]
+    assert report_clarify.promote(str(base), ["B1"])["ok"]
+    c = report_clarify.load(str(base))
+    assert any(str(a.get("origin") or "").startswith("分支:") for a in c["asks"])
+    assert c["branches"][0]["promoted"] is True
 
 
 def test_card_is_a_workorder_not_a_format_sheet():
@@ -859,7 +888,8 @@ def test_charts_package_aggregates_chart_modules():
 # ====================================================================
 def test_v5_intake_sign_flow(tmp_path):
     r = intake.start(tmp_path, "北京宠物用品市场机会")
-    assert r["questions"] == 12 and r["min_answers"] == 10
+    assert r["intent_type"] == "research"
+    assert r["questions"] == 12 and r["min_answers"] == 9
     assert intake.sign_brief(tmp_path)["ok"] is False
     a = intake.answer(tmp_path, [f"I{i}=答案{i}" for i in range(1, 11)])
     assert a["ok"] is True and a["answered"] == 10
@@ -868,6 +898,27 @@ def test_v5_intake_sign_flow(tmp_path):
     sg = intake.sign_brief(tmp_path, user_said="用户确认：就按这个目标做")
     assert sg["ok"] is True and sg["signed"]["sha"]
     assert intake.signed(tmp_path) is not None
+
+
+def test_intake_questions_are_dynamic_by_intent():
+    research = intake.questions_for("2025 年全国宠物用品市场规模和进入机会")
+    assert intake.intent_type("2025 年全国宠物用品市场规模和进入机会") == "research"
+    # 地域/时间已在意图里 → 不再重复问
+    texts = " ".join(q["text"] for q in research)
+    assert "全国、目标省" not in texts and "最近一年、近三年" not in texts
+    assert 10 <= len(research) <= 20
+    assert all("changes_decisions" in q for q in research)
+    # 决策锚点永远在，且 ID 稳定
+    assert [q["id"] for q in research[:4]] == ["I1", "I2", "I3", "I4"]
+
+    data = intake.questions_for("帮我分析这份销售数据")
+    assert intake.intent_type("帮我分析这份销售数据") == "data"
+    assert any("GMV" in q["text"] for q in data)
+    assert [q["id"] for q in data] == [f"I{i}" for i in range(1, len(data) + 1)]
+
+    diag = intake.questions_for("上个月销量下滑，帮我复盘原因")
+    assert intake.intent_type("上个月销量下滑，帮我复盘原因") == "diagnosis"
+    assert any("排除了哪些原因" in q["text"] for q in diag)
 
 
 def test_v5_panel_dor_synthesis():

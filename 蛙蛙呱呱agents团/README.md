@@ -55,7 +55,7 @@ python guagua.py dispatch --all
 
 ```mermaid
 flowchart LR
-    C["clarify<br/>出 12 问"] --> I["intake<br/>回答 ≥10"]
+    C["clarify<br/>决策锚点 + 动态问组"] --> I["intake<br/>回答达标"]
     I --> CC["clarify --confirm<br/>--user-said"]
     CC --> B["brief --plan<br/>卡片清单给用户看"]
     B --> A["--confirm --ack-cards<br/>nonce + HMAC 签发"]
@@ -65,8 +65,8 @@ flowchart LR
 ```
 
 ```bash
-report clarify --intent "…" --out <项目>          # 出 12 问
-report intake --dir <项目> --answer I1=…          # 记录回答（≥10 条才可签 brief）
+report clarify --intent "…" --out <项目>          # 决策锚点 + 原话问句 + 问题树（提议态），并建动态问组
+report intake --dir <项目> --answer I1=…          # 记录回答（达到问组的 70%、至少 6 条才可签 brief）
 report clarify --dir <项目> --confirm --user-said "用户原话"
 report brief --dir <项目> --plan                  # 出映射表 + 卡片清单（不发卡）
 report brief --dir <项目> --plan --confirm --ack-cards --user-said "用户原话"
@@ -80,15 +80,15 @@ report run-line --intent "…" --claims <项目>/out/claims_merged.json --out <�
 
 **两段发卡**：第一次给 **r18 蛙数仓**查源（探源卡），第二次给执行层采数（采集卡）。少了探源那一步，采集卡只能写"去采品牌价格"，执行层要么采不到、要么自己编。
 
-**人必须在环里**：12 问必须问给用户（`user_answers<10` 签不了 brief）；澄清确认必须带 `--user-said`；发卡前必须 `--plan` 把卡片清单给用户过目，确认带 `--ack-cards`。没有 `coverage/issued.json` 的项目，`collect` 直接拒收（老卡只有 `--allow-legacy` 且标降级）。
+**人必须在环里**：动态问组必须问给用户（`user_answers < min_answers`（问组的 70%，至少 6）签不了 brief）；澄清确认必须带 `--user-said`；发卡前必须 `--plan` 把卡片清单给用户过目，确认带 `--ack-cards`。没有 `coverage/issued.json` 的项目，`collect` 直接拒收（老卡只有 `--allow-legacy` 且标降级）。
 
 | 层 | 模块 | 产物 |
 |---|---|---|
-| 接活 12 问 + brief 签字 | `core/intake.py` | `intake.json` / `brief.json` |
+| 接活动态问组 + brief 签字 | `core/intake.py` | `intake.json` / `brief.json` |
 | 拆卡格网（六维 MECE） | `core/cards/card_upgrade.py` | `plan/grid.json` |
 | 探源卡（给 r18） | `core/cards/pipeline.py` | `cards/r18/TASK.md` → `data_catalog.json` |
 | 可行性探测 + 供给方案 | `core/cards/pipeline.py` + `core/sources/supply_plan.py` | `plan/supply.json` |
-| 卡就绪（DoR） | `core/cards/dor.py` | `plan/dor.json` |
+| 卡就绪（DoR） | `core/dor.py` | `plan/dor.json` |
 | 派活校验（nonce + 签名 + 执行者） | `core/cards/pipeline.py` | `coverage/issued.json` |
 | 预检九项（P1–P9） | `scripts/preflight.py` | 退出码 / PASS-FAIL |
 | 收卡整备（归一/去重/冲突/覆盖） | `core/cards/pipeline.py` | `claims_merged.json` |

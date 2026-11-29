@@ -45,7 +45,7 @@ A/B/C 三层源、`L1_possible` / `L2_possible` / `L2_condition` / `planned_rows
 一旦结论依赖外部来源，必须回拆卡线。
 
 **人必须在环里（2026-11-22）**：
-- 12 问要问给用户；`intake --by agent` 代答不算，`user_answers<10` 签不了 brief；
+- 动态问组（按意图类型生成，10–20 问）要问给用户；`intake --by agent` 代答不算，`user_answers < min_answers`（约问组的 70%，至少 6）签不了 brief；
 - `clarify --confirm` 必须带 `--user-said "用户原话"`；
 - 发卡前先 `brief --plan` 把卡片清单摊给用户看，确认时带 `--ack-cards`；
 - `preflight` 的 P8/P9 就是查这三件事，不通过不进收卡。
@@ -119,8 +119,10 @@ S7 交付          report.html + report.md + report.pdf + manifest.json
 | 命令 | 作用 |
 |---|---|
 | `report "指令" …` | **唯一入口**（等价 `report run-line`）；只出 flow，paper 文档线 2026-11-21 下线 |
-| `report clarify --intent … --out <项目>` | 接任务先对齐意图：出澄清卡（问句/假设/待确认项） |
+| `report clarify --intent … --out <项目>` | 接任务先对齐意图：出澄清卡（决策锚点/问题树/问句/假设/待确认项） |
 | `report clarify --dir <项目> --answer C1=…` | 把会话里问到的答案写回并确认 |
+| `report clarify --dir <项目> --refresh` | 按 intake 答案重算决策锚点与问题树（3–5 支 MECE） |
+| `report clarify --dir <项目> --promote B1,B2` | 把问题树的分支提升为正文问句（提升后需重新确认） |
 | `report brief --dir <项目> --plan [--confirm]` | 出「问题→角色」映射表；`--confirm` 确认即发卡（带 nonce） |
 | `report exchange --dir <项目>` | 卡间协商：路由 needs → INBOX，出闭环台账 `exchange.md` |
 | `report collect --dir … --out …` | 收卡：**先跑可行性探测** + 非卡 nonce/执行者校验 + 来源/覆盖门禁 + 合并 |

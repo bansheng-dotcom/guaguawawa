@@ -90,6 +90,23 @@ def cmd_plan_report(args) -> int:
 def cmd_clarify(args) -> int:
     """接任务先对齐意图：出一张澄清卡（不拆卡、不发卡）。"""
     from core.report import report_clarify
+    if getattr(args, "promote", None):
+        if not args.dir:
+            print(json.dumps({"ok": False, "error": "--promote 需要 --dir"},
+                             ensure_ascii=False))
+            return 2
+        res = report_clarify.promote(
+            args.dir, [x for x in str(args.promote).split(",") if x.strip()])
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        return 0 if res.get("ok") else 2
+    if getattr(args, "refresh", False):
+        if not args.dir:
+            print(json.dumps({"ok": False, "error": "--refresh 需要 --dir"},
+                             ensure_ascii=False))
+            return 2
+        res = report_clarify.refresh(args.dir)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        return 0 if res.get("ok") else 2
     answers = list(getattr(args, "answer", None) or [])
     if answers and not args.dir:
         print(json.dumps({"ok": False, "error": "--answer 需要 --dir"}, ensure_ascii=False))
@@ -115,11 +132,24 @@ def cmd_clarify(args) -> int:
         print(json.dumps({"ok": False, "error": "需要 --intent 与 --out"}, ensure_ascii=False))
         return 2
     res = report_clarify.write(args.intent, args.out, force=bool(args.force))
+    # 把决策锚点、问句与问题树直接返回给调用方，避免 R01 只看到计数。
+    try:
+        _c = report_clarify.load(args.out)
+        res["asks_preview"] = [
+            {k: a.get(k) for k in ("id", "text", "type", "tier", "origin")}
+            for a in _c.get("asks") or []]
+        res["branches_preview"] = [
+            {k: b.get(k) for k in ("id", "name", "question", "critical", "promoted")}
+            for b in _c.get("branches") or []]
+        res["decision_frame"] = _c.get("decision_frame") or {}
+    except Exception:  # noqa: BLE001
+        res["asks_preview"] = []
+        res["branches_preview"] = []
     try:
         from core import intake
         res["intake"] = intake.start(args.out, args.intent)
-        # 12 问由 R01 在对话里问用户；这里把问题一并吐给调用方，避免“让用户填表”
-        res["ask_user"] = intake.QUESTIONS
+        # 问组按意图类型动态生成；这里把问题一并吐给调用方，避免“让用户填表”
+        res["ask_user"] = intake.questions_for(args.intent)
     except Exception as exc:  # noqa: BLE001
         res["intake"] = {"ok": False, "error": str(exc)}
     print(json.dumps(res, ensure_ascii=False, indent=1))
@@ -127,17 +157,10 @@ def cmd_clarify(args) -> int:
 
 
 def cmd_intake(args) -> int:
-    """R01 接活：12 问的填写与查看（SOP v5）。"""
+    """R01 接活：动态问组的填写与查看（SOP v5.1）。"""
     from core import intake
     if getattr(args, "show", False):
-        import json as _j
-        p = Path(args.dir)
-        data = _j.loads((p / "intake.json").read_text(encoding="utf-8-sig")) if (p / "intake.json").is_file() else {}
-        print(_j.dumps({"questions": intake.QUESTIONS,
-                        "answers": data.get("answers") or {},
-                        "status": data.get("status"),
-                        "min_answers": intake.MIN_ANSWERS},
-                       ensure_ascii=False, indent=1))
+        print(json.dumps(intake.show(args.dir), ensure_ascii=False, indent=1))
         return 0
     if not getattr(args, "answer", None):
         print(json.dumps({"ok": False, "error": "需要 --answer I1=… 或 --show"},
@@ -846,6 +869,10 @@ def main(argv=None) -> int:
     cf.add_argument("--answer", action="append", default=None,
                     metavar="C1=答案", help="回答澄清卡里的 confirm 项（可多次），写完自动确认")
     cf.add_argument("--force", action="store_true", help="覆盖已有 clarify.json")
+    cf.add_argument("--promote", default=None, metavar="B1,B2",
+                    help="把问题树的分支提升为正文问句（B1,B2）；提升后需重新 --confirm")
+    cf.add_argument("--refresh", action="store_true",
+                    help="按 intake 答案重算决策锚点与问题树，保留已改的 asks")
     cf.add_argument("--by", choices=("user", "agent"), default="user",
                     help="答案是谁给的（默认 user；agent 代答不算确认）")
     cf.add_argument("--user-said", dest="user_said", default="",

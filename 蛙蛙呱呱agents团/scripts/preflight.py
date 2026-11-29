@@ -100,14 +100,17 @@ def run(base: str, min_sources: int = 50) -> dict:
     # P8/P9（2026-11-22）：意图必须问过用户，卡片必须给用户看过。
     intake = _load(root / "intake.json") or {}
     user_n = int(intake.get("user_answers") or 0)
+    min_n = int(intake.get("min_answers") or 10)
+    q_total = len(intake.get("questions") or []) or 12
     c_user = str(c.get("confirmed_by") or "")
     c_said = str(c.get("user_said") or "")
-    add("P8", user_n >= 10 and c_user == "user" and len(c_said) >= 6,
-        f"意图已由用户确认（{user_n}/12 条回答，澄清原话 {len(c_said)} 字）"
-        if user_n >= 10 and c_user == "user" and len(c_said) >= 6
-        else (f"用户确认不足：intake 用户回答 {user_n}/12，"
+    add("P8", user_n >= min_n and c_user == "user" and len(c_said) >= 6,
+        f"意图已由用户确认（{user_n}/{q_total} 条回答，门槛 {min_n}，"
+        f"澄清原话 {len(c_said)} 字）"
+        if user_n >= min_n and c_user == "user" and len(c_said) >= 6
+        else (f"用户确认不足：intake 用户回答 {user_n}/{q_total}（门槛 {min_n}），"
               f"澄清 confirmed_by={c_user or '空'}，user_said={len(c_said)} 字；"
-              "必须把 12 问问给用户，不能代答"))
+              "必须把问组问给用户，不能代答"))
     ack = str(plan.get("acknowledged_at") or "")
     add("P9", bool(ack),
         f"卡片已给用户过目（{ack}）" if ack

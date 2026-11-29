@@ -36,8 +36,10 @@ python guagua.py doctor                    # 环境诊断 + 20 角色体检
 分析不是写观点，是**先查源、再按卡取数、按格交付、最后合并成判断**。2026-11-23 起，拆卡线是唯一默认路线：
 
 ```bash
-report clarify --intent "…" --out <项目>          # 出 12 问（R01 在对话里问用户）
-report intake --dir <项目> --answer I1=…          # 记录回答（≥10 条才可签 brief）
+report clarify --intent "…" --out <项目>          # 决策锚点 + 原话问句 + 问题树（提议态），并建动态问组
+report clarify --dir <项目> --refresh             # 答完 intake 后重算决策锚点与问题树
+report clarify --dir <项目> --promote B1,B2       # 把问题树分支提升为正文问句
+report intake --dir <项目> --answer I1=…          # 记录回答（达到问组的 70%、至少 6 条才可签 brief）
 report clarify --dir <项目> --confirm --user-said "用户原话"
 report brief --dir <项目> --plan                  # 出映射表 + 卡片清单给用户看（不发卡）
 report brief --dir <项目> --plan --confirm --ack-cards --user-said "用户原话"
@@ -62,13 +64,13 @@ report run-line --intent "…" --claims <项目>/out/claims_merged.json --out <�
 **能力级别**：报告口径节第一条写「计划 L1 / 实际 L1」。
 计划 L1 交付 L1 = 按计划交付；计划 L2 实际 L1 = 降级，必须写 `degraded_from` 与 `L2_condition`。
 
-**人必须在环里**：12 问必须问给用户（`--by agent` 代答不算，`user_answers<10` 签不了 brief）；
+**人必须在环里**：动态问组必须问给用户（`--by agent` 代答不算，`user_answers < min_answers`（问组的 70%，至少 6）签不了 brief）；
 澄清确认必须带 `--user-said`；发卡前必须 `--plan` 把卡片清单给用户过目，确认时带 `--ack-cards`。
 没有 `coverage/issued.json` 的项目，`collect` 直接拒收（老卡只有 `--allow-legacy` 且标降级）。
 
 | 层 | 模块 | 产物 |
 |---|---|---|
-| 接活 12 问 + brief 签字 | `core/intake.py` | `intake.json` / `brief.json` |
+| 接活动态问组 + brief 签字 | `core/intake.py` | `intake.json` / `brief.json` |
 | 拆卡格网（六维 MECE） | `core/cards/card_upgrade.py` | `plan/grid.json` |
 | **探源卡（给 r18）** | **`core/cards/pipeline.py`** | **`cards/r18/TASK.md`** → `data_catalog.json` |
 | **可行性探测 + 供给方案** | **`core/cards/pipeline.py`** + **`core/sources/supply_plan.py`** | **`plan/supply.json`** |
