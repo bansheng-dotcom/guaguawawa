@@ -2,10 +2,17 @@
  "schema": "dsh.golden_corpus/v1",
  "updated_at": "2026-11-30",
  "tool": "scripts/check_content.py",
- "note": "content_hash 去掉了 chart.type 与图负载，只覆盖标题/正文/表格/图题/来源/refs/顺序。换图不触发，改数字正文会触发。 2026-11-29：删除 4 条指向已不存在输入的记录（claims×3、data_line×1），仅保留 flow_line。 2026-11-30：尝试重建 claims / data_line 两条基线，均受阻且不伪造。(1) data_line：baselines/_golden_data_line 的 CSV 在当前版本重跑报 INTENT_UNBOUND（缺 price.momentum、price.series2、price.series3；现存产物为 2026-11-22 生成），说明绑定逻辑已变、该输入已不可复现。(2) claims：拆卡线要求 issued.json 与 nonce 签名，离线只能走 --solo-claims --allow-solo，而渲染要求节数、已登记数字量与非同一壳，人工夹具必然过不了深度门禁。替代保障：tests/test_claims.py、tests/test_orchestration.py 覆盖 claims 汇编与收卡路径，scripts/check_report_flow.py 覆盖渲染与深度门禁。待有真实项目数据时再生成这两类基线，不得用合成夹具冒充。",
+ "note": "content_hash 去掉了 chart.type 与图负载，只覆盖标题/正文/表格/图题/来源/refs/顺序。换图不触发，改数字正文会触发。 2026-11-29：删除 4 条指向已不存在输入的记录（claims×3、data_line×1），仅保留 flow_line。 2026-11-30：data_line 已用真实管线重建——项目 projects/golden-data-line 放三张按渠道拆分的月度价格表（终端零售价 / 集散市场批发价 / 产地价，2025-08 至 2026-10，8 个品类），命令 `python guagua.py report \"各品类蔬菜零售价的涨跌与价差\" --dir projects/golden-data-line --out projects/golden-data-line/out`，两次运行 content_hash 一致（f6d80a89…），flow 门禁 PASS（6 节 / 9,000+ 字 / 5 图，depth 98.3）。旧 baselines/_golden_data_line 的 CSV 已不可复现（当前版本报 INTENT_UNBOUND），保留仅作历史。 claims 仍为空：source_verify 对每条 source 硬性要求 url(http/https)（core/sources/source_verify.py），项目内 CSV 不能作为 claims 来源；不联网就只能在示例 URL 与编造出处之间二选一，两者都不做。要恢复 claims 基线，需先有真实可引用来源（或产品上新增「项目内文件来源」的合法口径），再按 report clarify → intake → brief --plan --confirm → 填 claims → collect 生成。替代保障：tests/test_claims.py、tests/test_orchestration.py 覆盖 claims 汇编与收卡，scripts/check_report_flow.py 覆盖渲染与深度门禁。",
  "lines": {
   "claims": [],
-  "data_line": [],
+  "data_line": [
+   {
+    "name": "golden-data-line（projects/golden-data-line 真实管线产出：三渠道月度价格表）",
+    "path": "D:/蛙蛙呱呱/projects/golden-data-line/out/contract.json",
+    "content_hash": "f6d80a89381ee5a0c9806ba5c6685bbee2daf5bb020505d5eb20de37b86f2b0d",
+    "sections": 6
+   }
+  ],
   "flow_line": [
    {
     "name": "baselines/_golden_flow_specfruit（原 examples/spec-fruit 产物）",

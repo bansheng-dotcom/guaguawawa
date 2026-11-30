@@ -23,13 +23,14 @@
 | r04 测试对齐新约定 | `r04-watiaoci-reviewer/run_tests.py` | meta 命令自带 `__AGENT_RESULT__` 前缀后，`run_cli_json` 两种格式都接受 |
 | 门禁索引重生成 | `docs/GATES.md` | `gates_index.py --write`；33 个门禁全部有消费者 |
 | 技能镜像同步 | `.dsh/skills`（工作区外） | `sync_dsh_skills.py` 写入 76 包，复核漂移 0 |
+| data_line 黄金基线恢复 | `baselines/golden_corpus.json` | 项目 `projects/golden-data-line`（三渠道分文件）跑了两次，`content_hash f6d80a89…` 一致，flow 门禁 PASS；顺带定位「旧 CSV 复现不了」的真因：单文件混渠道 |
 
 回归：
 - `python -m pytest tests -q` → **695 passed, 3 skipped**（169.8s）
 - `python scripts/check_role_tests.py --jobs 6` → **20/20 角色端到端通过**
 - `gen_agent_packs --check` 无漂移；`gen_experts --check` 无漂移；`check_prompt_system` 3 项全 PASS；`check_convergence` 违规 0；`check_threshold_consistency` 冲突 0
 
-边界（不粉饰）：`baselines` 的 `claims` / `data_line` 两条回归链仍无基线——data_line 的旧 CSV 在当前版本重跑报 `INTENT_UNBOUND`（绑定逻辑已变），claims 拆卡线需要 issued.json 与 nonce，离线只能用 solo 降级、过不了深度门禁。已把原因写进 `baselines/golden_corpus.json` 的 note，不使用合成夹具冒充。
+边界（不粉饰）：`claims` 仍无基线——`core/sources/source_verify.py` 对每条 source 硬性要求 `url(http|https)`，项目内 CSV 不能作为 claims 来源；离线只剩「示例 URL」与「编造出处」两条路，都不走。`data_line` 已用真实管线恢复：项目 `projects/golden-data-line` 放三张按渠道拆分的月度价格表（终端零售价 / 集散市场批发价 / 产地价，2025-08 至 2026-10，8 个品类），两次运行 `content_hash` 一致 `f6d80a89…`，flow 门禁 PASS。旧 `baselines/_golden_data_line` 的 CSV 之所以复现不了，是因为一个文件里混了三个渠道，`_channel()` 把整表判成 origin，终端价视图为空。
 
 ---
 
