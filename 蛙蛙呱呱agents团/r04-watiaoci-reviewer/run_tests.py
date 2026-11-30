@@ -107,12 +107,23 @@ def run_cli(skill, action, input_path, extra=None):
 
 
 def run_cli_json(args_list):
-    """跑 meta 子命令（manifest/contract/review/case/harness），整体 stdout 是 JSON。"""
+    """跑 meta 子命令（manifest/contract/review/case/harness）。
+
+    2026-11-30：2026-11-29 起 meta 命令统一走 `c.emit()`，stdout 带
+    `__AGENT_RESULT__` 前缀（与全团一致）。这里两种格式都接受。
+    """
     cp = subprocess.run([sys.executable, TOOL] + args_list, capture_output=True,
                         text=True, encoding="utf-8", errors="replace", cwd=HERE,
                         timeout=120)
+    out = (cp.stdout or "").strip()
+    for line in out.splitlines():
+        if line.startswith(RESULT_MARK):
+            try:
+                return json.loads(line[len(RESULT_MARK):]), cp.returncode
+            except ValueError:
+                return None, cp.returncode
     try:
-        return json.loads(cp.stdout or ""), cp.returncode
+        return json.loads(out), cp.returncode
     except ValueError:
         return None, cp.returncode
 

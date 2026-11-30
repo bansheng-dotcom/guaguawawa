@@ -43,7 +43,9 @@
 | `methods/16-knowledge-retention.md` | 问「人走了怎么办、怎么交接」 | 文档分层、交接清单、单点依赖与离职风险 |
 | `golden/01-capacity-gap.md` | 问「产能缺口怎么补、先加班还是先外包」 | 需求与产能对比、瓶颈定位、四种手段代价排序与停止条件 |
 | `golden/02-budget-variance.md` | 问「费用为什么超、先砍哪」 | 偏差率与消耗进度、量差价差与结构性新增、削减影响 |
+| `golden/03-board-report.md` | 需要董事会或季度经营汇报材料时 | 一页三判断一请求、差异桥、坏消息写法与追问预案 |
 | `misuse/01-three-cases.md` | 每次运营分析收尾自查 | SLA 平均值、强制分布、自动化降本三类误用 |
+| `misuse/02-three-cases.md` | 治理与流程结论收尾自查 | SLO 月均口径、复盘无 owner、外包只数工时 |
 | `caliber.md` | 每次分析开头 | FTE、产能、FPY、SLA 等术语的唯一口径 |
 
 ## 加载建议

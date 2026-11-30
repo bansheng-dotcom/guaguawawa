@@ -1,4 +1,5 @@
 {
+  "schema": "dsh.move_index/v2",
   "id": "M-SCM-001",
   "name": "到店总成本（TCO）排序",
   "version": "1.0",
@@ -22,40 +23,11 @@
     ],
     "min_evidence": "至少 2 个可比货源，且能拿到落地费用"
   },
-  "inputs": [
-    "货值",
-    "运费",
-    "损耗率",
-    "资金占用",
-    "起订量"
+  "knowledge_ref": [
+    "supply/methods/05-landed-cost.md",
+    "supply/methods/11-should-cost-negotiation.md"
   ],
-  "procedure": [
-    "把每个报价折算到「到店可用斤」的落地成本",
-    "加资金占用（年化利率 × 账期）与不良率折扣",
-    "起订量不满足时，把合并采购成本摊进去",
-    "按落地成本排序，再与零售价对照，算净毛利"
-  ],
-  "output_claim": {
-    "kind": "unit",
-    "headline_template": "{货源} 货值 {A} 元，到店落地 {B} 元/斤，有效成本 {C} 元，净毛利 {D} 元",
-    "level": "L1"
-  },
-  "counterexample": "只比单价时，起订量 1500 斤的低价货源会因为压库存和损耗，落地成本反而更高。",
-  "failure_mode": "漏掉资金占用与不良率；用产地零售价代替到店成本。",
-  "landing": {
-    "method": "none（v12：frames_framework 已退场，改由 agent 研究路径承接）",
-    "claim_kind": "unit",
-    "frame": "analysis",
-    "gate": "Q2/Q4",
-    "test": "",
-    "landed_by": "core/sources/research_protocol.py + 智能体 claims"
-  },
-  "acceptance": {
-    "fixture": "内蒙古肉禽蛋调研_2026-11-12",
-    "expected": "牛肉东瓦窑到店 37.46 > 零售 37.28，复现 -0.18 元/斤",
-    "tolerance": "±0.02 元/斤"
-  },
   "owner": "r15",
-  "last_reviewed": "2026-11-15",
-  "note": "方法层（core/frames_framework.py）已在 v12 删除；本卡保留为分析动作用语，由智能体按调研简报执行，不再有专用 Python 实现"
+  "last_reviewed": "2026-11-30",
+  "note": "触发索引：只保留「什么时候用这张卡」；步骤、判据与输出模板一律以 knowledge/<域>/methods 为准（2026-11-30 降级，避免两套知识并存）"
 }

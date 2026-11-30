@@ -15,10 +15,29 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "knowledge" / "roles"
+CONFIGS = ROOT / "configs"
+
+
+def canonical_of(role: str) -> list:
+    """角色包只是「角色级索引」；正文权威在 knowledge/<域>/methods。
+
+    2026-11-30：从 configs/rXX.yaml 的 knowledge_domains 派生（单一事实源），
+    不再在角色包里手写域清单。
+    """
+    p = CONFIGS / f"{role}.yaml"
+    if not p.is_file():
+        return []
+    m = re.search(r"^knowledge_domains:[ \t]*\n((?:[ \t]*-[ \t]*\S+[ \t]*\n)+)",
+                  p.read_text(encoding="utf-8"), re.M)
+    if not m:
+        return []
+    doms = [ln.split("-", 1)[1].strip() for ln in m.group(1).splitlines() if "-" in ln]
+    return [f"knowledge/{d}/_index.md" for d in doms]
 
 # (书名, 作者, 年份, 语言, 核心概念, 贡献的分析动作)
 R = [
@@ -540,6 +559,7 @@ def main() -> int:
             methods=[dict(name=m[0], formula=m[1], when=m[2]) for m in r["methods"]],
             kpis=r["kpis"], decisions=r["decisions"], foresight=r["foresight"],
             failure_modes=r["failures"], report_sections=r["sections"],
+            canonical=canonical_of(r["role"]),
         )
         p = OUT / f"{r['role']}.json"
         p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

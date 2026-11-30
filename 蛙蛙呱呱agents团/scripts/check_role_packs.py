@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ROLES = ROOT / "knowledge" / "roles"
 EXPECT = [f"r{i:02d}" for i in range(1, 21)]
 REQ = ("role", "name", "title", "domain", "keywords", "books", "methods",
-       "kpis", "decisions", "foresight", "failure_modes", "report_sections")
+       "kpis", "decisions", "foresight", "failure_modes", "report_sections",
+       "canonical")
 
 
 def check_one(p: Path) -> Dict:
@@ -69,6 +70,19 @@ def check_one(p: Path) -> Dict:
                  ("failure_modes", 4), ("report_sections", 6), ("keywords", 3)):
         if len(d.get(k) or []) < n:
             errs.append(f"{k} {len(d.get(k) or [])} < {n}")
+
+    # 2026-11-30：角色包只是角色级索引，正文权威在 knowledge/<域>/methods。
+    # canonical 必须指向存在的域地图，否则「以方法库为准」就落空了。
+    can = d.get("canonical") or []
+    if not isinstance(can, list) or not can:
+        errs.append("canonical 为空（须指向 knowledge/<域>/_index.md）")
+    for c in can:
+        cp = Path(str(c))
+        parts = cp.parts
+        if len(parts) < 3 or parts[0] != "knowledge" or not c.endswith("_index.md"):
+            errs.append(f"canonical 不是 knowledge/<域>/_index.md: {c}")
+        elif not (ROOT / c).is_file():
+            errs.append(f"canonical 文件不存在: {c}")
     return {"file": p.name, "role": d.get("role"), "domain": d.get("domain"),
             "books": len(books), "methods": len(methods),
             "ok": not errs, "errors": errs}

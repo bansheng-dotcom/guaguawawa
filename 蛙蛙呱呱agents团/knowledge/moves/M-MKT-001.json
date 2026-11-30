@@ -1,4 +1,5 @@
 {
+  "schema": "dsh.move_index/v2",
   "id": "M-MKT-001",
   "name": "渗透率分解与双危校验",
   "version": "1.0",
@@ -22,39 +23,11 @@
     ],
     "min_evidence": "至少两期购买人数与频次；否则只能做定性"
   },
-  "inputs": [
-    "购买人数",
-    "购买频次",
-    "客单价",
-    "品类总人数"
+  "knowledge_ref": [
+    "research/methods/13-industry-lifecycle.md",
+    "commerce/methods/08-member-retention.md"
   ],
-  "procedure": [
-    "把销售额拆成 人数 × 频次 × 客单",
-    "看增长来自人数还是频次；人数优先",
-    "用双危校验：份额低的品牌，忠诚度通常也低，不要预设「小而忠」",
-    "检查可得性：铺货、陈列、搜索排位，而不是只讲品牌偏好"
-  ],
-  "output_claim": {
-    "kind": "mix",
-    "headline_template": "增长 {X}% 里，人数贡献 {a}pp、频次 {b}pp、客单 {c}pp；主变量是 {人数/频次/客单}",
-    "level": "L2"
-  },
-  "counterexample": "在渗透率已接近饱和的品类里，继续拉新会烧钱；这时频次与客单才是主变量。",
-  "failure_mode": "把复购率当增长引擎，却不算新客获取成本；用小样本会员数据代替全量。",
-  "landing": {
-    "method": "none（v12：market.py 已退场，改由 agent 研究路径承接）",
-    "claim_kind": "mix",
-    "frame": "market",
-    "gate": "Q2",
-    "test": "",
-    "landed_by": "core/sources/research_protocol.py + 智能体 claims"
-  },
-  "acceptance": {
-    "fixture": "待接入：workspace/olist_v4_demo（有客户与订单）",
-    "expected": "输出人数/频次/客单三段贡献，且与复购率交叉校验",
-    "tolerance": "贡献合计与总增长差 ≤0.2pp"
-  },
   "owner": "r12",
-  "last_reviewed": "2026-11-15",
-  "note": "方法层已删；本卡保留为研究动作用语，落地方式改为 agent 调研，不再有专用 Python 实现"
+  "last_reviewed": "2026-11-30",
+  "note": "触发索引：只保留「什么时候用这张卡」；步骤、判据与输出模板一律以 knowledge/<域>/methods 为准（2026-11-30 降级，避免两套知识并存）"
 }

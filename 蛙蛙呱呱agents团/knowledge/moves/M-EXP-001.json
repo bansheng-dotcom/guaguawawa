@@ -1,4 +1,5 @@
 {
+  "schema": "dsh.move_index/v2",
   "id": "M-EXP-001",
   "name": "图表先写要证明哪句话",
   "version": "1.0",
@@ -21,36 +22,10 @@
     ],
     "min_evidence": "能写出一句由这张图独家支持的结论"
   },
-  "inputs": [
-    "要证明的句子",
-    "完整数据域",
-    "对比基准"
+  "knowledge_ref": [
+    "review/methods/08-chart-honesty.md"
   ],
-  "procedure": [
-    "先写 claim_to_prove：这张图证明哪一句，写不出就不画",
-    "列 required_series：必须出现的完整数据域，不能只画高亮段",
-    "标 required_annotations：起止值、差值、目标线、样本量",
-    "设 fail_if_missing：缺哪个字段就退回分析层补数"
-  ],
-  "output_claim": {
-    "kind": "trend",
-    "headline_template": "{图} 证明：{结论句}（{差值}，样本 {N}）",
-    "level": "L1"
-  },
-  "counterexample": "图很漂亮但删掉后结论不受影响，说明它只是装饰，不是证据。",
-  "failure_mode": "截断坐标轴夸大差异；只画高亮段隐藏全貌；用 3D 饼图。",
-  "landing": {
-    "method": "core/report/report_quality.py::audit",
-    "claim_kind": "trend",
-    "frame": "all",
-    "gate": "F7 + Q7",
-    "test": "tests/test_report_pipeline.py::test_choose_chart_refuses_when_payload_cannot_be_encoded"
-  },
-  "acceptance": {
-    "fixture": "四份 v7 报告",
-    "expected": "每张图都有标题结论、来源、完整序列；无来源的图被 F7 拦下",
-    "tolerance": "0 张无来源图"
-  },
   "owner": "r10",
-  "last_reviewed": "2026-11-15"
+  "last_reviewed": "2026-11-30",
+  "note": "触发索引：只保留「什么时候用这张卡」；步骤、判据与输出模板一律以 knowledge/<域>/methods 为准（2026-11-30 降级，避免两套知识并存）"
 }

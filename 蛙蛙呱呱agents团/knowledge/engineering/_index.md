@@ -42,7 +42,9 @@
 | `methods/16-api-design.md` | 设计 API / 对接 / 改接口 | 契约优先、幂等、分页限流、错误语义、版本兼容 |
 | `golden/01-metric-reconciliation.md` | 两个同名指标对不上、需要对账成品结构时 | 定义→时间→过滤→去重→迟到，逐层差额与累计解释比例 |
 | `golden/02-model-launch-review.md` | 模型上线评审需要成品结构时 | 离线基线对比、阈值与误报成本、泄漏自查、灰度与回滚 |
+| `golden/03-migration-cutover.md` | 需要数据库或系统迁移切换方案时 | 可逆性分级、双写与影子比对、切换与回滚剧本 |
 | `misuse/01-three-cases.md` | 出模型 / 口径 / 性能结论前自查 | 训练集 AUC、口径漂移当增长、P95 掩长尾 |
+| `misuse/02-three-cases.md` | 发布、容量、契约变更前自查 | 只压单接口、语义不兼容变更、威胁建模一次性 |
 | `caliber.md` | 每次评审、发布、出结论前 | 术语唯一定义与冲突裁决 |
 
 ## 加载建议

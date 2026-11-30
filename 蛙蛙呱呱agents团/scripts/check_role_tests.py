@@ -24,6 +24,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROLE_RE = re.compile(r"^r\d\d-")
+#: 断言共享 workspace/runlog 的角色，并行会串台，只能串行
+SERIAL_ROLES = {"r01-waquanju-ceo", "r02-wapaibu-coo"}
 
 
 def role_dirs():
@@ -87,26 +89,59 @@ def main() -> int:
     ap.add_argument("--role", nargs="*", default=None)
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--timeout", type=int, default=900)
+    ap.add_argument("--jobs", type=int, default=0,
+                    help="并行角色数（0=自动，取 CPU 数且不超过 6）")
     args = ap.parse_args()
 
+    targets = [(name, path) for name, path in role_dirs()
+               if not args.role or name[:3] in args.role or name in args.role]
+    jobs = args.jobs or min(6, os.cpu_count() or 4)
+    jobs = max(1, min(jobs, len(targets) or 1))
+
+    # 2026-11-30：单角色实测约 95 秒，20 个串行约 31 分钟，看起来像“跑不完”。
+    # 角色之间互不共享目录（各自 run_tests.py 用本角色目录下的临时文件），
+    # 因此按角色并行，默认最多 6 路。
+    # 例外：断言共享 workspace/runlog 的角色并行会串台（r02 实测），单独串行跑。
+    serial = [t for t in targets if t[0] in SERIAL_ROLES]
+    parallel = [t for t in targets if t[0] not in SERIAL_ROLES]
     results = []
-    for name, path in role_dirs():
-        if args.role and name[:3] not in args.role and name not in args.role:
-            continue
-        r = run_role(name, path, args.timeout)
-        results.append(r)
-        if not args.json:
-            mark = "PASS" if r["ok"] else "FAIL"
-            print(f"{mark:4} {name}  {r.get('summary') or r.get('reason', '')}")
-            for f in r.get("failures") or []:
-                print("       ", f)
+    if jobs == 1:
+        for name, path in targets:
+            r = run_role(name, path, args.timeout)
+            results.append(r)
+            if not args.json:
+                _print_role(r)
+    else:
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            futs = {pool.submit(run_role, n, p, args.timeout): n
+                    for n, p in parallel}
+            for fut in as_completed(futs):
+                r = fut.result()
+                results.append(r)
+                if not args.json:
+                    _print_role(r)
+        for name, path in serial:
+            r = run_role(name, path, args.timeout)
+            results.append(r)
+            if not args.json:
+                _print_role(r)
+        results.sort(key=lambda r: r["role"])
 
     bad = [r for r in results if not r["ok"]]
     if args.json:
         print(json.dumps(results, ensure_ascii=False, indent=1))
         return 0 if not bad else 1
-    print(f"--- {len(results) - len(bad)}/{len(results)} 角色端到端验收通过")
+    print(f"--- {len(results) - len(bad)}/{len(results)} 角色端到端验收通过"
+          f"（并行 {jobs} 路）")
     return 0 if not bad else 1
+
+
+def _print_role(r: dict) -> None:
+    mark = "PASS" if r["ok"] else "FAIL"
+    print(f"{mark:4} {r['role']}  {r.get('summary') or r.get('reason', '')}")
+    for f in r.get("failures") or []:
+        print("       ", f)
 
 
 if __name__ == "__main__":

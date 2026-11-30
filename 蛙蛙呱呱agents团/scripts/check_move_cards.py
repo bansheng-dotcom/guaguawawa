@@ -1,14 +1,17 @@
 # -*- coding: utf-8 -*-
-"""校验 Move 卡片：让「学习」有可判定的入口。
+"""校验 Move 卡（2026-11-30 起为「触发索引」）。
 
-拦七类问题（任一出现即 FAIL）：
-1. 缺来源（书名/作者/年份）——不知道从哪学的，就不是学习；
-2. 步骤少于 3 条——书摘不是动作；
-3. 没有反例或反例太短——不可证伪的 move 不许入库；
-4. 结论等级不在 L0—L4——分不清描述/对照/相关/因果/预测；
-5. id 重复或不符合 M-<域>-<序号>；
-6. active 卡片的 method / test 路径不存在，或 test 函数找不到；
-7. active 卡片没有可判定的验收断言。
+为什么改：Move 卡曾同时写「书摘 + 步骤 + 输出模板」，与
+`knowledge/<域>/methods` 形成两套知识，措辞与判据会漂移。
+现在 Move 卡只回答一件事：**什么时候该想起这个方法**；正文一律指向方法库。
+
+拦六类问题（任一出现即 FAIL）：
+1. schema 不是 `dsh.move_index/v2`（旧卡片须先迁移）；
+2. 缺来源（书名/作者/年份/概念）——不知道从哪学的，就不是学习；
+3. trigger 缺 decision / data_shape / min_evidence——索引不能触发就没意义；
+4. knowledge_ref 为空，或指向的文件不存在、不是 `knowledge/<域>/methods/*.md`；
+5. id 重复或不符合 M-<域>-<序号>；owner 不是 r01—r20；
+6. 仍内联 procedure / output_claim / acceptance 等正文——两套知识并存会漂移。
 
 用法：
     python scripts/check_move_cards.py
@@ -19,7 +22,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import sys
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -28,58 +30,15 @@ MOVES = ROOT / "knowledge" / "moves"
 
 ID_RE = re.compile(r"^M-[A-Z]{3}-\d{3}$")
 VER_RE = re.compile(r"^\d+\.\d+$")
+OWNER_RE = re.compile(r"^r\d{2}$")
 DOMAINS = {"problem_solving", "causal", "statistics", "strategy", "marketing",
            "retail", "supply_chain", "systems", "communication"}
-KINDS = {"size", "trend", "gap", "mix", "volume", "unit", "concentration",
-         "spread", "coverage", "demand", "channel", "supply", "policy",
-         "region", "consistency", "phase"}
-LEVELS = {"L0", "L1", "L2", "L3", "L4"}
 STATUS = {"draft", "active", "retired"}
 REQUIRED = ("id", "name", "version", "status", "domain", "source", "trigger",
-            "inputs", "procedure", "output_claim", "counterexample",
-            "failure_mode", "landing", "acceptance", "owner", "last_reviewed")
-
-
-def _defines(path: Path, func: str) -> bool:
-    if not path.exists():
-        return False
-    src = path.read_text(encoding="utf-8", errors="replace")
-    return bool(re.search(rf"^(?:async\s+)?def\s+{re.escape(func)}\s*\(", src, re.M))
-
-
-def _check_landing(d: Dict[str, Any], errs: List[str]) -> None:
-    landing = d.get("landing") or {}
-    method = str(landing.get("method") or "")
-    test = str(landing.get("test") or "")
-    active = d.get("status") == "active"
-
-    if method and not method.startswith("none"):
-        p, _, fn = method.partition("::")
-        mp = ROOT / p
-        if not mp.exists():
-            errs.append(f"landing.method 文件不存在: {p}")
-        elif fn and not _defines(mp, fn):
-            errs.append(f"landing.method 函数不存在: {p}::{fn}")
-    elif active:
-        errs.append("active 卡片的 landing.method 不能是 none")
-
-    if test:
-        p, _, fn = test.partition("::")
-        tp = ROOT / p
-        if not tp.exists():
-            errs.append(f"landing.test 文件不存在: {p}")
-        elif fn and not _defines(tp, fn):
-            errs.append(f"landing.test 函数不存在: {p}::{fn}")
-    elif active:
-        errs.append("active 卡片的 landing.test 不能为空")
-
-    for k in ("gate", "frame", "claim_kind"):
-        if not landing.get(k):
-            errs.append(f"landing.{k} 为空")
-
-    acc = d.get("acceptance") or {}
-    if active and not (acc.get("expected") and acc.get("fixture")):
-        errs.append("active 卡片缺验收断言（fixture + expected）")
+            "knowledge_ref", "owner", "last_reviewed")
+#: 已迁到方法库的正文；出现在卡片里说明迁移没做完
+LEGACY_BODY = ("procedure", "output_claim", "counterexample", "failure_mode",
+               "landing", "acceptance", "inputs")
 
 
 def check_one(p: Path) -> Dict[str, Any]:
@@ -88,8 +47,11 @@ def check_one(p: Path) -> Dict[str, Any]:
         d = json.loads(p.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError as e:
         return {"file": p.name, "ok": False, "errors": [f"JSON 解析失败: {e}"]}
+
+    if d.get("schema") != "dsh.move_index/v2":
+        errs.append(f"schema 非法: {d.get('schema')}（应为 dsh.move_index/v2）")
     for k in REQUIRED:
-        if k not in d:
+        if not d.get(k):
             errs.append(f"缺字段 {k}")
     if errs:
         return {"file": p.name, "ok": False, "errors": errs}
@@ -102,6 +64,8 @@ def check_one(p: Path) -> Dict[str, Any]:
         errs.append(f"status 非法: {d.get('status')}")
     if d.get("domain") not in DOMAINS:
         errs.append(f"domain 非法: {d.get('domain')}")
+    if not OWNER_RE.match(str(d.get("owner") or "")):
+        errs.append(f"owner 不合规: {d.get('owner')}")
 
     src = d.get("source") or {}
     for k in ("book", "author", "concept"):
@@ -116,28 +80,23 @@ def check_one(p: Path) -> Dict[str, Any]:
     if not str(trig.get("min_evidence") or "").strip():
         errs.append("trigger.min_evidence 为空")
 
-    proc = d.get("procedure") or []
-    if not isinstance(proc, list) or len(proc) < 3:
-        errs.append("procedure 少于 3 步")
-    if any(len(str(x).strip()) < 6 for x in proc):
-        errs.append("procedure 有步骤太短（<6 字）")
+    refs = d.get("knowledge_ref") or []
+    if not isinstance(refs, list) or not refs:
+        errs.append("knowledge_ref 为空（索引必须指向方法库）")
+    for r in refs:
+        rp = ROOT / "knowledge" / str(r)
+        parts = Path(str(r)).parts
+        if len(parts) < 3 or parts[1] != "methods" or not parts[-1].endswith(".md"):
+            errs.append(f"knowledge_ref 不是 knowledge/<域>/methods/*.md: {r}")
+        elif not rp.is_file():
+            errs.append(f"knowledge_ref 文件不存在: knowledge/{r}")
 
-    oc = d.get("output_claim") or {}
-    if oc.get("kind") not in KINDS:
-        errs.append(f"output_claim.kind 非法: {oc.get('kind')}")
-    if oc.get("level") not in LEVELS:
-        errs.append(f"output_claim.level 非法: {oc.get('level')}")
-    if "{".join(str(oc.get("headline_template") or "").split("{")[1:]).count("}") < 1:
-        errs.append("output_claim.headline_template 没有占位符")
-
-    if len(str(d.get("counterexample") or "").strip()) < 15:
-        errs.append("counterexample 太短或为空（<15 字）")
-    if len(str(d.get("failure_mode") or "").strip()) < 6:
-        errs.append("failure_mode 太短或为空")
-
-    _check_landing(d, errs)
+    for k in LEGACY_BODY:
+        if k in d:
+            errs.append(f"仍内联 {k}：正文请迁到方法库，卡片只留触发")
     return {"file": p.name, "id": d.get("id"), "name": d.get("name"),
-            "status": d.get("status"), "ok": not errs, "errors": errs}
+            "status": d.get("status"), "refs": len(refs) if isinstance(refs, list) else 0,
+            "ok": not errs, "errors": errs}
 
 
 def main(argv=None) -> int:
@@ -164,7 +123,7 @@ def main(argv=None) -> int:
         for r in results:
             mark = "PASS" if r["ok"] else "FAIL"
             print(f"{mark}  {r['file']:<16} {r.get('status', '-'):<7} "
-                  f"{r.get('name', '')}")
+                  f"{r.get('name', '')}  refs={r.get('refs', 0)}")
             for e in r["errors"]:
                 print(f"      - {e}")
         print(f"\n{len(results) - len(bad)}/{len(results)} PASS；"

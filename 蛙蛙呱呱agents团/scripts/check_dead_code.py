@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import os
 import re
 from pathlib import Path
 from typing import Dict, List, Set
@@ -56,6 +57,7 @@ ALLOW: Dict[str, str] = {
     "scripts/sync_trae_skill.py": "Trae 技能镜像同步入口（手动执行）",
     "scripts/sync_workbuddy.py": "WorkBuddy/CodeBuddy 插件镜像同步入口（手动执行）",
     "scripts/make_package.py": "发布打包入口（手动执行，产出离线 zip）",
+    "scripts/eval_judge.py": "R04 盲审召回评测入口（手动执行，出评测结论）",
 }
 
 
@@ -71,14 +73,20 @@ def _iter_py():
 
 
 def _iter_text():
-    for p in ROOT.rglob("*"):
-        if not p.is_file() or p.suffix not in TEXT_EXT:
-            continue
-        if any(s in p.parts for s in SKIP_PARTS):
-            continue
-        if p.stat().st_size > 3_000_000:
-            continue
-        yield p
+    # 2026-11-30：改为 os.walk + 剪枝。旧写法 ROOT.rglob("*") 会先遍历
+    # .git / node_modules 再在循环里跳过，遍历本身耗时占了大头。
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_PARTS]
+        for name in filenames:
+            p = Path(dirpath) / name
+            if p.suffix not in TEXT_EXT:
+                continue
+            try:
+                if p.stat().st_size > 3_000_000:
+                    continue
+            except OSError:
+                continue
+            yield p
 
 
 def _mod_of(p: Path) -> str:
@@ -129,6 +137,14 @@ def census() -> Dict[str, Dict[str, object]]:
 
     # 2) 文本/命令行引用（排除自身，以及“只登记存在”的白名单/导出表）
     stems = {rel: Path(rel).stem for rel in mods}
+    # 2026-11-30：旧写法对每个（文件 × 模块）跑一次 re.search，约 460 万次正则，
+    # 实测 190 秒。改成「每文件切一次标识符 token → 集合求交」，语义等价：
+    # 旧正则 (?<![\w-])stem(?![\w-]) 要求两侧是非词字符，与 [\w-]+ 的整 token 相等一致。
+    stem_index: Dict[str, Set[str]] = {}
+    for rel, stem in stems.items():
+        if len(stem) >= 4:
+            stem_index.setdefault(stem, set()).add(rel)
+    token_re = re.compile(r"[\w-]+")
     mentioned: Dict[str, Set[str]] = {rel: set() for rel in mods}
     doc_mentioned: Dict[str, Set[str]] = {rel: set() for rel in mods}
     test_mentioned: Dict[str, Set[str]] = {rel: set() for rel in mods}
@@ -143,18 +159,16 @@ def census() -> Dict[str, Dict[str, object]]:
             continue
         is_doc = tf.suffix.lower() in DOC_EXT
         is_test = trel.startswith("tests/")
-        for rel, stem in stems.items():
-            if trel == rel:
-                continue
-            if len(stem) < 4:
-                continue
-            if re.search(rf"(?<![\w-]){re.escape(stem)}(?![\w-])", text):
-                if is_test:
-                    test_mentioned[rel].add(trel)
-                elif is_doc:
-                    doc_mentioned[rel].add(trel)
-                else:
-                    mentioned[rel].add(trel)
+        if is_test:
+            bucket = test_mentioned
+        elif is_doc:
+            bucket = doc_mentioned
+        else:
+            bucket = mentioned
+        for token in set(token_re.findall(text)) & stem_index.keys():
+            for rel in stem_index[token]:
+                if trel != rel:
+                    bucket[rel].add(trel)
 
     out: Dict[str, Dict[str, object]] = {}
     for rel in mods:

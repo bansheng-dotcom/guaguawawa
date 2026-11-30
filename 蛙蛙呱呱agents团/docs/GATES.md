@@ -29,7 +29,7 @@
 | `check_doc_consistency.py` | CI | ci_report_checks / ci_upgrade_checks | 文档一致性检查：报告的产线版本与步骤在多个入口文档里必须一致。 |
 | `check_engine_variants.py` | CI | ci_report_checks / ci_upgrade_checks | 引擎台账门禁（T0 的“止血”版本）。 |
 | `check_gate_lock.py` | CI | ci_report_checks / ci_upgrade_checks | 门禁脚本锁：改门禁必须是显式动作，且留下提交痕迹。 |
-| `check_move_cards.py` | CI | ci_report_checks / ci_upgrade_checks | 校验 Move 卡片：让「学习」有可判定的入口。 |
+| `check_move_cards.py` | CI | ci_report_checks / ci_upgrade_checks | 校验 Move 卡（2026-11-30 起为「触发索引」）。 |
 | `check_r04_inputs.py` | CI | ci_report_checks / ci_upgrade_checks | R04 验收输入派生校验：三份输入必须由产物派生（sha 对得上）。 |
 | `check_report_flow.py` | CI | ci_report_checks / ci_upgrade_checks | 唯一报告门禁（2026-11-15 产线收敛后 / 2026-11-20 收紧）：只看 HTML 成品，不看是谁画的。 |
 | `check_report_presentation.py` | CI | ci_report_checks / ci_upgrade_checks | 呈现层门禁（v12 / T9）。 |

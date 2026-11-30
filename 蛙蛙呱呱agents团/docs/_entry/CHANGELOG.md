@@ -8,6 +8,31 @@
 
 ---
 
+## 2026-11-30（第三十四轮）· 知识层齐平 / 两套知识合并 / 门禁跑得完
+
+一句话：**十域范文与误用补齐到同一水位，Move 卡只留触发、正文统一回方法库；两条跑不完的门禁改成可日常执行。**
+
+| 件 | 落点 | 说明 |
+|---|---|---|
+| 范文与误用齐平 | `knowledge/*/golden`、`knowledge/*/misuse` | product / engineering / operations / service 各补 1 + 1；全仓 golden 30 篇 / 126,194 字符，misuse 20 篇 / 49,512 字符，十域均为 3 + 2 |
+| 样例按意图挑选 | `shared/knowledge_pack.py` | `_pick_artifacts()` 按 `_index.md` 描述打分；golden/misuse 各取 1 篇，预算预留避免被方法篇吃光 |
+| Move 卡降为触发索引 | `knowledge/moves/*.json`、`scripts/check_move_cards.py` | schema 改 `dsh.move_index/v2`：只留 id/name/source/trigger/knowledge_ref/owner；内联步骤或模板直接 FAIL |
+| 角色包指向方法库 | `scripts/build_role_packs.py`、`check_role_packs.py` | 新增 `canonical`（由 `configs/rXX.yaml` 派生）指向 `knowledge/<域>/_index.md`；20/20 PASS |
+| 死代码门禁提速 | `scripts/check_dead_code.py` | `os.walk` 剪枝 + token 集合求交替代 460 万次正则：194s → 11.3s，改前改后判定逐条一致；`eval_judge.py` 登记为手动评测入口 |
+| 角色验收可并行 | `scripts/check_role_tests.py` | `--jobs`（默认 ≤6）；r01/r02 断言共享 runlog，单独串行；单角色约 95s |
+| r04 测试对齐新约定 | `r04-watiaoci-reviewer/run_tests.py` | meta 命令自带 `__AGENT_RESULT__` 前缀后，`run_cli_json` 两种格式都接受 |
+| 门禁索引重生成 | `docs/GATES.md` | `gates_index.py --write`；33 个门禁全部有消费者 |
+| 技能镜像同步 | `.dsh/skills`（工作区外） | `sync_dsh_skills.py` 写入 76 包，复核漂移 0 |
+
+回归：
+- `python -m pytest tests -q` → **695 passed, 3 skipped**（169.8s）
+- `python scripts/check_role_tests.py --jobs 6` → **20/20 角色端到端通过**
+- `gen_agent_packs --check` 无漂移；`gen_experts --check` 无漂移；`check_prompt_system` 3 项全 PASS；`check_convergence` 违规 0；`check_threshold_consistency` 冲突 0
+
+边界（不粉饰）：`baselines` 的 `claims` / `data_line` 两条回归链仍无基线——data_line 的旧 CSV 在当前版本重跑报 `INTENT_UNBOUND`（绑定逻辑已变），claims 拆卡线需要 issued.json 与 nonce，离线只能用 solo 降级、过不了深度门禁。已把原因写进 `baselines/golden_corpus.json` 的 note，不使用合成夹具冒充。
+
+---
+
 ## 2026-11-29（第三十三轮）· 满血运行：执行可验证 / 前置硬门 / 验收独立 / 降级显式 / 覆盖率先行
 
 一句话：**发卡到执行之间补了桥，降级到放行之间装了闸；代写、缺 trace、无 waiver 的降级不再能静默出稿。**

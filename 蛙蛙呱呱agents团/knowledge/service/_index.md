@@ -38,7 +38,9 @@
 | `methods/16-service-cost-to-serve.md` | 算单客/分层服务成本、评自动化回收、定放弃 | 全成本而非只算工单，分摊规则固定，放弃需四条件同时成立 |
 | `golden/01-churn-triage.md` | 需要流失分层与触达名单成品结构时 | 健康分分档、误报漏报代价、本期名单与效果评估的可复现范文 |
 | `golden/02-renewal-forecast.md` | 需要续约预测与 NRR 拆解成品结构时 | 期初 ARR 分档、扩张/收缩/流失、NRR 与 GRR 并列、区间与停止条件 |
+| `golden/03-qbr-value.md` | 需要 QBR / 续约前价值证明结构时 | 价值三层证据、未证明部分怎么讲、下季成功计划双责任 |
 | `misuse/01-three-cases.md` | 出留存/续约/VOC 结论前自查 | NPS 当留存证据、Logo 与收入口径混用、回访当闭环 |
+| `misuse/02-three-cases.md` | 客户成功度量收尾自查 | 健康分绝对阈值、VOC 只看工单、自助只看 PV |
 | `caliber.md` | 每次分析开头 | 客户、健康分、留存、NRR/GRR、Churn、续约率、NPS、SLA 的唯一定义 |
 
 ## 加载建议
