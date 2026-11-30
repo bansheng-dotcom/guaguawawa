@@ -1,4 +1,4 @@
-role_id: r03
+﻿role_id: r03
 role_name: R03 蛙守线
 role_title: 财务合规官 / 红线负责人
 language: zh
@@ -99,4 +99,4 @@ keyword_map:
   - 风控
 knowledge_domains:
 - review
-knowledge_budget: 12000
+knowledge_budget: 18000

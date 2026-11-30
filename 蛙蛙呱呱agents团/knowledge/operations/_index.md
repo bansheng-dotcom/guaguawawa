@@ -41,6 +41,9 @@
 | `methods/14-budget-control.md` | 问「预算怎么编、超支砍哪」 | 零基与增量、费用归集、预警与削减优先级 |
 | `methods/15-cross-team-collaboration.md` | 问「跨团队为什么掉球、谁拍板」 | RACI、依赖登记、节奏对齐与升级机制 |
 | `methods/16-knowledge-retention.md` | 问「人走了怎么办、怎么交接」 | 文档分层、交接清单、单点依赖与离职风险 |
+| `golden/01-capacity-gap.md` | 问「产能缺口怎么补、先加班还是先外包」 | 需求与产能对比、瓶颈定位、四种手段代价排序与停止条件 |
+| `golden/02-budget-variance.md` | 问「费用为什么超、先砍哪」 | 偏差率与消耗进度、量差价差与结构性新增、削减影响 |
+| `misuse/01-three-cases.md` | 每次运营分析收尾自查 | SLA 平均值、强制分布、自动化降本三类误用 |
 | `caliber.md` | 每次分析开头 | FTE、产能、FPY、SLA 等术语的唯一口径 |
 
 ## 加载建议

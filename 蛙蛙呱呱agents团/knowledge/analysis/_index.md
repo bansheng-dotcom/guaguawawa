@@ -32,7 +32,9 @@
 | `methods/15-ab-test-design.md` | 问「实验能不能测出来、能不能信」 | MDE、样本量、随机化单元、peeking 与多重比较 |
 | `methods/16-forecast-accuracy.md` | 问「预测准不准、比基线强多少」 | MAPE/MASE/bias、基线对比、分层与过拟合 |
 | `golden/01-channel-decline.md` | 需要成品结构时 | 渠道下滑分析的可复现范文 |
+| `golden/02-same-store.md` | 需要同店/增长质量成品结构时 | 全口径与同店双轨、实体差集、口径重述 |
 | `misuse/01-three-cases.md` | 出结论前自查 | 三个真实踩过的错 |
+| `misuse/02-three-cases.md` | 出同店/留存/口径结论前自查 | 分子分母不一致、幸存者偏差、指标口径漂移 |
 | `caliber.md` | 每次分析开头 | 实体、指标、边界、时间口径 |
 
 ## 加载建议

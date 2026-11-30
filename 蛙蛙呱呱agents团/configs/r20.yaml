@@ -1,4 +1,4 @@
-role_id: r20
+﻿role_id: r20
 role_name: R20 蛙值守
 role_title: 可靠性与恢复官
 language: zh
@@ -78,4 +78,4 @@ keyword_map:
 knowledge_domains:
 - engineering
 - operations
-knowledge_budget: 12000
+knowledge_budget: 18000

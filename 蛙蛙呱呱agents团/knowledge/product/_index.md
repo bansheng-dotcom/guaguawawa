@@ -41,6 +41,9 @@
 | `methods/14-pricing-packaging.md` | 问「怎么收费、分几档、涨价怎么办」 | 价值度量、三档结构、锚定与诱饵、迁移与老客保护 |
 | `methods/15-growth-loop.md` | 问「增长靠什么转、留存为什么重要」 | AARRR 的局限、循环而非漏斗、激活定义、留存复利 |
 | `methods/16-research-ops.md` | 问「研究怎么排、结论怎么沉淀与复用」 | 研究计划、样本库、洞察库、复用与失效 |
+| `golden/01-mvp-slice.md` | 需要 MVP 切片成品结构时 | 假设排序、最小验证成本、失败判据与不做清单的范文 |
+| `golden/02-prioritize-backlog.md` | 需要需求池排序成品结构时 | RICE 与价值—成本双算、差异归因、复活条件的范文 |
+| `misuse/01-three-cases.md` | 出产品结论前自查 | 三个产品决策踩过的错 |
 | `caliber.md` | 每次产品工作开头 | 用户、活跃、留存、激活、NPS 等术语的唯一口径 |
 
 ## 加载建议

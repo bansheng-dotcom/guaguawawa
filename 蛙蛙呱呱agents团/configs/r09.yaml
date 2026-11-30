@@ -1,4 +1,4 @@
-role_id: r09
+﻿role_id: r09
 role_name: R09 蛙稳码
 role_title: 代码工程官
 language: zh
@@ -105,4 +105,4 @@ keyword_map:
   - 12-factor
 knowledge_domains:
 - engineering
-knowledge_budget: 12000
+knowledge_budget: 18000

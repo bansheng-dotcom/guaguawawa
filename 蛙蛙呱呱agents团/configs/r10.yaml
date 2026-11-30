@@ -1,4 +1,4 @@
-role_id: r10
+﻿role_id: r10
 role_name: R10 蛙成美
 role_title: 视觉设计官
 language: zh
@@ -85,4 +85,4 @@ keyword_map:
   - srt
 knowledge_domains:
 - product
-knowledge_budget: 12000
+knowledge_budget: 18000

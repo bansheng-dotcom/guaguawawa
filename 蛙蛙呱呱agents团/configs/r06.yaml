@@ -1,4 +1,4 @@
-role_id: r06
+﻿role_id: r06
 role_name: R06 蛙得清
 role_title: 数据分析师
 language: zh
@@ -134,4 +134,4 @@ keyword_map:
   - 运行账本
 knowledge_domains:
 - analysis
-knowledge_budget: 12000
+knowledge_budget: 18000

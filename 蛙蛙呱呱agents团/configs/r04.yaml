@@ -1,4 +1,4 @@
-role_id: r04
+﻿role_id: r04
 role_name: R04 蛙挑刺
 role_title: 独立评审官
 language: zh
@@ -80,4 +80,4 @@ keyword_map:
   - 归档确认
 knowledge_domains:
 - review
-knowledge_budget: 12000
+knowledge_budget: 18000

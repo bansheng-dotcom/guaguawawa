@@ -23,7 +23,8 @@ agents/workspace/artifacts/
 补充技能/
 agents/repo_python_xuexi/
 # 2026-11 技能层调研时 clone 的上游仓库（约 75 MB，可随时重 clone）
-research/
+# 锚定仓库根，避免误伤 knowledge/research/（该域曾被整域漏提交）
+/research/
 
 # ---- 项目资产：必须在专家团之外，且不入工具仓库 ----
 projects/

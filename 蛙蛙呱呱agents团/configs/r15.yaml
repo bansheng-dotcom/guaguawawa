@@ -1,4 +1,4 @@
-role_id: r15
+﻿role_id: r15
 role_name: R15 蛙供应
 role_title: ERP 与供应链运营官
 language: zh
@@ -77,4 +77,4 @@ keyword_map:
   - 采购分析
 knowledge_domains:
 - supply
-knowledge_budget: 12000
+knowledge_budget: 18000

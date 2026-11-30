@@ -1,4 +1,4 @@
-role_id: r02
+﻿role_id: r02
 role_name: R02 蛙排布
 role_title: COO 首席运营官
 language: zh
@@ -88,4 +88,4 @@ keyword_map:
   - rag状态
 knowledge_domains:
 - operations
-knowledge_budget: 12000
+knowledge_budget: 18000

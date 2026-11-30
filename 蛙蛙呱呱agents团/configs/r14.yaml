@@ -1,4 +1,4 @@
-role_id: r14
+﻿role_id: r14
 role_name: R14 蛙交易
 role_title: 交易与收入履约官
 language: zh
@@ -83,4 +83,4 @@ keyword_map:
   - 财务事件
 knowledge_domains:
 - commerce
-knowledge_budget: 12000
+knowledge_budget: 18000

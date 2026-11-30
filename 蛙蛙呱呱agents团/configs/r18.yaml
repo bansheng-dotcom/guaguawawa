@@ -1,4 +1,4 @@
-role_id: r18
+﻿role_id: r18
 role_name: R18 蛙数仓
 role_title: 数据工程与管道官
 language: zh
@@ -78,4 +78,4 @@ keyword_map:
 knowledge_domains:
 - supply
 - engineering
-knowledge_budget: 12000
+knowledge_budget: 18000

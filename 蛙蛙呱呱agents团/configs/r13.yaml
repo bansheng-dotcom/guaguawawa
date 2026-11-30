@@ -1,4 +1,4 @@
-role_id: r13
+﻿role_id: r13
 role_name: R13 蛙客成
 role_title: 客户成功与销售运营官
 language: zh
@@ -86,4 +86,4 @@ keyword_map:
   - 生命周期旅程
 knowledge_domains:
 - service
-knowledge_budget: 12000
+knowledge_budget: 18000

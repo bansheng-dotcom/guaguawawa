@@ -1,4 +1,4 @@
-role_id: r11
+﻿role_id: r11
 role_name: R11 蛙点题
 role_title: 内容主笔
 language: zh
@@ -100,4 +100,4 @@ keyword_map:
   - 内容复核
 knowledge_domains:
 - content
-knowledge_budget: 12000
+knowledge_budget: 18000

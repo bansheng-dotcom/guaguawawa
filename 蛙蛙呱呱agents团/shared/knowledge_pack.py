@@ -282,7 +282,37 @@ def _pick_methods(domain: str, intent: str) -> List[Path]:
     return files
 
 
-def load(domain: str, intent: str = "", budget_chars: int = 12000,
+def _artifact_desc(base: Path, kind: str) -> Dict[str, str]:
+    """从 _index.md 的文件清单里抽 golden/misuse 的「何时加载 + 一句话」。"""
+    out: Dict[str, str] = {}
+    idx = base / "_index.md"
+    if not idx.is_file():
+        return out
+    pat = re.compile(r"\|\s*`" + kind + r"/([^`]+)`\s*\|([^|]*)\|([^|]*)\|")
+    for m in pat.finditer(idx.read_text(encoding="utf-8-sig")):
+        out[m.group(1)] = (m.group(2) + " " + m.group(3)).strip()
+    return out
+
+
+def _pick_artifacts(base: Path, kind: str, intent: str,
+                    limit: int = 2) -> List[Path]:
+    """按意图挑 golden/misuse：每域超过 1 篇后，按文件名顺序会永远只给 01。"""
+    files = sorted(base.glob(kind + "/*.md"))
+    if len(files) <= 1:
+        return files
+    desc = _artifact_desc(base, kind)
+    low = str(intent or "")
+    grams = {low[i:j] for i in range(len(low))
+             for j in (i + 2, i + 3, i + 4) if j <= len(low)}
+    ranked = []
+    for p in files:
+        text = desc.get(p.name, "")
+        ranked.append((-sum(1 for g in grams if g in text), p.name, p))
+    ranked.sort(key=lambda x: (x[0], x[1]))
+    return [p for _s, _n, p in ranked[:limit]]
+
+
+def load(domain: str, intent: str = "", budget_chars: int = 18000,
          include_methods: bool = True) -> Dict[str, Any]:
     """加载一个域的知识包；超出预算时按顺序截断并标记 truncated。"""
     base = KNOWLEDGE / domain
@@ -295,12 +325,13 @@ def load(domain: str, intent: str = "", budget_chars: int = 12000,
     sources: List[Dict[str, Any]] = []
     used = 0
 
-    def add(path: Path) -> bool:
+    def add(path: Path, cap: Optional[int] = None) -> bool:
         nonlocal used
         text = path.read_text(encoding="utf-8-sig").strip()
         if not text:
             return True
-        if used + len(text) > budget_chars and parts:
+        limit = budget_chars if cap is None else min(budget_chars, cap)
+        if used + len(text) > limit and parts:
             return False
         parts.append(text)
         used += len(text)
@@ -314,16 +345,23 @@ def load(domain: str, intent: str = "", budget_chars: int = 12000,
     if (base / "caliber.md").is_file():
         add(base / "caliber.md")
 
+    gold = _pick_artifacts(base, "golden", intent, limit=1)
+    misuse = _pick_artifacts(base, "misuse", intent, limit=1)
+    # 给范文与误用预留额度：方法篇一多就会把预算吃光，样例永远轮不上
+    reserve = 0
+    for p in gold + misuse:
+        reserve += len(p.read_text(encoding="utf-8-sig").strip())
+    reserve = min(reserve, int(budget_chars * 0.55))
+
     if include_methods:
+        cap = budget_chars - reserve
         for p in _pick_methods(domain, intent):
-            if not add(p):
+            if not add(p, cap):
                 break
 
-    # 误用案例优先于成品范文：预算紧张时先给判据，再给样例
-    for pat in ("misuse/*.md", "golden/*.md"):
-        for p in sorted(base.glob(pat)):
-            if not add(p):
-                break
+    # 顺序：方法 → 范文 → 误用（可读顺序），预算已按此预留
+    for p in gold + misuse:
+        add(p)
 
     return {
         "domain": domain,

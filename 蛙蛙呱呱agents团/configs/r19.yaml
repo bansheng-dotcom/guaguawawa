@@ -1,4 +1,4 @@
-role_id: r19
+﻿role_id: r19
 role_name: R19 蛙智模
 role_title: 模型工程与 AI 评估官
 language: zh
@@ -77,4 +77,4 @@ keyword_map:
   - 偏差分析
 knowledge_domains:
 - engineering
-knowledge_budget: 12000
+knowledge_budget: 18000

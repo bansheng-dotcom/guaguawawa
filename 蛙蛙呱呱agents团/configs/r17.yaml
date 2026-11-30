@@ -1,4 +1,4 @@
-role_id: r17
+﻿role_id: r17
 role_name: R17 蛙织网
 role_title: 自动化与集成工程师
 language: zh
@@ -85,4 +85,4 @@ keyword_map:
 knowledge_domains:
 - operations
 - engineering
-knowledge_budget: 12000
+knowledge_budget: 18000

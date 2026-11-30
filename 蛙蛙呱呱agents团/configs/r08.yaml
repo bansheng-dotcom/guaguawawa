@@ -1,4 +1,4 @@
-role_id: r08
+﻿role_id: r08
 role_name: R08 蛙建成
 role_title: 产品实现官 (MVP)
 language: zh
@@ -78,4 +78,4 @@ keyword_map:
 knowledge_domains:
 - product
 - engineering
-knowledge_budget: 12000
+knowledge_budget: 18000

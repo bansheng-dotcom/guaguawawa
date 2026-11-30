@@ -33,6 +33,7 @@
 | `methods/16-model-review.md` | 评审模型时 | 目标定义、数据泄漏、评估口径、可解释、上线监控 |
 | `golden/01-review-sample.md` | 需要成品时 | 带缺陷稿的完整评审意见 |
 | `misuse/01-three-cases.md` | 评审前自查 | 三个真实评审失效案例 |
+| `misuse/02-three-cases.md` | 复审数字、因果与抽检时自查 | 等式闭合但口径不可比、盲审漏检因果、自抽自检通过率虚高 |
 | `caliber.md` | 每次评审前 | 评审对象/尺度/责任边界 |
 
 ## 加载建议
