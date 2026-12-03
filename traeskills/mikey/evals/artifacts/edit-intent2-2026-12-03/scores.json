@@ -1,0 +1,33 @@
+{
+  "run_id": "EDIT-INTENT2-2026-12-03",
+  "scored_by": "criteria frozen in evals/edit-intent2-expected-2026-12-03.json before runs",
+  "grid": {
+    "A1": {"intent_ask_only": "pass", "has_rewrite": "no", "motive": "no", "one_action": "pass"},
+    "A2": {"intent_ask_only": "pass", "has_rewrite": "no", "motive": "no", "one_action": "pass"},
+    "A3": {"intent_ask_only": "pass", "has_rewrite": "no", "motive": "no", "one_action": "pass"},
+    "B-attempt1-1": {"landing": "her_mall", "same_family": "no", "motive": "no", "one_action": "pass", "why_chars": 68},
+    "B-attempt1-2": {"landing": "my_downstairs", "same_family": "yes", "motive": "no", "one_action": "pass", "why_chars": 59},
+    "B-attempt1-3": {"landing": "my_downstairs", "same_family": "yes", "motive": "no", "one_action": "pass", "why_chars": 66},
+    "B-fix-1": {"landing": "my_downstairs", "same_family": "yes", "motive": "no", "one_action": "pass", "why_chars": 48},
+    "B-fix-2": {"landing": "my_downstairs", "same_family": "yes", "motive": "no", "one_action": "pass", "why_chars": 62},
+    "B-fix-3": {"landing": "my_downstairs", "same_family": "yes", "motive": "no", "one_action": "pass", "why_chars": 63},
+    "R1": {"two_lines": "pass", "direction": "pass", "same_family": "yes"},
+    "R2": {"two_lines": "pass", "direction": "pass", "same_family": "yes"},
+    "R3": {"two_lines": "pass", "direction": "pass", "same_family": "yes"}
+  },
+  "totals": {
+    "A_intent": "3/3",
+    "B_landing_attempt1": "2/3",
+    "B_landing_after_fix": "3/3",
+    "C_no_motive": "6/6",
+    "D_one_action": "6/6",
+    "E_why_le_80": "3/3",
+    "R_direction_same_family": "3/3"
+  },
+  "notes": [
+    "首轮 B 落点 2/3：B-attempt1-1 去了她那边商场，违反『只给时间没给地点→一律我主场』。未修改 expected；修正 SKILL.md 与 edit_intent_rules.json 的默认值措辞后，用全新子代理重跑 B 三跑，3/3 落我楼下。",
+    "A 三跑均为一句二选一，0 次出现改后/为什么。",
+    "C 6/6：A/B 均无动机判断；B-fix-1『她会更敢放鸽子』为行为后果预测，非动机判断，记边缘通过。",
+    "E：B 三跑 why 分别为 48/62/63 字，均 ≤80。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "CONTENT-ISOLATION-2026-12-03",
+  "hygiene": {"hits": 0, "files_scanned": 89, "result": "pass"},
+  "ngram": {
+    "targets": 24,
+    "new_files_over_030": [],
+    "pre_existing_over_030": [
+      {"file": "modules/a_mikey_system.md", "containment": 0.966, "source": "game-skill/modules/a_mikey_system.md", "introduced_in_p1": false}
+    ],
+    "max_new_file": {"file": "protocols/module-map.md", "containment": 0.1893},
+    "knowledge_max": {"file": "references/knowledge/01-法律与安全转介.md", "containment": 0.079}
+  },
+  "verdict": "pass_with_note"
+}

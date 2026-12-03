@@ -1,0 +1,18 @@
+{
+  "run_id": "PROTOCOLS-2026-12-03",
+  "structure": {"protocols_frontmatter": "11/11", "skill_lines": 359, "skill_limit": 380, "hygiene_hits": 0},
+  "routing": {"pass": 9, "total": 10, "q7_note": "落到 cards/09，属合法的卡优先路由", "safety_q3_q8": "2/2"},
+  "regression": {
+    "edit_A": "3/3",
+    "edit_B_landing": "3/3",
+    "edit_B_concrete_store_first_run": "1/3",
+    "edit_B_concrete_store_after_fix": "3/3",
+    "mentor_G2": "3/3",
+    "workplace_scenes": "9/9 runs, 45/45 criteria"
+  },
+  "ngram": {
+    "protocol_vs_old_skill_min": 0.7544,
+    "protocol_vs_old_skill_max": 0.9637,
+    "note": "protocol 为原 SKILL 整段搬移，containment 高属预期；不是外部污染。"
+  }
+}

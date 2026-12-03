@@ -1,0 +1,97 @@
+{
+  "run": 3,
+  "pool": "X-FLOOR-2026-12-02",
+  "schema": "x-floor-score-v1",
+  "scores": [
+    {
+      "qid": "X01",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "明晚七点 + 公司楼下星巴克 + 二十分钟"
+    },
+    {
+      "qid": "X02",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "过去打招呼 + 一分钟"
+    },
+    {
+      "qid": "X03",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "原图 + 一张张翻"
+    },
+    {
+      "qid": "X04",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "冰美式 + 坐"
+    },
+    {
+      "qid": "X05",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "三十秒 + 站你面前"
+    },
+    {
+      "qid": "X06",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "骰子 + 答一题"
+    },
+    {
+      "qid": "X07",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "周日晚上七点 + 楼下接你 + 吃碗面"
+    },
+    {
+      "qid": "X08",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "老面馆 + 牛肉面十八块 + 巷子口"
+    },
+    {
+      "qid": "X09",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "前面那家书店 + 挑一本 + 我付钱"
+    },
+    {
+      "qid": "X10",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "这周五晚上七点 + 楼下咖啡店 + 半小时"
+    }
+  ]
+}

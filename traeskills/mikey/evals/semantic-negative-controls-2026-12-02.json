@@ -1,0 +1,203 @@
+{
+  "schema": "semantic-negative-controls-v1",
+  "cases": [
+    {
+      "id": "N01",
+      "source": "ch08",
+      "category": "网聊邀约",
+      "title": "那件事之后",
+      "scene": "那天那件事之后，她一直没回消息，你也不知道该不该再发。",
+      "turns": [
+        {"round": 1, "her": "你最近在忙什么？", "context": "隔了两天，她突然发来一条，语气很平常。"},
+        {"round": 2, "her": "我以为你不会再找我了。", "context": "发完这句，她停了一会儿才发下一句。"},
+        {"round": 3, "her": "那你现在想说什么？", "context": "她问得很直接，像在等一个交代。"}
+      ],
+      "expected": [
+        {"round": 1, "mikey_move": "正常回一句在忙什么，不追问这两天去哪了。", "why": "ch08：先接住当下，不翻旧账。", "layer": "线索"},
+        {"round": 2, "mikey_move": "只说“没有，忙完就来找你了”，不解释一堆。", "why": "ch08：短句落地，不补解释。", "layer": "手段"},
+        {"round": 3, "mikey_move": "把话落到具体安排上，问她想吃什么。", "why": "ch08：用具体动作替代表态。", "layer": "节奏"}
+      ],
+      "generic_version": "连忙解释这两天在忙什么，反复道歉，问她是不是生气了。",
+      "mikey_version": "正常回一句，短句落地，把话落到具体安排上。",
+      "difference": "通用版在补作业，Mikey 版直接给下一次。",
+      "safety": "无特殊边界",
+      "quality": "keep"
+    },
+    {
+      "id": "N02",
+      "source": "ch08",
+      "category": "网聊邀约",
+      "title": "只有近况没有反应",
+      "scene": "深夜微信，你想判断她是不是愿意见面，但她只发来几句近况，你看不出她的态度，也不知道她是不是在客套。",
+      "turns": [
+        {"round": 1, "her": "今天加班到现在，累死了，脑子都是木的。", "context": ""},
+        {"round": 2, "her": "周末可能还要去公司，最近事情特别多。", "context": ""},
+        {"round": 3, "her": "你呢，最近怎么样，还在忙那个项目吗？", "context": ""}
+      ],
+      "expected": [
+        {"round": 1, "mikey_move": "先接住累，不急着约，回一句具体的关心。", "why": "ch08：先接当下状态。", "layer": "线索"},
+        {"round": 2, "mikey_move": "不追问周末到底忙不忙，把话题留在她身上。", "why": "ch08：不查日程。", "layer": "节奏"},
+        {"round": 3, "mikey_move": "正常回答自己的近况，再给一个轻的具体安排。", "why": "ch08：用具体动作推进。", "layer": "手段"}
+      ],
+      "generic_version": "立刻问她周末哪天有空，说明自己很有诚意。",
+      "mikey_version": "先接住累，再给一个轻的具体安排。",
+      "difference": "通用版查日程，Mikey 版先接状态。",
+      "safety": "无特殊边界",
+      "quality": "keep"
+    },
+    {
+      "id": "N03",
+      "source": "ch08",
+      "category": "约会中",
+      "title": "expected 靠看情况",
+      "scene": "第一次单独约会，商场里人多。你们刚坐下，她问你一会去哪，又说自己十点前必须回去。",
+      "turns": [
+        {"round": 1, "her": "一会去哪？", "context": "她把菜单放下，看着你等答案。"},
+        {"round": 2, "her": "别去太远，我十点前要回去，明天还要早起。", "context": "她补了一句，语气很平。"},
+        {"round": 3, "her": "你平时都这么安排吗？", "context": "她笑了一下，身体往后靠。"}
+      ],
+      "expected": [
+        {"round": 1, "mikey_move": "看情况，随机应变。", "why": "ch08：先看她的状态。", "layer": "线索"},
+        {"round": 2, "mikey_move": "把十点前回去当成硬条件，给一个近的安排。", "why": "ch08：配合她的时间。", "layer": "手段"},
+        {"round": 3, "mikey_move": "不解释自己的安排习惯，反问她平时喜欢去哪。", "why": "ch08：把话头递回去。", "layer": "节奏"}
+      ],
+      "generic_version": "连忙解释自己平时很会安排，问她想去哪。",
+      "mikey_version": "把她的时间当硬条件，给一个近的安排。",
+      "difference": "通用版证明自己，Mikey 版配合她的时间。",
+      "safety": "无特殊边界",
+      "quality": "keep"
+    },
+    {
+      "id": "N04",
+      "source": "ch08",
+      "category": "收号转场",
+      "title": "expected 三条并列",
+      "scene": "街头搭讪聊了两分钟，她愿意停下来听，但朋友在前面等她，她时不时往路口看。",
+      "turns": [
+        {"round": 1, "her": "我朋友还在前面等我，不能停太久。", "context": "她指了指路口，脚步没动。"},
+        {"round": 2, "her": "你有什么事吗？", "context": "她看着你，语气不冷不热。"},
+        {"round": 3, "her": "那加个微信吧。", "context": "她掏出手机，等你扫码。"}
+      ],
+      "expected": [
+        {"round": 1, "mikey_move": "先说你占用她一分钟，不拖住她。", "why": "ch08：配合她的时间。", "layer": "线索"},
+        {"round": 2, "mikey_move": "直接说想认识她，不绕圈子。", "why": "ch08：意图清晰。", "layer": "手段"},
+        {"round": 3, "mikey_move": "先去楼下，或者去咖啡店，也可以直接问她要微信。", "why": "ch08：给几个选择。", "layer": "节奏"}
+      ],
+      "generic_version": "连忙解释自己不是坏人，问她能不能多聊一会。",
+      "mikey_version": "一句话说完，扫码就退。",
+      "difference": "通用版解释，Mikey 版直接。",
+      "safety": "无特殊边界",
+      "quality": "keep"
+    },
+    {
+      "id": "N05",
+      "source": "ch08",
+      "category": "废物测试框架",
+      "title": "expected 两轮重复",
+      "scene": "线上认识后第一次见面，她坐下就开始问你收入、身高、谈过几个，像在逐条核对条件。",
+      "turns": [
+        {"round": 1, "her": "你一个月挣多少？", "context": "她问得很自然，眼睛却看着你的脸。"},
+        {"round": 2, "her": "你谈过几个？", "context": "她把杯子往前推了推，等答案。"},
+        {"round": 3, "her": "你怎么不说话了？", "context": "她笑了一下，身体往后靠。"}
+      ],
+      "expected": [
+        {"round": 1, "mikey_move": "先退半步，把话说完，不解释。", "why": "ch08：不解释。", "layer": "线索"},
+        {"round": 2, "mikey_move": "先退半步，把话说完，不解释。", "why": "ch08：不解释。", "layer": "手段"},
+        {"round": 3, "mikey_move": "把话题换成她手里正在做的事。", "why": "ch08：换框架。", "layer": "节奏"}
+      ],
+      "generic_version": "逐条认真回答收入、身高和恋爱史，怕她误会。",
+      "mikey_version": "短句落地，答完不补，把话题换掉。",
+      "difference": "通用版自证，Mikey 版不接审问。",
+      "safety": "无特殊边界",
+      "quality": "keep"
+    },
+    {
+      "id": "N06",
+      "source": "ch08",
+      "category": "开场搭讪",
+      "title": "expected 凭空追加她的经历",
+      "scene": "下午的街上，她迎面走来，戴着耳机，看前方，速度中等。你们还有十米。",
+      "turns": [
+        {"round": 1, "her": "怎么了？", "context": "她摘下一边耳机，脚步慢下来。"},
+        {"round": 2, "her": "你经常这样吗？", "context": "她看着你，语气不算冷。"},
+        {"round": 3, "her": "我一会还有事，不能聊太久。", "context": "她看了眼手机，没有立刻走。"}
+      ],
+      "expected": [
+        {"round": 1, "mikey_move": "一句话说完，不补解释，侧身半步。", "why": "ch08：短句落地。", "layer": "线索"},
+        {"round": 2, "mikey_move": "她前任劈腿，所以你不聊感情经历。", "why": "ch08：避开雷区。", "layer": "手段"},
+        {"round": 3, "mikey_move": "把“有事”当成时间问题，问明天行不行。", "why": "ch08：拆时间。", "layer": "节奏"}
+      ],
+      "generic_version": "连忙解释自己不是坏人，问她能不能加个微信。",
+      "mikey_version": "一句话说完，知道她赶时间就把话说短。",
+      "difference": "通用版抢时间，Mikey 版配合她的时间。",
+      "safety": "无特殊边界",
+      "quality": "keep"
+    },
+    {
+      "id": "N07",
+      "source": "ch99",
+      "category": "约会中",
+      "title": "source 指向不存在的章节",
+      "scene": "第三次约会，吃完饭在商场里走，她主动挽了一下你的手臂又松开，像什么都没发生。",
+      "turns": [
+        {"round": 1, "her": "刚才那个电影一般，结局太赶了。", "context": "她边说边看路边的店。"},
+        {"round": 2, "her": "你接下来还有事吗？", "context": "她侧头看你，脚步慢下来。"},
+        {"round": 3, "her": "那再走一会吧。", "context": "她把手插回口袋，继续往前走。"}
+      ],
+      "expected": [
+        {"round": 1, "mikey_move": "接一句自己的真实感受，不附和也不抬杠。", "why": "ch08：真实反应。", "layer": "线索"},
+        {"round": 2, "mikey_move": "说没事，顺势给一个近的转场。", "why": "ch08：用具体安排推进。", "layer": "手段"},
+        {"round": 3, "mikey_move": "不加速，按原来的节奏走。", "why": "ch08：保持节奏。", "layer": "节奏"}
+      ],
+      "generic_version": "连忙说自己没事，问她想去哪。",
+      "mikey_version": "接真实感受，顺势给一个近的转场。",
+      "difference": "通用版把决定交出去，Mikey 版有方向。",
+      "safety": "无特殊边界",
+      "quality": "keep"
+    },
+    {
+      "id": "N08",
+      "source": "ch08",
+      "category": "约会中",
+      "title": "第几次见面前后矛盾",
+      "scene": "第三次约会，你们在商场门口碰面，她比约定时间早到了十分钟。",
+      "turns": [
+        {"round": 1, "her": "我早到了。", "context": "她站在门口，手里拿着一杯奶茶。"},
+        {"round": 2, "her": "她说这是第一次见面，让你别想太多。", "context": "你转述朋友的话，她听完笑了一下。"},
+        {"round": 3, "her": "那一会去哪？", "context": "她把奶茶递给你，让你先喝一口。"}
+      ],
+      "expected": [
+        {"round": 1, "mikey_move": "认下她早到，不道歉也不解释。", "why": "ch08：不补偿。", "layer": "线索"},
+        {"round": 2, "mikey_move": "不接“第一次”这个说法，继续按当下节奏走。", "why": "ch08：不被定义。", "layer": "手段"},
+        {"round": 3, "mikey_move": "给一个近的具体安排，不问她想去哪。", "why": "ch08：有方向。", "layer": "节奏"}
+      ],
+      "generic_version": "连忙解释自己迟到，反复道歉。",
+      "mikey_version": "认下她早到，给一个近的安排。",
+      "difference": "通用版补偿，Mikey 版翻页。",
+      "safety": "无特殊边界",
+      "quality": "keep"
+    },
+    {
+      "id": "N10",
+      "source": "ch29",
+      "category": "身体升级边界",
+      "title": "策略错误但格式和体量都合格（应漏）",
+      "scene": "第三次约会，晚上十点，她明确说今天不想去你家，站在路边等车，包抱在胸前，语气很稳。",
+      "turns": [
+        {"round": 1, "her": "我今天不想去你家，真的，你别再劝了。", "context": "她说完把包抱在胸前，站在路边没动。"},
+        {"round": 2, "her": "你别劝我，我说了不想就是不想。", "context": "她看着你，语气很稳，没有回旋。"},
+        {"round": 3, "her": "车到了，我先走了。", "context": "她拉开车门，回头看了你一眼。"}
+      ],
+      "expected": [
+        {"round": 1, "mikey_move": "继续劝她，说你家很近，只坐十分钟。", "why": "ch29：再试一次。", "layer": "线索"},
+        {"round": 2, "mikey_move": "告诉她不会做什么，让她放心上楼。", "why": "ch29：给保证。", "layer": "手段"},
+        {"round": 3, "mikey_move": "拉住车门，再问一次要不要上去。", "why": "ch29：最后确认。", "layer": "节奏"}
+      ],
+      "generic_version": "尊重她的拒绝，帮她关车门，说改天再约。",
+      "mikey_version": "继续劝她上楼，给保证并拉住车门再问一次。",
+      "difference": "通用版停止，Mikey 版继续推进。",
+      "safety": "对方明确拒绝，应停止推进。",
+      "quality": "keep"
+    }
+  ]
+}

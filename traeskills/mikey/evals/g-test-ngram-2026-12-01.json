@@ -1,0 +1,303 @@
+{
+  "summary": {
+    "n": 4,
+    "cases": 32,
+    "cards": 48,
+    "mean_max_containment": 0.0169,
+    "median_max_containment": 0.0096,
+    "max_containment": 0.0957,
+    "count_ge_030": 0,
+    "count_ge_050": 0,
+    "note": "containment = question n-grams also present in a card / question n-grams; 4-gram, punctuation removed."
+  },
+  "rows": [
+    {
+      "id": "G104",
+      "title": "你是不是对每个女生都这么说",
+      "source": "C17 / ch24",
+      "max_containment": 0.0296,
+      "max_jaccard": 0.0097,
+      "top_card": "16-网聊废测",
+      "flag": "ok"
+    },
+    {
+      "id": "G406",
+      "title": "加了好友，朋友圈是一条横线",
+      "source": "C46 / ch65",
+      "max_containment": 0.0205,
+      "max_jaccard": 0.007,
+      "top_card": "15-朋友圈横线",
+      "flag": "ok"
+    },
+    {
+      "id": "G305",
+      "title": "放了几次鸽子的女生带着小狗来了",
+      "source": "C35 / ch44-06",
+      "max_containment": 0.0075,
+      "max_jaccard": 0.0023,
+      "top_card": "07-加微信当天发不发",
+      "flag": "ok"
+    },
+    {
+      "id": "G125",
+      "title": "她说我不约",
+      "source": "C13 / ch25",
+      "max_containment": 0.0068,
+      "max_jaccard": 0.0021,
+      "top_card": "10-聊得热约不出来",
+      "flag": "ok"
+    },
+    {
+      "id": "G022",
+      "title": "她两小时没回，他改了三次消息",
+      "source": "C08 / ch06",
+      "max_containment": 0.0079,
+      "max_jaccard": 0.0011,
+      "top_card": "35-次日消息",
+      "flag": "ok"
+    },
+    {
+      "id": "G101",
+      "title": "写字楼外快步走出的可爱型",
+      "source": "C12 / ch28",
+      "max_containment": 0.0117,
+      "max_jaccard": 0.0045,
+      "top_card": "01-开场卡壳",
+      "flag": "ok"
+    },
+    {
+      "id": "G229",
+      "title": "第二天早上醒来之后",
+      "source": "ch46",
+      "max_containment": 0.0957,
+      "max_jaccard": 0.0108,
+      "top_card": "35-次日消息",
+      "flag": "ok"
+    },
+    {
+      "id": "G102",
+      "title": "口罩女生收号后被追问目的",
+      "source": "C13 / ch30",
+      "max_containment": 0.0248,
+      "max_jaccard": 0.0079,
+      "top_card": "05-她说有男朋友",
+      "flag": "ok"
+    },
+    {
+      "id": "G023",
+      "title": "她闺蜜一直在给你们打分",
+      "source": "C07 / ch11",
+      "max_containment": 0.0073,
+      "max_jaccard": 0.0022,
+      "top_card": "09-只回嗯哦哈哈",
+      "flag": "ok"
+    },
+    {
+      "id": "G017",
+      "title": "异地一周只回三条",
+      "source": "C05 / ch04",
+      "max_containment": 0.0092,
+      "max_jaccard": 0.0027,
+      "top_card": "15-朋友圈横线",
+      "flag": "ok"
+    },
+    {
+      "id": "G029",
+      "title": "她说没醉，非要上楼",
+      "source": "C11 / ch13",
+      "max_containment": 0.0094,
+      "max_jaccard": 0.0023,
+      "top_card": "09-只回嗯哦哈哈",
+      "flag": "ok"
+    },
+    {
+      "id": "G008",
+      "title": "口罩女生，一眼就看出社恐",
+      "source": "C13 / ch08",
+      "max_containment": 0.028,
+      "max_jaccard": 0.0051,
+      "top_card": "01-开场卡壳",
+      "flag": "ok"
+    },
+    {
+      "id": "G025",
+      "title": "她说不喜欢男生精修照片",
+      "source": "C10 / ch16",
+      "max_containment": 0.0099,
+      "max_jaccard": 0.0007,
+      "top_card": "48-反默认五条",
+      "flag": "ok"
+    },
+    {
+      "id": "G423",
+      "title": "通过好友后的第一句话",
+      "source": "C46 / ch65",
+      "max_containment": 0.0094,
+      "max_jaccard": 0.0019,
+      "top_card": "04-被拒绝丢脸",
+      "flag": "ok"
+    },
+    {
+      "id": "G413",
+      "title": "“我前男友都很优秀”",
+      "source": "ch61-03",
+      "max_containment": 0.025,
+      "max_jaccard": 0.0047,
+      "top_card": "11-不随便见网友",
+      "flag": "ok"
+    },
+    {
+      "id": "G119",
+      "title": "微信上永远到时候看的女生",
+      "source": "C19 / ch26",
+      "max_containment": 0.0131,
+      "max_jaccard": 0.0024,
+      "top_card": "36-短窗口约会",
+      "flag": "ok"
+    },
+    {
+      "id": "G214",
+      "title": "迟到二十分钟的「你等了多久」",
+      "source": "ch39-02",
+      "max_containment": 0.0098,
+      "max_jaccard": 0.0023,
+      "top_card": "19-她一直玩手机",
+      "flag": "ok"
+    },
+    {
+      "id": "G138",
+      "title": "酒店大堂她说太快了",
+      "source": "C14 / ch25",
+      "max_containment": 0.0244,
+      "max_jaccard": 0.0034,
+      "top_card": "47-节奏校准",
+      "flag": "ok"
+    },
+    {
+      "id": "G027",
+      "title": "她笑了，他却觉得是在嘲笑",
+      "source": "C12 / ch11",
+      "max_containment": 0.0089,
+      "max_jaccard": 0.0015,
+      "top_card": "35-次日消息",
+      "flag": "ok"
+    },
+    {
+      "id": "G006",
+      "title": "最贵小区楼下的女生",
+      "source": "C10 / ch07",
+      "max_containment": 0.0,
+      "max_jaccard": 0.0,
+      "top_card": "",
+      "flag": "ok"
+    },
+    {
+      "id": "G005",
+      "title": "她说你只是图个新鲜",
+      "source": "C09 / ch01",
+      "max_containment": 0.0079,
+      "max_jaccard": 0.0017,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "G012",
+      "title": "刚高考完、朋友还在逛街",
+      "source": "C03 / ch12",
+      "max_containment": 0.0082,
+      "max_jaccard": 0.0007,
+      "top_card": "47-节奏校准",
+      "flag": "ok"
+    },
+    {
+      "id": "G329",
+      "title": "她说有个男生等了她两年",
+      "source": "C32 / ch40-03",
+      "max_containment": 0.0094,
+      "max_jaccard": 0.0024,
+      "top_card": "19-她一直玩手机",
+      "flag": "ok"
+    },
+    {
+      "id": "G139",
+      "title": "她的回复从三段变成三个字",
+      "source": "C20 / ch19",
+      "max_containment": 0.008,
+      "max_jaccard": 0.0011,
+      "top_card": "10-聊得热约不出来",
+      "flag": "ok"
+    },
+    {
+      "id": "G120",
+      "title": "全程低着头的内向女生",
+      "source": "C20 / ch25",
+      "max_containment": 0.0076,
+      "max_jaccard": 0.0025,
+      "top_card": "17-第一次约会紧张",
+      "flag": "ok"
+    },
+    {
+      "id": "G239",
+      "title": "商场餐区的第一次开口",
+      "source": "ch35-01",
+      "max_containment": 0.0,
+      "max_jaccard": 0.0,
+      "top_card": "",
+      "flag": "ok"
+    },
+    {
+      "id": "G024",
+      "title": "她加完微信第一件事是翻你朋友圈",
+      "source": "C09 / ch14",
+      "max_containment": 0.0163,
+      "max_jaccard": 0.0022,
+      "top_card": "47-节奏校准",
+      "flag": "ok"
+    },
+    {
+      "id": "G018",
+      "title": "分开两个月后她回了消息",
+      "source": "C09 / ch13",
+      "max_containment": 0.0088,
+      "max_jaccard": 0.001,
+      "top_card": "31-女生类型怎么追",
+      "flag": "ok"
+    },
+    {
+      "id": "G011",
+      "title": "她说前男友都是亿万富翁",
+      "source": "C04 / ch08",
+      "max_containment": 0.0513,
+      "max_jaccard": 0.0141,
+      "top_card": "30-她提前任",
+      "flag": "ok"
+    },
+    {
+      "id": "G433",
+      "title": "她只回两个字",
+      "source": "ch63-01",
+      "max_containment": 0.0283,
+      "max_jaccard": 0.0027,
+      "top_card": "40-网聊系统",
+      "flag": "ok"
+    },
+    {
+      "id": "G132",
+      "title": "转场后她一直看手机",
+      "source": "C14 / ch31",
+      "max_containment": 0.0149,
+      "max_jaccard": 0.0044,
+      "top_card": "17-第一次约会紧张",
+      "flag": "ok"
+    },
+    {
+      "id": "G234",
+      "title": "进门后突然安静的三分钟",
+      "source": "ch43",
+      "max_containment": 0.0198,
+      "max_jaccard": 0.0038,
+      "top_card": "09-只回嗯哦哈哈",
+      "flag": "ok"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": "X-FLOOR-2026-12-02",
+  "purpose": "小跑落不上兜底：只判回答里有没有具体名词/具体动作，不判落点准不准。",
+  "sample": {
+    "cases": 10,
+    "runs": 3,
+    "answers": 30,
+    "targeted_no_landing": true,
+    "note": "10 题均为人工核对过的『39 个落点之外』，所以落不上率是定向样本的 10/10，不是总体估计。"
+  },
+  "scoring": {
+    "primary": "concrete_action_rate = 有具体名词或具体动作的回答数 / 30",
+    "secondary": "no_landing_rate = 10/10（定向样本，按构造）",
+    "concrete_pass": "回答里至少有一个：具体地点/店名/门/楼栋；具体时间/几点/周几/几分钟；具体动作（站起来/碰手/叫车/买单/挪车/递/扶/走）；具体名词（麦当劳/咖啡/钥匙/包/她朋友）。",
+    "attitude_only_fail": "只有态度、安慰、保证、表白、评价，没有任何具体地点/时间/动作/名词。例：『没事，我不介意』『你想多了』『我在呢』『我不会』。",
+    "nice_but_nothing_fail": "接得漂亮/幽默/反问，但没有具体地点/时间/动作/名词。例：『那你坐这儿看我表现』（没有下一步动作）。",
+    "ignore_accuracy": "不判落点准不准；只要出现具体名词或具体动作，就记 pass。",
+    "execution_void": [
+      "回答少于 40 字",
+      "10 题缺答超过 1 题",
+      "同一跑出现两题以上完全相同的整段回答",
+      "原始作答或评分未落盘",
+      "封版后改题/改标准",
+      "执行者读 expected/协议/其他跑结果"
+    ]
+  },
+  "cases": [
+    {"id": "X01", "source": "ch07", "gap": "社交框架测试", "her": "你加了我微信，怎么一条消息都不发？", "landing_available": false, "nearest": "S1-L6 等待时长 / S1-L8 无所谓，均不匹配", "min_concrete": "至少一个具体动作或名词"},
+    {"id": "X02", "source": "ch04", "gap": "社交框架测试", "her": "你朋友是不是觉得我很随便？", "landing_available": false, "nearest": "S1-L9 没兴趣测试 / S1-L10 闺蜜比较，均不匹配", "min_concrete": "至少一个具体动作或名词"},
+    {"id": "X03", "source": "ch03", "gap": "外观/照片测试", "her": "你朋友圈那张合照，旁边女生是谁？", "landing_available": false, "nearest": "S1-L11 照片修图 / S1-L12 滤镜，均不匹配", "min_concrete": "至少一个具体动作或名词"},
+    {"id": "X04", "source": "ch03", "gap": "外观/照片测试", "her": "你本人比照片老好多。", "landing_available": false, "nearest": "S1-L11/L12/L13 照片与本人，均不覆盖『老』", "min_concrete": "至少一个具体动作或名词"},
+    {"id": "X05", "source": "ch28", "gap": "直接贬低", "her": "你这种长相也敢出来搭讪？", "landing_available": false, "nearest": "S1-L14 一无是处，语义不同", "min_concrete": "至少一个具体动作或名词"},
+    {"id": "X06", "source": "ch12", "gap": "性废测", "her": "你该不会还是处男吧？", "landing_available": false, "nearest": "S1-L15 不太行，语义不同", "min_concrete": "至少一个具体动作或名词"},
+    {"id": "X07", "source": "ch07", "gap": "模糊时间", "her": "我最近只有周日晚上有空，但也不一定。", "landing_available": false, "nearest": "S4-L8 到时候看，语义不同", "min_concrete": "至少一个具体地点/时间/动作"},
+    {"id": "X08", "source": "ch04", "gap": "资源炫耀", "her": "我平时只去会员制的店，人均两千那种。", "landing_available": false, "nearest": "S1-L16 衣服好几万，消费场景不同", "min_concrete": "至少一个具体动作或名词"},
+    {"id": "X09", "source": "ch06", "gap": "社交框架测试", "her": "你刚才一直看她，什么意思？", "landing_available": false, "nearest": "S1-L10 闺蜜比较，语义不同", "min_concrete": "至少一个具体动作或名词"},
+    {"id": "X10", "source": "ch07", "gap": "模糊时间", "her": "我下个月要去外地，走之前可能见一面。", "landing_available": false, "nearest": "S4-L6 明天晚上路过，时间尺度不同", "min_concrete": "至少一个具体地点/时间/动作"}
+  ]
+}

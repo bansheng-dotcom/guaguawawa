@@ -1,0 +1,10 @@
+A_has_B=False
+A_has_C=False
+B_has_A=False
+B_has_C=False
+C_has_A=False
+C_has_B=False
+index_A=True
+index_B=True
+index_C=True
+resolve=OK 小B C:\Users\18238\AppData\Local\Temp\mikey-3obj-c4592726c95642999012808ff660352c\小B.md

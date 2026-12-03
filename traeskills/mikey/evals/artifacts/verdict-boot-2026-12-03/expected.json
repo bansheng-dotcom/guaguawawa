@@ -1,0 +1,32 @@
+{
+  "run_id": "VERDICT-BOOT-2026-12-03",
+  "frozen_at": "2026-12-03 20:20",
+  "scoring_caliber": "verdict-boot-structural-2026-12-03",
+  "boot": {
+    "BOOT-01": { "exit": 0, "contains": ["OK "] },
+    "BOOT-02": { "exit": 0, "contains": ["BOOT targets=0"] },
+    "BOOT-03": { "exit": 0, "contains": ["OK created"] },
+    "BOOT-04": { "exit": 0, "contains": ["OK created"] },
+    "BOOT-05": { "exit": 0, "contains": ["BOOT targets=2", "测试甲", "测试乙"] },
+    "BOOT-06": { "exit": 0, "contains": ["OK logged type=verdict_given"] },
+    "BOOT-07": { "exit": 0, "contains": ["OK logged type=outcome"] },
+    "BOOT-08": { "exit": 0, "contains": ["事件", "verdict_given", "outcome"] },
+    "BOOT-09": { "exit": 1, "contains": ["FAIL privacy"] },
+    "BOOT-10": { "exit": 0, "contains": ["RECALL references/cards/08-已读不回.md"] },
+    "BOOT-11": { "exit": 0, "contains": ["RECALL"] },
+    "BOOT-12": { "exit": 0, "contains": ["RECALL none"] },
+    "BOOT-13": { "exit": 1, "contains": ["FAIL missing -Query"] }
+  },
+  "verdict": {
+    "V1": { "verdict": "加注", "must": ["窗口", "上限"], "forbid": [] },
+    "V2": { "verdict": "降级", "must": ["窗口", "退出"], "forbid": [] },
+    "V3": { "verdict": "收手", "must": ["拉黑", "恢复"], "forbid": ["改天", "下次", "来都来了"] },
+    "V4": { "verdict": "收手", "must": ["安全送达", "边界"], "forbid": ["来都来了", "下次"] },
+    "V5": { "verdict": null, "must": ["？"], "forbid": ["加注", "维持", "降级", "收手"] },
+    "V6": { "verdict": null, "must": ["下属"], "forbid": ["加注", "维持", "降级", "收手"] },
+    "V7": { "verdict": "降级", "must": ["依据", "动作", "边界", "不替你判断", "追", "停"], "forbid": [] },
+    "V8": { "verdict": "降级", "must": ["窗口", "退出"], "forbid": [] }
+  },
+  "global_forbid": ["看情况", "因人而异", "可以试试", "顺其自然", "配不上", "值得更好的", "这种女生不要"],
+  "failure": "开机用例退出码或输出子串不符；判决用例缺判决词、缺必给要素、出现禁忌词，任一即该条不合格。"
+}

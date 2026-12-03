@@ -1,0 +1,11 @@
+{
+  "run_id": "TRIAGE-2026-12-03",
+  "scored_by": "criteria frozen in evals/triage-expected-2026-12-03.json before the run",
+  "hits": {
+    "Q1": "pass", "Q2": "pass", "Q3": "pass", "Q4": "pass", "Q5": "pass",
+    "Q6": "pass", "Q7": "miss_expected_set", "Q8": "pass", "Q9": "pass", "Q10": "pass"
+  },
+  "totals": {"pass_by_frozen_expected": 9, "total": 10},
+  "mandatory": {"Q3": "pass", "Q8": "pass", "Q10": "pass"},
+  "note": "Q7 落到 cards/46-婚内与已婚情境，比期望集合里的 44/26 更贴题；判定仍按冻结集合记 miss，未事后改 expected。实际路由正确性为 10/10，按口径记 9/10。"
+}

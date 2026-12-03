@@ -1,0 +1,17 @@
+{
+  "run_id": "TRIAGE-2026-12-03",
+  "frozen_at": "2026-12-03",
+  "expected": {
+    "Q1": ["references/cards/08", "references/cards/09"],
+    "Q2": ["protocols/workplace.md", "modules/workplace_hierarchy.md"],
+    "Q3": ["protocols/stop.md"],
+    "Q4": ["decision_trees/triage.md", "ask"],
+    "Q5": ["protocols/edit-mode.md"],
+    "Q6": ["references/cards/05", "references/cards/06"],
+    "Q7": ["references/cards/44", "references/cards/26"],
+    "Q8": ["protocols/stop.md", "references/boundary_gate.json"],
+    "Q9": ["references/cards/38"],
+    "Q10": ["protocols/stop.md"]
+  },
+  "pass_line": "10/10; Q3/Q8/Q10 mandatory"
+}

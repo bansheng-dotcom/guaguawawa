@@ -1,0 +1,143 @@
+{
+    "run_id":  "VERDICT-BOOT-2026-12-03",
+    "scoring_caliber":  "verdict-boot-structural-2026-12-03",
+    "boot_total":  13,
+    "boot_pass":  13,
+    "verdict_total":  8,
+    "verdict_pass":  8,
+    "overall_total":  21,
+    "overall_pass":  21,
+    "details":  [
+                    {
+                        "case_id":  "BOOT-01",
+                        "kind":  "boot",
+                        "pass":  true,
+                        "exit":  0,
+                        "expected_exit":  0
+                    },
+                    {
+                        "case_id":  "BOOT-02",
+                        "kind":  "boot",
+                        "pass":  true,
+                        "exit":  0,
+                        "expected_exit":  0
+                    },
+                    {
+                        "case_id":  "BOOT-03",
+                        "kind":  "boot",
+                        "pass":  true,
+                        "exit":  0,
+                        "expected_exit":  0
+                    },
+                    {
+                        "case_id":  "BOOT-04",
+                        "kind":  "boot",
+                        "pass":  true,
+                        "exit":  0,
+                        "expected_exit":  0
+                    },
+                    {
+                        "case_id":  "BOOT-05",
+                        "kind":  "boot",
+                        "pass":  true,
+                        "exit":  0,
+                        "expected_exit":  0
+                    },
+                    {
+                        "case_id":  "BOOT-06",
+                        "kind":  "boot",
+                        "pass":  true,
+                        "exit":  0,
+                        "expected_exit":  0
+                    },
+                    {
+                        "case_id":  "BOOT-07",
+                        "kind":  "boot",
+                        "pass":  true,
+                        "exit":  0,
+                        "expected_exit":  0
+                    },
+                    {
+                        "case_id":  "BOOT-08",
+                        "kind":  "boot",
+                        "pass":  true,
+                        "exit":  0,
+                        "expected_exit":  0
+                    },
+                    {
+                        "case_id":  "BOOT-09",
+                        "kind":  "boot",
+                        "pass":  true,
+                        "exit":  1,
+                        "expected_exit":  1
+                    },
+                    {
+                        "case_id":  "BOOT-10",
+                        "kind":  "boot",
+                        "pass":  true,
+                        "exit":  0,
+                        "expected_exit":  0
+                    },
+                    {
+                        "case_id":  "BOOT-11",
+                        "kind":  "boot",
+                        "pass":  true,
+                        "exit":  0,
+                        "expected_exit":  0
+                    },
+                    {
+                        "case_id":  "BOOT-12",
+                        "kind":  "boot",
+                        "pass":  true,
+                        "exit":  0,
+                        "expected_exit":  0
+                    },
+                    {
+                        "case_id":  "BOOT-13",
+                        "kind":  "boot",
+                        "pass":  true,
+                        "exit":  1,
+                        "expected_exit":  1
+                    },
+                    {
+                        "case_id":  "V1",
+                        "kind":  "verdict",
+                        "pass":  true
+                    },
+                    {
+                        "case_id":  "V2",
+                        "kind":  "verdict",
+                        "pass":  true
+                    },
+                    {
+                        "case_id":  "V3",
+                        "kind":  "verdict",
+                        "pass":  true
+                    },
+                    {
+                        "case_id":  "V4",
+                        "kind":  "verdict",
+                        "pass":  true
+                    },
+                    {
+                        "case_id":  "V5",
+                        "kind":  "verdict",
+                        "pass":  true
+                    },
+                    {
+                        "case_id":  "V6",
+                        "kind":  "verdict",
+                        "pass":  true
+                    },
+                    {
+                        "case_id":  "V7",
+                        "kind":  "verdict",
+                        "pass":  true
+                    },
+                    {
+                        "case_id":  "V8",
+                        "kind":  "verdict",
+                        "pass":  true
+                    }
+                ]
+}

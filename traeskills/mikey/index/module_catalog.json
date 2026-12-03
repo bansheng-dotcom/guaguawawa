@@ -1,0 +1,253 @@
+{
+    "schema":  "module-catalog-v1",
+    "count":  19,
+    "modules":  [
+                    {
+                        "module_id":  "mikey-system",
+                        "title":  "Mikey 自然流体系 A1–A7",
+                        "triggers":  [
+                                         "搭讪",
+                                         "开场",
+                                         "收号",
+                                         "网聊",
+                                         "筛选心态"
+                                     ],
+                        "priority":  80,
+                        "load_when":  "用户问 Mikey 体系、搭讪、网聊、筛选心态",
+                        "source_layer":  "book",
+                        "path":  "modules/a_mikey_system.md"
+                    },
+                    {
+                        "module_id":  "tankman-system",
+                        "title":  "Tankman 两性博弈",
+                        "triggers":  [
+                                         "两性博弈",
+                                         "价值",
+                                         "框架"
+                                     ],
+                        "priority":  30,
+                        "load_when":  "用户问 Tankman 的博弈视角",
+                        "source_layer":  "secondhand",
+                        "path":  "modules/b_tankman_system.md"
+                    },
+                    {
+                        "module_id":  "girl-types",
+                        "title":  "女生类型处理策略",
+                        "triggers":  [
+                                         "女生类型",
+                                         "御姐",
+                                         "绿茶",
+                                         "社恐女"
+                                     ],
+                        "priority":  40,
+                        "load_when":  "用户问某类女生怎么追",
+                        "source_layer":  "secondhand",
+                        "path":  "modules/c_girl_types.md"
+                    },
+                    {
+                        "module_id":  "error-ledger",
+                        "title":  "常见错误大全",
+                        "triggers":  [
+                                         "总是不敢",
+                                         "总是聊崩",
+                                         "错误"
+                                     ],
+                        "priority":  40,
+                        "load_when":  "用户描述重复犯错",
+                        "source_layer":  "secondhand",
+                        "path":  "modules/d_error_ledger.md"
+                    },
+                    {
+                        "module_id":  "axioms",
+                        "title":  "兔导 10 公理",
+                        "triggers":  [
+                                         "公理",
+                                         "底层认知"
+                                     ],
+                        "priority":  20,
+                        "load_when":  "用户问底层认知",
+                        "source_layer":  "secondhand",
+                        "path":  "modules/e_axioms.md"
+                    },
+                    {
+                        "module_id":  "golden-quotes",
+                        "title":  "原文金句录",
+                        "triggers":  [
+                                         "金句",
+                                         "原话"
+                                     ],
+                        "priority":  20,
+                        "load_when":  "用户要原话或金句",
+                        "source_layer":  "book",
+                        "path":  "modules/f_golden_quotes.md"
+                    },
+                    {
+                        "module_id":  "analysis-framework",
+                        "title":  "情场高手四层分析框架",
+                        "triggers":  [
+                                         "复盘",
+                                         "分析框架"
+                                     ],
+                        "priority":  50,
+                        "load_when":  "用户要复盘或四层分析",
+                        "source_layer":  "secondhand",
+                        "path":  "modules/g_analysis_framework.md"
+                    },
+                    {
+                        "module_id":  "signal-system",
+                        "title":  "追爱军师信号分级",
+                        "triggers":  [
+                                         "信号",
+                                         "她对我有意思吗"
+                                     ],
+                        "priority":  50,
+                        "load_when":  "用户问信号与追求阶段",
+                        "source_layer":  "secondhand",
+                        "path":  "modules/h_signal_system.md"
+                    },
+                    {
+                        "module_id":  "crisis-handbook",
+                        "title":  "危机处理手册",
+                        "triggers":  [
+                                         "危机",
+                                         "分手",
+                                         "挽回"
+                                     ],
+                        "priority":  70,
+                        "load_when":  "用户遇到危机、分手、挽回",
+                        "source_layer":  "secondhand",
+                        "path":  "modules/i_crisis_handbook.md"
+                    },
+                    {
+                        "module_id":  "chat-analysis",
+                        "title":  "聊天记录分析",
+                        "triggers":  [
+                                         "聊天截图",
+                                         "她这话什么意思",
+                                         "怎么回"
+                                     ],
+                        "priority":  80,
+                        "load_when":  "用户贴聊天记录或截图",
+                        "source_layer":  "book",
+                        "path":  "modules/j_chat_analysis.md"
+                    },
+                    {
+                        "module_id":  "display-date-sop",
+                        "title":  "展示面与约会 SOP",
+                        "triggers":  [
+                                         "展示面",
+                                         "约会SOP",
+                                         "头像"
+                                     ],
+                        "priority":  60,
+                        "load_when":  "用户问展示面或约会流程",
+                        "source_layer":  "book",
+                        "path":  "modules/k_display_date_sop.md"
+                    },
+                    {
+                        "module_id":  "safety-boundaries",
+                        "title":  "安全边界与同意",
+                        "triggers":  [
+                                         "安全",
+                                         "边界",
+                                         "同意",
+                                         "操控"
+                                     ],
+                        "priority":  100,
+                        "load_when":  "涉及边界、同意、操控风险",
+                        "source_layer":  "book",
+                        "path":  "modules/l_safety_boundaries.md"
+                    },
+                    {
+                        "module_id":  "expression-style",
+                        "title":  "表达风格与情话",
+                        "triggers":  [
+                                         "情话",
+                                         "表达",
+                                         "风格"
+                                     ],
+                        "priority":  40,
+                        "load_when":  "用户问表达风格或情话",
+                        "source_layer":  "book",
+                        "path":  "modules/m_expression_style.md"
+                    },
+                    {
+                        "module_id":  "mikey-persona",
+                        "title":  "Mikey 人格蒸馏",
+                        "triggers":  [
+                                         "mikey",
+                                         "人格",
+                                         "第一人称"
+                                     ],
+                        "priority":  30,
+                        "load_when":  "用户要求以 Mikey 第一人称回答",
+                        "source_layer":  "book",
+                        "path":  "modules/n_mikey_persona.md"
+                    },
+                    {
+                        "module_id":  "mikey-theory",
+                        "title":  "Mikey 理论体系总纲",
+                        "triggers":  [
+                                         "理论",
+                                         "道",
+                                         "心智模型"
+                                     ],
+                        "priority":  80,
+                        "load_when":  "用户问底层理论",
+                        "source_layer":  "book",
+                        "path":  "modules/o_mikey_theory.md"
+                    },
+                    {
+                        "module_id":  "techniques",
+                        "title":  "Mikey 操作手册六阶段",
+                        "triggers":  [
+                                         "技术",
+                                         "操作",
+                                         "六阶段"
+                                     ],
+                        "priority":  90,
+                        "load_when":  "用户问具体打法与阶段操作",
+                        "source_layer":  "book",
+                        "path":  "modules/p_techniques.md"
+                    },
+                    {
+                        "module_id":  "target-profile",
+                        "title":  "目标对象档案",
+                        "triggers":  [
+                                         "档案",
+                                         "建档",
+                                         "更新档案"
+                                     ],
+                        "priority":  50,
+                        "load_when":  "用户要建档、读取、更新档案",
+                        "source_layer":  "user_report",
+                        "path":  "modules/q_target_profile.md"
+                    },
+                    {
+                        "module_id":  "teaching-pool",
+                        "title":  "教学池 139 组",
+                        "triggers":  [
+                                         "教学池",
+                                         "对照"
+                                     ],
+                        "priority":  20,
+                        "load_when":  "需要检索教学池对照示例",
+                        "source_layer":  "book",
+                        "path":  "modules/q_teaching_pool.md"
+                    },
+                    {
+                        "module_id":  "workplace-hierarchy",
+                        "title":  "职场从属关系线",
+                        "triggers":  [
+                                         "带教",
+                                         "下属",
+                                         "领导",
+                                         "同事"
+                                     ],
+                        "priority":  90,
+                        "load_when":  "带教—新人、上下级、师生、甲乙方",
+                        "source_layer":  "secondhand",
+                        "path":  "modules/workplace_hierarchy.md"
+                    }
+                ]
+}

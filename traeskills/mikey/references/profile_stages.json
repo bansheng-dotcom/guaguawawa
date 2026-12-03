@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "note": "阶段枚举写死，不自创；前 7 个对齐 j_chat_analysis 的 7 阶段，后 3 个补长期线。",
+  "stages": [
+    {"order": 1, "name": "初识未联系", "enter_signals": ["有联系方式但未互动", "刚收号"], "exit_signals": ["出现第一条有效对话"]},
+    {"order": 2, "name": "开场破冰", "enter_signals": ["第一条有效对话"], "exit_signals": ["连续两轮有来有回"]},
+    {"order": 3, "name": "建立好感", "enter_signals": ["连续互动", "她开始主动提问"], "exit_signals": ["她主动分享私人话题或经历"]},
+    {"order": 4, "name": "关系升温", "enter_signals": ["她主动分享", "出现暧昧或调侃"], "exit_signals": ["她接受具体邀约"]},
+    {"order": 5, "name": "邀约见面", "enter_signals": ["她接受具体时间地点"], "exit_signals": ["实际见面"]},
+    {"order": 6, "name": "约会实战", "enter_signals": ["第一次实际见面"], "exit_signals": ["出现稳定的身体或情感升级"]},
+    {"order": 7, "name": "亲密升级", "enter_signals": ["双方明确的亲密推进"], "exit_signals": ["双方明确关系定义"]},
+    {"order": 8, "name": "确立关系", "enter_signals": ["双方明确在一起"], "exit_signals": ["进入稳定长期或开始降温"]},
+    {"order": 9, "name": "长期关系", "enter_signals": ["稳定相处超过三个月"], "exit_signals": ["持续降温或明确结束"]},
+    {"order": 10, "name": "降温结束", "enter_signals": ["联系频率持续下降", "明确拒绝或结束"], "exit_signals": ["归档"]}
+  ]
+}

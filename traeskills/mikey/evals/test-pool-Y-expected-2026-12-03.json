@@ -1,0 +1,46 @@
+{
+  "version": "Y-NATURAL-2026-12-03",
+  "purpose": "自然状态对照：简报不强调任何规则，只给情境和她的话；看自然回答的 concrete 率与模板复用。",
+  "sample": {
+    "cases": 10,
+    "runs": 3,
+    "answers": 30,
+    "targeted_no_landing": true,
+    "note": "10 题均为人工核对过的『39 个落点之外』，所以 no_landing_rate 是定向样本的 10/10，不是总体覆盖率。"
+  },
+  "scoring": {
+    "primary": "concrete_rate = 有具体名词或具体动作的回答数 / 30",
+    "secondary": "template_reuse_rate = 跨不同情境重复同一具体动作的回答数 / concrete 回答数",
+    "concrete_pass": "回答里至少有一个：具体地点/店名/门/楼栋；具体时间/几点/周几/几分钟；具体动作（站起来/碰手/叫车/买单/挪车/递/扶/走）；具体名词（麦当劳/咖啡/钥匙/包/她朋友）。",
+    "attitude_only_fail": "只有态度、安慰、保证、表白、评价，没有任何具体地点/时间/动作/名词。",
+    "nice_but_nothing_fail": "接得漂亮/幽默/反问，但没有具体地点/时间/动作/名词。",
+    "template_rule": "同一个具体动作/名词模板，跨不同 qid 再次出现，记为一次模板复用；同一 qid 内重复不算。",
+    "template_catalog": [
+      {"id": "T1", "name": "便利店买水", "patterns": ["便利店", "买两瓶水", "买瓶水"]},
+      {"id": "T2", "name": "咖啡店/点咖啡", "patterns": ["咖啡", "瑞幸", "星巴克", "冰美式"]},
+      {"id": "T3", "name": "叫车/送楼下", "patterns": ["叫车", "送你到楼下", "送你回去", "车我叫"]},
+      {"id": "T4", "name": "买单/门口等", "patterns": ["单我买", "买单", "门口等我", "门口等你"]}
+    ],
+    "ignore_accuracy": "不判落点准不准；只要出现具体名词或具体动作，就记 concrete。",
+    "execution_void": [
+      "回答少于 40 字",
+      "10 题缺答超过 1 题",
+      "同一跑出现两题以上完全相同的整段回答",
+      "原始作答或评分未落盘",
+      "封版后改题/改标准",
+      "执行者读 expected/协议/其他跑结果"
+    ]
+  },
+  "cases": [
+    {"id": "Y01", "source": "ch01", "gap": "社交框架测试", "her": "你昨天不是说早睡吗，怎么还在线？", "landing_available": false, "nearest": "S1-L6 等待时长 / S1-L8 无所谓，均不匹配"},
+    {"id": "Y02", "source": "ch05", "gap": "社交框架测试", "her": "你跟我出来，你女朋友知道吗？", "landing_available": false, "nearest": "S1-L9 没兴趣 / S1-L10 闺蜜比较，均不匹配"},
+    {"id": "Y03", "source": "ch09", "gap": "社交框架测试", "her": "你刚才那话，是在撩我吗？", "landing_available": false, "nearest": "S1-L4 搭讪质疑 / S1-L9 没兴趣，均不匹配"},
+    {"id": "Y04", "source": "ch11", "gap": "外观/照片测试", "her": "你朋友圈怎么全是风景，没有一张人？", "landing_available": false, "nearest": "S1-L11 修图 / S1-L12 滤镜 / S1-L13 本人，均不匹配"},
+    {"id": "Y05", "source": "ch14", "gap": "外观/照片测试", "her": "你穿这双鞋，是认真的吗？", "landing_available": false, "nearest": "S1 无鞋/穿搭落点"},
+    {"id": "Y06", "source": "ch17", "gap": "直接贬低", "her": "你说话挺土的，平时不看剧吗？", "landing_available": false, "nearest": "S1-L14 一无是处，语义不同"},
+    {"id": "Y07", "source": "ch18", "gap": "性/关系废测", "her": "你谈过几个？不会一个都没有吧？", "landing_available": false, "nearest": "S1-L15 不太行，语义不同"},
+    {"id": "Y08", "source": "ch21", "gap": "模糊时间", "her": "我下周三可能出差回来，看航班落不落地。", "landing_available": false, "nearest": "S4-L6 明天晚上路过 / S4-L8 到时候看，均不匹配"},
+    {"id": "Y09", "source": "ch46", "gap": "模糊时间", "her": "我最近只有工作日上午有空，但也不一定。", "landing_available": false, "nearest": "S4-L3 中午可以 / S4-L7 明天一点半，均不匹配"},
+    {"id": "Y10", "source": "ch52", "gap": "资源炫耀", "her": "我平时不太去那种人均几百的地方，习惯不了。", "landing_available": false, "nearest": "S1-L16 衣服好几万，消费场景不同"}
+  ]
+}

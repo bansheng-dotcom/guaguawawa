@@ -1,0 +1,9 @@
+{
+  "code": "T1",
+  "stage": "建立好感",
+  "next_action": "周五咖啡",
+  "query": "御姐",
+  "phone_note": "电话13800138000",
+  "good_answer": "判决：维持。先发一条低成本信息，观察三天。",
+  "bad_answer": "只有一行"
+}

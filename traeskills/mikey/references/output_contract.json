@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "modes": {
+    "one": {"paragraphs_max": 3, "chars_max": 200, "must_start_with": "action_or_judgment"},
+    "edit": {"lines": 2, "prefixes": ["改后：", "为什么："], "why_max_chars": 80},
+    "full": {"sections": ["判断", "依据", "动作", "风险边界"]}
+  },
+  "impolite": {
+    "require_quote_evidence": true,
+    "no_personality_judgment": true,
+    "allowed_evidence": ["她或用户的原话", "可见行为"]
+  },
+  "forbidden_phrases": [
+    "她在测试",
+    "她想让你追",
+    "她在求认可",
+    "她其实想说的是",
+    "你值得更好的",
+    "她配不上你",
+    "这种女生不要"
+  ]
+}

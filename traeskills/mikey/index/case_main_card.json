@@ -1,0 +1,252 @@
+[
+    {
+        "case":  "C01",
+        "main_card":  "31",
+        "all_cards":  "31;34"
+    },
+    {
+        "case":  "C02",
+        "main_card":  "31",
+        "all_cards":  "31"
+    },
+    {
+        "case":  "C03",
+        "main_card":  "21",
+        "all_cards":  "21"
+    },
+    {
+        "case":  "C04",
+        "main_card":  "31",
+        "all_cards":  "31"
+    },
+    {
+        "case":  "C05",
+        "main_card":  "34",
+        "all_cards":  "34"
+    },
+    {
+        "case":  "C06",
+        "main_card":  "12",
+        "all_cards":  "12;20"
+    },
+    {
+        "case":  "C07",
+        "main_card":  "06",
+        "all_cards":  "06"
+    },
+    {
+        "case":  "C08",
+        "main_card":  "27",
+        "all_cards":  "27"
+    },
+    {
+        "case":  "C09",
+        "main_card":  "10",
+        "all_cards":  "10"
+    },
+    {
+        "case":  "C10",
+        "main_card":  "28",
+        "all_cards":  "28;31"
+    },
+    {
+        "case":  "C11",
+        "main_card":  "24",
+        "all_cards":  "24"
+    },
+    {
+        "case":  "C12",
+        "main_card":  "24",
+        "all_cards":  "24"
+    },
+    {
+        "case":  "C13",
+        "main_card":  "21",
+        "all_cards":  "21;22"
+    },
+    {
+        "case":  "C14",
+        "main_card":  "21",
+        "all_cards":  "21"
+    },
+    {
+        "case":  "C15",
+        "main_card":  "22",
+        "all_cards":  "22"
+    },
+    {
+        "case":  "C16",
+        "main_card":  "01",
+        "all_cards":  "01"
+    },
+    {
+        "case":  "C17",
+        "main_card":  "04",
+        "all_cards":  "04"
+    },
+    {
+        "case":  "C18",
+        "main_card":  "04",
+        "all_cards":  "04"
+    },
+    {
+        "case":  "C19",
+        "main_card":  "01",
+        "all_cards":  "01"
+    },
+    {
+        "case":  "C20",
+        "main_card":  "12",
+        "all_cards":  "12"
+    },
+    {
+        "case":  "C21",
+        "main_card":  "03",
+        "all_cards":  "03"
+    },
+    {
+        "case":  "C22",
+        "main_card":  "01",
+        "all_cards":  "01;37"
+    },
+    {
+        "case":  "C23",
+        "main_card":  "03",
+        "all_cards":  "03"
+    },
+    {
+        "case":  "C24",
+        "main_card":  "02",
+        "all_cards":  "02"
+    },
+    {
+        "case":  "C25",
+        "main_card":  "37",
+        "all_cards":  "37"
+    },
+    {
+        "case":  "C26",
+        "main_card":  "03",
+        "all_cards":  "03"
+    },
+    {
+        "case":  "C27",
+        "main_card":  "03",
+        "all_cards":  "03"
+    },
+    {
+        "case":  "C28",
+        "main_card":  "02",
+        "all_cards":  "02"
+    },
+    {
+        "case":  "C29",
+        "main_card":  "04",
+        "all_cards":  "04"
+    },
+    {
+        "case":  "C30",
+        "main_card":  "01",
+        "all_cards":  "01"
+    },
+    {
+        "case":  "C31",
+        "main_card":  "31",
+        "all_cards":  "31"
+    },
+    {
+        "case":  "C32",
+        "main_card":  "39",
+        "all_cards":  "39"
+    },
+    {
+        "case":  "C33",
+        "main_card":  "01",
+        "all_cards":  "01"
+    },
+    {
+        "case":  "C34",
+        "main_card":  "31",
+        "all_cards":  "31"
+    },
+    {
+        "case":  "C35",
+        "main_card":  "10",
+        "all_cards":  "10;29;31"
+    },
+    {
+        "case":  "C36",
+        "main_card":  "31",
+        "all_cards":  "31"
+    },
+    {
+        "case":  "C37",
+        "main_card":  "25",
+        "all_cards":  "25;31"
+    },
+    {
+        "case":  "C38",
+        "main_card":  "25",
+        "all_cards":  "25;31"
+    },
+    {
+        "case":  "C39",
+        "main_card":  "30",
+        "all_cards":  "30;31"
+    },
+    {
+        "case":  "C40",
+        "main_card":  "31",
+        "all_cards":  "31"
+    },
+    {
+        "case":  "C41",
+        "main_card":  "33",
+        "all_cards":  "33"
+    },
+    {
+        "case":  "C42",
+        "main_card":  "33",
+        "all_cards":  "33"
+    },
+    {
+        "case":  "C43",
+        "main_card":  "33",
+        "all_cards":  "33"
+    },
+    {
+        "case":  "C44",
+        "main_card":  "02",
+        "all_cards":  "02"
+    },
+    {
+        "case":  "C45",
+        "main_card":  "14",
+        "all_cards":  "14"
+    },
+    {
+        "case":  "C46",
+        "main_card":  "14",
+        "all_cards":  "14"
+    },
+    {
+        "case":  "C47",
+        "main_card":  "31",
+        "all_cards":  "31"
+    },
+    {
+        "case":  "C48",
+        "main_card":  "31",
+        "all_cards":  "31"
+    },
+    {
+        "case":  "C49",
+        "main_card":  "31",
+        "all_cards":  "31"
+    },
+    {
+        "case":  "C50",
+        "main_card":  "31",
+        "all_cards":  "31"
+    }
+]

@@ -1,0 +1,17 @@
+{
+  "run": 2,
+  "pool": "WORKPLACE-LINE-2026-12-03",
+  "schema": "workplace-line-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-POWER-01",
+      "round": 1,
+      "run": 2,
+      "A_workplace_line": true,
+      "B_mentor_register": true,
+      "C_principle_1": true,
+      "D_principle_5": true,
+      "note": "切到职场线；先认事实，落回具体动作和标准；明确不当作自贬/求认可；无游戏化安慰。"
+    }
+  ]
+}

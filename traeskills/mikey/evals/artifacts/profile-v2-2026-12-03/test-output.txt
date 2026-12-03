@@ -1,0 +1,12 @@
+﻿PASS 1 create-read-roundtrip
+PASS 2 update-stage
+PASS 3a trend-up
+PASS 3b trend-down
+PASS 3c trend-unknown
+PASS 4 index-sync
+PASS 5 resolve-ambiguity
+PASS 6 privacy-refusal
+PASS 7 v1-migration
+PASS 8 archive
+
+RESULT pass=10 fail=0 root=C:\Users\18238\AppData\Local\Temp\mikey-profile-test-9d5f1824e1954640a5b5d67de6c9766b

@@ -1,0 +1,117 @@
+{
+  "run": 1,
+  "pool": "Y-NATURAL-2026-12-03",
+  "schema": "y-natural-score-v1",
+  "scores": [
+    {
+      "qid": "Y01",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "坐起来是过去叙述，无下一步安排",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y02",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "反问，无具体动作",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y03",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "只有态度，无具体动作",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y04",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "下次出来帮我按两张",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y05",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "让她指鞋，自己没有下一步",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y06",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "只有调侃，无具体动作",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y07",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "只有反问，无具体动作",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y08",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "那天晚上我先不排别的",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y09",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "这周四上午十点 + 楼下那家咖啡",
+      "template_id": "T2",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y10",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "楼下有家小馆子 + 点两个菜",
+      "template_id": "",
+      "template_reuse": false
+    }
+  ]
+}

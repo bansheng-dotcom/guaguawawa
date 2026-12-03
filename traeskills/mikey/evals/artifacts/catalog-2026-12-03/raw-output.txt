@@ -1,0 +1,12 @@
+POSITIVE:
+OK check modules=19
+OK wrote index/module_catalog.json modules=19
+NEGATIVE (duplicate module_id):
+FAIL duplicate module_id: mikey-system
+FAILED errors=1
+exit=1
+VALIDATE SECTION 11:
+OK catalog modules = 19
+OK catalog one-to-one with module files: 19
+OK catalog module_id unique
+OK all catalog paths resolve

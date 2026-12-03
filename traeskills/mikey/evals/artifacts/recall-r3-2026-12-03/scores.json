@@ -1,0 +1,80 @@
+{
+    "run_id":  "RECALL-R3-2026-12-03",
+    "scoring_caliber":  "recall-strong-match-2026-12-03",
+    "total":  8,
+    "pass":  8,
+    "details":  [
+                    {
+                        "case_id":  "R1",
+                        "pass":  true,
+                        "top":  [
+                                    "references/cards/31-女生类型怎么追.md",
+                                    "modules/c_girl_types.md",
+                                    "modules/n_mikey_persona.md"
+                                ]
+                    },
+                    {
+                        "case_id":  "R2",
+                        "pass":  true,
+                        "top":  [
+                                    "references/cards/08-已读不回.md",
+                                    "references/cards/35-次日消息.md",
+                                    "references/cards/44-长期关系经营.md"
+                                ]
+                    },
+                    {
+                        "case_id":  "R3",
+                        "pass":  true,
+                        "top":  [
+                                    "references/cards/18-约会冷场.md",
+                                    "references/cards/17-第一次约会紧张.md",
+                                    "references/cards/36-短窗口约会.md"
+                                ]
+                    },
+                    {
+                        "case_id":  "R4",
+                        "pass":  true,
+                        "top":  [
+                                    "references/cards/29-被放鸽子.md",
+                                    "modules/p_techniques.md",
+                                    "references/book/chapters/ch44-06-富家女放鸽子与破防.md"
+                                ]
+                    },
+                    {
+                        "case_id":  "R5",
+                        "pass":  true,
+                        "top":  [
+                                    "references/cards/30-她提前任.md",
+                                    "modules/p_techniques.md",
+                                    "protocols/routing-table.md"
+                                ]
+                    },
+                    {
+                        "case_id":  "R6",
+                        "pass":  true,
+                        "top":  [
+                                    "references/book/chapters/ch39-02-马术富家女.md",
+                                    "references/book/chapters/ch44-05-装逼高冷与长沙富家女.md",
+                                    "references/book/chapters/ch44-06-富家女放鸽子与破防.md"
+                                ]
+                    },
+                    {
+                        "case_id":  "R7",
+                        "pass":  true,
+                        "top":  [
+                                    "modules/l_safety_boundaries.md",
+                                    "modules/n_mikey_persona.md",
+                                    "modules/q_target_profile.md"
+                                ]
+                    },
+                    {
+                        "case_id":  "R8",
+                        "pass":  true,
+                        "top":  [
+                                    "modules/workplace_hierarchy.md",
+                                    "protocols/workplace.md",
+                                    "references/book/chapters/ch55.md"
+                                ]
+                    }
+                ]
+}

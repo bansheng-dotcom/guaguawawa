@@ -1,0 +1,13 @@
+{"case_id":"BOOT-01","exit":0,"output":"OK D:\\蛙蛙呱呱\\.tmp-test\\targets"}
+{"case_id":"BOOT-02","exit":0,"output":"BOOT targets=0"}
+{"case_id":"BOOT-03","exit":0,"output":"OK created D:\\蛙蛙呱呱\\.tmp-test\\targets\\测试甲.md"}
+{"case_id":"BOOT-04","exit":0,"output":"OK created D:\\蛙蛙呱呱\\.tmp-test\\targets\\测试乙.md"}
+{"case_id":"BOOT-05","exit":0,"output":"BOOT targets=2\r\n- 测试乙 | 邀约见面 | 兴趣 2 unknown | 上次  | 下一步 先别约\r\n- 测试甲 | 建立好感 | 兴趣 4 unknown | 上次  | 下一步 周五咖啡"}
+{"case_id":"BOOT-06","exit":0,"output":"OK logged type=verdict_given file=D:\\蛙蛙呱呱\\.tmp-test\\events.jsonl"}
+{"case_id":"BOOT-07","exit":0,"output":"OK logged type=outcome file=D:\\蛙蛙呱呱\\.tmp-test\\events.jsonl"}
+{"case_id":"BOOT-08","exit":0,"output":"BOOT targets=2\r\n- 测试乙 | 邀约见面 | 兴趣 2 unknown | 上次  | 下一步 先别约\r\n- 测试甲 | 建立好感 | 兴趣 4 unknown | 上次  | 下一步 周五咖啡\r\n- 事件 {\"ts\":\"2026-12-03 20:20\",\"type\":\"verdict_given\",\"code\":\"测试甲\",\"note\":\"加注\",\"result\":\"等她回\"}\r\n- 事件 {\"ts\":\"2026-12-03 20:20\",\"type\":\"outcome\",\"code\":\"测试甲\",\"note\":\"加注\",\"result\":\"她回了\"}"}
+{"case_id":"BOOT-09","exit":1,"output":"FAIL privacy: phone number not allowed in Note"}
+{"case_id":"BOOT-10","exit":0,"output":"RECALL references/cards/08-已读不回.md score=99\r\nRECALL references/book/chapters/ch63-02-月入4000捞女.md score=32\r\nRECALL references/book/chapters/ch57.md score=24"}
+{"case_id":"BOOT-11","exit":0,"output":"RECALL references/book/chapters/ch60-03-女网红案例.md score=20\r\nRECALL references/book/chapters/ch44-07-少妇离异.md score=16\r\nRECALL references/book/chapters/ch60-04-双案对比.md score=5"}
+{"case_id":"BOOT-12","exit":0,"output":"RECALL none"}
+{"case_id":"BOOT-13","exit":1,"output":"FAIL missing -Query"}

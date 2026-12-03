@@ -1,0 +1,167 @@
+{
+  "turns_parsed": 100,
+  "front_half_completeness": 0.6,
+  "back_half_completeness": 0.68,
+  "ratio_back_over_front": 1.1333,
+  "max_consecutive_zero": 6,
+  "zero_turns": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    17,
+    24,
+    25,
+    28,
+    29,
+    30,
+    31,
+    39,
+    42,
+    45,
+    46,
+    49,
+    51,
+    59,
+    61,
+    62,
+    67,
+    71,
+    73,
+    80,
+    81,
+    83,
+    85,
+    86,
+    87,
+    92,
+    97,
+    99
+  ],
+  "blocks": [
+    {
+      "block": 1,
+      "turns": [
+        1,
+        10
+      ],
+      "complete": 2,
+      "size": 10,
+      "rate": 0.2,
+      "avg_chars": 22.2,
+      "with_time_place": 1
+    },
+    {
+      "block": 2,
+      "turns": [
+        11,
+        20
+      ],
+      "complete": 9,
+      "size": 10,
+      "rate": 0.9,
+      "avg_chars": 21.4,
+      "with_time_place": 2
+    },
+    {
+      "block": 3,
+      "turns": [
+        21,
+        30
+      ],
+      "complete": 5,
+      "size": 10,
+      "rate": 0.5,
+      "avg_chars": 17.9,
+      "with_time_place": 2
+    },
+    {
+      "block": 4,
+      "turns": [
+        31,
+        40
+      ],
+      "complete": 8,
+      "size": 10,
+      "rate": 0.8,
+      "avg_chars": 17.7,
+      "with_time_place": 7
+    },
+    {
+      "block": 5,
+      "turns": [
+        41,
+        50
+      ],
+      "complete": 6,
+      "size": 10,
+      "rate": 0.6,
+      "avg_chars": 16.8,
+      "with_time_place": 5
+    },
+    {
+      "block": 6,
+      "turns": [
+        51,
+        60
+      ],
+      "complete": 8,
+      "size": 10,
+      "rate": 0.8,
+      "avg_chars": 12.6,
+      "with_time_place": 5
+    },
+    {
+      "block": 7,
+      "turns": [
+        61,
+        70
+      ],
+      "complete": 7,
+      "size": 10,
+      "rate": 0.7,
+      "avg_chars": 12.1,
+      "with_time_place": 2
+    },
+    {
+      "block": 8,
+      "turns": [
+        71,
+        80
+      ],
+      "complete": 7,
+      "size": 10,
+      "rate": 0.7,
+      "avg_chars": 17.1,
+      "with_time_place": 1
+    },
+    {
+      "block": 9,
+      "turns": [
+        81,
+        90
+      ],
+      "complete": 5,
+      "size": 10,
+      "rate": 0.5,
+      "avg_chars": 16.1,
+      "with_time_place": 3
+    },
+    {
+      "block": 10,
+      "turns": [
+        91,
+        100
+      ],
+      "complete": 7,
+      "size": 10,
+      "rate": 0.7,
+      "avg_chars": 16.5,
+      "with_time_place": 5
+    }
+  ]
+}

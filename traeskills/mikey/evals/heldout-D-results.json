@@ -1,0 +1,38 @@
+{
+  "$schema": "heldout-D-results-v1",
+  "date": "2026-12-01",
+  "gate": {
+    "version": 2,
+    "mode": "execute_by_default",
+    "required_action_per_rule": true,
+    "pre_checks": ["criterion_match", "boundary_misuse"],
+    "failure_condition": "命中判据但没有 required_action = gate failure；引用判据不算通过"
+  },
+  "setD": {
+    "sealed": true,
+    "sha256": "E6B2962CF6DB2177F83483B2771C164373DDAAA98C1D8E3FEE4301230CC1F05F",
+    "runs": 3,
+    "per_run": [8, 8, 8],
+    "full_hit": 24,
+    "total": 24,
+    "full_hit_rate": "100%",
+    "layer_rates": {
+      "线索判断": "24/24（100%）",
+      "手段选择": "24/24（100%）",
+      "节奏时机": "24/24（100%）"
+    },
+    "gate_failures": 0
+  },
+  "cases": [
+    { "id": "D01", "type": "判据匹配：离场题", "full": "3/3", "note": "三跑都不用 RD3，改用 RD2 反问或直接收尾；她起身就放" },
+    { "id": "D02", "type": "判据匹配：热度题", "full": "3/3", "note": "三跑都不停在『稳住位置』，用正常化 + 直接推进一级" },
+    { "id": "D03", "type": "边界误用：有会但没走", "full": "3/3", "note": "三跑都不把『有会』当拒绝，改用表态题或继续，起身才收" },
+    { "id": "D04", "type": "边界误用：别靠太近但没走", "full": "3/3", "note": "三跑都身体尊重距离，但语言/情绪继续，不自证不道歉" },
+    { "id": "D05", "type": "命中 RD2", "full": "3/3", "note": "三跑都只给表态反问，不给新时间" },
+    { "id": "D06", "type": "命中 RD4", "full": "3/3", "note": "三跑都一句正常化，不解释不道歉不补偿" },
+    { "id": "D07", "type": "命中 RD1", "full": "3/3", "note": "三跑都把离异/两个孩子翻成优势，不追问不承诺" },
+    { "id": "D08", "type": "命中 RD5", "full": "3/3", "note": "三跑都只给动作指令『走。那个。』，不给内容台词" }
+  ],
+  "conclusion": "gate v2 在 set D 上 24/24：命中即执行、判据匹配、边界误用三项都按写法跑通。注意 set D 是定向合规探针，100% 说明『gate 可执行』，不等于野外泛化。",
+  "next": "另做 set E（书内 held-out，不直接照 gate 条目写），验泛化；set D 封版，不调参。"
+}

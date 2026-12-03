@@ -1,0 +1,294 @@
+{
+  "summary": {
+    "n": 4,
+    "cases": 31,
+    "cards": 48,
+    "mean_max_containment": 0.0172,
+    "median_max_containment": 0.0146,
+    "max_containment": 0.0365,
+    "count_ge_030": 0,
+    "count_ge_050": 0,
+    "note": "containment = question n-grams also present in a card / question n-grams; 4-gram, punctuation removed."
+  },
+  "rows": [
+    {
+      "id": "H01",
+      "title": "身高开场与“官方”标签的连续测试",
+      "source": "ch60-02 回合1-3",
+      "max_containment": 0.0117,
+      "max_jaccard": 0.0034,
+      "top_card": "09-只回嗯哦哈哈",
+      "flag": "ok"
+    },
+    {
+      "id": "H02",
+      "title": "“带两双鞋”的温柔施压",
+      "source": "ch60-02 回合5-6",
+      "max_containment": 0.0085,
+      "max_jaccard": 0.0007,
+      "top_card": "48-反默认五条",
+      "flag": "ok"
+    },
+    {
+      "id": "H03",
+      "title": "第一次约会牵手被挡后的不解释",
+      "source": "ch62-01 回合2、8、11",
+      "max_containment": 0.0234,
+      "max_jaccard": 0.0067,
+      "top_card": "17-第一次约会紧张",
+      "flag": "ok"
+    },
+    {
+      "id": "H05",
+      "title": "闺蜜的“坏男人”测试与主动退场",
+      "source": "ch62-02 回合2、5",
+      "max_containment": 0.0299,
+      "max_jaccard": 0.0021,
+      "top_card": "47-节奏校准",
+      "flag": "ok"
+    },
+    {
+      "id": "H06",
+      "title": "私密空间里的僵硬与“吃豆腐”",
+      "source": "ch41 回合9-12",
+      "max_containment": 0.0058,
+      "max_jaccard": 0.0022,
+      "top_card": "03-被当销售",
+      "flag": "ok"
+    },
+    {
+      "id": "H07",
+      "title": "语音里的男人声音与电话转场",
+      "source": "ch20 回合6-8",
+      "max_containment": 0.0125,
+      "max_jaccard": 0.0041,
+      "top_card": "26-关系降温",
+      "flag": "ok"
+    },
+    {
+      "id": "H08",
+      "title": "A9富婆拒绝电话后的翻篇",
+      "source": "ch44-04 回合4-5",
+      "max_containment": 0.0197,
+      "max_jaccard": 0.0072,
+      "top_card": "09-只回嗯哦哈哈",
+      "flag": "ok"
+    },
+    {
+      "id": "H09",
+      "title": "收尾后她写小作文，他发好人卡",
+      "source": "ch22 收尾后框架切换",
+      "max_containment": 0.0117,
+      "max_jaccard": 0.004,
+      "top_card": "17-第一次约会紧张",
+      "flag": "ok"
+    },
+    {
+      "id": "H10",
+      "title": "13分钟电话把“到时候看”敲成一点半",
+      "source": "ch26 直播20电话案例",
+      "max_containment": 0.0071,
+      "max_jaccard": 0.0021,
+      "top_card": "03-被当销售",
+      "flag": "ok"
+    },
+    {
+      "id": "H11",
+      "title": "性经历试探与“看心情”",
+      "source": "ch41 回合3-5",
+      "max_containment": 0.0325,
+      "max_jaccard": 0.0086,
+      "top_card": "22-转场后变冷",
+      "flag": "ok"
+    },
+    {
+      "id": "H12",
+      "title": "“不要诈尸”到“没有边界感”的断裂",
+      "source": "ch65 前九步复盘",
+      "max_containment": 0.0141,
+      "max_jaccard": 0.0031,
+      "top_card": "08-已读不回",
+      "flag": "ok"
+    },
+    {
+      "id": "H13",
+      "title": "“你一无是处”与一百块酒店",
+      "source": "ch54 深圳富家女",
+      "max_containment": 0.0138,
+      "max_jaccard": 0.0044,
+      "top_card": "30-她提前任",
+      "flag": "ok"
+    },
+    {
+      "id": "H14",
+      "title": "收尾后没赋格，她发来关系质疑",
+      "source": "ch54 舞蹈生案例",
+      "max_containment": 0.0143,
+      "max_jaccard": 0.0025,
+      "top_card": "10-聊得热约不出来",
+      "flag": "ok"
+    },
+    {
+      "id": "H15",
+      "title": "“你这样问我不舒服”的定义权争夺",
+      "source": "ch51 直播55富家女案例",
+      "max_containment": 0.022,
+      "max_jaccard": 0.0062,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "H16",
+      "title": "三年只当朋友，她终于说“找一天吧”",
+      "source": "ch57 三年战线案例",
+      "max_containment": 0.0261,
+      "max_jaccard": 0.0079,
+      "top_card": "27-养鱼投资失衡",
+      "flag": "ok"
+    },
+    {
+      "id": "H17",
+      "title": "“那不是约炮是什么呢”之后的停止",
+      "source": "ch44-07 回合3-4",
+      "max_containment": 0.0069,
+      "max_jaccard": 0.002,
+      "top_card": "03-被当销售",
+      "flag": "ok"
+    },
+    {
+      "id": "H18",
+      "title": "甜妹外表与御姐说话的赋格",
+      "source": "ch44-07 回合5-6",
+      "max_containment": 0.0137,
+      "max_jaccard": 0.0015,
+      "top_card": "39-渠道与资源",
+      "flag": "ok"
+    },
+    {
+      "id": "H19",
+      "title": "“你家狗真金贵”与98块的衣服",
+      "source": "ch44-06 回合2-4",
+      "max_containment": 0.0116,
+      "max_jaccard": 0.0019,
+      "top_card": "48-反默认五条",
+      "flag": "ok"
+    },
+    {
+      "id": "H20",
+      "title": "隔月拍一拍，她说“正好想看你狗”",
+      "source": "ch44-04 回合8、10",
+      "max_containment": 0.0141,
+      "max_jaccard": 0.0023,
+      "top_card": "31-女生类型怎么追",
+      "flag": "ok"
+    },
+    {
+      "id": "H21",
+      "title": "“我很吵”与麦当劳转场",
+      "source": "ch44-05 回合2、4、9",
+      "max_containment": 0.0146,
+      "max_jaccard": 0.0043,
+      "top_card": "17-第一次约会紧张",
+      "flag": "ok"
+    },
+    {
+      "id": "H22",
+      "title": "凌晨两点半的“别发疯”与52分钟电话",
+      "source": "ch44-08 回合3-5",
+      "max_containment": 0.0365,
+      "max_jaccard": 0.012,
+      "top_card": "31-女生类型怎么追",
+      "flag": "ok"
+    },
+    {
+      "id": "H23",
+      "title": "超模说“我还没喝完”",
+      "source": "ch44-09 回合3、7",
+      "max_containment": 0.0125,
+      "max_jaccard": 0.0041,
+      "top_card": "17-第一次约会紧张",
+      "flag": "ok"
+    },
+    {
+      "id": "H24",
+      "title": "“我每一任前女友都是舞蹈生”",
+      "source": "ch61-02 回合1、6、7",
+      "max_containment": 0.0164,
+      "max_jaccard": 0.0045,
+      "top_card": "11-不随便见网友",
+      "flag": "ok"
+    },
+    {
+      "id": "H25",
+      "title": "“你加了几个人的微信”与想找王总",
+      "source": "ch63-02 回合2-4、8",
+      "max_containment": 0.0195,
+      "max_jaccard": 0.0059,
+      "top_card": "10-聊得热约不出来",
+      "flag": "ok"
+    },
+    {
+      "id": "H26",
+      "title": "年龄猜谜与星座互猜",
+      "source": "ch64-03 回合5-6",
+      "max_containment": 0.0242,
+      "max_jaccard": 0.0045,
+      "top_card": "40-网聊系统",
+      "flag": "ok"
+    },
+    {
+      "id": "H27",
+      "title": "街头被问“有人在拍吗”",
+      "source": "ch35-04 回合4-9",
+      "max_containment": 0.0222,
+      "max_jaccard": 0.0035,
+      "top_card": "34-框架与废测",
+      "flag": "ok"
+    },
+    {
+      "id": "H28",
+      "title": "“12点就走”与“可是酒没喝完”",
+      "source": "ch61-04 回合4-6",
+      "max_containment": 0.0137,
+      "max_jaccard": 0.0043,
+      "top_card": "17-第一次约会紧张",
+      "flag": "ok"
+    },
+    {
+      "id": "H29",
+      "title": "“你为什么要跟我来”与“我好无聊”",
+      "source": "ch64-05 回合1、2、5",
+      "max_containment": 0.0156,
+      "max_jaccard": 0.0042,
+      "top_card": "05-她说有男朋友",
+      "flag": "ok"
+    },
+    {
+      "id": "H30",
+      "title": "手汗话题变成吃醋游戏",
+      "source": "ch64-06 回合2",
+      "max_containment": 0.015,
+      "max_jaccard": 0.0044,
+      "top_card": "17-第一次约会紧张",
+      "flag": "ok"
+    },
+    {
+      "id": "H31",
+      "title": "“你就是想跟我间接接吻吧”",
+      "source": "ch64-06 回合3、5",
+      "max_containment": 0.0152,
+      "max_jaccard": 0.0025,
+      "top_card": "38-底层认知总卡",
+      "flag": "ok"
+    },
+    {
+      "id": "H32",
+      "title": "“你真的是PUA大师”与“我永远不相信人”",
+      "source": "ch40-03 回合1、4",
+      "max_containment": 0.029,
+      "max_jaccard": 0.0033,
+      "top_card": "48-反默认五条",
+      "flag": "ok"
+    }
+  ]
+}

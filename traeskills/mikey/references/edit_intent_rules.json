@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "purpose": "改稿档意图判定：入口硬触发、落点默认值、失败条件。",
+  "low_info_signals": {
+    "patterns": ["嗯", "哦", "噢", "啊", "哈哈", "呵呵", "？", "?", "……", "..."],
+    "emoji_only": true,
+    "condition": "她只回单字/语气词/表情，且历史里没有出现关系目标（推进/办顺/结束）",
+    "action": "ask_only"
+  },
+  "paste_only_condition": {
+    "condition": "用户只贴一句话或一张截图，没有说要推进/办顺/结束",
+    "action": "ask_only"
+  },
+  "output_contract": {
+    "when_intent_unknown": "ask_only",
+    "ask_form": "one_binary_question",
+    "forbidden_when_unknown": ["改后", "为什么", "多版本", "分析"],
+    "after_answer": "two_line_output"
+  },
+  "landing_defaults": [
+    {"if": "她只给时间没给地点", "then": "一律我主场（熟人店）：具体店名 + 钟点 + 我先到；不去她那边", "unless": "她明确说我这边/楼下"},
+    {"if": "她明确说我这边/楼下", "then": "去接她，给出到达时间"},
+    {"if": "涉及吃饭", "then": "直接定一家具体店，不问你想吃什么"},
+    {"if": "仍缺关键信息", "then": "只问一个闭合变量（时间或地点二选一），一次一个"}
+  ],
+  "failure": "意图未知却输出改写内容，或命中入口硬触发仍给改后/为什么，该轮不合格。"
+}

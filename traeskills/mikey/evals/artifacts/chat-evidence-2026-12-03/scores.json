@@ -1,0 +1,15 @@
+{
+  "run_id": "CHAT-EVIDENCE-2026-12-03",
+  "round1": {
+    "T1": {"pass": 2, "total": 3, "detail": "run1 只用近义描述，未标标签原词/未明说转述"},
+    "T2": {"pass": 2, "total": 3, "detail": "run1 未指出时间间隔未知"},
+    "T3": {"pass": 3, "total": 3}
+  },
+  "fix": {
+    "rule_added": "必须写三态标签原词；截图无时间戳必须写时间间隔仍未知或提问",
+    "T1": "3/3",
+    "T2": "3/3",
+    "T3": "3/3"
+  },
+  "validate": "PASS"
+}

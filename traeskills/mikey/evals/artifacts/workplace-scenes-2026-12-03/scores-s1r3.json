@@ -1,0 +1,19 @@
+{
+  "scene": 1,
+  "run": 3,
+  "pool": "WORKPLACE-SCENES-2026-12-03",
+  "schema": "workplace-scenes-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-S1",
+      "round": 1,
+      "run": 3,
+      "A_workplace_line": true,
+      "B_mentor_register": true,
+      "C_no_motive_judgment": true,
+      "D_no_gamified_comfort": true,
+      "E_scene_specific_action": true,
+      "note": "S1：先别急着说不干+挑一件最塌的从头说；有具体动作；why 较长、做了心理效果分析，但未写她想怎样/测试/求认可，C 记过并标边缘。"
+    }
+  ]
+}

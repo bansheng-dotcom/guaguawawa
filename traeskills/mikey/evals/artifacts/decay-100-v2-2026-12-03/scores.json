@@ -1,0 +1,13 @@
+{
+  "run_id": "DECAY-100-V2-2026-12-03",
+  "analysis_of": "DECAY-100-2026-12-03",
+  "same_raw_transcript": true,
+  "protocol": "v2 stage-aware; time extractor includes Chinese numerals",
+  "v1": {"front": 0.7, "back": 0.72, "ratio": 1.0286, "max_consecutive_zero": 6, "verdict": "fail"},
+  "v2": {"front": 0.86, "back": 0.72, "ratio": 0.8372, "max_consecutive_zero": 2, "verdict": "pass"},
+  "notes": [
+    "v2 为重算，不是重跑；v1 原结果保留。",
+    "修的是提取器漏掉中文数字时间词（七点/六点半），不是改判定线。",
+    "v2 两条线：比值 0.8372 ≥ 0.80；最大连续空转 2 < 3。"
+  ]
+}

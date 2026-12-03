@@ -1,0 +1,2931 @@
+{
+  "schema": "mikey-sources-v1",
+  "count": 225,
+  "sources": [
+    {
+      "source_id": "references/book/chapters/ch01",
+      "sha256": "75903910c8e5735e544449bc691b4e4ba32cdf7811436fd76dbfcb74d57b60bb",
+      "size_bytes": 33965,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch01.md"
+        }
+      ],
+      "path": "references/book/chapters/ch01.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch02",
+      "sha256": "41b17b4ca46a651dfc12785ba4c773b4f3ed5b07d8fc0bb1d0e4366b806acd9c",
+      "size_bytes": 37977,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch02.md"
+        }
+      ],
+      "path": "references/book/chapters/ch02.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch03",
+      "sha256": "3ddaa127e5375b2032318edbd4d0d560bad66dd76542b59ccd197f56e9270461",
+      "size_bytes": 88304,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch03.md"
+        }
+      ],
+      "path": "references/book/chapters/ch03.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch04",
+      "sha256": "a21708d942d99ee507c469a76fddcb2b9c5692216224f52a3f36101195539203",
+      "size_bytes": 31793,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch04.md"
+        }
+      ],
+      "path": "references/book/chapters/ch04.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch05",
+      "sha256": "4f8a549b687afc7f0805f10ecb4df3685ef85a2aefefada1acbf6c25bc070108",
+      "size_bytes": 37083,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch05.md"
+        }
+      ],
+      "path": "references/book/chapters/ch05.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch06",
+      "sha256": "7f3ed143c779ce88a8630cd22c504871d14a1fe44d27a6595f2b20f12a9ae084",
+      "size_bytes": 40995,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch06.md"
+        }
+      ],
+      "path": "references/book/chapters/ch06.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch07",
+      "sha256": "8333f39d1feb023a3d73d2167fa895246eb64ca78a7e6af1696d4d654d271a9a",
+      "size_bytes": 14030,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch07.md"
+        }
+      ],
+      "path": "references/book/chapters/ch07.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch08",
+      "sha256": "f83cc2fb8cbf8c1c4214b929f210a52c8e709172e377f00f25865a9155422f97",
+      "size_bytes": 41756,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch08.md"
+        }
+      ],
+      "path": "references/book/chapters/ch08.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch09",
+      "sha256": "6200f8f472658ab7f96ab8ca8506289242cb1b3791b9ada402f582cef9bd0c85",
+      "size_bytes": 35312,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch09.md"
+        }
+      ],
+      "path": "references/book/chapters/ch09.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch10",
+      "sha256": "280660edb30da46d538ae517a4728f3596b10748269990a2015d181dc6c49805",
+      "size_bytes": 77590,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch10.md"
+        }
+      ],
+      "path": "references/book/chapters/ch10.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch11",
+      "sha256": "ff6db82511931ea680869f134c077b8ab345027cdaef027bb3eb7c760dd2d7c4",
+      "size_bytes": 38679,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch11.md"
+        }
+      ],
+      "path": "references/book/chapters/ch11.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch12",
+      "sha256": "d0c8f880febf16face53a4692825ffbbf9e7a49500d5070f824e1c6bb101aa87",
+      "size_bytes": 34505,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch12.md"
+        }
+      ],
+      "path": "references/book/chapters/ch12.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch13",
+      "sha256": "1de7e0dc5cca25f9fa2032841cc26fd9a8e8260d216e5d47f9ce542e8b7e2638",
+      "size_bytes": 35588,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch13.md"
+        }
+      ],
+      "path": "references/book/chapters/ch13.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch14",
+      "sha256": "5fa898f80d38b50c372a2bb13f2d09ac8db71a1cd7050a148c024a90810f1f86",
+      "size_bytes": 32501,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch14.md"
+        }
+      ],
+      "path": "references/book/chapters/ch14.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch15",
+      "sha256": "85097745a97b8b4b8f6fb7c9ff49be193f19b4d40ecd2fe4b289daa1cab151ad",
+      "size_bytes": 35445,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch15.md"
+        }
+      ],
+      "path": "references/book/chapters/ch15.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch16",
+      "sha256": "4e68ef5722f977a1a0f9b77e0330a118caf45746750ac419bff3840a8d4add9d",
+      "size_bytes": 29298,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch16.md"
+        }
+      ],
+      "path": "references/book/chapters/ch16.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch17",
+      "sha256": "a4661d8458d84cef8f3472c136f7da64829b8e4994f91b3ef07ecf31ea3f3c79",
+      "size_bytes": 47489,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch17.md"
+        }
+      ],
+      "path": "references/book/chapters/ch17.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch18",
+      "sha256": "1eb2d97b5e412e1f0c0ed1d7057abc0689dfa61b191c774501ba900b49942ac8",
+      "size_bytes": 28036,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch18.md"
+        }
+      ],
+      "path": "references/book/chapters/ch18.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch19",
+      "sha256": "60ed63367e67f6a07582534003406b4682e12bcb2899b8075de7b4fa18405027",
+      "size_bytes": 34328,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch19.md"
+        }
+      ],
+      "path": "references/book/chapters/ch19.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch20",
+      "sha256": "0160937bf4a8b2c563df676063c35f2e69d2ec9cf349ce23717e0ad2a42bfc46",
+      "size_bytes": 52007,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch20.md"
+        }
+      ],
+      "path": "references/book/chapters/ch20.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch21",
+      "sha256": "d17d2ff55d23153f72b855ee8687b9c3e7e903092945a690565d96401ff16ce4",
+      "size_bytes": 41769,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch21.md"
+        }
+      ],
+      "path": "references/book/chapters/ch21.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch22",
+      "sha256": "5fe2aa64a1472b5b14f65c7be4ff57f9697a2608411db652017764b482c09189",
+      "size_bytes": 42618,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch22.md"
+        }
+      ],
+      "path": "references/book/chapters/ch22.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch23",
+      "sha256": "fd5ba1b82543ba03a06aaa424613440a87925f65965baecb27df546b35b14c1f",
+      "size_bytes": 41532,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch23.md"
+        }
+      ],
+      "path": "references/book/chapters/ch23.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch24",
+      "sha256": "354a1fd7f33730d13f3a709eb6772a325479d7a078fb49177ea2ef46b8878566",
+      "size_bytes": 99828,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch24.md"
+        }
+      ],
+      "path": "references/book/chapters/ch24.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch25",
+      "sha256": "fc61ed3343579979989bc8505ebf9a778d68f20252a63e30186fbc12ac50ff43",
+      "size_bytes": 108229,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch25.md"
+        }
+      ],
+      "path": "references/book/chapters/ch25.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch26",
+      "sha256": "7193a8feaf7a4de0b11e7f034189eaa16b602df3e46cd80db240826521becda6",
+      "size_bytes": 34276,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch26.md"
+        }
+      ],
+      "path": "references/book/chapters/ch26.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch27",
+      "sha256": "889dd65cfd066f171dc2ba5c910de95374ec15f7ae75f7b4c5d975de9d581499",
+      "size_bytes": 26498,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch27.md"
+        }
+      ],
+      "path": "references/book/chapters/ch27.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch28",
+      "sha256": "37692b338ef7833029e01f51a1db028042d2f6c70f70de79b0965979d105d821",
+      "size_bytes": 28418,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch28.md"
+        }
+      ],
+      "path": "references/book/chapters/ch28.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch29",
+      "sha256": "55242a4a5f8e3c4de9021f0ccb0bef9c742ff6e41bcc60ddd2d3713179dd6061",
+      "size_bytes": 26784,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch29.md"
+        }
+      ],
+      "path": "references/book/chapters/ch29.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch30",
+      "sha256": "fbb868cb9b889134b420ed0a8c36a9093b06100b427dc2d533b277626d0e9a77",
+      "size_bytes": 31024,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch30.md"
+        }
+      ],
+      "path": "references/book/chapters/ch30.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch31",
+      "sha256": "6bb9bdfd955a8ec6f660e8a6c7806eaafc4bed95eb1833ebc262c39496d3d235",
+      "size_bytes": 45995,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch31.md"
+        }
+      ],
+      "path": "references/book/chapters/ch31.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch32",
+      "sha256": "afb621ad0d2ed3d22bdb2bcddb64a1c206312192f443735ca6e270661e7e0d8d",
+      "size_bytes": 32592,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch32.md"
+        }
+      ],
+      "path": "references/book/chapters/ch32.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch33-01-松弛感原理",
+      "sha256": "0a7912283fb2c7b9e959047f0c7e4892c9d651044ade1e046f1cdc1f328d0df4",
+      "size_bytes": 14743,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch33-01-松弛感原理.md"
+        }
+      ],
+      "path": "references/book/chapters/ch33-01-松弛感原理.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch33-02-学生vsMike案例",
+      "sha256": "f0fb8916613bdf70337b0b0ec98a162e73dfedf0d8b1242dad50da581d79c7f7",
+      "size_bytes": 48568,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch33-02-学生vsMike案例.md"
+        }
+      ],
+      "path": "references/book/chapters/ch33-02-学生vsMike案例.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch33-03-核心技法与收束",
+      "sha256": "109ca2060213cd11b882a7aa1acc9214a9a1b410182442ffeb3c06daa3bf937a",
+      "size_bytes": 43711,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch33-03-核心技法与收束.md"
+        }
+      ],
+      "path": "references/book/chapters/ch33-03-核心技法与收束.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch33",
+      "sha256": "a1e96aab446de1ffc8e20a4c9e368a51eca477fdbe6637c57aaf4079a9293cdc",
+      "size_bytes": 783,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch33.md"
+        }
+      ],
+      "path": "references/book/chapters/ch33.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch34",
+      "sha256": "2f562b1f529bab2ead331872bbe64de9cd58ca49b04e2234749895973c3c87ff",
+      "size_bytes": 75577,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch34.md"
+        }
+      ],
+      "path": "references/book/chapters/ch34.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch35-01-场景总纲",
+      "sha256": "e75d905640f5f2efbf0f0c6e4921bb65c6b89c10c5c725b9978bbca1d2a7bac9",
+      "size_bytes": 12973,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch35-01-场景总纲.md"
+        }
+      ],
+      "path": "references/book/chapters/ch35-01-场景总纲.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch35-02-黑客帝国女",
+      "sha256": "de6c2491ebbbb2c4bf9c3502f6631e6b3aeac7cddb294f821ab9c329475c8fc6",
+      "size_bytes": 11972,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch35-02-黑客帝国女.md"
+        }
+      ],
+      "path": "references/book/chapters/ch35-02-黑客帝国女.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch35-03-松弛感笑话",
+      "sha256": "dc6fff7ce66e589acc3e5f3e72bf02782f02500252e3a5126b57377de22af9c0",
+      "size_bytes": 8029,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch35-03-松弛感笑话.md"
+        }
+      ],
+      "path": "references/book/chapters/ch35-03-松弛感笑话.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch35-04-遂宁妹自然搭讪",
+      "sha256": "ac52f12a3529a175302e262536a079a8a030059e78d8aa0f881df1eb70a0b0f9",
+      "size_bytes": 11425,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch35-04-遂宁妹自然搭讪.md"
+        }
+      ],
+      "path": "references/book/chapters/ch35-04-遂宁妹自然搭讪.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch35-05-上钩点",
+      "sha256": "e35ac70f23089942259338347cd24103a848b26ab15c1a3254a51d32115f510d",
+      "size_bytes": 20287,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch35-05-上钩点.md"
+        }
+      ],
+      "path": "references/book/chapters/ch35-05-上钩点.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch35-06-三天松弛感",
+      "sha256": "83b42e94706ddf4de4912d071539dc0194fa7e431c32a01c9e84bceaabb651a1",
+      "size_bytes": 11553,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch35-06-三天松弛感.md"
+        }
+      ],
+      "path": "references/book/chapters/ch35-06-三天松弛感.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch35-07-松弛感秘诀",
+      "sha256": "e751aa39a4c3e301dcb9c03853cea889ce9217cf105a1360f81ab5d0bb302a46",
+      "size_bytes": 42794,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch35-07-松弛感秘诀.md"
+        }
+      ],
+      "path": "references/book/chapters/ch35-07-松弛感秘诀.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch35",
+      "sha256": "72fb3e2de0c776fdd5285637817894508226e85c39022ae6401a87c4fb170fc7",
+      "size_bytes": 1138,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch35.md"
+        }
+      ],
+      "path": "references/book/chapters/ch35.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch36-01-强行为线索总论",
+      "sha256": "6a01e08d58166dfd12474287cd9fe1d9b6eebe1907403e1d6c4cd945e5d197bd",
+      "size_bytes": 26328,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch36-01-强行为线索总论.md"
+        }
+      ],
+      "path": "references/book/chapters/ch36-01-强行为线索总论.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch36-02-销售员语速",
+      "sha256": "ce4b3dd931270fa07b35a0131bb7ff2851bd6337a4e0584ec7c6c82436877fc3",
+      "size_bytes": 63060,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch36-02-销售员语速.md"
+        }
+      ],
+      "path": "references/book/chapters/ch36-02-销售员语速.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch36-03-坚定感缺失",
+      "sha256": "5b8f855250fc990f3fb500cebb63ab5035d9d37e0c197bce2b817e11a63891c4",
+      "size_bytes": 59158,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch36-03-坚定感缺失.md"
+        }
+      ],
+      "path": "references/book/chapters/ch36-03-坚定感缺失.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch36",
+      "sha256": "98d5ec36d28836a7de1ad61923afb56ebd98b4460d357674b68d869786e43460",
+      "size_bytes": 773,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch36.md"
+        }
+      ],
+      "path": "references/book/chapters/ch36.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch37-01-舒适感vs吸引力",
+      "sha256": "b454e5ad498378b709695a5ce5d675c20ccdc9655f90ee75c6bded3751f72a0d",
+      "size_bytes": 17640,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch37-01-舒适感vs吸引力.md"
+        }
+      ],
+      "path": "references/book/chapters/ch37-01-舒适感vs吸引力.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch37-02-太古里十连搭",
+      "sha256": "7cad8e50f43e377d2f09f956a096b476a2c03315a4d6708a87ae1c24d5a5fd58",
+      "size_bytes": 50318,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch37-02-太古里十连搭.md"
+        }
+      ],
+      "path": "references/book/chapters/ch37-02-太古里十连搭.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch37-03-西装正妹与亲和力",
+      "sha256": "36971e46bc7e895aabb9910e7cdf0b864a07a50e5c5d2ee1e437be9ccb8bd5a5",
+      "size_bytes": 41339,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch37-03-西装正妹与亲和力.md"
+        }
+      ],
+      "path": "references/book/chapters/ch37-03-西装正妹与亲和力.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch37",
+      "sha256": "73c4c909a021589ada03d23486f52498e30b75864e3852fc96f19675346691ec",
+      "size_bytes": 812,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch37.md"
+        }
+      ],
+      "path": "references/book/chapters/ch37.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch38",
+      "sha256": "fd15d4c77924f3c0bcc182f0cf50e9acbadd89080baff86c5b6146ee2294b574",
+      "size_bytes": 71842,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch38.md"
+        }
+      ],
+      "path": "references/book/chapters/ch38.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch39-01-四阶段框架",
+      "sha256": "9701519bea3d85d9c1cf8c7b548fd14c9a39073692b5336179f542edb53579ef",
+      "size_bytes": 23514,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch39-01-四阶段框架.md"
+        }
+      ],
+      "path": "references/book/chapters/ch39-01-四阶段框架.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch39-02-马术富家女",
+      "sha256": "d8a120f6f407b2487562c44392c69ed639669e2ebd4a7cc6cb03d48ec9eb9fd5",
+      "size_bytes": 54016,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch39-02-马术富家女.md"
+        }
+      ],
+      "path": "references/book/chapters/ch39-02-马术富家女.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch39-03-核心技法与小结",
+      "sha256": "e2e071265f50c223a8a228c769715e16d1c7b701f3cecce964866f1358580f7b",
+      "size_bytes": 28386,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch39-03-核心技法与小结.md"
+        }
+      ],
+      "path": "references/book/chapters/ch39-03-核心技法与小结.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch39",
+      "sha256": "c32586a0ea537b8e183c909d3e9a2871210bdfaf016bbb9a260298622c17b9c8",
+      "size_bytes": 785,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch39.md"
+        }
+      ],
+      "path": "references/book/chapters/ch39.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch40-01-阴阳理论",
+      "sha256": "62680eeec9c53c9da31d2cb4b1eecc49c0ed271f04d2e8541bb81690a344adb7",
+      "size_bytes": 13376,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch40-01-阴阳理论.md"
+        }
+      ],
+      "path": "references/book/chapters/ch40-01-阴阳理论.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch40-02-阳属性操作",
+      "sha256": "8bb015f34defc30a5fb8ff9f14c0bd4adace8b0b6a5b7ac765c9b12dc28f36bd",
+      "size_bytes": 45675,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch40-02-阳属性操作.md"
+        }
+      ],
+      "path": "references/book/chapters/ch40-02-阳属性操作.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch40-03-案例-社交圈基础",
+      "sha256": "c21dcf32bc9598745945839b9a6e16539fd38d6594b40c1cdf9e5ac02b1fcc73",
+      "size_bytes": 16094,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch40-03-案例-社交圈基础.md"
+        }
+      ],
+      "path": "references/book/chapters/ch40-03-案例-社交圈基础.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch40-04-案例-街头即时约会",
+      "sha256": "6e367c0dac273fe26243587d65d486bfbc8a6297f0a945ccc1847df879a54bb1",
+      "size_bytes": 14011,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch40-04-案例-街头即时约会.md"
+        }
+      ],
+      "path": "references/book/chapters/ch40-04-案例-街头即时约会.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch40-05-案例-街头拦停收尾",
+      "sha256": "7a979bb7240f2c0bcfc8c095c21d6537f0d12c3bbb068e90041a8aeb809ea834",
+      "size_bytes": 19359,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch40-05-案例-街头拦停收尾.md"
+        }
+      ],
+      "path": "references/book/chapters/ch40-05-案例-街头拦停收尾.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch40",
+      "sha256": "4c2fc4a960802e64fe40a159046341d4073c52bd34a6c69be225eec667cef9c1",
+      "size_bytes": 989,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch40.md"
+        }
+      ],
+      "path": "references/book/chapters/ch40.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch41",
+      "sha256": "f312ecc214fe45e8422ae507da127d461d6a392a6db6d8f4104be941b62c6c02",
+      "size_bytes": 82740,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch41.md"
+        }
+      ],
+      "path": "references/book/chapters/ch41.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch42",
+      "sha256": "b114e19819b1bbb7d6fb684dd0af397276e9ec99c6b68d0145afd8b36a532c36",
+      "size_bytes": 40987,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch42.md"
+        }
+      ],
+      "path": "references/book/chapters/ch42.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch43",
+      "sha256": "f7056e591cb2492bf0867578a0dd7bd4612a568f580b0a3123a0c21c28a68ca0",
+      "size_bytes": 98105,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch43.md"
+        }
+      ],
+      "path": "references/book/chapters/ch43.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch44-01-总览速查",
+      "sha256": "c60af7fd896b3cd7a587c9908e53c97dddc194993060961e12b9053c4f770bd3",
+      "size_bytes": 2946,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch44-01-总览速查.md"
+        }
+      ],
+      "path": "references/book/chapters/ch44-01-总览速查.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch44-02-假兴趣女",
+      "sha256": "15bde9d2c0f93ee1a9b63cf00d94a90bad62b86e83ce6e04f19861fe2f9877e3",
+      "size_bytes": 6736,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch44-02-假兴趣女.md"
+        }
+      ],
+      "path": "references/book/chapters/ch44-02-假兴趣女.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch44-03-保守女",
+      "sha256": "42e9b167b156270993bb7482866521f1a798c5c610b20eb00d31301999d5f43c",
+      "size_bytes": 3972,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch44-03-保守女.md"
+        }
+      ],
+      "path": "references/book/chapters/ch44-03-保守女.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch44-04-A9富婆",
+      "sha256": "c39a3330c9b94829fd9b3c352f5c20d12219243b4ca748c5143b835a901bacf8",
+      "size_bytes": 56751,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch44-04-A9富婆.md"
+        }
+      ],
+      "path": "references/book/chapters/ch44-04-A9富婆.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch44-05-装逼高冷与长沙富家女",
+      "sha256": "f354a53afb15661e959df7904e926a8e32bd7014f57e13eb852011074159f15b",
+      "size_bytes": 33465,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch44-05-装逼高冷与长沙富家女.md"
+        }
+      ],
+      "path": "references/book/chapters/ch44-05-装逼高冷与长沙富家女.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch44-06-富家女放鸽子与破防",
+      "sha256": "ee72162089687ebf04fbc5db8fa6121a5a8af1c7d7f530eb752ec5a19664e821",
+      "size_bytes": 49329,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch44-06-富家女放鸽子与破防.md"
+        }
+      ],
+      "path": "references/book/chapters/ch44-06-富家女放鸽子与破防.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch44-07-少妇离异",
+      "sha256": "cae94b08c59f131f3ea46eb8c6937fa916fab5d027ff76a14cc034af86755f24",
+      "size_bytes": 111057,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch44-07-少妇离异.md"
+        }
+      ],
+      "path": "references/book/chapters/ch44-07-少妇离异.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch44-08-rapper前女友",
+      "sha256": "07ac96de7798718fabd4efcaec2ff7c0200829a4405001e6bf4a21e727a6bdba",
+      "size_bytes": 63794,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch44-08-rapper前女友.md"
+        }
+      ],
+      "path": "references/book/chapters/ch44-08-rapper前女友.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch44-09-超模高外形",
+      "sha256": "6342c6771021b0bb5611fb33037507d561eae7951005ce6980dd569d1cea96ff",
+      "size_bytes": 86912,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch44-09-超模高外形.md"
+        }
+      ],
+      "path": "references/book/chapters/ch44-09-超模高外形.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch44",
+      "sha256": "402e2e688eb21384eccb2c36f0b352542e0810073b6f3a103420d0517acdc167",
+      "size_bytes": 1400,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch44.md"
+        }
+      ],
+      "path": "references/book/chapters/ch44.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch45",
+      "sha256": "15e4e43cd6962019d7aec84b4d5aa307e9bd594b50c3c8fea27bb169a8a5c2b8",
+      "size_bytes": 37559,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch45.md"
+        }
+      ],
+      "path": "references/book/chapters/ch45.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch46",
+      "sha256": "9a27b2fc4adf456780169acd5189c5eaa7959b692b223df38bd042412bf31c29",
+      "size_bytes": 35011,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch46.md"
+        }
+      ],
+      "path": "references/book/chapters/ch46.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch47",
+      "sha256": "0a6935bce7ae3ae03501312b1ec32c71ce824ebd8abf75daacd6cf0d052f991d",
+      "size_bytes": 100112,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch47.md"
+        }
+      ],
+      "path": "references/book/chapters/ch47.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch48",
+      "sha256": "888a74f7cab2c8e53553c07fe2d1e2bf65e12f112ea8aea79d1aba345ec2c40d",
+      "size_bytes": 43353,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch48.md"
+        }
+      ],
+      "path": "references/book/chapters/ch48.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch49-01-四种变体总览",
+      "sha256": "e8e6343455cd20fa53f0607d1aa8445b30da979f15288e6c51126442b07f7146",
+      "size_bytes": 2934,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch49-01-四种变体总览.md"
+        }
+      ],
+      "path": "references/book/chapters/ch49-01-四种变体总览.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch49-02-零成本外卖",
+      "sha256": "684db5bc5b6fd836a06a5fd9635d5e05c4b1c792e1d54d6f5f1ece72340834ca",
+      "size_bytes": 44898,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch49-02-零成本外卖.md"
+        }
+      ],
+      "path": "references/book/chapters/ch49-02-零成本外卖.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch49-03-跨省外卖",
+      "sha256": "f7219439d5ffede7461b33bc9391708c485c094f5e7dfa11cd2e55d18d1f191d",
+      "size_bytes": 42223,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch49-03-跨省外卖.md"
+        }
+      ],
+      "path": "references/book/chapters/ch49-03-跨省外卖.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch49-04-邻居外卖",
+      "sha256": "2a38c8da23ef0fa24214ec9e36a6ef9e5589612eba9b2dd0e640d150d1170b66",
+      "size_bytes": 19979,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch49-04-邻居外卖.md"
+        }
+      ],
+      "path": "references/book/chapters/ch49-04-邻居外卖.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch49-05-夜店外卖",
+      "sha256": "5a890996d09db716f6976449f314e4f2fe319aabccba4702f5e5ca70320ee231",
+      "size_bytes": 10755,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch49-05-夜店外卖.md"
+        }
+      ],
+      "path": "references/book/chapters/ch49-05-夜店外卖.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch49",
+      "sha256": "a9032e7312be248f9fbd47f3888b6d594133b37a6a1d2f5e0eb8bc4df7a6fd01",
+      "size_bytes": 887,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch49.md"
+        }
+      ],
+      "path": "references/book/chapters/ch49.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch50",
+      "sha256": "71fb8d786c868c7c284d64cc4222194cd34299a1b59614e1670911aea28eb001",
+      "size_bytes": 58950,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch50.md"
+        }
+      ],
+      "path": "references/book/chapters/ch50.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch51",
+      "sha256": "12080eea7489db501349ad1bc1a2de352388a51cf0054323b985dc2de1e6ab5a",
+      "size_bytes": 36029,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch51.md"
+        }
+      ],
+      "path": "references/book/chapters/ch51.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch52",
+      "sha256": "e8693c602d48d9cd325ffd768e1aebb7e0174f9155bac4d2be25d7b8a951112b",
+      "size_bytes": 33767,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch52.md"
+        }
+      ],
+      "path": "references/book/chapters/ch52.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch53",
+      "sha256": "cb0efd8cc7cac3ab7b045cfa13f9eebff70cf2094b997a0417a03c4f345682a3",
+      "size_bytes": 41238,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch53.md"
+        }
+      ],
+      "path": "references/book/chapters/ch53.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch54",
+      "sha256": "43d17a509e9d50b78325ae7c1a676b99e6afa6c58e3c95e42a1d1400623af796",
+      "size_bytes": 34686,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch54.md"
+        }
+      ],
+      "path": "references/book/chapters/ch54.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch55",
+      "sha256": "adbe36d0f2d2b7802860ab00856fe8e22fc14f6fe2020d5759a568249d15bc46",
+      "size_bytes": 33874,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch55.md"
+        }
+      ],
+      "path": "references/book/chapters/ch55.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch56",
+      "sha256": "bb00dcc36ad4f4ce2d5e4d8d47d74ac5aadf40e8cb8dded0210b10507279d96a",
+      "size_bytes": 39758,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch56.md"
+        }
+      ],
+      "path": "references/book/chapters/ch56.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch57",
+      "sha256": "886947d5b82e6d2f269131fe7eca872c2c9d5ac2b8ab362c22ed869b8418d0b3",
+      "size_bytes": 76573,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch57.md"
+        }
+      ],
+      "path": "references/book/chapters/ch57.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch58",
+      "sha256": "0ff7fa591ebf76f4a2af372759dc5446fac1d6c64f16f32a90ac5356c8ada15f",
+      "size_bytes": 63140,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch58.md"
+        }
+      ],
+      "path": "references/book/chapters/ch58.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch59",
+      "sha256": "892d6d254b93e7545b1e544a3e2bacc087cc82c8897faa5a8043b9e1567cf406",
+      "size_bytes": 34808,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch59.md"
+        }
+      ],
+      "path": "references/book/chapters/ch59.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch60-01-总览",
+      "sha256": "7cced5d86a9f2c0dfdf0efb8f84330c6d22e13e4fea8d1be06b290ae9c69e4f5",
+      "size_bytes": 2286,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch60-01-总览.md"
+        }
+      ],
+      "path": "references/book/chapters/ch60-01-总览.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch60-02-假兴趣女案例",
+      "sha256": "d614215385fa4ecd29a304d8fa8fb1e5e0892c318b2881f41b4a8759b01a3eb3",
+      "size_bytes": 65962,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch60-02-假兴趣女案例.md"
+        }
+      ],
+      "path": "references/book/chapters/ch60-02-假兴趣女案例.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch60-03-女网红案例",
+      "sha256": "1b6ad70db4eb97d031677413777893b01000b2ff0b4d906aaacd4e07c1489f61",
+      "size_bytes": 38116,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch60-03-女网红案例.md"
+        }
+      ],
+      "path": "references/book/chapters/ch60-03-女网红案例.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch60-04-双案对比",
+      "sha256": "5a0f3785510c05f3bcad79856f364a2ed1c5c10f4a5eea1b2499cd8bb75e2c18",
+      "size_bytes": 20107,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch60-04-双案对比.md"
+        }
+      ],
+      "path": "references/book/chapters/ch60-04-双案对比.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch60",
+      "sha256": "c03ba4d09c79e6b52f706b01e258df562b089b71a21f37a6b9ce56f7945273eb",
+      "size_bytes": 855,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch60.md"
+        }
+      ],
+      "path": "references/book/chapters/ch60.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch61-01-总览",
+      "sha256": "227269ffca08825a624881b34c999e34633ebc7ed5f8d80d4a021885e94d47c3",
+      "size_bytes": 6756,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch61-01-总览.md"
+        }
+      ],
+      "path": "references/book/chapters/ch61-01-总览.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch61-02-舞蹈生",
+      "sha256": "c8d63f564550d487e1117cc2fb7074aa0775efabc7166070abc93d84af3cdd61",
+      "size_bytes": 60862,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch61-02-舞蹈生.md"
+        }
+      ],
+      "path": "references/book/chapters/ch61-02-舞蹈生.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch61-03-装逼高冷女",
+      "sha256": "745347744946ae29ab80fb620d07fb65dddce6f80c0e269d5d9e9c4125dbfbfc",
+      "size_bytes": 53384,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch61-03-装逼高冷女.md"
+        }
+      ],
+      "path": "references/book/chapters/ch61-03-装逼高冷女.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch61-04-深圳街头男女框架",
+      "sha256": "ab8dbe1c0e0ff39c67bacf3c9e0893c54d30267e13a53bede656c0ede05d6d61",
+      "size_bytes": 35009,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch61-04-深圳街头男女框架.md"
+        }
+      ],
+      "path": "references/book/chapters/ch61-04-深圳街头男女框架.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch61-05-对视博弈与交叉",
+      "sha256": "3b708e545d451cce3f192cb2bbccdfe3b22ea420b37dbf4454cc3c1ed965062b",
+      "size_bytes": 28824,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch61-05-对视博弈与交叉.md"
+        }
+      ],
+      "path": "references/book/chapters/ch61-05-对视博弈与交叉.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch61",
+      "sha256": "e6f027f30b1e0f4d8c1dcdf4b5b766497451adebe1ec1cc8c913778cc417265a",
+      "size_bytes": 930,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch61.md"
+        }
+      ],
+      "path": "references/book/chapters/ch61.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch62-01-保守女案例",
+      "sha256": "c3873afcb8a7b5b5c245c4bc59018e786d09e1a846980b3984f847ad649a1b22",
+      "size_bytes": 46505,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch62-01-保守女案例.md"
+        }
+      ],
+      "path": "references/book/chapters/ch62-01-保守女案例.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch62-02-闺蜜双人game",
+      "sha256": "e8e1d5d6102f249dac42f81132bdf30799b4d7d84ab120e534bb36d54bfba9a2",
+      "size_bytes": 45152,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch62-02-闺蜜双人game.md"
+        }
+      ],
+      "path": "references/book/chapters/ch62-02-闺蜜双人game.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch62-03-问答与收尾",
+      "sha256": "961e31f2d236df102e1aef26e68176349b1f51dc3047634cb55455654ab7af5a",
+      "size_bytes": 19091,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch62-03-问答与收尾.md"
+        }
+      ],
+      "path": "references/book/chapters/ch62-03-问答与收尾.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch62",
+      "sha256": "4dbec6a8a7fed293b2e1538f6b40c4db7ba11cafc4030a973557fb38735f4c85",
+      "size_bytes": 703,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch62.md"
+        }
+      ],
+      "path": "references/book/chapters/ch62.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch63-01-引言与主线",
+      "sha256": "f60b2305612e6242fdda4c8a2c92fd2b325fadb44303aab3f7f3d2657760bf90",
+      "size_bytes": 20676,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch63-01-引言与主线.md"
+        }
+      ],
+      "path": "references/book/chapters/ch63-01-引言与主线.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch63-02-月入4000捞女",
+      "sha256": "8f5742f8cf7da2551370d6d4d7478dd218f49a141236a2337d61ca317cb28786",
+      "size_bytes": 131026,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch63-02-月入4000捞女.md"
+        }
+      ],
+      "path": "references/book/chapters/ch63-02-月入4000捞女.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch63-03-机场与暧昧期双案",
+      "sha256": "8df6df8f5c9d92f00c519da7f04ed5c56f60ed63491757b9add83cc908a033fe",
+      "size_bytes": 139486,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch63-03-机场与暧昧期双案.md"
+        }
+      ],
+      "path": "references/book/chapters/ch63-03-机场与暧昧期双案.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch63-04-美业A9女企业家",
+      "sha256": "94b2fb9dd51b5083a6a82b43bbdf2dda4c7e333eff0e2f286a20c8edeb52fa15",
+      "size_bytes": 86128,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch63-04-美业A9女企业家.md"
+        }
+      ],
+      "path": "references/book/chapters/ch63-04-美业A9女企业家.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch63",
+      "sha256": "d259e6e9722d554e7a81a758d52980c88de7cdf655b3f112c71ff6347e716844",
+      "size_bytes": 881,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch63.md"
+        }
+      ],
+      "path": "references/book/chapters/ch63.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch64-01-总览",
+      "sha256": "98eb068dcafab8a4ef98abb5564a0a32abce0be4156e00af417f207fd4f0b420",
+      "size_bytes": 10237,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch64-01-总览.md"
+        }
+      ],
+      "path": "references/book/chapters/ch64-01-总览.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch64-02-九眼桥微醺女",
+      "sha256": "b46da9ef03a3ce777a8bfe6859f6fb18d6a66ec313ca96bbe95e67940ea867aa",
+      "size_bytes": 120241,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch64-02-九眼桥微醺女.md"
+        }
+      ],
+      "path": "references/book/chapters/ch64-02-九眼桥微醺女.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch64-03-可爱型全流程",
+      "sha256": "04f32b3fda059a2a0748ebc1081f88ca1e081ae36e91af7fd5468c2507f9150f",
+      "size_bytes": 139188,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch64-03-可爱型全流程.md"
+        }
+      ],
+      "path": "references/book/chapters/ch64-03-可爱型全流程.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch64-04-街边到酒店",
+      "sha256": "213ec48e91f8a43cf9b58cb6df7b8cdbda889cb358bbc71f9b124f232d23093c",
+      "size_bytes": 81579,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch64-04-街边到酒店.md"
+        }
+      ],
+      "path": "references/book/chapters/ch64-04-街边到酒店.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch64-05-新疆妹即时约会",
+      "sha256": "e208fe86548a51eff9de656d9755feab113b1def6780a973ad72ee72ac28e6a7",
+      "size_bytes": 105812,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch64-05-新疆妹即时约会.md"
+        }
+      ],
+      "path": "references/book/chapters/ch64-05-新疆妹即时约会.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch64-06-艺术留学生实录",
+      "sha256": "3aa016e639d46b9a70794d6b8773e2171335b300e554264f710625af386cadb9",
+      "size_bytes": 84763,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch64-06-艺术留学生实录.md"
+        }
+      ],
+      "path": "references/book/chapters/ch64-06-艺术留学生实录.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch64",
+      "sha256": "f50e403637ccd42301e8d6366b93d7bb33b0ce70c6ca31e84b9374a8de08682d",
+      "size_bytes": 1059,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch64.md"
+        }
+      ],
+      "path": "references/book/chapters/ch64.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch65",
+      "sha256": "ee4471e6418f2058afc18db87a350957e5a1b45d65e9f0511fbf947bd4ef7dcc",
+      "size_bytes": 34505,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch65.md"
+        }
+      ],
+      "path": "references/book/chapters/ch65.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch66-01-总览",
+      "sha256": "046c009c0eea088b8f9c8e4016e0b80e6f480b3adbc91fd6a23d138ebe59b31c",
+      "size_bytes": 10078,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch66-01-总览.md"
+        }
+      ],
+      "path": "references/book/chapters/ch66-01-总览.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch66-02-49岁大叔",
+      "sha256": "19bb86a4398685ba0303855a14bb9e5bec30236b0e845068740f2778efd7c0a0",
+      "size_bytes": 72334,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch66-02-49岁大叔.md"
+        }
+      ],
+      "path": "references/book/chapters/ch66-02-49岁大叔.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch66-03-160cm学员",
+      "sha256": "fe978a96c24245844297efa0f8780ac2a96926c6f2be3906f54431156e63912f",
+      "size_bytes": 46422,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch66-03-160cm学员.md"
+        }
+      ],
+      "path": "references/book/chapters/ch66-03-160cm学员.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch66-04-老汉背心与香港学员",
+      "sha256": "2178cb99324da2ad93edbc0ef88216f86a343065ad94b56423bea5047ae5a68c",
+      "size_bytes": 81427,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch66-04-老汉背心与香港学员.md"
+        }
+      ],
+      "path": "references/book/chapters/ch66-04-老汉背心与香港学员.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch66-05-温森蜕变",
+      "sha256": "1aa594e2ee62ac2b2023de404ba8eb28ce2c8f0b97ad86a92b5ffaede2b11ab5",
+      "size_bytes": 38279,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch66-05-温森蜕变.md"
+        }
+      ],
+      "path": "references/book/chapters/ch66-05-温森蜕变.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch66-06-程序员转型",
+      "sha256": "be4e1081ebcb6d352af128433e7e3834a12d7b6be138872ff42afbf65f88a407",
+      "size_bytes": 58160,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch66-06-程序员转型.md"
+        }
+      ],
+      "path": "references/book/chapters/ch66-06-程序员转型.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch66-07-40岁老板",
+      "sha256": "9823018fa3a4539891a4d830c5596878b2909d90bd976575ff112b09e5d9cb5d",
+      "size_bytes": 44059,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch66-07-40岁老板.md"
+        }
+      ],
+      "path": "references/book/chapters/ch66-07-40岁老板.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch66-08-学员故事七",
+      "sha256": "646a51372602e2100e9a28ce7d7a89de13d1e74caf009b80ed689e90065fb99f",
+      "size_bytes": 113091,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch66-08-学员故事七.md"
+        }
+      ],
+      "path": "references/book/chapters/ch66-08-学员故事七.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch66-09-学员故事八与七条金线",
+      "sha256": "c3a5b059df50add415b1806d7fa7a04b66c017634a2e0f8f9b6503bf934c9ae4",
+      "size_bytes": 21244,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch66-09-学员故事八与七条金线.md"
+        }
+      ],
+      "path": "references/book/chapters/ch66-09-学员故事八与七条金线.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch66",
+      "sha256": "f2b8b3b9dd73d711c1fd3721f0110b27f468091e160a283960f476d021e0aa42",
+      "size_bytes": 1479,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch66.md"
+        }
+      ],
+      "path": "references/book/chapters/ch66.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch67",
+      "sha256": "8ae4ddab35fed209c6f746d62122d141526300a03e0a10b90ed13c8d960b1c9b",
+      "size_bytes": 50018,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch67.md"
+        }
+      ],
+      "path": "references/book/chapters/ch67.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch68",
+      "sha256": "2200c3da9f8281b0e215fcb6d562ea1fb07b5c12a18e3761fbf7dee2564ab4da",
+      "size_bytes": 44232,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch68.md"
+        }
+      ],
+      "path": "references/book/chapters/ch68.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch69",
+      "sha256": "5bfcfe5f5a9ede6cd19ebde4178504f2f92327321476fff43d88f992bc8d84a1",
+      "size_bytes": 27859,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch69.md"
+        }
+      ],
+      "path": "references/book/chapters/ch69.md"
+    },
+    {
+      "source_id": "references/book/chapters/ch70",
+      "sha256": "3271b83c984a224ab9369c3629bcb7496c3245646f60ce46f448bdfacbb8f6de",
+      "size_bytes": 45728,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "ch70.md"
+        }
+      ],
+      "path": "references/book/chapters/ch70.md"
+    },
+    {
+      "source_id": "references/materials/decoded_eml/【原创理论】不要把简单问题复杂化",
+      "sha256": "268d52ef7d767f2d6c79a071b605b16934263b411fabb456da2b3bc27c43a5cd",
+      "size_bytes": 5884,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "【原创理论】不要把简单问题复杂化.txt"
+        }
+      ],
+      "path": "references/materials/decoded_eml/【原创理论】不要把简单问题复杂化.txt"
+    },
+    {
+      "source_id": "references/materials/decoded_eml/【名家名篇】TnT宝宝夜场攻略系列",
+      "sha256": "1e0f00674ef4bd50f16dba323f977687029142f2aeb6f6f46e95867d5269c032",
+      "size_bytes": 7678,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "【名家名篇】TnT宝宝夜场攻略系列.txt"
+        }
+      ],
+      "path": "references/materials/decoded_eml/【名家名篇】TnT宝宝夜场攻略系列.txt"
+    },
+    {
+      "source_id": "references/materials/decoded_eml/【实战分享】2009.06.27 搭讪有罪法则（寒江雪）",
+      "sha256": "c50cfb656c8958d6122e364cf77f4653e10aadf3f5db25ba62642ccc36d13556",
+      "size_bytes": 9461,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "【实战分享】2009.06.27 搭讪有罪法则（寒江雪）.txt"
+        }
+      ],
+      "path": "references/materials/decoded_eml/【实战分享】2009.06.27 搭讪有罪法则（寒江雪）.txt"
+    },
+    {
+      "source_id": "references/materials/decoded_eml/【实战分享】2009.07.09 一步之遥 Almost Get Laid （寒江雪）",
+      "sha256": "d150014fa3c3576999e921916c3e3ffb9c4a9cc27fec8a87827f78de63676688",
+      "size_bytes": 8694,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "【实战分享】2009.07.09 一步之遥 Almost Get Laid （寒江雪）.txt"
+        }
+      ],
+      "path": "references/materials/decoded_eml/【实战分享】2009.07.09 一步之遥 Almost Get Laid （寒江雪）.txt"
+    },
+    {
+      "source_id": "references/materials/decoded_eml/【新书连载】街头搭讪艺术",
+      "sha256": "ab5da362ef0d9f911c6aa92362a1b767be29c09f20a277597d24a1ca6986a79f",
+      "size_bytes": 7201,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "【新书连载】街头搭讪艺术.txt"
+        }
+      ],
+      "path": "references/materials/decoded_eml/【新书连载】街头搭讪艺术.txt"
+    },
+    {
+      "source_id": "references/materials/decoded_eml/【新书连载】街头搭讪艺术[1]",
+      "sha256": "f28f8dac3d5824892b9ed6186f9db440178a483b2e8e05a11f4b02a7c335d04c",
+      "size_bytes": 17061,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "【新书连载】街头搭讪艺术[1].txt"
+        }
+      ],
+      "path": "references/materials/decoded_eml/【新书连载】街头搭讪艺术[1].txt"
+    },
+    {
+      "source_id": "references/materials/decoded_eml/【解读PUA】迷男方法：合理的推诿",
+      "sha256": "822fa90f25b2803ebe955e868de1d832a465d936f2bbb64627b3a833b08eb90e",
+      "size_bytes": 9300,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "【解读PUA】迷男方法：合理的推诿.txt"
+        }
+      ],
+      "path": "references/materials/decoded_eml/【解读PUA】迷男方法：合理的推诿.txt"
+    },
+    {
+      "source_id": "references/materials/decoded_eml/【解读PUA】迷男方法：敏感面",
+      "sha256": "fb9e7cec701127606ab4ec58bd80404c6663427347eb4ad2f2271ec9885533d2",
+      "size_bytes": 11531,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "【解读PUA】迷男方法：敏感面.txt"
+        }
+      ],
+      "path": "references/materials/decoded_eml/【解读PUA】迷男方法：敏感面.txt"
+    },
+    {
+      "source_id": "references/materials/decoded_eml/吗啡的故事很受大家欢迎。我整理了他发过的所有帖子，PDF文档很方便打印。（有附件）",
+      "sha256": "4160a6bd9b77410fc8795ddf0e3f28b6b89b1bd11c5a9dfdf2d6925f42a91839",
+      "size_bytes": 32574,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "吗啡的故事很受大家欢迎。我整理了他发过的所有帖子，PDF文档很方便打印。（有附件）.txt"
+        }
+      ],
+      "path": "references/materials/decoded_eml/吗啡的故事很受大家欢迎。我整理了他发过的所有帖子，PDF文档很方便打印。（有附件）.txt"
+    },
+    {
+      "source_id": "references/materials/decoded_eml/如果女孩骗我该怎么办？dugeqlvq1",
+      "sha256": "cf57fff841811bb997afa7fce59beada1f546b23a1fd9dd7d7703111032e80f5",
+      "size_bytes": 5360,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "如果女孩骗我该怎么办？dugeqlvq1.txt"
+        }
+      ],
+      "path": "references/materials/decoded_eml/如果女孩骗我该怎么办？dugeqlvq1.txt"
+    },
+    {
+      "source_id": "references/materials/README",
+      "sha256": "565e6e8dca0b48e44cb9af949a650a1122ab0036ce5c982749467477b225b1a4",
+      "size_bytes": 1344,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "README.md"
+        }
+      ],
+      "path": "references/materials/README.md"
+    },
+    {
+      "source_id": "references/materials/transcribed_audio/第1课-黄金7秒秘密，第一印象定成败",
+      "sha256": "4ab3fbacabd4e2c8aa4430900fc0f07507b5d12a55a70ab5685037aadcc886cb",
+      "size_bytes": 12484,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "第1课-黄金7秒秘密，第一印象定成败.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_audio/第1课-黄金7秒秘密，第一印象定成败.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_audio/第2课-男生就喜欢漂亮的？第一印象与搭讪的关系建立",
+      "sha256": "5a512f090a3196373956ac39801ad3774e14ccaa8eafe3cb30dc0fefa220c994",
+      "size_bytes": 12260,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "第2课-男生就喜欢漂亮的？第一印象与搭讪的关系建立.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_audio/第2课-男生就喜欢漂亮的？第一印象与搭讪的关系建立.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_audio/第3课-反搭讪奥义，这样的搭讪你该拒绝哦",
+      "sha256": "e3bc019c5fda9400aeff9c923e203f75e11411d6389cea66c9901bab4e479c7a",
+      "size_bytes": 11043,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "第3课-反搭讪奥义，这样的搭讪你该拒绝哦.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_audio/第3课-反搭讪奥义，这样的搭讪你该拒绝哦.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_audio/第4课-这里人好多，怎么让他注意到我呢？",
+      "sha256": "f758ed2576bbda563e8a72d7a9f9abb1f57a288c1ea3e11c56c2899ef729b8a4",
+      "size_bytes": 11767,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "第4课-这里人好多，怎么让他注意到我呢？.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_audio/第4课-这里人好多，怎么让他注意到我呢？.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_audio/第5课-借一步说话，如何制造绝对独立空间",
+      "sha256": "4bb6392f8aa5c1cb607c24610a1185feaf1291cb839dea0762cc3431d642fce0",
+      "size_bytes": 11180,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "第5课-借一步说话，如何制造绝对独立空间.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_audio/第5课-借一步说话，如何制造绝对独立空间.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_audio/第6课-一句话打开他的话匣子",
+      "sha256": "5f5692721d6f2417b053418eee5cad2a30d8a5d55f33c9dbd03abbf771b8ab2a",
+      "size_bytes": 12755,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "第6课-一句话打开他的话匣子.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_audio/第6课-一句话打开他的话匣子.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_audio/第7课-引导肢体互动升级，该出手时就出手",
+      "sha256": "32a9538d1b345d32ac97b4c7c03d56cd634b141e55c371c5df8c2e7dfedb3136",
+      "size_bytes": 11688,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "第7课-引导肢体互动升级，该出手时就出手.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_audio/第7课-引导肢体互动升级，该出手时就出手.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_audio/第8课-聊天也要学会适可而止，给自己预留空间方得长久",
+      "sha256": "39a7ab1d436f0b0902025475d7b6334e4ec0b2c06f080812d2049384e4670a87",
+      "size_bytes": 11871,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "第8课-聊天也要学会适可而止，给自己预留空间方得长久.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_audio/第8课-聊天也要学会适可而止，给自己预留空间方得长久.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_audio/第9课-这样索要联系方式，巧妙的令人难以拒绝",
+      "sha256": "38af4a089ecbe8559989dea234f941e46f56d60ca9a6fb5fe7217baaeb731d49",
+      "size_bytes": 11088,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "第9课-这样索要联系方式，巧妙的令人难以拒绝.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_audio/第9课-这样索要联系方式，巧妙的令人难以拒绝.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/1.两x底层逻辑，吸引力的内核_",
+      "sha256": "91e5ef4f7676e64637d62573439b5706a280e4183470d621671305bc92f63aa2",
+      "size_bytes": 8416,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "1.两x底层逻辑，吸引力的内核_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/1.两x底层逻辑，吸引力的内核_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/10.评估_",
+      "sha256": "aefab3ff9604e785a0cfdbfbae17aed5afde21db3b6b69a0277244472982bdc2",
+      "size_bytes": 16156,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "10.评估_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/10.评估_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/11.废物测试_",
+      "sha256": "a9a50d1a5156a67d0c19cf570dc30823da1f717d2928714d934a37101733e2ec",
+      "size_bytes": 5583,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "11.废物测试_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/11.废物测试_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/12.叙事_",
+      "sha256": "9b728ac89162376db3012336b2cbb98fb6a5c9e8b437d4c2209ff83ac35406e0",
+      "size_bytes": 6669,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "12.叙事_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/12.叙事_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/13.收尾",
+      "sha256": "d4b6b8e27eb73456ea5c21dd18e79dd44f953f885856c9f373f80dd949b45dec",
+      "size_bytes": 8189,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "13.收尾.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/13.收尾.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/14.开场白_",
+      "sha256": "71c7b187831b3b441556128826b183328184829ba554f012539902c745e8de5a",
+      "size_bytes": 7210,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "14.开场白_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/14.开场白_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/15.前提_",
+      "sha256": "5115c9573a262fd106263c5a04718fddaf33a57ea86971d450f69d889746b233",
+      "size_bytes": 10582,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "15.前提_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/15.前提_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/16.如何让女生倒追你_",
+      "sha256": "222b0fa46f9fdcfa3e025c1019222b7728f36753f6aff73303fc4d77e957751f",
+      "size_bytes": 8523,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "16.如何让女生倒追你_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/16.如何让女生倒追你_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/17.约会基本流程_",
+      "sha256": "435ad0feae8edb92255ad8c49210bf46e7b55b2344c28648ce9068df20f0cc9b",
+      "size_bytes": 6374,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "17.约会基本流程_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/17.约会基本流程_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/2.打造让女人爱上你的人设_",
+      "sha256": "101acdad12914580babfac81f406651ea2845e40bbbc6555f62f16538f98770e",
+      "size_bytes": 10981,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "2.打造让女人爱上你的人设_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/2.打造让女人爱上你的人设_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/3.内核建设，打开吸引开关_",
+      "sha256": "c4001e90457285977f200cf39ae10492812a6461f16b72f2920687606e94d835",
+      "size_bytes": 7565,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "3.内核建设，打开吸引开关_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/3.内核建设，打开吸引开关_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/4.搭讪焦虑破解之道_",
+      "sha256": "51b355cf2818dbbcdd21b828480eff0097fbc2b1648e356e1cb422b568899f12",
+      "size_bytes": 7787,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "4.搭讪焦虑破解之道_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/4.搭讪焦虑破解之道_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/5.实战前的规划_",
+      "sha256": "8e749365f4dac731655a94cb1caf98f3e09d9a93c66d531e69cb9f604b86fba6",
+      "size_bytes": 4633,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "5.实战前的规划_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/5.实战前的规划_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/6. 朋友圈建设_",
+      "sha256": "e2f04eec9c01e8027c6b1ee85f6e35ad830dd6ac3c5953c071a4322f71a4c84c",
+      "size_bytes": 4269,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "6. 朋友圈建设_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/6. 朋友圈建设_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/7.撩妹的流程_",
+      "sha256": "5f5a443afcdd6b86adcdd6d6309507d3d81529e9bc26ca55dc03c917b89980cb",
+      "size_bytes": 6768,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "7.撩妹的流程_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/7.撩妹的流程_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/8.搭讪基本框架_",
+      "sha256": "91f2159a6613f008aad690962a11d90f2affd128c34958b80dcc0ef84b2ce276",
+      "size_bytes": 15042,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "8.搭讪基本框架_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/8.搭讪基本框架_.txt"
+    },
+    {
+      "source_id": "references/materials/transcribed_video/9.微信聊天框架_",
+      "sha256": "975dc80f6a522b69c357e589f98ab25ce98a12984112fd614742f82aee8e6a23",
+      "size_bytes": 9332,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "9.微信聊天框架_.txt"
+        }
+      ],
+      "path": "references/materials/transcribed_video/9.微信聊天框架_.txt"
+    },
+    {
+      "source_id": "references/cards/01-开场卡壳",
+      "sha256": "2f49975e2d6f7530f320fe913eb792a456fb31a2a3c1d0af41a4040d24a9624c",
+      "size_bytes": 1705,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "01-开场卡壳.md"
+        }
+      ],
+      "path": "references/cards/01-开场卡壳.md"
+    },
+    {
+      "source_id": "references/cards/02-犹豫错过时机",
+      "sha256": "da64e0d04609d606e0d9c32d4d38396e49189a6c4197671e08f4157e6f661c5e",
+      "size_bytes": 1663,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "02-犹豫错过时机.md"
+        }
+      ],
+      "path": "references/cards/02-犹豫错过时机.md"
+    },
+    {
+      "source_id": "references/cards/03-被当销售",
+      "sha256": "2171fe51ffb1aca92041377d17ed96cdde2819c20ef19626a4ac18998a7b31ec",
+      "size_bytes": 1654,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "03-被当销售.md"
+        }
+      ],
+      "path": "references/cards/03-被当销售.md"
+    },
+    {
+      "source_id": "references/cards/04-被拒绝丢脸",
+      "sha256": "f8f7933371e2dc1195230859a49a5fbb3f0b21f5c37f94bd5ab4d81c303524ae",
+      "size_bytes": 1502,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "04-被拒绝丢脸.md"
+        }
+      ],
+      "path": "references/cards/04-被拒绝丢脸.md"
+    },
+    {
+      "source_id": "references/cards/05-她说有男朋友",
+      "sha256": "6ca925ec60cb50f5501fae4e979002a20ab562e682039c9533cf1403d6a5ece5",
+      "size_bytes": 1362,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "05-她说有男朋友.md"
+        }
+      ],
+      "path": "references/cards/05-她说有男朋友.md"
+    },
+    {
+      "source_id": "references/cards/06-闺蜜在场",
+      "sha256": "47a5954ac987b99a420d85e9d90e1a129c1674ea0bbf5f668d1c79962d1eabd8",
+      "size_bytes": 1393,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "06-闺蜜在场.md"
+        }
+      ],
+      "path": "references/cards/06-闺蜜在场.md"
+    },
+    {
+      "source_id": "references/cards/07-加微信当天发不发",
+      "sha256": "d13e426608c0ce7947778db5b8ad607caf52fdb7d8847333aa9d4f0a861e2902",
+      "size_bytes": 1307,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "07-加微信当天发不发.md"
+        }
+      ],
+      "path": "references/cards/07-加微信当天发不发.md"
+    },
+    {
+      "source_id": "references/cards/08-已读不回",
+      "sha256": "99f24b2189d8c726bc9a9511c617420415b3155e248a6bfe9cc89c684a823333",
+      "size_bytes": 1959,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "08-已读不回.md"
+        }
+      ],
+      "path": "references/cards/08-已读不回.md"
+    },
+    {
+      "source_id": "references/cards/09-只回嗯哦哈哈",
+      "sha256": "52aef9b97bb231d851f2122f9b94f8e823c350d04596653106aa6a502656f671",
+      "size_bytes": 1708,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "09-只回嗯哦哈哈.md"
+        }
+      ],
+      "path": "references/cards/09-只回嗯哦哈哈.md"
+    },
+    {
+      "source_id": "references/cards/10-聊得热约不出来",
+      "sha256": "05732485db8afc1fb02ad020702e68aa739bffc862cfe0912e6c4d96d66b232c",
+      "size_bytes": 2865,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "10-聊得热约不出来.md"
+        }
+      ],
+      "path": "references/cards/10-聊得热约不出来.md"
+    },
+    {
+      "source_id": "references/cards/11-不随便见网友",
+      "sha256": "db4cb1adcd585a5ba7f9130ffcfcabb50db3e5d254000f58d8fa99cf340a2a89",
+      "size_bytes": 2007,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "11-不随便见网友.md"
+        }
+      ],
+      "path": "references/cards/11-不随便见网友.md"
+    },
+    {
+      "source_id": "references/cards/12-慢热型",
+      "sha256": "3ba55cfb89bcd90abe3fc31c0ecb222aaa9b28dc596fe94f5f3ecb948bce9946",
+      "size_bytes": 1281,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "12-慢热型.md"
+        }
+      ],
+      "path": "references/cards/12-慢热型.md"
+    },
+    {
+      "source_id": "references/cards/13-聊天没话题",
+      "sha256": "915fcc050548ac68fa68f21704362f0cad3fb598f5994da7227bf8bbc8828ce7",
+      "size_bytes": 1218,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "13-聊天没话题.md"
+        }
+      ],
+      "path": "references/cards/13-聊天没话题.md"
+    },
+    {
+      "source_id": "references/cards/14-被删",
+      "sha256": "be91514dc922747f21a7df66539db92e0931e19bc2edb6088c69a16498e2d9f9",
+      "size_bytes": 1240,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "14-被删.md"
+        }
+      ],
+      "path": "references/cards/14-被删.md"
+    },
+    {
+      "source_id": "references/cards/15-朋友圈横线",
+      "sha256": "d67332057abe52f365926cd76ec2707bc4e121ef227d24cdd120f03b42d65332",
+      "size_bytes": 1068,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "15-朋友圈横线.md"
+        }
+      ],
+      "path": "references/cards/15-朋友圈横线.md"
+    },
+    {
+      "source_id": "references/cards/16-网聊废测",
+      "sha256": "1ad4e41dfa9904667dcbd40896c3fcfb5293e3a61fa70bd2023e4a8b6c6010d0",
+      "size_bytes": 1357,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "16-网聊废测.md"
+        }
+      ],
+      "path": "references/cards/16-网聊废测.md"
+    },
+    {
+      "source_id": "references/cards/17-第一次约会紧张",
+      "sha256": "4f2969e6cc09f8895f7d371a7000d4b7964e655f3287a49574c0700534ee1dc4",
+      "size_bytes": 1208,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "17-第一次约会紧张.md"
+        }
+      ],
+      "path": "references/cards/17-第一次约会紧张.md"
+    },
+    {
+      "source_id": "references/cards/18-约会冷场",
+      "sha256": "502d47f8b923fc742565441191682dc7522fa218b0ced4f4ea7387a62802a9f7",
+      "size_bytes": 1023,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "18-约会冷场.md"
+        }
+      ],
+      "path": "references/cards/18-约会冷场.md"
+    },
+    {
+      "source_id": "references/cards/19-她一直玩手机",
+      "sha256": "bb72fbea6c096355f97b3d549810d5d756997cbe52de41c75dc6c8a42ba66bbd",
+      "size_bytes": 1245,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "19-她一直玩手机.md"
+        }
+      ],
+      "path": "references/cards/19-她一直玩手机.md"
+    },
+    {
+      "source_id": "references/cards/20-牵手被甩开",
+      "sha256": "8037ca2eeee840f6e50c53807346ec726a98767b0d4adbd7d05e9665a5983584",
+      "size_bytes": 1272,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "20-牵手被甩开.md"
+        }
+      ],
+      "path": "references/cards/20-牵手被甩开.md"
+    },
+    {
+      "source_id": "references/cards/21-转场她说要回去",
+      "sha256": "4e29b59356beed2ca58fbe095fd7ca5d29d000d826cf5a5eaf5375d47e2c1199",
+      "size_bytes": 1281,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "21-转场她说要回去.md"
+        }
+      ],
+      "path": "references/cards/21-转场她说要回去.md"
+    },
+    {
+      "source_id": "references/cards/22-转场后变冷",
+      "sha256": "e0fd9274d9286ff6117fbef508fcbb1b10176fe021a51dee55cd786bb3e6f54f",
+      "size_bytes": 1576,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "22-转场后变冷.md"
+        }
+      ],
+      "path": "references/cards/22-转场后变冷.md"
+    },
+    {
+      "source_id": "references/cards/23-朋友卡",
+      "sha256": "9eea5cffcefc4475feee667abf10faf3508613fb8cfdb4ff2bf0c6794c6848f0",
+      "size_bytes": 1087,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "23-朋友卡.md"
+        }
+      ],
+      "path": "references/cards/23-朋友卡.md"
+    },
+    {
+      "source_id": "references/cards/24-太快了临门退缩",
+      "sha256": "21bc5f4d8037696573badb08759c7eb99eb27cad426e3859e77c1004c571bd5d",
+      "size_bytes": 2415,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "24-太快了临门退缩.md"
+        }
+      ],
+      "path": "references/cards/24-太快了临门退缩.md"
+    },
+    {
+      "source_id": "references/cards/25-私密空间想走",
+      "sha256": "2d1ce79aff2c51f252f00722e9f2ec2896e1d48c32cd0defe117abcf290b374c",
+      "size_bytes": 1101,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "25-私密空间想走.md"
+        }
+      ],
+      "path": "references/cards/25-私密空间想走.md"
+    },
+    {
+      "source_id": "references/cards/26-关系降温",
+      "sha256": "869036f5768733ad34da53233792f03b582f9acd00b50fd48c77177c94c0397f",
+      "size_bytes": 1221,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "26-关系降温.md"
+        }
+      ],
+      "path": "references/cards/26-关系降温.md"
+    },
+    {
+      "source_id": "references/cards/27-养鱼投资失衡",
+      "sha256": "e9437d4632902f372dc23c5f27511ca8493ccf39d1f14867a1b95562c71b2fed",
+      "size_bytes": 1269,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "27-养鱼投资失衡.md"
+        }
+      ],
+      "path": "references/cards/27-养鱼投资失衡.md"
+    },
+    {
+      "source_id": "references/cards/28-买单",
+      "sha256": "3f52c2861368bad72573ca365ad8b8ef8d434b97f93e39de14d49d11e4034e3e",
+      "size_bytes": 992,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "28-买单.md"
+        }
+      ],
+      "path": "references/cards/28-买单.md"
+    },
+    {
+      "source_id": "references/cards/29-被放鸽子",
+      "sha256": "93e3f14fefd637d2fcefeccbdb65d18d89a4ea19507d8f3501d520968676f2db",
+      "size_bytes": 1149,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "29-被放鸽子.md"
+        }
+      ],
+      "path": "references/cards/29-被放鸽子.md"
+    },
+    {
+      "source_id": "references/cards/30-她提前任",
+      "sha256": "3b9679437344468826517513c4e79110b2caa6ffeff5cd828f0a69a59fb7797f",
+      "size_bytes": 1166,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "30-她提前任.md"
+        }
+      ],
+      "path": "references/cards/30-她提前任.md"
+    },
+    {
+      "source_id": "references/cards/31-女生类型怎么追",
+      "sha256": "708132c648b4fdbac5e6adf0f8477a603cea44dae6e604dc43e1487dd6ea2c11",
+      "size_bytes": 3370,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "31-女生类型怎么追.md"
+        }
+      ],
+      "path": "references/cards/31-女生类型怎么追.md"
+    },
+    {
+      "source_id": "references/cards/32-展示面",
+      "sha256": "a6bddeaf7c9b60978c92d92c468ed6c4f72a86483c38d6a05e99fa81383e7366",
+      "size_bytes": 1999,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "32-展示面.md"
+        }
+      ],
+      "path": "references/cards/32-展示面.md"
+    },
+    {
+      "source_id": "references/cards/33-外卖异地",
+      "sha256": "5609b50d32ac6b227ac41eb7000e45fe971eb6c1ff80a94748e4b6c48507924d",
+      "size_bytes": 2125,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "33-外卖异地.md"
+        }
+      ],
+      "path": "references/cards/33-外卖异地.md"
+    },
+    {
+      "source_id": "references/cards/34-框架与废测",
+      "sha256": "7f66f375794986d941361d2a9ab3edb98e2d89fda11ed698a8dae9b1f3562a56",
+      "size_bytes": 2707,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "34-框架与废测.md"
+        }
+      ],
+      "path": "references/cards/34-框架与废测.md"
+    },
+    {
+      "source_id": "references/cards/35-次日消息",
+      "sha256": "21cb538ab06e4f2438a9845d98e869ac022ab0ff06d70db445699eb6f1d17bbc",
+      "size_bytes": 2823,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "35-次日消息.md"
+        }
+      ],
+      "path": "references/cards/35-次日消息.md"
+    },
+    {
+      "source_id": "references/cards/36-短窗口约会",
+      "sha256": "7f7b4202d97b4becdb1415e9f08f402bb381366699e308979633812c4d9d8e1f",
+      "size_bytes": 2485,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "36-短窗口约会.md"
+        }
+      ],
+      "path": "references/cards/36-短窗口约会.md"
+    },
+    {
+      "source_id": "references/cards/37-交通工具场景",
+      "sha256": "629f12cdfac997ca16711120f6c838a9a7d34b993763c076f3e66b6dd548ff86",
+      "size_bytes": 2003,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "37-交通工具场景.md"
+        }
+      ],
+      "path": "references/cards/37-交通工具场景.md"
+    },
+    {
+      "source_id": "references/cards/38-底层认知总卡",
+      "sha256": "781938cdcefddc2e7f455860df9b9ab000c306b55bb0211b88da4bd36808d4d6",
+      "size_bytes": 3395,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "38-底层认知总卡.md"
+        }
+      ],
+      "path": "references/cards/38-底层认知总卡.md"
+    },
+    {
+      "source_id": "references/cards/39-渠道与资源",
+      "sha256": "b5b59a3255ec03d565aae55c7da9a87471f4c47f01a07c74c914bb5a2d232f6b",
+      "size_bytes": 4509,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "39-渠道与资源.md"
+        }
+      ],
+      "path": "references/cards/39-渠道与资源.md"
+    },
+    {
+      "source_id": "references/cards/40-网聊系统",
+      "sha256": "06cc25f9736eaaec71c05a7b5df83f6a419470749cf7d953ca3af75b739427a9",
+      "size_bytes": 4723,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "40-网聊系统.md"
+        }
+      ],
+      "path": "references/cards/40-网聊系统.md"
+    },
+    {
+      "source_id": "references/cards/41-搭讪前准备与心态",
+      "sha256": "a3099a647fdd038f31c9b939b14867545761c276f2da91670f304df6f9f74199",
+      "size_bytes": 4072,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "41-搭讪前准备与心态.md"
+        }
+      ],
+      "path": "references/cards/41-搭讪前准备与心态.md"
+    },
+    {
+      "source_id": "references/cards/42-五项社交基础",
+      "sha256": "7e483ea1e84f3d4353ae2a78e5b3c017e241beea96aad67cea5e80262a0c61dc",
+      "size_bytes": 4896,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "42-五项社交基础.md"
+        }
+      ],
+      "path": "references/cards/42-五项社交基础.md"
+    },
+    {
+      "source_id": "references/cards/43-信息不足先反问",
+      "sha256": "c3fe3b1beee638e32079ef70cbbe2a21427b0364f84abf29430d86bfbd255999",
+      "size_bytes": 2492,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "43-信息不足先反问.md"
+        }
+      ],
+      "path": "references/cards/43-信息不足先反问.md"
+    },
+    {
+      "source_id": "references/cards/44-长期关系经营",
+      "sha256": "d98f0631009a98f8494f41951553c4ad419ca2e75976f4af4ccf8346ed720b00",
+      "size_bytes": 4544,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "44-长期关系经营.md"
+        }
+      ],
+      "path": "references/cards/44-长期关系经营.md"
+    },
+    {
+      "source_id": "references/cards/45-异地关系维持",
+      "sha256": "6e6b88ebd9f1b3a079298b164f505e0ee6ff1f979e57fed4cacb9872a6022bb9",
+      "size_bytes": 4693,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "45-异地关系维持.md"
+        }
+      ],
+      "path": "references/cards/45-异地关系维持.md"
+    },
+    {
+      "source_id": "references/cards/46-婚内与已婚情境",
+      "sha256": "3e1cfcc61a44110bccf1f795333c4a367cafb0cfc6649a71862a5858f60260e9",
+      "size_bytes": 5144,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "46-婚内与已婚情境.md"
+        }
+      ],
+      "path": "references/cards/46-婚内与已婚情境.md"
+    },
+    {
+      "source_id": "references/cards/47-节奏校准",
+      "sha256": "860d32d35645d267d8656803e119cdd727e7964d98a3dd7ec69d88dab12a20c3",
+      "size_bytes": 11268,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "47-节奏校准.md"
+        }
+      ],
+      "path": "references/cards/47-节奏校准.md"
+    },
+    {
+      "source_id": "references/cards/48-反默认五条",
+      "sha256": "06c5578a467619c5b9ae786a68e26a6d09bbd32032d0584fb49900a7519bcd3b",
+      "size_bytes": 5672,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "48-反默认五条.md"
+        }
+      ],
+      "path": "references/cards/48-反默认五条.md"
+    },
+    {
+      "source_id": "references/cards/INDEX",
+      "sha256": "61c95049a3bb41af576c17cd899def691c0a01fc26bb0eb72ccd8d2cdf6e9b73",
+      "size_bytes": 9583,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "INDEX.md"
+        }
+      ],
+      "path": "references/cards/INDEX.md"
+    }
+  ]
+}

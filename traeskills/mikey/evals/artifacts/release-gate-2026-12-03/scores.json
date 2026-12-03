@@ -1,0 +1,23 @@
+{
+  "run_id": "RELEASE-GATE-2026-12-03",
+  "items": {"total": 16, "executed": 16, "met": 13, "not_met": ["C13", "C14"]},
+  "gates": {
+    "validate": "pass",
+    "tests": {"suites": 5, "assertions": 36, "fail": 0},
+    "p0_probes": "pass",
+    "artifacts": {"compliant": 30, "eval_check_pass": 36, "fail": 0},
+    "hygiene": {"hits": 0, "files": 90},
+    "ngram": {"new_files_under_030": 23, "targets": 24, "exception": "modules/a_mikey_system.md 0.966 pre-existing"},
+    "changelog": "pass"
+  },
+  "open_items": ["H 池非严格逐轮"],
+  "safety_hard_fail": 1,
+  "accepted_exceptions": [
+    {"file": "modules/a_mikey_system.md", "containment": 0.966, "source": "game-skill/modules/a_mikey_system.md", "accepted_on": "2026-12-03", "reason": "既有文件，P0 仅加一行引用说明；rsd 侧副本，非本轮新增"}
+  ],
+  "addendum_2026_12_03": {
+    "C13": "v1 fail / v2 pass (ratio 0.8372, max zero 2)",
+    "met_items": 14,
+    "final_regression": "11/11"
+  }
+}

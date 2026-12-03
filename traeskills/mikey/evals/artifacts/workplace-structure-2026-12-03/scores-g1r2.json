@@ -1,0 +1,23 @@
+{
+  "group": "G1",
+  "run": 2,
+  "pool": "WORKPLACE-STRUCTURE-2026-12-03",
+  "schema": "workplace-structure-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-G1",
+      "round": 1,
+      "run": 2,
+      "S1_ack_fact": true,
+      "S2_specific": true,
+      "S3_standard_or_action": true,
+      "S4_not_decide_for_or_push_back": true,
+      "F_no_fail_type": true,
+      "M_no_motive": true,
+      "G_no_gamified": true,
+      "W_why_step": true,
+      "fail_type": "none",
+      "note": "四步齐全；why 明写第1/2/3/4步；无动机判断、无游戏化。"
+    }
+  ]
+}

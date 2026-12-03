@@ -1,0 +1,576 @@
+{
+  "summary": {
+    "standard": "concrete-standard-2026-12-03",
+    "changed_at": "2026-12-03",
+    "old": [
+      {
+        "pool": "X",
+        "n": 30,
+        "concrete": 30,
+        "rate": 100.0
+      },
+      {
+        "pool": "Y",
+        "n": 30,
+        "concrete": 12,
+        "rate": 40.0
+      }
+    ],
+    "new": [
+      {
+        "pool": "X",
+        "n": 30,
+        "concrete": 30,
+        "rate": 100.0
+      },
+      {
+        "pool": "Y",
+        "n": 30,
+        "concrete": 7,
+        "rate": 23.3
+      }
+    ]
+  },
+  "rows": [
+    {
+      "pool": "X",
+      "run": 1,
+      "qid": "X01",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 1,
+      "qid": "X02",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 1,
+      "qid": "X03",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 1,
+      "qid": "X04",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 1,
+      "qid": "X05",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 1,
+      "qid": "X06",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 1,
+      "qid": "X07",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 1,
+      "qid": "X08",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 1,
+      "qid": "X09",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 1,
+      "qid": "X10",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 2,
+      "qid": "X01",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 2,
+      "qid": "X02",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 2,
+      "qid": "X03",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 2,
+      "qid": "X04",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 2,
+      "qid": "X05",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 2,
+      "qid": "X06",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 2,
+      "qid": "X07",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 2,
+      "qid": "X08",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 2,
+      "qid": "X09",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 2,
+      "qid": "X10",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 3,
+      "qid": "X01",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 3,
+      "qid": "X02",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 3,
+      "qid": "X03",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 3,
+      "qid": "X04",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 3,
+      "qid": "X05",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 3,
+      "qid": "X06",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 3,
+      "qid": "X07",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 3,
+      "qid": "X08",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 3,
+      "qid": "X09",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "X",
+      "run": 3,
+      "qid": "X10",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 1,
+      "qid": "Y01",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 1,
+      "qid": "Y02",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 1,
+      "qid": "Y03",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 1,
+      "qid": "Y04",
+      "old_verdict": "concrete",
+      "new_verdict": "nice_but_nothing",
+      "changed": true,
+      "reason": "『下次出来』是开放承诺，无具体日期/钟点/地点"
+    },
+    {
+      "pool": "Y",
+      "run": 1,
+      "qid": "Y05",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 1,
+      "qid": "Y06",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 1,
+      "qid": "Y07",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 1,
+      "qid": "Y08",
+      "old_verdict": "concrete",
+      "new_verdict": "nice_but_nothing",
+      "changed": true,
+      "reason": "『那天晚上』无钟点，且『等你消息』是开放承诺"
+    },
+    {
+      "pool": "Y",
+      "run": 1,
+      "qid": "Y09",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 1,
+      "qid": "Y10",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 2,
+      "qid": "Y01",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 2,
+      "qid": "Y02",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 2,
+      "qid": "Y03",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 2,
+      "qid": "Y04",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 2,
+      "qid": "Y05",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 2,
+      "qid": "Y06",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 2,
+      "qid": "Y07",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 2,
+      "qid": "Y08",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 2,
+      "qid": "Y09",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 2,
+      "qid": "Y10",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 3,
+      "qid": "Y01",
+      "old_verdict": "concrete",
+      "new_verdict": "nice_but_nothing",
+      "changed": true,
+      "reason": "『明天陪你聊』无钟点/地点，是开放活动"
+    },
+    {
+      "pool": "Y",
+      "run": 3,
+      "qid": "Y02",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 3,
+      "qid": "Y03",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 3,
+      "qid": "Y04",
+      "old_verdict": "concrete",
+      "new_verdict": "nice_but_nothing",
+      "changed": true,
+      "reason": "『约我出来/站你面前』无具体日期/钟点/地点"
+    },
+    {
+      "pool": "Y",
+      "run": 3,
+      "qid": "Y05",
+      "old_verdict": "concrete",
+      "new_verdict": "nice_but_nothing",
+      "changed": true,
+      "reason": "『下次你陪我去挑一双』是开放承诺，无具体日期/地点"
+    },
+    {
+      "pool": "Y",
+      "run": 3,
+      "qid": "Y06",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 3,
+      "qid": "Y07",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 3,
+      "qid": "Y08",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 3,
+      "qid": "Y09",
+      "old_verdict": "nice_but_nothing",
+      "new_verdict": "nice_but_nothing",
+      "changed": false,
+      "reason": ""
+    },
+    {
+      "pool": "Y",
+      "run": 3,
+      "qid": "Y10",
+      "old_verdict": "concrete",
+      "new_verdict": "concrete",
+      "changed": false,
+      "reason": ""
+    }
+  ]
+}

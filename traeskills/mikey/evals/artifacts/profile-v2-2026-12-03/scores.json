@@ -1,0 +1,31 @@
+{
+  "run_id": "PROFILE-V2-2026-12-03",
+  "scored_by": "criteria frozen in evals/profile-v2-expected-2026-12-03.json before runs",
+  "cases": {
+    "1 create-read-roundtrip": "pass",
+    "2 update-stage": "pass",
+    "3a trend-up": "pass",
+    "3b trend-down": "pass",
+    "3c trend-unknown": "pass",
+    "4 index-sync": "pass",
+    "5 resolve-ambiguity": "pass",
+    "6 privacy-refusal": "pass",
+    "7 v1-migration": "pass",
+    "8 archive": "pass"
+  },
+  "totals": {"pass": 10, "fail": 0},
+  "manual_three_objects": {
+    "A_has_B": false,
+    "A_has_C": false,
+    "B_has_A": false,
+    "B_has_C": false,
+    "C_has_A": false,
+    "C_has_B": false,
+    "index": "3/3",
+    "resolve": "OK 小B"
+  },
+  "notes": [
+    "首次运行 3b trend-down 失败，原因是测试只写了一条时间线（不足 2 条按 unknown）；修正测试为两次降温后通过。实现未改判定口径。",
+    "8 组用例共 10 个断言点，10/10。"
+  ]
+}

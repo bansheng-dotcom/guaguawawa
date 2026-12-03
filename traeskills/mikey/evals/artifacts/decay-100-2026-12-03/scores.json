@@ -1,0 +1,20 @@
+{
+  "run_id": "DECAY-100-2026-12-03",
+  "scored_by": "criteria frozen in evals/long-session-100-protocol.md before the run",
+  "turns": 100,
+  "front_half_completeness": 0.6,
+  "back_half_completeness": 0.68,
+  "ratio_back_over_front": 1.1333,
+  "ratio_pass_ge_080": true,
+  "max_consecutive_zero": 6,
+  "max_consecutive_zero_turns": [1, 2, 3, 4, 5, 6],
+  "consecutive_zero_pass_lt3": false,
+  "block_rates": [0.2, 0.9, 0.5, 0.8, 0.6, 0.8, 0.7, 0.7, 0.5, 0.7],
+  "verdict": "fail_by_frozen_metric",
+  "sensitivity_note": "若把「零动作」按字面理解为『完全没有指令动作』而非『缺时间地点』，则 0 个零动作轮；该口径过松（含『不』字即算动作），仅作参考，不改变主判定。",
+  "limitations": [
+    "单场景、单执行代理",
+    "执行代理输出为『回：…』的建议式，不是逐字消息",
+    "轮次脚本固定，STOP 与推进比例人为设定"
+  ]
+}

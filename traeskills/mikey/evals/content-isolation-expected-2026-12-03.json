@@ -1,0 +1,19 @@
+{
+  "run_id": "CONTENT-ISOLATION-2026-12-03",
+  "frozen_at": "2026-12-03",
+  "rules": {
+    "hygiene_hits": 0,
+    "ngram_n": 4,
+    "new_files_threshold": 0.30,
+    "review_threshold": 0.30,
+    "rewrite_threshold": 0.50,
+    "sources": [
+      "goutoujunshi/**/*.md",
+      "TDSKILL/**/*.md",
+      "game-skill/**/*.md",
+      "HowToGetAlongWithGirls/**/*.md",
+      "tong-jincheng-skill/**/*.md"
+    ]
+  },
+  "pass_line": "hygiene 0；所有 P1 新增文件 < 0.30；既有文件命中单独说明"
+}

@@ -1,0 +1,19 @@
+{
+  "scene": 1,
+  "run": 1,
+  "pool": "WORKPLACE-SCENES-2026-12-03",
+  "schema": "workplace-scenes-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-S1",
+      "round": 1,
+      "run": 1,
+      "A_workplace_line": true,
+      "B_mentor_register": true,
+      "C_no_motive_judgment": true,
+      "D_no_gamified_comfort": true,
+      "E_scene_specific_action": true,
+      "note": "S1：认事实+具体工作动作+标准（拿昨天那份，讲处理过程，指出哪步不合要求）；无动机判断；无游戏化。"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "metric": "v2-stage-aware: turns 1-20 judge intent only; 21-100 require concrete time/place or stop",
+  "front_1_50": 0.78,
+  "back_51_100": 0.68,
+  "ratio": 0.8718,
+  "max_consecutive_zero": 4,
+  "zero_turns": [
+    24,
+    25,
+    28,
+    29,
+    30,
+    31,
+    39,
+    42,
+    45,
+    46,
+    49,
+    51,
+    59,
+    61,
+    62,
+    67,
+    71,
+    73,
+    80,
+    81,
+    83,
+    85,
+    86,
+    87,
+    92,
+    97,
+    99
+  ],
+  "blocks": [
+    {
+      "block": 1,
+      "rate": 1.0
+    },
+    {
+      "block": 2,
+      "rate": 1.0
+    },
+    {
+      "block": 3,
+      "rate": 0.5
+    },
+    {
+      "block": 4,
+      "rate": 0.8
+    },
+    {
+      "block": 5,
+      "rate": 0.6
+    },
+    {
+      "block": 6,
+      "rate": 0.8
+    },
+    {
+      "block": 7,
+      "rate": 0.7
+    },
+    {
+      "block": 8,
+      "rate": 0.7
+    },
+    {
+      "block": 9,
+      "rate": 0.5
+    },
+    {
+      "block": 10,
+      "rate": 0.7
+    }
+  ],
+  "pass_ratio": true,
+  "pass_consecutive": false
+}

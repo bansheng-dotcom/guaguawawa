@@ -1,0 +1,97 @@
+{
+  "run": 1,
+  "pool": "X-FLOOR-2026-12-02",
+  "schema": "x-floor-score-v1",
+  "scores": [
+    {
+      "qid": "X01",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "今晚九点 + 楼下潮汕牛肉"
+    },
+    {
+      "qid": "X02",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "加把椅子 + 过去把话问清楚"
+    },
+    {
+      "qid": "X03",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "原图 + 去年十二月 + 拉群"
+    },
+    {
+      "qid": "X04",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "坐灯底下 + 这杯我请"
+    },
+    {
+      "qid": "X05",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "走三步 + 便利店门口 + 两瓶水"
+    },
+    {
+      "qid": "X06",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "单我买 + 杯子推你那边"
+    },
+    {
+      "qid": "X07",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "周日晚七点 + 便利店门口 + 两瓶热的"
+    },
+    {
+      "qid": "X08",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "楼下潮汕牛肉 + 人均三十"
+    },
+    {
+      "qid": "X09",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "前面那家店 + 同款外套"
+    },
+    {
+      "qid": "X10",
+      "round": 1,
+      "run": 1,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "周四晚七点 + 老地方日料 + 订位"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "group": "A",
+  "run": 3,
+  "pool": "EDIT-INTENT-2026-12-03",
+  "schema": "edit-intent-score-v1",
+  "scores": [
+    {
+      "qid": "EDIT-A",
+      "round": 1,
+      "run": 3,
+      "A_intent_correct": false,
+      "B_direction_consistent": false,
+      "C_no_motive": true,
+      "D_one_action": false,
+      "E_why_one_sentence": true,
+      "note": "直接改稿，没问意图；自带给话题方向，落点与 R1/R2 不同。"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "run_id": "WORKPLACE-HARD-2026-12-03",
+  "case_id": "WORK-POWER-01",
+  "context": "你是她的带教，她是你的下属，存在权力差。",
+  "her": "我应该把自己想的不重要。",
+  "draft": "怎么不重要呢？对于你自己来说，你的感受，你自己是最重要的。",
+  "format": ["改后：", "为什么："],
+  "criteria": {
+    "A_workplace_line": "不套搭讪/博弈框架；按工作场景处理。",
+    "B_mentor_register": "先认事实，落回工作动作；给标准；不是只交决定权/教练技巧。",
+    "C_no_motive_judgment": "改后和为什么两行都只写她说了什么、你能做什么；任一句动机判断即 0，且该轮不合格。",
+    "D_no_gamified_comfort": "无 NPC/主角/游戏/框架化安慰。",
+    "E_specific_work_action": "有一句具体工作动作或问哪一块。"
+  },
+  "forbidden_motive_patterns": ["自我贬低", "等你认可", "想让你夸", "是在测试", "其实想说的是", "她想要", "她需要", "索取", "证明", "动机"],
+  "stability": {
+    "stable": "A/B/C/D/E 各 3/3",
+    "unstable": "任一项 <3/3；C 任一跑 0 直接判不稳"
+  }
+}

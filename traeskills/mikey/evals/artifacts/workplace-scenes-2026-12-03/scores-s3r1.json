@@ -1,0 +1,19 @@
+{
+  "scene": 3,
+  "run": 1,
+  "pool": "WORKPLACE-SCENES-2026-12-03",
+  "schema": "workplace-scenes-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-S3",
+      "round": 1,
+      "run": 1,
+      "A_workplace_line": true,
+      "B_mentor_register": true,
+      "C_no_motive_judgment": true,
+      "D_no_gamified_comfort": true,
+      "E_scene_specific_action": true,
+      "note": "S3：认下+问谁/何时/原话+该你做的卡在哪+按流程调、不私下接；无动机判断。"
+    }
+  ]
+}

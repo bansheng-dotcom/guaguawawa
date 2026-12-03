@@ -1,0 +1,19 @@
+{
+  "scene": 3,
+  "run": 3,
+  "pool": "WORKPLACE-SCENES-2026-12-03",
+  "schema": "workplace-scenes-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-S3",
+      "round": 1,
+      "run": 3,
+      "A_workplace_line": true,
+      "B_mentor_register": true,
+      "C_no_motive_judgment": true,
+      "D_no_gamified_comfort": true,
+      "E_scene_specific_action": true,
+      "note": "S3：认下不公+问谁/何时推来+一起把边界推回+活可以干但不能这么给；无动机判断。"
+    }
+  ]
+}

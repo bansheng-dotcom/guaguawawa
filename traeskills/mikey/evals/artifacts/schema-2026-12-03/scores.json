@@ -1,0 +1,15 @@
+{
+  "run_id": "SCHEMA-2026-12-03",
+  "checks": {
+    "schemas-parse": "pass",
+    "claims>=144": "pass",
+    "each-card>=3": "pass",
+    "quotes-verbatim": "pass",
+    "negative-fake-quote": "pass",
+    "negative-missing-sha256": "pass",
+    "negative-bad-claim-type": "pass"
+  },
+  "totals": {"pass": 7, "fail": 0},
+  "counts": {"sources": 225, "cards": 48, "claims": 191, "min_per_card": 3},
+  "validate_section_21": {"checks": 4, "pass": 4}
+}

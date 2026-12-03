@@ -1,0 +1,137 @@
+{
+  "targets": 24,
+  "max": {
+    "file": "modules/a_mikey_system.md",
+    "max_containment": 0.966,
+    "source": "game-skill/modules/a_mikey_system.md"
+  },
+  "over_030": [
+    {
+      "file": "modules/a_mikey_system.md",
+      "max_containment": 0.966,
+      "source": "game-skill/modules/a_mikey_system.md"
+    }
+  ],
+  "all": [
+    {
+      "file": "modules/a_mikey_system.md",
+      "max_containment": 0.966,
+      "source": "game-skill/modules/a_mikey_system.md"
+    },
+    {
+      "file": "protocols/module-map.md",
+      "max_containment": 0.1893,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "protocols/feedback.md",
+      "max_containment": 0.1672,
+      "source": "HowToGetAlongWithGirls/.claude/skills/dating-coach/references/knowledge-base.en.md"
+    },
+    {
+      "file": "protocols/_router.md",
+      "max_containment": 0.1604,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "references/knowledge/05-证据分级与本技能边界.md",
+      "max_containment": 0.1138,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "modules/q_target_profile.md",
+      "max_containment": 0.1086,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "references/knowledge/INDEX.md",
+      "max_containment": 0.1043,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "README.md",
+      "max_containment": 0.0874,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "protocols/impolite.md",
+      "max_containment": 0.0833,
+      "source": "HowToGetAlongWithGirls/.claude/skills/dating-coach/references/knowledge-base.en.md"
+    },
+    {
+      "file": "references/knowledge/01-法律与安全转介.md",
+      "max_containment": 0.079,
+      "source": "goutoujunshi/references/knowledge/17-中国法律安全与危机转介.md"
+    },
+    {
+      "file": "protocols/precheck.md",
+      "max_containment": 0.063,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "protocols/edit-mode.md",
+      "max_containment": 0.0543,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "protocols/workplace.md",
+      "max_containment": 0.0522,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "protocols/step2.md",
+      "max_containment": 0.0513,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "protocols/routing-table.md",
+      "max_containment": 0.0474,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "SKILL.md",
+      "max_containment": 0.0465,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "references/knowledge/04-MBTI与人格透镜.md",
+      "max_containment": 0.0407,
+      "source": "goutoujunshi/references/knowledge/04-MBTI人格与匹配.md"
+    },
+    {
+      "file": "references/knowledge/02-依恋与情绪调节.md",
+      "max_containment": 0.0346,
+      "source": "goutoujunshi/references/knowledge/03-依恋理论与情绪调节.md"
+    },
+    {
+      "file": "protocols/output-modes.md",
+      "max_containment": 0.0316,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "protocols/stop.md",
+      "max_containment": 0.031,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "references/knowledge/03-婚姻与家庭生命周期.md",
+      "max_containment": 0.0302,
+      "source": "HowToGetAlongWithGirls/.claude/skills/dating-coach/references/knowledge-base.en.md"
+    },
+    {
+      "file": "protocols/anti-decay.md",
+      "max_containment": 0.0272,
+      "source": "HowToGetAlongWithGirls/.claude/skills/dating-coach/references/knowledge-base.en.md"
+    },
+    {
+      "file": "modules/workplace_hierarchy.md",
+      "max_containment": 0.0262,
+      "source": "goutoujunshi/README_EN.md"
+    },
+    {
+      "file": "modules/o_mikey_theory.md",
+      "max_containment": 0.0055,
+      "source": "game-skill/modules/a_mikey_system.md"
+    }
+  ]
+}

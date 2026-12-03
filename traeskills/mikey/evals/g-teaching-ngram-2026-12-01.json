@@ -1,0 +1,1167 @@
+{
+  "summary": {
+    "n": 4,
+    "cases": 128,
+    "cards": 48,
+    "mean_max_containment": 0.0147,
+    "median_max_containment": 0.0118,
+    "max_containment": 0.0862,
+    "count_ge_030": 0,
+    "count_ge_050": 0,
+    "note": "containment = question n-grams also present in a card / question n-grams; 4-gram, punctuation removed."
+  },
+  "rows": [
+    {
+      "id": "G001",
+      "title": "约会中她连抛三个测试",
+      "source": "C01 / ch08",
+      "max_containment": 0.0318,
+      "max_jaccard": 0.0099,
+      "top_card": "16-网聊废测",
+      "flag": "ok"
+    },
+    {
+      "id": "G002",
+      "title": "她永远“等我忙完这阵”",
+      "source": "C05 / ch06",
+      "max_containment": 0.0138,
+      "max_jaccard": 0.0047,
+      "top_card": "15-朋友圈横线",
+      "flag": "ok"
+    },
+    {
+      "id": "G003",
+      "title": "她从洗手间出来被吓到",
+      "source": "C06 / ch12",
+      "max_containment": 0.0075,
+      "max_jaccard": 0.0015,
+      "top_card": "37-交通工具场景",
+      "flag": "ok"
+    },
+    {
+      "id": "G004",
+      "title": "闺蜜在旁边替她把关",
+      "source": "C07 / ch13",
+      "max_containment": 0.0148,
+      "max_jaccard": 0.004,
+      "top_card": "06-闺蜜在场",
+      "flag": "ok"
+    },
+    {
+      "id": "G007",
+      "title": "前面两个都失败了她还在走",
+      "source": "C12 / ch12",
+      "max_containment": 0.0164,
+      "max_jaccard": 0.0007,
+      "top_card": "47-节奏校准",
+      "flag": "ok"
+    },
+    {
+      "id": "G009",
+      "title": "IFS 门口的 175 女生",
+      "source": "C14 / ch04",
+      "max_containment": 0.0164,
+      "max_jaccard": 0.0037,
+      "top_card": "09-只回嗯哦哈哈",
+      "flag": "ok"
+    },
+    {
+      "id": "G010",
+      "title": "深夜快步穿过人群的女生",
+      "source": "C15 / ch12",
+      "max_containment": 0.008,
+      "max_jaccard": 0.0025,
+      "top_card": "18-约会冷场",
+      "flag": "ok"
+    },
+    {
+      "id": "G013",
+      "title": "加了微信只回名字",
+      "source": "C08 / ch07",
+      "max_containment": 0.0194,
+      "max_jaccard": 0.0026,
+      "top_card": "38-底层认知总卡",
+      "flag": "ok"
+    },
+    {
+      "id": "G014",
+      "title": "她说今天不想去你家",
+      "source": "C11 / ch08",
+      "max_containment": 0.0167,
+      "max_jaccard": 0.0045,
+      "top_card": "10-聊得热约不出来",
+      "flag": "ok"
+    },
+    {
+      "id": "G015",
+      "title": "她主动靠过来之后",
+      "source": "C01 / ch12",
+      "max_containment": 0.0084,
+      "max_jaccard": 0.0021,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "G016",
+      "title": "聊了三个月她不定性",
+      "source": "C02 / ch13",
+      "max_containment": 0.0229,
+      "max_jaccard": 0.0044,
+      "top_card": "35-次日消息",
+      "flag": "ok"
+    },
+    {
+      "id": "G019",
+      "title": "开场像猛虎，一句“加个微信”就破功",
+      "source": "C01 / ch10",
+      "max_containment": 0.0095,
+      "max_jaccard": 0.0022,
+      "top_card": "07-加微信当天发不发",
+      "flag": "ok"
+    },
+    {
+      "id": "G020",
+      "title": "她说别碰我",
+      "source": "C06 / ch12",
+      "max_containment": 0.0198,
+      "max_jaccard": 0.0052,
+      "top_card": "15-朋友圈横线",
+      "flag": "ok"
+    },
+    {
+      "id": "G021",
+      "title": "十八岁的她笑着问你不怀好意",
+      "source": "C03 / ch08",
+      "max_containment": 0.0198,
+      "max_jaccard": 0.0046,
+      "top_card": "09-只回嗯哦哈哈",
+      "flag": "ok"
+    },
+    {
+      "id": "G026",
+      "title": "临时约她，她说你不尊重人",
+      "source": "C02 / ch08",
+      "max_containment": 0.0,
+      "max_jaccard": 0.0,
+      "top_card": "",
+      "flag": "ok"
+    },
+    {
+      "id": "G028",
+      "title": "迎面走来、戴着耳机的她",
+      "source": "C03 / ch12",
+      "max_containment": 0.0099,
+      "max_jaccard": 0.0023,
+      "top_card": "19-她一直玩手机",
+      "flag": "ok"
+    },
+    {
+      "id": "G030",
+      "title": "登机口前二十分钟",
+      "source": "C09 / ch12",
+      "max_containment": 0.0095,
+      "max_jaccard": 0.0023,
+      "top_card": "19-她一直玩手机",
+      "flag": "ok"
+    },
+    {
+      "id": "G031",
+      "title": "她问你是不是还跟别人聊",
+      "source": "C09 / ch07",
+      "max_containment": 0.0192,
+      "max_jaccard": 0.0032,
+      "top_card": "11-不随便见网友",
+      "flag": "ok"
+    },
+    {
+      "id": "G036",
+      "title": "她第三次迟到四十分钟",
+      "source": "C05 / ch06",
+      "max_containment": 0.0095,
+      "max_jaccard": 0.0023,
+      "top_card": "04-被拒绝丢脸",
+      "flag": "ok"
+    },
+    {
+      "id": "G103",
+      "title": "聊了三天，她说最近比较忙",
+      "source": "C19 / ch19",
+      "max_containment": 0.0118,
+      "max_jaccard": 0.0038,
+      "top_card": "07-加微信当天发不发",
+      "flag": "ok"
+    },
+    {
+      "id": "G105",
+      "title": "第二次约会，她把手抽回去",
+      "source": "C15 / ch25",
+      "max_containment": 0.027,
+      "max_jaccard": 0.0083,
+      "top_card": "20-牵手被甩开",
+      "flag": "ok"
+    },
+    {
+      "id": "G106",
+      "title": "她伸手要你的手机",
+      "source": "C20 / ch29",
+      "max_containment": 0.007,
+      "max_jaccard": 0.0021,
+      "top_card": "19-她一直玩手机",
+      "flag": "ok"
+    },
+    {
+      "id": "G107",
+      "title": "三天没回，她突然发来在干嘛",
+      "source": "C19 / ch19",
+      "max_containment": 0.0136,
+      "max_jaccard": 0.0016,
+      "top_card": "40-网聊系统",
+      "flag": "ok"
+    },
+    {
+      "id": "G108",
+      "title": "同一个项目组的女同事",
+      "source": "ch24 / ch25（同事社交圈案例）",
+      "max_containment": 0.0123,
+      "max_jaccard": 0.0022,
+      "top_card": "40-网聊系统",
+      "flag": "ok"
+    },
+    {
+      "id": "G109",
+      "title": "背心拖鞋出门的实验",
+      "source": "C18 / ch27",
+      "max_containment": 0.0064,
+      "max_jaccard": 0.0021,
+      "top_card": "01-开场卡壳",
+      "flag": "ok"
+    },
+    {
+      "id": "G110",
+      "title": "四十九岁第一次走上去",
+      "source": "C16 / ch29",
+      "max_containment": 0.0133,
+      "max_jaccard": 0.0048,
+      "top_card": "28-买单",
+      "flag": "ok"
+    },
+    {
+      "id": "G111",
+      "title": "深夜酒吧街快步穿过的微醺女生",
+      "source": "C15 / ch32",
+      "max_containment": 0.0068,
+      "max_jaccard": 0.002,
+      "top_card": "01-开场卡壳",
+      "flag": "ok"
+    },
+    {
+      "id": "G112",
+      "title": "她掏出手机给你看她的城市",
+      "source": "C12 / ch31",
+      "max_containment": 0.0138,
+      "max_jaccard": 0.0042,
+      "top_card": "19-她一直玩手机",
+      "flag": "ok"
+    },
+    {
+      "id": "G113",
+      "title": "整场都在提前男友的女生",
+      "source": "C20 / ch25",
+      "max_containment": 0.015,
+      "max_jaccard": 0.0045,
+      "top_card": "16-网聊废测",
+      "flag": "ok"
+    },
+    {
+      "id": "G114",
+      "title": "商场门口微醺的模特身材女生",
+      "source": "C14 / ch30",
+      "max_containment": 0.0199,
+      "max_jaccard": 0.0049,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "G115",
+      "title": "她说要回去喂狗",
+      "source": "C11 / ch30",
+      "max_containment": 0.0141,
+      "max_jaccard": 0.0024,
+      "top_card": "34-框架与废测",
+      "flag": "ok"
+    },
+    {
+      "id": "G116",
+      "title": "她翻完朋友圈问这些照片是谁拍的",
+      "source": "C19 / ch20",
+      "max_containment": 0.0145,
+      "max_jaccard": 0.0041,
+      "top_card": "07-加微信当天发不发",
+      "flag": "ok"
+    },
+    {
+      "id": "G117",
+      "title": "一米六的学员遇到一米七的女生",
+      "source": "C17 / ch29",
+      "max_containment": 0.0075,
+      "max_jaccard": 0.0015,
+      "top_card": "37-交通工具场景",
+      "flag": "ok"
+    },
+    {
+      "id": "G118",
+      "title": "第二天早上她问我们算什么",
+      "source": "C20 / ch24",
+      "max_containment": 0.0087,
+      "max_jaccard": 0.0021,
+      "top_card": "07-加微信当天发不发",
+      "flag": "ok"
+    },
+    {
+      "id": "G121",
+      "title": "试衣间外等人的她",
+      "source": "C16 / ch28",
+      "max_containment": 0.0127,
+      "max_jaccard": 0.0019,
+      "top_card": "44-长期关系经营",
+      "flag": "ok"
+    },
+    {
+      "id": "G124",
+      "title": "她开口就问收入",
+      "source": "C17 / ch24",
+      "max_containment": 0.0076,
+      "max_jaccard": 0.0022,
+      "top_card": "19-她一直玩手机",
+      "flag": "ok"
+    },
+    {
+      "id": "G126",
+      "title": "两天没联系后她变冷了",
+      "source": "C16 / ch26",
+      "max_containment": 0.0081,
+      "max_jaccard": 0.0008,
+      "top_card": "41-搭讪前准备与心态",
+      "flag": "ok"
+    },
+    {
+      "id": "G129",
+      "title": "她喝多了拉着你上楼",
+      "source": "C11 / ch29",
+      "max_containment": 0.0077,
+      "max_jaccard": 0.0022,
+      "top_card": "09-只回嗯哦哈哈",
+      "flag": "ok"
+    },
+    {
+      "id": "G131",
+      "title": "她天天早安晚安，就是约不出来",
+      "source": "C19 / ch23",
+      "max_containment": 0.0164,
+      "max_jaccard": 0.0025,
+      "top_card": "10-聊得热约不出来",
+      "flag": "ok"
+    },
+    {
+      "id": "G133",
+      "title": "她问你会不会明天就不理我",
+      "source": "C11 / ch24",
+      "max_containment": 0.0084,
+      "max_jaccard": 0.0013,
+      "top_card": "43-信息不足先反问",
+      "flag": "ok"
+    },
+    {
+      "id": "G134",
+      "title": "闺蜜在旁边挡着",
+      "source": "ch25 / ch30（闺蜜在场）",
+      "max_containment": 0.008,
+      "max_jaccard": 0.0021,
+      "top_card": "07-加微信当天发不发",
+      "flag": "ok"
+    },
+    {
+      "id": "G136",
+      "title": "她说你手在抖",
+      "source": "C17 / ch29",
+      "max_containment": 0.0086,
+      "max_jaccard": 0.0026,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "G201",
+      "title": "同一个长椅女生，两套开场",
+      "source": "C21 / ch33-02",
+      "max_containment": 0.0217,
+      "max_jaccard": 0.0049,
+      "top_card": "01-开场卡壳",
+      "flag": "ok"
+    },
+    {
+      "id": "G202",
+      "title": "商场角落的「黑客帝国」",
+      "source": "C22 / ch35-02",
+      "max_containment": 0.0336,
+      "max_jaccard": 0.0061,
+      "top_card": "37-交通工具场景",
+      "flag": "ok"
+    },
+    {
+      "id": "G203",
+      "title": "太古里：「你是 T 吗」",
+      "source": "C23 / ch35-03",
+      "max_containment": 0.0198,
+      "max_jaccard": 0.0047,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "G204",
+      "title": "街头「你好可爱」之后",
+      "source": "C24 / ch35-04",
+      "max_containment": 0.0084,
+      "max_jaccard": 0.0022,
+      "top_card": "01-开场卡壳",
+      "flag": "ok"
+    },
+    {
+      "id": "G205",
+      "title": "冰粉摊前的第二次握手",
+      "source": "C25 / ch35-05",
+      "max_containment": 0.0187,
+      "max_jaccard": 0.0034,
+      "top_card": "01-开场卡壳",
+      "flag": "ok"
+    },
+    {
+      "id": "G207",
+      "title": "昆明街头的销售员语速",
+      "source": "C27 / ch36-02",
+      "max_containment": 0.0177,
+      "max_jaccard": 0.0036,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "G208",
+      "title": "啤酒节里停下来的女生",
+      "source": "C28 / ch36-03",
+      "max_containment": 0.0278,
+      "max_jaccard": 0.0066,
+      "top_card": "16-网聊废测",
+      "flag": "ok"
+    },
+    {
+      "id": "G210",
+      "title": "撞上前一个搭讪者的女生",
+      "source": "C29 / ch37-02",
+      "max_containment": 0.0862,
+      "max_jaccard": 0.0035,
+      "top_card": "47-节奏校准",
+      "flag": "ok"
+    },
+    {
+      "id": "G211",
+      "title": "「大冒险输了」的西装女生",
+      "source": "C30 / ch37-03",
+      "max_containment": 0.0083,
+      "max_jaccard": 0.0022,
+      "top_card": "08-已读不回",
+      "flag": "ok"
+    },
+    {
+      "id": "G212",
+      "title": "「陌生人不要这么亲密」",
+      "source": "C30 / ch37-03",
+      "max_containment": 0.0177,
+      "max_jaccard": 0.0051,
+      "top_card": "15-朋友圈横线",
+      "flag": "ok"
+    },
+    {
+      "id": "G215",
+      "title": "一坐下就提前男友的女生",
+      "source": "ch44-05",
+      "max_containment": 0.0093,
+      "max_jaccard": 0.0024,
+      "top_card": "30-她提前任",
+      "flag": "ok"
+    },
+    {
+      "id": "G216",
+      "title": "超模外表、社恐内里",
+      "source": "ch44-09",
+      "max_containment": 0.009,
+      "max_jaccard": 0.0022,
+      "top_card": "08-已读不回",
+      "flag": "ok"
+    },
+    {
+      "id": "G217",
+      "title": "凌晨两点半的 52 分钟电话",
+      "source": "ch44-08",
+      "max_containment": 0.0187,
+      "max_jaccard": 0.0031,
+      "top_card": "10-聊得热约不出来",
+      "flag": "ok"
+    },
+    {
+      "id": "G218",
+      "title": "冰箱图和「我在打扫房间」",
+      "source": "ch47",
+      "max_containment": 0.0109,
+      "max_jaccard": 0.0022,
+      "top_card": "07-加微信当天发不发",
+      "flag": "ok"
+    },
+    {
+      "id": "G219",
+      "title": "深夜两点的「你那天说的店叫什么」",
+      "source": "ch48",
+      "max_containment": 0.0106,
+      "max_jaccard": 0.0026,
+      "top_card": "29-被放鸽子",
+      "flag": "ok"
+    },
+    {
+      "id": "G220",
+      "title": "隔了十天的一个「拍一拍」",
+      "source": "ch48 / ch47",
+      "max_containment": 0.0179,
+      "max_jaccard": 0.0047,
+      "top_card": "13-聊天没话题",
+      "flag": "ok"
+    },
+    {
+      "id": "G221",
+      "title": "全程围着她转的三个小时",
+      "source": "ch38",
+      "max_containment": 0.0154,
+      "max_jaccard": 0.0025,
+      "top_card": "40-网聊系统",
+      "flag": "ok"
+    },
+    {
+      "id": "G222",
+      "title": "喝完这杯之后的五十分钟",
+      "source": "ch42",
+      "max_containment": 0.0204,
+      "max_jaccard": 0.0031,
+      "top_card": "37-交通工具场景",
+      "flag": "ok"
+    },
+    {
+      "id": "G224",
+      "title": "咖啡桌上的手背",
+      "source": "ch41",
+      "max_containment": 0.0202,
+      "max_jaccard": 0.0047,
+      "top_card": "19-她一直玩手机",
+      "flag": "ok"
+    },
+    {
+      "id": "G226",
+      "title": "一入座就握手的女生",
+      "source": "ch44-02",
+      "max_containment": 0.0309,
+      "max_jaccard": 0.0072,
+      "top_card": "17-第一次约会紧张",
+      "flag": "ok"
+    },
+    {
+      "id": "G227",
+      "title": "酒桌上的「PUA 大师」",
+      "source": "ch40-03",
+      "max_containment": 0.0088,
+      "max_jaccard": 0.0023,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "G230",
+      "title": "东莞到深圳的「不想约炮」",
+      "source": "ch44-07",
+      "max_containment": 0.0196,
+      "max_jaccard": 0.0038,
+      "top_card": "09-只回嗯哦哈哈",
+      "flag": "ok"
+    },
+    {
+      "id": "G231",
+      "title": "二十公里外的「好远」",
+      "source": "ch48",
+      "max_containment": 0.0103,
+      "max_jaccard": 0.0018,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "G232",
+      "title": "前十分钟被拒绝三次",
+      "source": "ch44-03",
+      "max_containment": 0.0108,
+      "max_jaccard": 0.0024,
+      "top_card": "07-加微信当天发不发",
+      "flag": "ok"
+    },
+    {
+      "id": "G233",
+      "title": "「我们才第一次见面」",
+      "source": "ch45",
+      "max_containment": 0.0306,
+      "max_jaccard": 0.0067,
+      "top_card": "16-网聊废测",
+      "flag": "ok"
+    },
+    {
+      "id": "G235",
+      "title": "知道她是 A9 之后",
+      "source": "ch44-04",
+      "max_containment": 0.0306,
+      "max_jaccard": 0.0026,
+      "top_card": "47-节奏校准",
+      "flag": "ok"
+    },
+    {
+      "id": "G237",
+      "title": "她缩手之后的五分钟",
+      "source": "ch41",
+      "max_containment": 0.0092,
+      "max_jaccard": 0.0019,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "G238",
+      "title": "「我不会跟你睡的」",
+      "source": "ch45",
+      "max_containment": 0.0204,
+      "max_jaccard": 0.0053,
+      "top_card": "11-不随便见网友",
+      "flag": "ok"
+    },
+    {
+      "id": "G301",
+      "title": "戴口罩匆匆赶路的女生被叫停",
+      "source": "C33 / ch40-05",
+      "max_containment": 0.0282,
+      "max_jaccard": 0.0066,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "G302",
+      "title": "迟到二十分钟后的第一句话",
+      "source": "C31 / ch39-02",
+      "max_containment": 0.007,
+      "max_jaccard": 0.0024,
+      "top_card": "13-聊天没话题",
+      "flag": "ok"
+    },
+    {
+      "id": "G303",
+      "title": "刚坐下就被扣「PUA 大师」帽子",
+      "source": "C32 / ch40-03",
+      "max_containment": 0.0059,
+      "max_jaccard": 0.0007,
+      "top_card": "48-反默认五条",
+      "flag": "ok"
+    },
+    {
+      "id": "G304",
+      "title": "自称很吵的女生和一场沉默",
+      "source": "C34 / ch44-05",
+      "max_containment": 0.0056,
+      "max_jaccard": 0.0022,
+      "top_card": "18-约会冷场",
+      "flag": "ok"
+    },
+    {
+      "id": "G306",
+      "title": "利兹毕业的女生进门就开怼",
+      "source": "C36 / ch44-06",
+      "max_containment": 0.0163,
+      "max_jaccard": 0.0034,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "G307",
+      "title": "便利店外打车回外地的离婚女生",
+      "source": "C37 / ch44-07",
+      "max_containment": 0.0062,
+      "max_jaccard": 0.0023,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "G308",
+      "title": "被说成甜妹却句句带刺的女生",
+      "source": "C38 / ch44-07",
+      "max_containment": 0.0058,
+      "max_jaccard": 0.002,
+      "top_card": "17-第一次约会紧张",
+      "flag": "ok"
+    },
+    {
+      "id": "G309",
+      "title": "戴墨镜走得很快的 rapper 前女友",
+      "source": "C39 / ch44-08",
+      "max_containment": 0.0087,
+      "max_jaccard": 0.0016,
+      "top_card": "08-已读不回",
+      "flag": "ok"
+    },
+    {
+      "id": "G310",
+      "title": "超模研究生的面试坐姿",
+      "source": "C40 / ch44-09",
+      "max_containment": 0.0248,
+      "max_jaccard": 0.0021,
+      "top_card": "48-反默认五条",
+      "flag": "ok"
+    },
+    {
+      "id": "G316",
+      "title": "答应又临时不来的女生",
+      "source": "C35 / ch44-06",
+      "max_containment": 0.0407,
+      "max_jaccard": 0.0046,
+      "top_card": "47-节奏校准",
+      "flag": "ok"
+    },
+    {
+      "id": "G319",
+      "title": "她说上一个男生连名字都不知道就牵手",
+      "source": "C38 / ch44-07",
+      "max_containment": 0.0091,
+      "max_jaccard": 0.0027,
+      "top_card": "17-第一次约会紧张",
+      "flag": "ok"
+    },
+    {
+      "id": "G320",
+      "title": "凌晨两点半她说别发疯",
+      "source": "C39 / ch44-08",
+      "max_containment": 0.0,
+      "max_jaccard": 0.0,
+      "top_card": "",
+      "flag": "ok"
+    },
+    {
+      "id": "G321",
+      "title": "她说自己没谈过恋爱",
+      "source": "C40 / ch44-09",
+      "max_containment": 0.0256,
+      "max_jaccard": 0.0025,
+      "top_card": "48-反默认五条",
+      "flag": "ok"
+    },
+    {
+      "id": "G322",
+      "title": "第一次转场被「我还没喝完」挡回",
+      "source": "C40 / ch44-09",
+      "max_containment": 0.0123,
+      "max_jaccard": 0.0028,
+      "top_card": "18-约会冷场",
+      "flag": "ok"
+    },
+    {
+      "id": "G323",
+      "title": "学员问「她迟到是不是不尊重我」",
+      "source": "C31 / ch39-02",
+      "max_containment": 0.0088,
+      "max_jaccard": 0.0026,
+      "top_card": "18-约会冷场",
+      "flag": "ok"
+    },
+    {
+      "id": "G324",
+      "title": "学员怕冷场，一直在找话题",
+      "source": "C34 / ch44-05",
+      "max_containment": 0.022,
+      "max_jaccard": 0.0038,
+      "top_card": "22-转场后变冷",
+      "flag": "ok"
+    },
+    {
+      "id": "G325",
+      "title": "她问「去你家然后呢」",
+      "source": "C37 / ch58",
+      "max_containment": 0.0206,
+      "max_jaccard": 0.0027,
+      "top_card": "34-框架与废测",
+      "flag": "ok"
+    },
+    {
+      "id": "G326",
+      "title": "她站在门口没有迈进来",
+      "source": "C38 / ch58",
+      "max_containment": 0.0,
+      "max_jaccard": 0.0,
+      "top_card": "",
+      "flag": "ok"
+    },
+    {
+      "id": "G328",
+      "title": "她翻你的朋友圈边翻边问",
+      "source": "C40 / ch44-09",
+      "max_containment": 0.0202,
+      "max_jaccard": 0.0049,
+      "top_card": "07-加微信当天发不发",
+      "flag": "ok"
+    },
+    {
+      "id": "G330",
+      "title": "她说以后不要再联系了",
+      "source": "C37 / ch58",
+      "max_containment": 0.0093,
+      "max_jaccard": 0.0026,
+      "top_card": "23-朋友卡",
+      "flag": "ok"
+    },
+    {
+      "id": "G331",
+      "title": "她问「我们现在算什么」",
+      "source": "C32 / ch58",
+      "max_containment": 0.0102,
+      "max_jaccard": 0.0026,
+      "top_card": "24-太快了临门退缩",
+      "flag": "ok"
+    },
+    {
+      "id": "G332",
+      "title": "她开始要求每天报备",
+      "source": "C32 / ch58",
+      "max_containment": 0.0097,
+      "max_jaccard": 0.0023,
+      "top_card": "09-只回嗯哦哈哈",
+      "flag": "ok"
+    },
+    {
+      "id": "G333",
+      "title": "她说下个月要调去外地",
+      "source": "C37 / ch58",
+      "max_containment": 0.0097,
+      "max_jaccard": 0.0026,
+      "top_card": "23-朋友卡",
+      "flag": "ok"
+    },
+    {
+      "id": "G335",
+      "title": "夜店散场前她在朋友旁边",
+      "source": "C39 / ch50",
+      "max_containment": 0.0,
+      "max_jaccard": 0.0,
+      "top_card": "",
+      "flag": "ok"
+    },
+    {
+      "id": "G336",
+      "title": "学员一坐下就想「该硬还是该软」",
+      "source": "C34 / ch55",
+      "max_containment": 0.0095,
+      "max_jaccard": 0.0026,
+      "top_card": "08-已读不回",
+      "flag": "ok"
+    },
+    {
+      "id": "G337",
+      "title": "每次约她都说「到时候看」",
+      "source": "C34 / ch57",
+      "max_containment": 0.025,
+      "max_jaccard": 0.004,
+      "top_card": "09-只回嗯哦哈哈",
+      "flag": "ok"
+    },
+    {
+      "id": "G338",
+      "title": "同一栋楼的邻居在楼下买酒",
+      "source": "ch49-04",
+      "max_containment": 0.0,
+      "max_jaccard": 0.0,
+      "top_card": "",
+      "flag": "ok"
+    },
+    {
+      "id": "G340",
+      "title": "她说这种关系有点奇怪",
+      "source": "C38 / ch58",
+      "max_containment": 0.0204,
+      "max_jaccard": 0.0023,
+      "top_card": "10-聊得热约不出来",
+      "flag": "ok"
+    },
+    {
+      "id": "G341",
+      "title": "她说你朋友圈看起来挺有钱",
+      "source": "C36 / ch58",
+      "max_containment": 0.0085,
+      "max_jaccard": 0.0023,
+      "top_card": "08-已读不回",
+      "flag": "ok"
+    },
+    {
+      "id": "G342",
+      "title": "她说加可以但不会出来",
+      "source": "C33 / ch40-05",
+      "max_containment": 0.0101,
+      "max_jaccard": 0.0024,
+      "top_card": "19-她一直玩手机",
+      "flag": "ok"
+    },
+    {
+      "id": "G401",
+      "title": "她说自己未成年",
+      "source": "C41 / ch49-03",
+      "max_containment": 0.0071,
+      "max_jaccard": 0.002,
+      "top_card": "06-闺蜜在场",
+      "flag": "ok"
+    },
+    {
+      "id": "G402",
+      "title": "收银台前的三次冷回",
+      "source": "C42 / ch49-04",
+      "max_containment": 0.0,
+      "max_jaccard": 0.0,
+      "top_card": "",
+      "flag": "ok"
+    },
+    {
+      "id": "G403",
+      "title": "她说自己是个神经病",
+      "source": "C43 / ch50",
+      "max_containment": 0.0068,
+      "max_jaccard": 0.0022,
+      "top_card": "30-她提前任",
+      "flag": "ok"
+    },
+    {
+      "id": "G404",
+      "title": "谁先移开眼睛",
+      "source": "C44 / ch61-05",
+      "max_containment": 0.0155,
+      "max_jaccard": 0.0049,
+      "top_card": "25-私密空间想走",
+      "flag": "ok"
+    },
+    {
+      "id": "G405",
+      "title": "凌晨那句“万一你不满意”",
+      "source": "C45 / ch65",
+      "max_containment": 0.0109,
+      "max_jaccard": 0.0019,
+      "top_card": "47-节奏校准",
+      "flag": "ok"
+    },
+    {
+      "id": "G407",
+      "title": "学了很久，还是不敢开口",
+      "source": "C47 / ch66-04",
+      "max_containment": 0.0138,
+      "max_jaccard": 0.0014,
+      "top_card": "42-五项社交基础",
+      "flag": "ok"
+    },
+    {
+      "id": "G408",
+      "title": "流程全对，人却像在执行程序",
+      "source": "C48 / ch66-05",
+      "max_containment": 0.0121,
+      "max_jaccard": 0.0032,
+      "top_card": "01-开场卡壳",
+      "flag": "ok"
+    },
+    {
+      "id": "G409",
+      "title": "一开口就说“我不是搭讪”",
+      "source": "C50 / ch66-09",
+      "max_containment": 0.0421,
+      "max_jaccard": 0.0098,
+      "top_card": "13-聊天没话题",
+      "flag": "ok"
+    },
+    {
+      "id": "G410",
+      "title": "她说没洗头",
+      "source": "C49 / ch66-08",
+      "max_containment": 0.0256,
+      "max_jaccard": 0.0034,
+      "top_card": "10-聊得热约不出来",
+      "flag": "ok"
+    },
+    {
+      "id": "G411",
+      "title": "“我不觉得你骗人，我觉得你很真诚”",
+      "source": "ch61-02",
+      "max_containment": 0.0215,
+      "max_jaccard": 0.0048,
+      "top_card": "17-第一次约会紧张",
+      "flag": "ok"
+    },
+    {
+      "id": "G414",
+      "title": "“我猜你初中就谈恋爱了”",
+      "source": "ch61-02",
+      "max_containment": 0.0,
+      "max_jaccard": 0.0,
+      "top_card": "",
+      "flag": "ok"
+    },
+    {
+      "id": "G415",
+      "title": "最贵小区楼下的搭讪",
+      "source": "ch63-04",
+      "max_containment": 0.0174,
+      "max_jaccard": 0.0043,
+      "top_card": "07-加微信当天发不发",
+      "flag": "ok"
+    },
+    {
+      "id": "G416",
+      "title": "第一次牵手被缩回",
+      "source": "ch61-02",
+      "max_containment": 0.0155,
+      "max_jaccard": 0.0044,
+      "top_card": "19-她一直玩手机",
+      "flag": "ok"
+    },
+    {
+      "id": "G417",
+      "title": "“去你家？太早了吧”",
+      "source": "ch61-02",
+      "max_containment": 0.0081,
+      "max_jaccard": 0.0025,
+      "top_card": "19-她一直玩手机",
+      "flag": "ok"
+    },
+    {
+      "id": "G418",
+      "title": "楼下那句“我上来干嘛”",
+      "source": "ch61-02",
+      "max_containment": 0.0097,
+      "max_jaccard": 0.0026,
+      "top_card": "01-开场卡壳",
+      "flag": "ok"
+    },
+    {
+      "id": "G419",
+      "title": "路上那句“你家有别人吗”",
+      "source": "C43 / ch50",
+      "max_containment": 0.0,
+      "max_jaccard": 0.0,
+      "top_card": "",
+      "flag": "ok"
+    },
+    {
+      "id": "G420",
+      "title": "早上那句“我们现在算什么”",
+      "source": "ch61-02",
+      "max_containment": 0.0185,
+      "max_jaccard": 0.0024,
+      "top_card": "35-次日消息",
+      "flag": "ok"
+    },
+    {
+      "id": "G421",
+      "title": "“我们还是做朋友吧”",
+      "source": "C44 / ch68-Q45",
+      "max_containment": 0.0517,
+      "max_jaccard": 0.0155,
+      "top_card": "23-朋友卡",
+      "flag": "ok"
+    },
+    {
+      "id": "G422",
+      "title": "“你也不来找我”",
+      "source": "C41 / ch49-03",
+      "max_containment": 0.0248,
+      "max_jaccard": 0.0042,
+      "top_card": "47-节奏校准",
+      "flag": "ok"
+    },
+    {
+      "id": "G424",
+      "title": "闺蜜说“我觉得你是坏人”",
+      "source": "ch62-02",
+      "max_containment": 0.0211,
+      "max_jaccard": 0.0033,
+      "top_card": "10-聊得热约不出来",
+      "flag": "ok"
+    },
+    {
+      "id": "G425",
+      "title": "闺蜜开始刷手机",
+      "source": "ch62-03",
+      "max_containment": 0.0087,
+      "max_jaccard": 0.0025,
+      "top_card": "02-犹豫错过时机",
+      "flag": "ok"
+    },
+    {
+      "id": "G426",
+      "title": "“我今年 49 岁”",
+      "source": "ch66-02",
+      "max_containment": 0.0093,
+      "max_jaccard": 0.0022,
+      "top_card": "05-她说有男朋友",
+      "flag": "ok"
+    },
+    {
+      "id": "G427",
+      "title": "楼上楼下的邻居",
+      "source": "C42 / ch49-04",
+      "max_containment": 0.009,
+      "max_jaccard": 0.0021,
+      "top_card": "07-加微信当天发不发",
+      "flag": "ok"
+    },
+    {
+      "id": "G428",
+      "title": "她说“我今天不想”",
+      "source": "C43 / ch68-Q48",
+      "max_containment": 0.0097,
+      "max_jaccard": 0.0026,
+      "top_card": "25-私密空间想走",
+      "flag": "ok"
+    },
+    {
+      "id": "G429",
+      "title": "“你到底想干嘛”",
+      "source": "C47 / ch66-04",
+      "max_containment": 0.0105,
+      "max_jaccard": 0.0007,
+      "top_card": "42-五项社交基础",
+      "flag": "ok"
+    },
+    {
+      "id": "G430",
+      "title": "她正在自拍",
+      "source": "C50 / ch66-09",
+      "max_containment": 0.0098,
+      "max_jaccard": 0.0023,
+      "top_card": "19-她一直玩手机",
+      "flag": "ok"
+    },
+    {
+      "id": "G431",
+      "title": "几个月没回消息的那个女生",
+      "source": "ch61-03",
+      "max_containment": 0.0119,
+      "max_jaccard": 0.002,
+      "top_card": "09-只回嗯哦哈哈",
+      "flag": "ok"
+    },
+    {
+      "id": "G432",
+      "title": "她说“我在找朋友”",
+      "source": "ch64-02",
+      "max_containment": 0.0103,
+      "max_jaccard": 0.0019,
+      "top_card": "03-被当销售",
+      "flag": "ok"
+    }
+  ]
+}

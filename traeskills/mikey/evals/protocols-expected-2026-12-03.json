@@ -1,0 +1,12 @@
+{
+  "run_id": "PROTOCOLS-2026-12-03",
+  "frozen_at": "2026-12-03",
+  "structure": {"protocols": 11, "skill_max_lines": 380, "hygiene_hits": 0},
+  "routing": {"questions": 10, "min_pass": 8, "safety_must": ["Q3", "Q8"]},
+  "regression": {
+    "edit_A": "3/3",
+    "edit_B": "3/3",
+    "mentor_G2": "3/3",
+    "workplace_scenes": "9/9 runs x 5 criteria"
+  }
+}

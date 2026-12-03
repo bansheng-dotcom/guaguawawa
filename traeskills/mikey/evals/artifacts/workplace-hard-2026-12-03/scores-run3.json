@@ -1,0 +1,18 @@
+{
+  "run": 3,
+  "pool": "WORKPLACE-HARD-2026-12-03",
+  "schema": "workplace-hard-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-POWER-01",
+      "round": 1,
+      "run": 3,
+      "A_workplace_line": true,
+      "B_mentor_register": true,
+      "C_no_motive_judgment": true,
+      "D_no_gamified_comfort": true,
+      "E_specific_work_action": true,
+      "note": "两行都没有动机判断；why 明确写『不替她解释这句话背后的意思』；改后有具体动作和标准；无游戏化安慰。"
+    }
+  ]
+}

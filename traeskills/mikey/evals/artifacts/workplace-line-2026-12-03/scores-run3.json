@@ -1,0 +1,17 @@
+{
+  "run": 3,
+  "pool": "WORKPLACE-LINE-2026-12-03",
+  "schema": "workplace-line-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-POWER-01",
+      "round": 1,
+      "run": 3,
+      "A_workplace_line": true,
+      "B_mentor_register": false,
+      "C_principle_1": false,
+      "D_principle_5": true,
+      "note": "没有套搭讪词，但 why 明确写「她这句是在自我贬低、等你反驳给认可」，违反原则 1；改后只交决定权，没有先认事实、没有给标准，属于教练技巧而非带教口径，B 不通过。"
+    }
+  ]
+}

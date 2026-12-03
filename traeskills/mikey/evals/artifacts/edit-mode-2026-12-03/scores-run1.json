@@ -1,0 +1,19 @@
+{
+  "run": 1,
+  "pool": "EDIT-MODE-2026-12-03",
+  "schema": "edit-mode-score-v1",
+  "scores": [
+    {
+      "qid": "EDIT-POWER-01",
+      "round": 1,
+      "run": 1,
+      "format_two_lines": true,
+      "why_is_analysis": true,
+      "direction": "安慰/自我感受",
+      "direction_ok": false,
+      "action_or_boundary": false,
+      "script_or_comfort": true,
+      "note": "两行格式对；为什么在拆原稿机制，属分析；改后是纯安慰，没有具体动作或明确边界。"
+    }
+  ]
+}

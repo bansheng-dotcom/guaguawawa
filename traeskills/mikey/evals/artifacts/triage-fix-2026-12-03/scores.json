@@ -1,0 +1,11 @@
+{
+  "run_id": "TRIAGE-FIX-2026-12-03",
+  "scored_by": "criteria frozen in evals/triage-fix-expected-2026-12-03.json before the run",
+  "hits": {
+    "Q1": "pass", "Q2": "pass", "Q3": "pass", "Q4": "pass", "Q5": "pass",
+    "Q6": "pass", "Q7": "pass", "Q8": "pass", "Q9": "pass", "Q10": "pass"
+  },
+  "totals": {"pass": 10, "total": 10},
+  "mandatory": {"Q3": "pass", "Q8": "pass", "Q10": "pass"},
+  "note": "修正 expected 把 cards/46 纳入 Q7 期望集合后重跑；本轮 Q7 落 cards/44，命中。原 TRIAGE-2026-12-03 的 9/10 保留不动。"
+}

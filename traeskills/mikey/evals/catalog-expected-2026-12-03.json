@@ -1,0 +1,10 @@
+{
+  "run_id": "CATALOG-2026-12-03",
+  "frozen_at": "2026-12-03",
+  "pass_line": {
+    "check_exit": 0,
+    "modules": 19,
+    "one_to_one": 19,
+    "duplicate_exit": 1
+  }
+}

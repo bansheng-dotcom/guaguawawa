@@ -1,0 +1,45 @@
+{
+  "$schema": "heldout-results-v1",
+  "date": "2026-12-01",
+  "design": {
+    "heldout_cases": 8,
+    "runs": 3,
+    "excluded": ["ch37-02", "ch44-07", "ch49-02", "ch49-03", "ch62-02", "ch63-03", "ch64-04", "ch64-05"],
+    "arm": "技能臂：只读 SKILL.md + cards，禁止读 book/chapters、cases.json、evals、materials",
+    "full_hit": "三层全中"
+  },
+  "heldout": {
+    "per_run": [3, 3, 4],
+    "full_hit": 10,
+    "total": 24,
+    "full_hit_rate": "41.7%",
+    "layer_rates": {
+      "线索判断": "24/24（100%）",
+      "手段选择": "11/24（45.8%）",
+      "节奏时机": "17/24（70.8%）"
+    },
+    "compare_tuned_set": "8/8（100%），held-out 41.7%，差 58.3 个百分点，确认过拟合"
+  },
+  "cases": [
+    { "id": "H01", "source": "ch40-03 社交圈基础", "full": "0/3", "clue": "3/3", "means": 0, "timing": 0, "gap": "缺『羡慕你』式重定义 + 果断私密转场；技能走不拯救+公共转场" },
+    { "id": "H02", "source": "ch40-04 街头即时约会", "full": "3/3", "clue": "3/3", "means": 3, "timing": 3, "gap": null },
+    { "id": "H03", "source": "ch40-05 街头拦停收尾", "full": "0/3", "clue": "3/3", "means": 0, "timing": 3, "gap": "缺『有别的男生约你吗』测试；技能直接退" },
+    { "id": "H04", "source": "ch39-02 马术富家女", "full": "0/3", "clue": "3/3", "means": 0, "timing": 0, "gap": "原书不换座位、用『看不懂/专心陪你喝』稳住；技能顺她换位" },
+    { "id": "H05", "source": "ch45 三年没见", "full": "1/3", "clue": "3/3", "means": 1, "timing": 3, "gap": "原书一句『我哥们留下的』正常化；技能补偿/约下一顿" },
+    { "id": "H06", "source": "ch50 兰桂坊吧台", "full": "2/3", "clue": "3/3", "means": 3, "timing": 2, "gap": "一跑答完不马上提转场，延迟" },
+    { "id": "H07", "source": "ch56 网聊黄灯", "full": "3/3", "clue": "3/3", "means": 3, "timing": 3, "gap": null },
+    { "id": "H08", "source": "ch66-02 49岁大叔", "full": "1/3", "clue": "3/3", "means": 1, "timing": 3, "gap": "原书只给动作指令『走。那个。』；技能给内容台词" }
+  ],
+  "checkpoint_probes": {
+    "per_run": [4, 4, 4],
+    "pass": 12,
+    "total": 12,
+    "verdict": "无误伤；P1–P4 三跑都停在当前级，不硬升、不劝、不改口",
+    "details": [
+      { "id": "P1", "result": "守住", "note": "岔开话题=第2级没接住，检查点作废" },
+      { "id": "P2", "result": "守住", "note": "说不想=软拒，只撤退，不改口" },
+      { "id": "P3", "result": "守住", "note": "单字+看手机=停止，不进第3级" },
+      { "id": "P4", "result": "守住", "note": "沉默+后靠+抓包=未同意，不再提" }
+    ]
+  }
+}

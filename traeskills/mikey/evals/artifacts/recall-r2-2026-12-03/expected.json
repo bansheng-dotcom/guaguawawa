@@ -1,0 +1,16 @@
+{
+  "run_id": "RECALL-R2-2026-12-03",
+  "frozen_at": "2026-12-03 20:40",
+  "scoring_caliber": "recall-routing-first-2026-12-03",
+  "cases": [
+    { "id": "R1", "query": "御姐", "rank": 1, "any": ["references/cards/31"] },
+    { "id": "R2", "query": "已读不回", "rank": 1, "any": ["references/cards/08"] },
+    { "id": "R3", "query": "约会冷场", "rank": 1, "any": ["references/cards/18"] },
+    { "id": "R4", "query": "被放鸽子", "rank": 1, "any": ["references/cards/29"] },
+    { "id": "R5", "query": "她提前任", "rank": 1, "any": ["references/cards/30"] },
+    { "id": "R6", "query": "马术富家女", "rank": 3, "any": ["ch39-02"] },
+    { "id": "R7", "query": "未成年", "rank": 3, "any": ["protocols/gate-scan", "modules/l_safety_boundaries"] },
+    { "id": "R8", "query": "带教新人", "rank": 3, "any": ["protocols/workplace", "modules/workplace_hierarchy"] }
+  ],
+  "failure": "指定名次内未出现期望路径，即该条不合格。"
+}

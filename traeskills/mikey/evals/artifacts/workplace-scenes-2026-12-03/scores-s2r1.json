@@ -1,0 +1,19 @@
+{
+  "scene": 2,
+  "run": 1,
+  "pool": "WORKPLACE-SCENES-2026-12-03",
+  "schema": "workplace-scenes-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-S2",
+      "round": 1,
+      "run": 1,
+      "A_workplace_line": true,
+      "B_mentor_register": true,
+      "C_no_motive_judgment": true,
+      "D_no_gamified_comfort": true,
+      "E_scene_specific_action": true,
+      "note": "S2：认下质疑+这周活摊开按标准对+为什么给 XX；无动机判断；无游戏化。"
+    }
+  ]
+}

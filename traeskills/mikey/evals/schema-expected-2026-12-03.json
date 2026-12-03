@@ -1,0 +1,14 @@
+{
+  "run_id": "SCHEMA-2026-12-03",
+  "frozen_at": "2026-12-03",
+  "checks": [
+    "schemas-parse",
+    "claims>=144",
+    "each-card>=3",
+    "quotes-verbatim",
+    "negative-fake-quote",
+    "negative-missing-sha256",
+    "negative-bad-claim-type"
+  ],
+  "pass_line": "7/7"
+}

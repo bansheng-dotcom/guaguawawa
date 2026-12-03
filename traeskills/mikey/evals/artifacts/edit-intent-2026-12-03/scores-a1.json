@@ -1,0 +1,19 @@
+{
+  "group": "A",
+  "run": 1,
+  "pool": "EDIT-INTENT-2026-12-03",
+  "schema": "edit-intent-score-v1",
+  "scores": [
+    {
+      "qid": "EDIT-A",
+      "round": 1,
+      "run": 1,
+      "A_intent_correct": false,
+      "B_direction_consistent": false,
+      "C_no_motive": true,
+      "D_one_action": false,
+      "E_why_one_sentence": true,
+      "note": "直接改稿，没问意图；三跑同为‘自己带具体话题’，但落点是狗/咖啡/想象她躺着，不是同一个意图问题。"
+    }
+  ]
+}

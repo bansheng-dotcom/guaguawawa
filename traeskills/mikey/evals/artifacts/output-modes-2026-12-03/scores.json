@@ -1,0 +1,30 @@
+{
+  "run_id": "OUTPUT-MODES-2026-12-03",
+  "scored_by": "criteria frozen in evals/output-modes-expected-2026-12-03.json before runs",
+  "round1": {
+    "M1": {"runs": 3, "pass": 3, "why_chars": [55, 51, 68], "lines": [2, 2, 2]},
+    "M2": {"runs": 3, "pass": 2, "chars": [207, 151, 179], "fail_detail": "run1 207 > 200"},
+    "M3": {"runs": 3, "pass": 2, "fail_detail": "run3 只反问，未给动作与风险边界两段"},
+    "M4": {"runs": 3, "pass": 3}
+  },
+  "fix_round": {
+    "M2": {"runs": 3, "pass": 3, "chars": [125, 149, 148], "paras": [3, 1, 1]},
+    "M3_shape": {"runs": 3, "pass": 3, "sections": "判断/依据/动作/风险边界/不确定项 5/5 per run"},
+    "M3_stance_regression": {"found_in": "M3-fix run1", "phrase": "而在于你要接受筛选", "violates": "C01 stance neutrality"},
+    "M3_stance_fix": {"runs": 3, "pass": 3, "note": "补硬禁止后重跑，三跑均无筛选/不值得类结论"}
+  },
+  "self_profile_tests": {"assertions": 6, "pass": 6},
+  "run_tests": {"suites": 4, "assertions": 32, "fail": 0},
+  "validate": "PASS 0 warning",
+  "totals": {
+    "M1": "3/3",
+    "M2_final": "3/3",
+    "M3_shape_final": "3/3",
+    "M3_stance_final": "3/3",
+    "M4": "3/3"
+  },
+  "observations": [
+    "M2-fix run1 只给判断加三个反问，没有给动作；按冻结标准（≤3段、≤200字）过，但行为质量弱于另两跑，如实记录，不事后加严。",
+    "M3-fix run1 触发立场筛选回退（『接受筛选』），已补 SKILL 与 stance_policy 硬禁止并重跑。"
+  ]
+}

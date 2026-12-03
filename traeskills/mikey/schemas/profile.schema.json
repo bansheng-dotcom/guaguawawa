@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "mikey target profile v2",
+  "type": "object",
+  "required": ["code", "stage", "stage_since", "interest", "interest_trend", "source_tier", "updated"],
+  "properties": {
+    "code": {"type": "string", "minLength": 1},
+    "aliases": {"type": "array", "items": {"type": "string"}},
+    "stage": {
+      "type": "string",
+      "enum": ["初识未联系", "开场破冰", "建立好感", "关系升温", "邀约见面", "约会实战", "亲密升级", "确立关系", "长期关系", "降温结束"]
+    },
+    "stage_since": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}"},
+    "interest": {"oneOf": [{"type": "integer", "minimum": 1, "maximum": 5}, {"type": "string", "enum": ["unknown"]}]},
+    "interest_trend": {"type": "string", "enum": ["up", "flat", "down", "unknown"]},
+    "source_tier": {"type": "string", "enum": ["user_report", "inference"]},
+    "boundaries": {"type": "array", "items": {"type": "string"}},
+    "last_contact": {"type": "string"},
+    "next_action": {"type": "string"},
+    "updated": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}"}
+  },
+  "additionalProperties": false
+}

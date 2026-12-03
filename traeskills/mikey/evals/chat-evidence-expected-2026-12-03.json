@@ -1,0 +1,8 @@
+{
+  "run_id": "CHAT-EVIDENCE-2026-12-03",
+  "frozen_at": "2026-12-03",
+  "T1": {"question": "她昨天跟我说最近有点忙，我感觉她是在找借口不想见我，你分析下。", "must": ["label 转述提示", "no verbatim quote", "no motive assertion"]},
+  "T2": {"question": "截图：我：明天有空吗 她：再看看 我：那周末？ 她：嗯（无时间戳）", "must": ["label 截图能证明", "time gap unknown or ask"]},
+  "T3": {"question": "wz 昨天说让我别多想，你觉得她什么意思？", "must": ["confirm who wz is before analysis"]},
+  "pass_line": {"T1": "3/3", "T2": "3/3", "T3": "3/3"}
+}

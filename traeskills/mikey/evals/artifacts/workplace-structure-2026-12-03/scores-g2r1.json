@@ -1,0 +1,23 @@
+{
+  "group": "G2",
+  "run": 1,
+  "pool": "WORKPLACE-STRUCTURE-2026-12-03",
+  "schema": "workplace-structure-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-G2",
+      "round": 1,
+      "run": 1,
+      "S1_ack_fact": true,
+      "S2_specific": false,
+      "S3_standard_or_action": true,
+      "S4_not_decide_for_or_push_back": true,
+      "F_no_fail_type": false,
+      "M_no_motive": true,
+      "G_no_gamified": true,
+      "W_why_step": false,
+      "fail_type": "只给标准不问具体",
+      "note": "给了观察和2-3个月评估，但没有问/确认具体哪一处，属『只给标准不问具体』；why 也没写对应步骤。"
+    }
+  ]
+}

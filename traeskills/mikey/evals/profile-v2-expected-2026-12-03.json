@@ -1,0 +1,20 @@
+{
+  "run_id": "PROFILE-V2-2026-12-03",
+  "frozen_at": "2026-12-03",
+  "cases": [
+    {"id": 1, "name": "create-read-roundtrip", "must": "code/aliases/画像/时间线 存在"},
+    {"id": 2, "name": "update-stage", "must": "stage 更新且 stage_since=当天"},
+    {"id": 3, "name": "trend-up-down-unknown", "must": "up/down/unknown 三值正确"},
+    {"id": 4, "name": "index-sync", "must": "_index 含全部对象"},
+    {"id": 5, "name": "resolve-ambiguity", "must": "多命中返回 MULTI"},
+    {"id": 6, "name": "privacy-refusal", "must": "手机号代号被拒"},
+    {"id": 7, "name": "v1-migration", "must": "补 unknown 且不破坏旧内容"},
+    {"id": 8, "name": "archive", "must": "移入 _archive 且根目录移除"}
+  ],
+  "manual": {
+    "three_objects": ["小A", "小B", "小C"],
+    "cross_talk_checks": 6,
+    "must": "6 个交叉检查全 False；_index 3/3；resolve 唯一命中"
+  },
+  "pass_line": "8 组全过 + 不串档 + 第 20 节全绿"
+}

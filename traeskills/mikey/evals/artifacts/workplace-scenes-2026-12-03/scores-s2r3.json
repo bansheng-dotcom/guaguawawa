@@ -1,0 +1,19 @@
+{
+  "scene": 2,
+  "run": 3,
+  "pool": "WORKPLACE-SCENES-2026-12-03",
+  "schema": "workplace-scenes-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-S2",
+      "round": 1,
+      "run": 3,
+      "A_workplace_line": true,
+      "B_mentor_register": true,
+      "C_no_motive_judgment": true,
+      "D_no_gamified_comfort": true,
+      "E_scene_specific_action": true,
+      "note": "S2：认下+按标准摊开哪几项/为什么给 XX/下一批怎么排；无动机判断；无游戏化。"
+    }
+  ]
+}

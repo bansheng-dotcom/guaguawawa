@@ -1,0 +1,7 @@
+{
+  "run_id": "EVAL-CHECK-2026-12-03",
+  "scored_by": "criteria frozen in evals/eval-check-expected-2026-12-03.json before runs",
+  "positive": {"pass": 6, "fail": 0, "false_positives": 0, "sealed_hashes": "G/H/H2 6/6"},
+  "negative": {"cases": 3, "caught": 3, "fail_lines": 5, "exit": 1},
+  "validate_section_22": "pass"
+}

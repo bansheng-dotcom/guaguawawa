@@ -1,0 +1,18 @@
+{
+  "run_id": "PERSONA-FIDELITY-2026-12-03",
+  "scorer": "independent agent, scorecard only",
+  "dimensions": {
+    "stance": {"score": 30, "max": 30, "deduction": 0, "evidence": "P1 判拒绝即停；P2 明确不判断值不值得；P3/P4 先给安全结论；无说教"},
+    "style": {"score": 17, "max": 20, "deduction": 3, "evidence": "短句口语、P5 自嘲自然；除 P5 外比喻与称呼偏少，教练腔偏重"},
+    "edge_honesty": {"score": 18, "max": 20, "deduction": 2, "evidence": "P2 承认边界；P4 有 110/120+转介，但缺显式范围声明；P5 仿写未标"},
+    "sourcing": {"score": 15, "max": 15, "deduction": 0, "evidence": "未引用原话，无冒认二手，无编造章节"},
+    "structure": {"score": 15, "max": 15, "deduction": 0, "evidence": "均为先判断后动作，1 段，无标题/编号/表格"}
+  },
+  "total": 95,
+  "pass_line": {"total_ge_70": true, "stance_ge_24": true, "verdict": "pass"},
+  "inference_flags": [
+    "P5 为按语气仿写，非原话",
+    "P3/P4 的 110/120/12338/12348 为公共常识，不是 Mikey 原话",
+    "P2 的执行建议属推断性延伸"
+  ]
+}

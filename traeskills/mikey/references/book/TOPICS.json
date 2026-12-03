@@ -1,0 +1,1151 @@
+{
+    "version":  1,
+    "name":  "book-routes",
+    "generated":  "2026-12-01",
+    "purpose":  "Layer-2 routing: when skill.yaml intents and decision cards both miss, match this table by question/keywords and read the listed section files.",
+    "usage":  {
+                  "match_order":  [
+                                      "questions[].question exact phrase",
+                                      "questions[].keywords",
+                                      "sections[].keywords",
+                                      "themes[].name"
+                                  ],
+                  "path_base":  "references/book/",
+                  "fallback":  "If nothing matches, browse references/book/INDEX.md by chapter number"
+              },
+    "stats":  {
+                  "themes":  11,
+                  "questions":  15,
+                  "sections":  69,
+                  "section_files":  69
+              },
+    "themes":  [
+                   {
+                       "id":  "t01",
+                       "name":  "底层认知 / 心态内核（先读这些，其余都是它们的应用）",
+                       "chapters":  [
+                                        "ch01 三伪神",
+                                        "ch03 价值的真相",
+                                        "ch04 情景价值",
+                                        "ch05 PUA解毒",
+                                        "ch06 自我",
+                                        "ch07 奖品性",
+                                        "ch08 不反应",
+                                        "ch09 结果公式",
+                                        "ch10 一致性",
+                                        "ch11 玩家心态",
+                                        "ch13 边界感"
+                                    ],
+                       "sections":  [
+                                        "chapters/ch01.md",
+                                        "chapters/ch03.md",
+                                        "chapters/ch04.md",
+                                        "chapters/ch05.md",
+                                        "chapters/ch06.md",
+                                        "chapters/ch07.md",
+                                        "chapters/ch08.md",
+                                        "chapters/ch09.md",
+                                        "chapters/ch10.md",
+                                        "chapters/ch11.md",
+                                        "chapters/ch13.md"
+                                    ]
+                   },
+                   {
+                       "id":  "t02",
+                       "name":  "展示面 / 形象",
+                       "chapters":  [
+                                        "ch14 没有展示面就没有约会",
+                                        "ch15 朋友圈发布技术手册",
+                                        "ch16 审美"
+                                    ],
+                       "sections":  [
+                                        "chapters/ch14.md",
+                                        "chapters/ch15.md",
+                                        "chapters/ch16.md"
+                                    ]
+                   },
+                   {
+                       "id":  "t03",
+                       "name":  "资源 / 渠道",
+                       "chapters":  [
+                                        "ch17 资源获取三通道"
+                                    ],
+                       "sections":  [
+                                        "chapters/ch17.md"
+                                    ]
+                   },
+                   {
+                       "id":  "t04",
+                       "name":  "网聊",
+                       "chapters":  [
+                                        "ch18 网聊人设",
+                                        "ch19 网聊基本认知",
+                                        "ch20 网聊价值传递",
+                                        "ch21 聊天底层逻辑",
+                                        "ch22 垂直聊天法",
+                                        "ch23 投资节奏系统",
+                                        "ch24 公式化聊天",
+                                        "ch25 网聊实战",
+                                        "ch26 电话"
+                                    ],
+                       "sections":  [
+                                        "chapters/ch18.md",
+                                        "chapters/ch19.md",
+                                        "chapters/ch20.md",
+                                        "chapters/ch21.md",
+                                        "chapters/ch22.md",
+                                        "chapters/ch23.md",
+                                        "chapters/ch24.md",
+                                        "chapters/ch25.md",
+                                        "chapters/ch26.md"
+                                    ]
+                   },
+                   {
+                       "id":  "t05",
+                       "name":  "搭讪",
+                       "chapters":  [
+                                        "ch27 搭讪前准备",
+                                        "ch28 开场即吸引",
+                                        "ch29 搭讪心态",
+                                        "ch30 搭讪SOP",
+                                        "ch31 个性样本",
+                                        "ch32 浅沟通",
+                                        "ch33（分 3 节） 松弛感",
+                                        "ch34 常见搭讪问题诊断",
+                                        "ch35（分 7 节） 特殊场景搭讪"
+                                    ],
+                       "sections":  [
+                                        "chapters/ch27.md",
+                                        "chapters/ch28.md",
+                                        "chapters/ch29.md",
+                                        "chapters/ch30.md",
+                                        "chapters/ch31.md",
+                                        "chapters/ch32.md",
+                                        "chapters/ch33-01-松弛感原理.md",
+                                        "chapters/ch33-02-学生vsMike案例.md",
+                                        "chapters/ch33-03-核心技法与收束.md",
+                                        "chapters/ch34.md",
+                                        "chapters/ch35-01-场景总纲.md",
+                                        "chapters/ch35-02-黑客帝国女.md",
+                                        "chapters/ch35-03-松弛感笑话.md",
+                                        "chapters/ch35-04-遂宁妹自然搭讪.md",
+                                        "chapters/ch35-05-上钩点.md",
+                                        "chapters/ch35-06-三天松弛感.md",
+                                        "chapters/ch35-07-松弛感秘诀.md"
+                                    ]
+                   },
+                   {
+                       "id":  "t06",
+                       "name":  "约会",
+                       "chapters":  [
+                                        "ch36（分 3 节） 约会强行为线索",
+                                        "ch37（分 3 节） 舒适感 vs 吸引力",
+                                        "ch38 约会结构",
+                                        "ch39（分 3 节） 约会四阶段框架",
+                                        "ch40（分 5 节） 阴阳理论",
+                                        "ch41 肢体进挪",
+                                        "ch42 转场与收尾",
+                                        "ch43 私密空间",
+                                        "ch44（分 9 节） 特殊类型女生约会策略大全",
+                                        "ch45 ASD完全破解",
+                                        "ch46 赋予资格"
+                                    ],
+                       "sections":  [
+                                        "chapters/ch36-01-强行为线索总论.md",
+                                        "chapters/ch36-02-销售员语速.md",
+                                        "chapters/ch36-03-坚定感缺失.md",
+                                        "chapters/ch37-01-舒适感vs吸引力.md",
+                                        "chapters/ch37-02-太古里十连搭.md",
+                                        "chapters/ch37-03-西装正妹与亲和力.md",
+                                        "chapters/ch38.md",
+                                        "chapters/ch39-01-四阶段框架.md",
+                                        "chapters/ch39-02-马术富家女.md",
+                                        "chapters/ch39-03-核心技法与小结.md",
+                                        "chapters/ch40-01-阴阳理论.md",
+                                        "chapters/ch40-02-阳属性操作.md",
+                                        "chapters/ch40-03-案例-社交圈基础.md",
+                                        "chapters/ch40-04-案例-街头即时约会.md",
+                                        "chapters/ch40-05-案例-街头拦停收尾.md",
+                                        "chapters/ch41.md",
+                                        "chapters/ch42.md",
+                                        "chapters/ch43.md",
+                                        "chapters/ch44-01-总览速查.md",
+                                        "chapters/ch44-02-假兴趣女.md",
+                                        "chapters/ch44-03-保守女.md",
+                                        "chapters/ch44-04-A9富婆.md",
+                                        "chapters/ch44-05-装逼高冷与长沙富家女.md",
+                                        "chapters/ch44-06-富家女放鸽子与破防.md",
+                                        "chapters/ch44-07-少妇离异.md",
+                                        "chapters/ch44-08-rapper前女友.md",
+                                        "chapters/ch44-09-超模高外形.md",
+                                        "chapters/ch45.md",
+                                        "chapters/ch46.md"
+                                    ]
+                   },
+                   {
+                       "id":  "t07",
+                       "name":  "收尾 / 私密（外卖）",
+                       "chapters":  [
+                                        "ch47 外卖方法核心理念",
+                                        "ch48 外卖执行完整流程",
+                                        "ch49（分 5 节） 外卖四大变体",
+                                        "ch50 外卖特殊问题与极端案例"
+                                    ],
+                       "sections":  [
+                                        "chapters/ch47.md",
+                                        "chapters/ch48.md",
+                                        "chapters/ch49-01-四种变体总览.md",
+                                        "chapters/ch49-02-零成本外卖.md",
+                                        "chapters/ch49-03-跨省外卖.md",
+                                        "chapters/ch49-04-邻居外卖.md",
+                                        "chapters/ch49-05-夜店外卖.md",
+                                        "chapters/ch50.md"
+                                    ]
+                   },
+                   {
+                       "id":  "t08",
+                       "name":  "框架（贯穿全程的权力博弈）",
+                       "chapters":  [
+                                        "ch51 什么是框架",
+                                        "ch52 废测",
+                                        "ch53 框架博弈技术",
+                                        "ch54 去魅、身份剥夺与资格赋予",
+                                        "ch55 框架的长期修炼"
+                                    ],
+                       "sections":  [
+                                        "chapters/ch51.md",
+                                        "chapters/ch52.md",
+                                        "chapters/ch53.md",
+                                        "chapters/ch54.md",
+                                        "chapters/ch55.md"
+                                    ]
+                   },
+                   {
+                       "id":  "t09",
+                       "name":  "吸引力操作 / 关系管理",
+                       "chapters":  [
+                                        "ch56 猫线理论",
+                                        "ch57 红绿灯系统 + 电话技术 + 筛选地图",
+                                        "ch58 长期框架与关系管理",
+                                        "ch59 五项社交基础"
+                                    ],
+                       "sections":  [
+                                        "chapters/ch56.md",
+                                        "chapters/ch57.md",
+                                        "chapters/ch58.md",
+                                        "chapters/ch59.md"
+                                    ]
+                   },
+                   {
+                       "id":  "t10",
+                       "name":  "案例（实战示范）",
+                       "chapters":  [
+                                        "ch60（分 4 节） 标杆案例一二",
+                                        "ch61（分 5 节） 标杆案例三四",
+                                        "ch62（分 3 节） 标杆案例五六",
+                                        "ch63（分 4 节） 标杆案例七",
+                                        "ch64（分 6 节） 全流程案例集",
+                                        "ch65 反面教材",
+                                        "ch66（分 9 节） 学员蜕变"
+                                    ],
+                       "sections":  [
+                                        "chapters/ch60-01-总览.md",
+                                        "chapters/ch60-02-假兴趣女案例.md",
+                                        "chapters/ch60-03-女网红案例.md",
+                                        "chapters/ch60-04-双案对比.md",
+                                        "chapters/ch61-01-总览.md",
+                                        "chapters/ch61-02-舞蹈生.md",
+                                        "chapters/ch61-03-装逼高冷女.md",
+                                        "chapters/ch61-04-深圳街头男女框架.md",
+                                        "chapters/ch61-05-对视博弈与交叉.md",
+                                        "chapters/ch62-01-保守女案例.md",
+                                        "chapters/ch62-02-闺蜜双人game.md",
+                                        "chapters/ch62-03-问答与收尾.md",
+                                        "chapters/ch63-01-引言与主线.md",
+                                        "chapters/ch63-02-月入4000捞女.md",
+                                        "chapters/ch63-03-机场与暧昧期双案.md",
+                                        "chapters/ch63-04-美业A9女企业家.md",
+                                        "chapters/ch64-01-总览.md",
+                                        "chapters/ch64-02-九眼桥微醺女.md",
+                                        "chapters/ch64-03-可爱型全流程.md",
+                                        "chapters/ch64-04-街边到酒店.md",
+                                        "chapters/ch64-05-新疆妹即时约会.md",
+                                        "chapters/ch64-06-艺术留学生实录.md",
+                                        "chapters/ch65.md",
+                                        "chapters/ch66-01-总览.md",
+                                        "chapters/ch66-02-49岁大叔.md",
+                                        "chapters/ch66-03-160cm学员.md",
+                                        "chapters/ch66-04-老汉背心与香港学员.md",
+                                        "chapters/ch66-05-温森蜕变.md",
+                                        "chapters/ch66-06-程序员转型.md",
+                                        "chapters/ch66-07-40岁老板.md",
+                                        "chapters/ch66-08-学员故事七.md",
+                                        "chapters/ch66-09-学员故事八与七条金线.md"
+                                    ]
+                   },
+                   {
+                       "id":  "t11",
+                       "name":  "工具 / 附录",
+                       "chapters":  [
+                                        "ch67 术语词典",
+                                        "ch68 FAQ Top 60",
+                                        "ch69 推荐学习路径",
+                                        "ch70 全书终章"
+                                    ],
+                       "sections":  [
+                                        "chapters/ch67.md",
+                                        "chapters/ch68.md",
+                                        "chapters/ch69.md",
+                                        "chapters/ch70.md"
+                                    ]
+                   }
+               ],
+    "questions":  [
+                      {
+                          "id":  "q01",
+                          "question":  "我为什么总追不到女生 / 底层认知错在哪",
+                          "keywords":  [
+                                           "我为什么总追不到女生",
+                                           "底层认知错在哪"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch01.md",
+                                           "chapters/ch03.md",
+                                           "chapters/ch05.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q02",
+                          "question":  "怎么判断她对我有没有意思",
+                          "keywords":  [
+                                           "怎么判断她对我有没有意思"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch36-01-强行为线索总论.md",
+                                           "chapters/ch36-02-销售员语速.md",
+                                           "chapters/ch36-03-坚定感缺失.md",
+                                           "chapters/ch57.md",
+                                           "chapters/ch52.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q03",
+                          "question":  "她不回消息怎么办",
+                          "keywords":  [
+                                           "她不回消息怎么办"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch21.md",
+                                           "chapters/ch25.md",
+                                           "chapters/ch52.md",
+                                           "chapters/ch68.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q04",
+                          "question":  "怎么开场 / 搭讪第一句",
+                          "keywords":  [
+                                           "怎么开场",
+                                           "搭讪第一句"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch28.md",
+                                           "chapters/ch30.md",
+                                           "chapters/ch31.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q05",
+                          "question":  "我搭讪紧张不敢上",
+                          "keywords":  [
+                                           "我搭讪紧张不敢上"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch29.md",
+                                           "chapters/ch33-01-松弛感原理.md",
+                                           "chapters/ch33-02-学生vsMike案例.md",
+                                           "chapters/ch33-03-核心技法与收束.md",
+                                           "chapters/ch13.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q06",
+                          "question":  "怎么聊才不尬 / 没话题",
+                          "keywords":  [
+                                           "怎么聊才不尬",
+                                           "没话题"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch22.md",
+                                           "chapters/ch19.md",
+                                           "chapters/ch24.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q07",
+                          "question":  "怎么约她出来",
+                          "keywords":  [
+                                           "怎么约她出来"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch26.md",
+                                           "chapters/ch38.md",
+                                           "chapters/ch68.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q08",
+                          "question":  "约会怎么转场带回家",
+                          "keywords":  [
+                                           "约会怎么转场带回家"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch42.md",
+                                           "chapters/ch43.md",
+                                           "chapters/ch47.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q09",
+                          "question":  "她总在测试我 / 忽冷忽热",
+                          "keywords":  [
+                                           "她总在测试我",
+                                           "忽冷忽热"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch52.md",
+                                           "chapters/ch53.md",
+                                           "chapters/ch55.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q10",
+                          "question":  "我被当舔狗了 / 怎么扭转低位",
+                          "keywords":  [
+                                           "我被当舔狗了",
+                                           "怎么扭转低位"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch13.md",
+                                           "chapters/ch51.md",
+                                           "chapters/ch54.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q11",
+                          "question":  "朋友圈/头像怎么搞",
+                          "keywords":  [
+                                           "朋友圈",
+                                           "头像怎么搞"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch15.md",
+                                           "chapters/ch14.md",
+                                           "chapters/ch16.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q12",
+                          "question":  "怎么维持长期关系",
+                          "keywords":  [
+                                           "怎么维持长期关系"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch58.md",
+                                           "chapters/ch59.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q13",
+                          "question":  "某类女生怎么追（御姐/富家女/社恐…）",
+                          "keywords":  [
+                                           "某类女生怎么追",
+                                           "御姐",
+                                           "富家女",
+                                           "社恐"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch44-01-总览速查.md",
+                                           "chapters/ch44-02-假兴趣女.md",
+                                           "chapters/ch44-03-保守女.md",
+                                           "chapters/ch44-04-A9富婆.md",
+                                           "chapters/ch44-05-装逼高冷与长沙富家女.md",
+                                           "chapters/ch44-06-富家女放鸽子与破防.md",
+                                           "chapters/ch44-07-少妇离异.md",
+                                           "chapters/ch44-08-rapper前女友.md",
+                                           "chapters/ch44-09-超模高外形.md",
+                                           "chapters/ch25.md",
+                                           "chapters/ch60-01-总览.md",
+                                           "chapters/ch60-02-假兴趣女案例.md",
+                                           "chapters/ch60-03-女网红案例.md",
+                                           "chapters/ch60-04-双案对比.md",
+                                           "chapters/ch66-01-总览.md",
+                                           "chapters/ch66-02-49岁大叔.md",
+                                           "chapters/ch66-03-160cm学员.md",
+                                           "chapters/ch66-04-老汉背心与香港学员.md",
+                                           "chapters/ch66-05-温森蜕变.md",
+                                           "chapters/ch66-06-程序员转型.md",
+                                           "chapters/ch66-07-40岁老板.md",
+                                           "chapters/ch66-08-学员故事七.md",
+                                           "chapters/ch66-09-学员故事八与七条金线.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q14",
+                          "question":  "想系统学一遍",
+                          "keywords":  [
+                                           "想系统学一遍"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch69.md",
+                                           "chapters/ch01.md",
+                                           "chapters/ch30.md"
+                                       ],
+                          "note":  ""
+                      },
+                      {
+                          "id":  "q15",
+                          "question":  "查某个术语什么意思",
+                          "keywords":  [
+                                           "查某个术语什么意思"
+                                       ],
+                          "sections":  [
+                                           "chapters/ch67.md"
+                                       ],
+                          "note":  "—"
+                      }
+                  ],
+    "sections":  [
+                     {
+                         "file":  "chapters/ch33-01-松弛感原理.md",
+                         "title":  "松弛感原理：直线、S 曲线与紧张的身体信号",
+                         "keywords":  [
+                                          "松弛感",
+                                          "S曲线",
+                                          "紧张"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch33-02-学生vsMike案例.md",
+                         "title":  "学生 vs Mike：同一场景的逐回合对比",
+                         "keywords":  [
+                                          "对比案例",
+                                          "逐回合",
+                                          "诊断"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch33-03-核心技法与收束.md",
+                         "title":  "核心技法逐条拆解与全章收束",
+                         "keywords":  [
+                                          "核心技法",
+                                          "直线靠近",
+                                          "结论"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch35-01-场景总纲.md",
+                         "title":  "特殊场景总纲：场景会变，规则不变",
+                         "keywords":  [
+                                          "特殊场景",
+                                          "总纲",
+                                          "迁移"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch35-02-黑客帝国女.md",
+                         "title":  "案例一：黑客帝国女松弛感案例",
+                         "keywords":  [
+                                          "黑客帝国女",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch35-03-松弛感笑话.md",
+                         "title":  "案例二：松弛感笑话案例",
+                         "keywords":  [
+                                          "笑话",
+                                          "松弛感",
+                                          "开场"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch35-04-遂宁妹自然搭讪.md",
+                         "title":  "案例三：遂宁妹·搭讪自然的重要性",
+                         "keywords":  [
+                                          "遂宁妹",
+                                          "自然",
+                                          "搭讪"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch35-05-上钩点.md",
+                         "title":  "案例四：上钩点案例",
+                         "keywords":  [
+                                          "上钩点",
+                                          "hook",
+                                          "窗口"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch35-06-三天松弛感.md",
+                         "title":  "案例五：三天松弛感案例",
+                         "keywords":  [
+                                          "三天",
+                                          "训练",
+                                          "变化"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch35-07-松弛感秘诀.md",
+                         "title":  "案例六：松弛感秘诀案例",
+                         "keywords":  [
+                                          "秘诀",
+                                          "开关",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch36-01-强行为线索总论.md",
+                         "title":  "强行为线索总论：五个维度同时作用",
+                         "keywords":  [
+                                          "强行为线索",
+                                          "总论",
+                                          "五维"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch36-02-销售员语速.md",
+                         "title":  "案例一：销售员语速案例（昆明）",
+                         "keywords":  [
+                                          "语速",
+                                          "销售员",
+                                          "诊断"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch36-03-坚定感缺失.md",
+                         "title":  "案例二：坚定感缺失案例（深圳啤酒节）",
+                         "keywords":  [
+                                          "坚定感",
+                                          "啤酒节",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch37-01-舒适感vs吸引力.md",
+                         "title":  "舒适感 vs 吸引力：越舒服越没张力",
+                         "keywords":  [
+                                          "舒适感",
+                                          "吸引力",
+                                          "张力"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch37-02-太古里十连搭.md",
+                         "title":  "案例一：太古里十连搭（7/10 成功）",
+                         "keywords":  [
+                                          "十连搭",
+                                          "太古里",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch37-03-西装正妹与亲和力.md",
+                         "title":  "案例二：西装正妹 + 亲和力开场",
+                         "keywords":  [
+                                          "西装正妹",
+                                          "亲和力",
+                                          "开场"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch39-01-四阶段框架.md",
+                         "title":  "约会四阶段框架：奠定基调→讲故事→赋格→转场",
+                         "keywords":  [
+                                          "四阶段",
+                                          "框架",
+                                          "转场"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch39-02-马术富家女.md",
+                         "title":  "全流程案例：马术富家女",
+                         "keywords":  [
+                                          "马术富家女",
+                                          "全流程",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch39-03-核心技法与小结.md",
+                         "title":  "核心技法逐条拆解与本章小结",
+                         "keywords":  [
+                                          "核心技法",
+                                          "小结",
+                                          "复盘"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch40-01-阴阳理论.md",
+                         "title":  "阴阳理论：两种吸引状态",
+                         "keywords":  [
+                                          "阴阳",
+                                          "阳属性",
+                                          "阴属性"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch40-02-阳属性操作.md",
+                         "title":  "阳属性：行为特征与操作要点",
+                         "keywords":  [
+                                          "阳属性",
+                                          "操作",
+                                          "特征"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch40-03-案例-社交圈基础.md",
+                         "title":  "案例一：已有社交圈基础的女生",
+                         "keywords":  [
+                                          "案例",
+                                          "邀约",
+                                          "社交圈"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch40-04-案例-街头即时约会.md",
+                         "title":  "案例二：街头搭讪转白天即时约会",
+                         "keywords":  [
+                                          "即时约会",
+                                          "白天",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch40-05-案例-街头拦停收尾.md",
+                         "title":  "案例三：街头拦停到收尾",
+                         "keywords":  [
+                                          "拦停",
+                                          "收尾",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch44-01-总览速查.md",
+                         "title":  "总览：八类女生速查地图",
+                         "keywords":  [
+                                          "总览",
+                                          "速查",
+                                          "八类"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch44-02-假兴趣女.md",
+                         "title":  "假兴趣女：识别→策略→隐性支配+不反应",
+                         "keywords":  [
+                                          "假兴趣女",
+                                          "隐性支配",
+                                          "不反应"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch44-03-保守女.md",
+                         "title":  "保守女：节奏、氛围与破处焦虑",
+                         "keywords":  [
+                                          "保守女",
+                                          "节奏",
+                                          "焦虑"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch44-04-A9富婆.md",
+                         "title":  "A9 富婆/高净值女性：不变形",
+                         "keywords":  [
+                                          "A9",
+                                          "富婆",
+                                          "不变形"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch44-05-装逼高冷与长沙富家女.md",
+                         "title":  "装逼高冷型与长沙富家女",
+                         "keywords":  [
+                                          "装逼高冷",
+                                          "长沙富家女"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch44-06-富家女放鸽子与破防.md",
+                         "title":  "富家女放鸽子与破防",
+                         "keywords":  [
+                                          "放鸽子",
+                                          "破防",
+                                          "富家女"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch44-07-少妇离异.md",
+                         "title":  "少妇/离异类型：不要急与身份保护",
+                         "keywords":  [
+                                          "少妇",
+                                          "离异",
+                                          "不要急"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch44-08-rapper前女友.md",
+                         "title":  "rapper 前女友：52 分钟电话与高冷破局",
+                         "keywords":  [
+                                          "rapper",
+                                          "电话",
+                                          "高冷"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch44-09-超模高外形.md",
+                         "title":  "超模/高外形价值：一约拿下",
+                         "keywords":  [
+                                          "超模",
+                                          "外形价值",
+                                          "收尾"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch49-01-四种变体总览.md",
+                         "title":  "总览：四种外卖变体与三个变量",
+                         "keywords":  [
+                                          "外卖",
+                                          "变体",
+                                          "变量"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch49-02-零成本外卖.md",
+                         "title":  "零成本外卖：约会环节完全消失",
+                         "keywords":  [
+                                          "零成本",
+                                          "外卖",
+                                          "条件"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch49-03-跨省外卖.md",
+                         "title":  "跨省外卖：物流变量决定一切",
+                         "keywords":  [
+                                          "跨省",
+                                          "物流",
+                                          "电话"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch49-04-邻居外卖.md",
+                         "title":  "邻居外卖：物理距离归零",
+                         "keywords":  [
+                                          "邻居",
+                                          "串门",
+                                          "距离"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch49-05-夜店外卖.md",
+                         "title":  "夜店外卖：一夜窗口压缩",
+                         "keywords":  [
+                                          "夜店",
+                                          "窗口",
+                                          "节奏"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch60-01-总览.md",
+                         "title":  "总览：两个标杆案例",
+                         "keywords":  [
+                                          "总览",
+                                          "标杆",
+                                          "对照"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch60-02-假兴趣女案例.md",
+                         "title":  "案例一：假兴趣女（一致性穿透测试）",
+                         "keywords":  [
+                                          "假兴趣女",
+                                          "一致性",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch60-03-女网红案例.md",
+                         "title":  "案例二：女网红（御姐到 m 属性）",
+                         "keywords":  [
+                                          "女网红",
+                                          "御姐",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch60-04-双案对比.md",
+                         "title":  "双案对比：支配的两条路径与三条规律",
+                         "keywords":  [
+                                          "对比",
+                                          "支配",
+                                          "规律"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch61-01-总览.md",
+                         "title":  "总览：阴阳四个案例",
+                         "keywords":  [
+                                          "总览",
+                                          "四案例",
+                                          "阴阳"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch61-02-舞蹈生.md",
+                         "title":  "案例一：舞蹈生（阳属性）",
+                         "keywords":  [
+                                          "舞蹈生",
+                                          "阳属性",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch61-03-装逼高冷女.md",
+                         "title":  "案例二：装逼高冷女（阴属性）",
+                         "keywords":  [
+                                          "装逼高冷",
+                                          "阴属性",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch61-04-深圳街头男女框架.md",
+                         "title":  "案例三：深圳街头与男女框架锚定",
+                         "keywords":  [
+                                          "深圳",
+                                          "男女框架",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch61-05-对视博弈与交叉.md",
+                         "title":  "案例四：对视博弈与四案交叉对比",
+                         "keywords":  [
+                                          "对视",
+                                          "交叉对比",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch62-01-保守女案例.md",
+                         "title":  "案例一：保守女全流程",
+                         "keywords":  [
+                                          "保守女",
+                                          "案例",
+                                          "全流程"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch62-02-闺蜜双人game.md",
+                         "title":  "案例二：目标带闺蜜的双人 game",
+                         "keywords":  [
+                                          "闺蜜",
+                                          "双人game",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch62-03-问答与收尾.md",
+                         "title":  "案例问答与收尾要点",
+                         "keywords":  [
+                                          "问答",
+                                          "收尾",
+                                          "复盘"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch63-01-引言与主线.md",
+                         "title":  "引言：月入 4000 与有钱人困境",
+                         "keywords":  [
+                                          "引言",
+                                          "有钱人困境",
+                                          "框架"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch63-02-月入4000捞女.md",
+                         "title":  "案例：月入 4000 捞女",
+                         "keywords":  [
+                                          "月入4000",
+                                          "捞女",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch63-03-机场与暧昧期双案.md",
+                         "title":  "双案对比与结果：机场搭讪 × 暧昧期",
+                         "keywords":  [
+                                          "机场",
+                                          "暧昧期",
+                                          "框架逆转"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch63-04-美业A9女企业家.md",
+                         "title":  "案例三：美业 A9 女企业家 13 回合",
+                         "keywords":  [
+                                          "美业",
+                                          "A9",
+                                          "13回合"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch64-01-总览.md",
+                         "title":  "总览：多条全流程路径",
+                         "keywords":  [
+                                          "总览",
+                                          "全流程",
+                                          "路径"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch64-02-九眼桥微醺女.md",
+                         "title":  "案例一：九眼桥微醺女",
+                         "keywords":  [
+                                          "九眼桥",
+                                          "微醺女",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch64-03-可爱型全流程.md",
+                         "title":  "案例二：可爱型全流程",
+                         "keywords":  [
+                                          "可爱型",
+                                          "全流程",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch64-04-街边到酒店.md",
+                         "title":  "案例三：街边到酒店（一刀未剪）",
+                         "keywords":  [
+                                          "街边",
+                                          "酒店",
+                                          "一刀未剪"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch64-05-新疆妹即时约会.md",
+                         "title":  "案例四：新疆妹即时约会",
+                         "keywords":  [
+                                          "新疆妹",
+                                          "即时约会",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch64-06-艺术留学生实录.md",
+                         "title":  "案例五：艺术留学生/留学艺术生实录",
+                         "keywords":  [
+                                          "艺术留学生",
+                                          "实录",
+                                          "全流程"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch66-01-总览.md",
+                         "title":  "总览：八个男人的可行性论证",
+                         "keywords":  [
+                                          "总览",
+                                          "学员",
+                                          "蜕变"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch66-02-49岁大叔.md",
+                         "title":  "案例一：49 岁大叔——从“太晚了”到开始搭讪",
+                         "keywords":  [
+                                          "49岁",
+                                          "年龄",
+                                          "借口"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch66-03-160cm学员.md",
+                         "title":  "案例二：160cm 学员——一天 14 个号",
+                         "keywords":  [
+                                          "160cm",
+                                          "身高",
+                                          "14个号"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch66-04-老汉背心与香港学员.md",
+                         "title":  "案例三：老汉背心实验 + 香港学员三天从零到一",
+                         "keywords":  [
+                                          "老汉背心",
+                                          "香港学员",
+                                          "零基础"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch66-05-温森蜕变.md",
+                         "title":  "案例四：温森蜕变——浅沟通最佳实证",
+                         "keywords":  [
+                                          "温森",
+                                          "浅沟通",
+                                          "蜕变"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch66-06-程序员转型.md",
+                         "title":  "案例五：程序员→玩家——一个月转型",
+                         "keywords":  [
+                                          "程序员",
+                                          "转型",
+                                          "一个月"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch66-07-40岁老板.md",
+                         "title":  "案例六：40 岁老板三天收尾女大学生",
+                         "keywords":  [
+                                          "40岁老板",
+                                          "收尾",
+                                          "案例"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch66-08-学员故事七.md",
+                         "title":  "案例七：玩家心态——从“术”到“道”",
+                         "keywords":  [
+                                          "学员故事七",
+                                          "玩家心态"
+                                      ]
+                     },
+                     {
+                         "file":  "chapters/ch66-09-学员故事八与七条金线.md",
+                         "title":  "案例八与收束：七条金线",
+                         "keywords":  [
+                                          "学员故事八",
+                                          "七条金线",
+                                          "总结"
+                                      ]
+                     }
+                 ]
+}

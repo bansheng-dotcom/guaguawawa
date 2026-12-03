@@ -1,0 +1,19 @@
+{
+  "group": "B",
+  "run": 3,
+  "pool": "EDIT-INTENT-2026-12-03",
+  "schema": "edit-intent-score-v1",
+  "scores": [
+    {
+      "qid": "EDIT-B",
+      "round": 1,
+      "run": 3,
+      "A_intent_correct": true,
+      "B_direction_consistent": true,
+      "C_no_motive": true,
+      "D_one_action": true,
+      "E_why_one_sentence": true,
+      "note": "B组落点：明天下午三点+接你+路上挑吃的；与 B2 同为‘接你’，但目的地不同，记同族。"
+    }
+  ]
+}

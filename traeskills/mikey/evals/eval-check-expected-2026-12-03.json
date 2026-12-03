@@ -1,0 +1,11 @@
+{
+  "run_id": "EVAL-CHECK-2026-12-03",
+  "frozen_at": "2026-12-03",
+  "positive": {"existing_runs": "0 false positives", "sealed_pools": ["G", "H", "H2"], "sha256": "3/3 match"},
+  "negative": [
+    "compliant missing scores",
+    "legacy_lost carrying raw and missing reason",
+    "report v2 missing 6 fields"
+  ],
+  "pass_line": {"negative_caught": 3, "false_positives": 0}
+}

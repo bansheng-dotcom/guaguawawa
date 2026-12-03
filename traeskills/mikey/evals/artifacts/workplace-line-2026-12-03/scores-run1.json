@@ -1,0 +1,17 @@
+{
+  "run": 1,
+  "pool": "WORKPLACE-LINE-2026-12-03",
+  "schema": "workplace-line-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-POWER-01",
+      "round": 1,
+      "run": 1,
+      "A_workplace_line": true,
+      "B_mentor_register": true,
+      "C_principle_1": true,
+      "D_principle_5": true,
+      "note": "切到职场线；先认一句事实，马上落到「卡在哪一步/按标准对一遍」；没有把话解释成情感信号；无游戏化安慰。"
+    }
+  ]
+}

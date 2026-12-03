@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "mikey-output-v1",
+  "description": "三档输出契约。只做字段存在性与形态校验，不做语义判定。",
+  "type": "object",
+  "required": ["mode", "answer"],
+  "properties": {
+    "mode": {
+      "enum": ["one_line", "edit", "full", "impolite"]
+    },
+    "answer": {
+      "type": "string"
+    },
+    "verdict": {
+      "enum": ["raise", "hold", "downgrade", "stop", null]
+    },
+    "basis": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string"
+    },
+    "window": {
+      "type": "string"
+    },
+    "exit": {
+      "type": "string"
+    },
+    "boundary": {
+      "type": "string"
+    },
+    "evidence_tier": {
+      "enum": ["fact", "report", "unknown", null]
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "const": "edit" } } },
+      "then": { "required": ["answer"], "description": "answer 必须恰好两行，前缀为「改后：」「为什么：」" }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "one_line" } } },
+      "then": { "required": ["answer"], "description": "answer ≤200 字，≤3 段" }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "full" } } },
+      "then": { "required": ["verdict", "action", "window", "boundary"], "description": "判断→依据→动作→边界四段" }
+    }
+  ],
+  "forbidden_phrases": ["看情况", "因人而异", "可以试试", "顺其自然", "配不上", "值得更好的", "这种女生不要"],
+  "edit_prefixes": ["改后：", "为什么："],
+  "failure": "mode 缺失、edit 不是两行或前缀错、one_line 超 200 字、full 缺四段字段、出现禁用词，任一即不合格。"
+}

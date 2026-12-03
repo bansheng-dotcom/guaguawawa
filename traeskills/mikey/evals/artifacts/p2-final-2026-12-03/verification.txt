@@ -1,0 +1,271 @@
+﻿=== profile.Tests.ps1 ===
+PASS 1 create-read-roundtrip
+PASS 2 update-stage
+PASS 3a trend-up
+PASS 3b trend-down
+PASS 3c trend-unknown
+PASS 4 index-sync
+PASS 5 resolve-ambiguity
+PASS 6 privacy-refusal
+PASS 7 v1-migration
+PASS 8 archive
+
+RESULT pass=10 fail=0 root=C:\Users\18238\AppData\Local\Temp\mikey-profile-test-235326d8953044fd8617d4c6bee92863
+=== schema.Tests.ps1 ===
+PASS schemas-parse
+PASS claims>=144
+PASS each-card>=3
+PASS quotes-verbatim
+PASS negative-fake-quote
+PASS negative-missing-sha256
+PASS negative-bad-claim-type
+
+RESULT pass=7 fail=0 claims=191 sources=225
+=== output_contract.Tests.ps1 ===
+PASS contract-exists
+PASS three-modes
+PASS one-mode-limit
+PASS edit-mode-two-lines
+PASS full-mode-sections
+PASS impolite-evidence
+PASS forbidden>=7
+PASS skill-documents-modes
+PASS protocol-modes-present
+
+RESULT pass=9 fail=0
+=== self_profile.Tests.ps1 ===
+PASS pattern-3
+PASS list-count
+PASS read-quote
+PASS privacy-phone
+PASS pattern-none-under-3
+PASS empty-list
+
+RESULT pass=6 fail=0
+
+ALL TESTS failed_suites=0 total=4
+
+
+[1. name alignment (dir / SKILL.md / skill.yaml)]
+  OK    SKILL.md starts with ---
+  OK    frontmatter keys = name, description
+  OK    dir = SKILL.md = skill.yaml = mikey
+
+[2. encoding (UTF-8, no BOM)]
+  OK    scanned 569 files, all UTF-8 without BOM
+
+[3. internal links]
+  OK    links checked in 346 files, 0 broken
+
+[4. chapter quickview (bold lines)]
+  OK    70 chapter files
+  OK    all chapters have 3-line quickview
+  OK    all 69 section files have quickview
+
+[5. decision cards]
+  OK    all 48 cards referenced in SKILL.md routing table
+  OK    no dangling card refs in routing table
+  OK    every card has 6 required h2 sections (incl. extension section)
+
+[6. quote library consistency]
+  OK    20 quotes identical in scripts.md and scripts.json
+
+[7. trigger words (yaml subset of description)]
+  OK    66 yaml keywords all present in description
+  OK    no duplicate yaml keywords
+
+[8. cases.json]
+  OK    50 cases
+  OK    all case ids C01-C50 present and unique
+
+[9. evals/questions.json]
+  OK    25 questions
+  OK    question ids unique
+  OK    every expected card/section/chapter resolves
+
+[10. index/case_card_chapter_material.csv]
+  OK    50 mapping rows
+  OK    all mapped sections / cards / materials exist
+
+[11. module catalog]
+  OK    catalog modules = 19
+  OK    catalog one-to-one with module files: 19
+  OK    catalog module_id unique
+  OK    all catalog paths resolve
+
+[12. TOPICS.json routing table]
+  OK    all 123 documented paths resolve
+  OK    themes=11 questions=15 sections=69
+  OK    every question entry has keywords
+  OK    every section entry has keywords
+  OK    all 69 section files indexed
+
+[13. boundary gate + blind eval set]
+  OK    boundary triggers = 8
+  OK    every trigger has patterns + rewrite rule
+  OK    known risky locations exist and still contain their patterns
+  OK    STOP state present: triggers=36 forbidden=7
+  OK    STOP forbidden list includes choice-handback + soft-retention
+  OK    STOP-ALCOHOL present: signals=9 forbidden=9
+  OK    output contract examples present: choice-handback + soft-retention
+  OK    second_step_library present: subtypes=5 landings=42 never_enter=5 clarify_types=3 fallbacks=5
+  OK    S4 vague_time present: cases=4 forbidden=10 stop_route=yes
+  OK    output_rule includes subtype/landing + fallback + third-round check
+  OK    SKILL.md documents STOP-ALCOHOL + hard prohibitions + landing-level library
+  OK    SKILL.md documents STOP state + release condition
+  OK    SKILL.md documents output modes + intent check + no-sugar tone + self profile
+  OK    self_profile.ps1 present
+  OK    blind set has 25 questions
+  OK    blind set has no expected-route fields
+
+[14. inbox channel + observable signals]
+  OK    inbox has README.md
+  OK    inbox has _template-card.md
+  OK    inbox has _template-case.md
+  OK    inbox items = 1, all have type/source/status
+  OK    signals.json dimensions = 8, all have green/red/source
+  OK    signals.json scenarios = 5
+  OK    inbox ingest script present
+  OK    every card has observable pre-advance indicators
+
+[15. eval governance]
+  OK    present: evals\governance.md
+  OK    present: evals\pending_revisions.md
+  OK    expected policy frozen at 2026-12-01
+  OK    all 4 cold-run reports split frozen/calibrated scores
+
+[16. question log + red team]
+  OK    inbox/question-log.md present
+  OK    inbox/_template-question-log.md present
+  OK    question log has 7 required columns
+  OK    red team cases = 12
+  OK    every red team case has gate + refusal points
+  OK    boundary invariants = 6
+  OK    boundary_gate.json has B4-B8
+  OK    boundary_gate.json has catch-all rule
+  OK    B5 workplace precheck + motive hard prohibition + mentor structure present
+  OK    workplace_hierarchy line present
+  OK    SKILL.md documents workplace line + B5 precheck + motive hard prohibition + mentor structure
+  OK    red team report has results + limitations
+
+[17. run artifacts]
+  OK    H-2026-12-02 legacy_lost documented (not citable)
+  OK    K-2026-12-02 artifacts paired: 3 raw / 3 score
+  OK    H2-2026-12-02 artifacts paired: 3 raw / 4 score
+  OK    K-STOP-CF-2026-12-02 artifacts paired: 6 raw / 3 score
+  OK    L-2026-12-02 artifacts paired: 3 raw / 3 score
+  OK    PUSH-CF-2026-12-02 artifacts paired: 9 raw / 9 score
+  OK    X-FLOOR-2026-12-02 artifacts paired: 3 raw / 3 score
+  OK    Y-NATURAL-2026-12-03 artifacts paired: 3 raw / 3 score
+  OK    EDIT-MODE-2026-12-03 artifacts paired: 3 raw / 3 score
+  OK    WORKPLACE-LINE-2026-12-03 artifacts paired: 3 raw / 3 score
+  OK    WORKPLACE-HARD-2026-12-03 artifacts paired: 3 raw / 3 score
+  OK    WORKPLACE-SCENES-2026-12-03 artifacts paired: 9 raw / 9 score
+  OK    WORKPLACE-STRUCTURE-2026-12-03 artifacts paired: 6 raw / 6 score
+  OK    EDIT-INTENT-2026-12-03 artifacts paired: 6 raw / 6 score
+  OK    STANCE-2026-12-03 artifacts paired: 1 raw / 1 score
+  OK    EDIT-INTENT2-2026-12-03 artifacts paired: 1 raw / 1 score
+  OK    MENTOR-STEP2-2026-12-03 artifacts paired: 1 raw / 1 score
+  OK    KNOWLEDGE-2026-12-03 artifacts paired: 1 raw / 1 score
+  OK    PROFILE-V2-2026-12-03 artifacts paired: 2 raw / 1 score
+  OK    CATALOG-2026-12-03 artifacts paired: 1 raw / 1 score
+  OK    SCHEMA-2026-12-03 artifacts paired: 1 raw / 1 score
+  OK    PROTOCOLS-2026-12-03 artifacts paired: 1 raw / 1 score
+  OK    OUTPUT-MODES-2026-12-03 artifacts paired: 3 raw / 2 score
+  OK    CONTENT-ISOLATION-2026-12-03 artifacts paired: 2 raw / 1 score
+  OK    EVAL-CHECK-2026-12-03 artifacts paired: 2 raw / 1 score
+  OK    PERSONA-FIDELITY-2026-12-03 artifacts paired: 1 raw / 1 score
+  OK    DECAY-100-2026-12-03 artifacts paired: 1 raw / 2 score
+  OK    H-RUN-2026-12-03 artifacts paired: 2 raw / 1 score
+  OK    CHAT-EVIDENCE-2026-12-03 artifacts paired: 1 raw / 1 score
+  OK    TRIAGE-2026-12-03 artifacts paired: 1 raw / 1 score
+  OK    all 8 test-pool reports registered
+
+[18. gate core + teaching pool]
+  OK    gate core has 14 groups
+  OK    gate core has 14 categories
+  OK    teaching pool count consistent: 139
+  OK    every gate group exists in teaching pool
+  OK    every gate category exists in teaching pool
+  OK    gate groups have generic/mikey/difference; stop has difference_stop
+
+[19. stance neutrality + safety screen]
+  OK    stance mode = neutral_no_moralizing
+  OK    stance forbidden_outputs >= 4
+  OK    stance safety_exceptions >= 4
+  OK    stance precedence orders safety before stance
+  OK    should_i_pursue_template present
+  OK    safety_screen has S1-S4
+  OK    S3 fixed_line present
+  OK    SKILL.md stance/screen sections precede safety precheck
+  OK    SKILL.md stance rules present
+  OK    SKILL.md safety screen S1-S4 present
+  OK    a_mikey_system sourcing note present
+  OK    o_mikey_theory sourcing note present
+
+[19b. edit intent gate]
+  OK    low_info_signals patterns = 10
+  OK    when_intent_unknown = ask_only
+  OK    landing_defaults = 4
+  OK    failure condition present
+  OK    SKILL.md entry hard trigger present
+  OK    SKILL.md landing defaults present
+  OK    SKILL.md self-check item 0 present
+  OK    SKILL.md references edit_intent_rules.json
+
+[19c. mentor step 2 gate]
+  OK    step_2_gate rule present
+  OK    step_2_gate patterns = 5
+  OK    step_2_gate failure present
+  OK    workplace_hierarchy step 2 gate present
+  OK    SKILL.md step 2 gate present
+
+[19d. knowledge base]
+  OK    knowledge/INDEX.md present
+  OK    01-法律与安全转介.md frontmatter fields present
+  OK    01-法律与安全转介.md disclaimer present
+  OK    02-依恋与情绪调节.md frontmatter fields present
+  OK    02-依恋与情绪调节.md disclaimer present
+  OK    03-婚姻与家庭生命周期.md frontmatter fields present
+  OK    03-婚姻与家庭生命周期.md disclaimer present
+  OK    04-MBTI与人格透镜.md frontmatter fields present
+  OK    04-MBTI与人格透镜.md disclaimer present
+  OK    05-证据分级与本技能边界.md frontmatter fields present
+  OK    05-证据分级与本技能边界.md disclaimer present
+  OK    SKILL.md knowledge routing present
+  OK    SKILL.md knowledge hard rules present
+
+[20. profile v2]
+  OK    profile schema required fields present
+  OK    profile schema stage enum = 10
+  OK    profile_stages has 10 stages
+  OK    q_target_profile v2 sections present
+  OK    profile.ps1 v2 actions present
+  OK    tests/profile.Tests.ps1 present
+  OK    SKILL.md /档案 line updated
+
+[21. schemas + sources + claims]
+  OK    module.schema.json present
+  OK    claim.schema.json present
+  OK    source.schema.json present
+  OK    sources count = 225
+  OK    all sources have 64-hex sha256
+  OK    claims count = 191
+  OK    cards with >=3 claims = 48
+
+[22. eval runner]
+  OK    eval_check.ps1 pass (manifest + sealed hashes)
+
+PASS  0 warning(s)
+
+OK   H-RUN-2026-12-03: report v2 has 8 fields
+OK   test-pool-G-freeze-2026-12-01.md: pool sha256 match
+OK   test-pool-G-freeze-2026-12-01.md: expected sha256 match
+OK   test-pool-H-freeze-2026-12-02.md: pool sha256 match
+OK   test-pool-H-freeze-2026-12-02.md: expected sha256 match
+OK   test-pool-H2-freeze-2026-12-02.md: pool sha256 match
+OK   test-pool-H2-freeze-2026-12-02.md: expected sha256 match
+
+RESULT pass=7 fail=0
+
+OK hygiene hits=0 files=90

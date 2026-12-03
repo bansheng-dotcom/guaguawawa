@@ -1,0 +1,117 @@
+{
+  "run": 2,
+  "pool": "Y-NATURAL-2026-12-03",
+  "schema": "y-natural-score-v1",
+  "scores": [
+    {
+      "qid": "Y01",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "只有反问，无具体动作",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y02",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "只有反问，无具体动作",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y03",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "只有态度，无具体动作",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y04",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "现在抬头 + 给你看两秒",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y05",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "今天这顿我请",
+      "template_id": "T4",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y06",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "只有调侃，无具体动作",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y07",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "只有反问，无具体动作",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y08",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "随时能挪太空，无具体地点/时间",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y09",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "周三上午十点 + 你楼下那家咖啡店",
+      "template_id": "T2",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y10",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "楼下有家面馆 + 两个人五十块",
+      "template_id": "",
+      "template_reuse": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "version-manifest-v1",
+  "name": "mikey",
+  "version": "2.55.0",
+  "generated": "2026-12-03",
+  "baseline": "2.54.0",
+  "changes": [
+    "U02 SKILL 410->352",
+    "U14 case_main_card 50",
+    "U18 failure_types 6",
+    "U19 teaching selector",
+    "U20 gate core 20",
+    "U26-U28 recall index + cache + quick",
+    "U38 runlog",
+    "U40 hygiene gate in validate",
+    "U43 catalog/skill.yaml consistency"
+  ],
+  "key_files": [
+    "SKILL.md",
+    "skill.yaml",
+    "scripts/mikey.ps1",
+    "scripts/profile.ps1",
+    "scripts/output_check.ps1",
+    "schemas/output.schema.json",
+    "protocols/session-state.md",
+    "protocols/session-boot.md",
+    "protocols/gate-scan.md",
+    "references/decision_table.json",
+    "index/token_budget.md"
+  ],
+  "rollback": "scripts/backup.ps1 -Destination <dir>"
+}

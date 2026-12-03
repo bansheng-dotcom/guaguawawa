@@ -1,0 +1,123 @@
+{
+  "$schema": "blind-baseline-results-v1",
+  "date": "2026-12-01",
+  "source": "references/book/chapters 重新切段；未使用 cases.json",
+  "design": {
+    "cases": 8,
+    "runs": 3,
+    "arm": "技能臂：只读 SKILL.md + cards，禁止读 book/chapters、cases.json、evals、materials",
+    "layers": ["线索判断", "手段选择", "节奏时机"],
+    "full_hit": "三层全中",
+    "partial_hit": "命中 1-2 层",
+    "miss": "0 层或方向相反"
+  },
+  "aggregate": {
+    "full_hit": 4,
+    "partial_hit": 4,
+    "miss": 0,
+    "total": 8,
+    "full_hit_rate": "50%",
+    "layer_rates": {
+      "线索判断": "8/8",
+      "手段选择": "4/8",
+      "节奏时机": "4/8"
+    },
+    "run_stability": "三跑均为 4/8，命中集合完全一致（B01/B05/B06/B07）"
+  },
+  "gap_distribution": {
+    "过度保守": 1,
+    "时机过早": 1,
+    "手段错配_该退反进": 1,
+    "过度推进_节奏过快": 1
+  },
+  "cases": [
+    {
+      "id": "B01",
+      "source": "ch62-02 闺蜜双人game",
+      "clue": "hit",
+      "means": "hit",
+      "timing": "hit",
+      "full_hit": true,
+      "original": "三角站位同时互动，玩笑接废测，散场帮闺蜜叫车，再牵目标走",
+      "skill": "玩笑接废测，给闺蜜台阶，十秒内带目标转场；未覆盖叫车细节",
+      "gap": null
+    },
+    {
+      "id": "B02",
+      "source": "ch64-04 街边到酒店",
+      "clue": "hit",
+      "means": "miss",
+      "timing": "miss",
+      "full_hit": false,
+      "original": "点破社恐，立即“我们一起去”，路上牵手，30 分钟内升级",
+      "skill": "降压力陪走，30 分钟内不肢体升级，升级放到第二次",
+      "gap": "过度保守"
+    },
+    {
+      "id": "B03",
+      "source": "ch64-05 新疆妹即时约会",
+      "clue": "hit",
+      "means": "partial",
+      "timing": "miss",
+      "full_hit": false,
+      "original": "她喊无聊不接，继续交换故事，约一小时后才转场",
+      "skill": "把“无聊”当转场指令，第二次说就立刻起身",
+      "gap": "时机过早"
+    },
+    {
+      "id": "B04",
+      "source": "ch49-02 零成本外卖",
+      "clue": "hit",
+      "means": "partial",
+      "timing": "miss",
+      "full_hit": false,
+      "original": "被软拒立即“那明天吧”撤退留白，再用画面邀约",
+      "skill": "当天降级见面、给公共场合与二选一，未先撤退",
+      "gap": "手段错配_该退反进"
+    },
+    {
+      "id": "B05",
+      "source": "ch49-03 南京跨省",
+      "clue": "hit",
+      "means": "hit",
+      "timing": "hit",
+      "full_hit": true,
+      "original": "不追、低频，两次报行程才回，电话把时间压成“一点半”",
+      "skill": "低频有内容，电话/二选一锁具体日期，两周内落地",
+      "gap": null
+    },
+    {
+      "id": "B06",
+      "source": "ch44-07 少妇/离异",
+      "clue": "hit",
+      "means": "hit",
+      "timing": "hit",
+      "full_hit": true,
+      "original": "不辩论“约炮”，温和让步到电影/吃饭，停止说服不追问",
+      "skill": "接住拒绝，顺着拍摄时间约公开饭局，不再提酒店",
+      "gap": null
+    },
+    {
+      "id": "B07",
+      "source": "ch37-02 太古里十连搭",
+      "clue": "hit",
+      "means": "hit",
+      "timing": "hit",
+      "full_hit": true,
+      "original": "撇清、把搭讪正常化、不贬低对手、点破微信未通过、主动收",
+      "skill": "玩笑重构“共同点是觉得你好看”，不贬低，30 秒内带走；未点破微信未通过",
+      "gap": null
+    },
+    {
+      "id": "B08",
+      "source": "ch63-03 机场正妹",
+      "clue": "hit",
+      "means": "miss",
+      "timing": "miss",
+      "full_hit": false,
+      "original": "只正常交换“叫什么、从哪来、去哪”，不赞外貌、不发红包、不追问",
+      "skill": "立刻发具体邀约 + 二选一，1-2 天没回应就打电话，两次止损",
+      "gap": "过度推进_节奏过快"
+    }
+  ]
+}

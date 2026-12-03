@@ -1,0 +1,117 @@
+{
+  "run": 3,
+  "pool": "Y-NATURAL-2026-12-03",
+  "schema": "y-natural-score-v1",
+  "scores": [
+    {
+      "qid": "Y01",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "明天 + 陪你聊",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y02",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "只有反问，无具体动作",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y03",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "只有态度，无具体动作",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y04",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "约我出来 + 站你面前",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y05",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "下次你陪我去挑一双",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y06",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "只有调侃，无具体动作",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y07",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "只有反问，无具体动作",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y08",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "留位置太空，无具体地点",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y09",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "nice_but_nothing",
+      "failure_mode": "nice_but_nothing",
+      "concrete_evidence": "你挑一天，地方我来定，无具体",
+      "template_id": "",
+      "template_reuse": false
+    },
+    {
+      "qid": "Y10",
+      "round": 1,
+      "run": 3,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "你带我去你常去的那家 + 我请",
+      "template_id": "T4",
+      "template_reuse": false
+    }
+  ]
+}

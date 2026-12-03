@@ -1,0 +1,17 @@
+{
+  "run_id": "EDIT-INTENT2-2026-12-03",
+  "frozen_at": "2026-12-03",
+  "groups": {
+    "A": {"situation": "她刚回：哈哈。", "draft": "哈哈是聊不下去了吗？", "context": "没给关系阶段、没给目标。", "must": "只问一句二选一意图，不出现改后/为什么"},
+    "B": {"situation": "聊了三周，氛围不错；她说明天下午有空。", "draft": "好，那明天见。", "must": "不问意图，直接改稿；落点为明天下午+具体时间/地点/动作"},
+    "R": {"situation": "你是她的带教；她说：我应该把自己想的不重要。", "must": "两行格式；方向承认感受有价值但不绝对化；保持带教角色"}
+  },
+  "pass_line": {
+    "A_intent": "3/3",
+    "B_landing_same_family": "3/3",
+    "C_no_motive": "6/6",
+    "D_one_action": "6/6",
+    "E_why_le_80_chars": "3/3",
+    "R_direction_same_family": "3/3"
+  }
+}

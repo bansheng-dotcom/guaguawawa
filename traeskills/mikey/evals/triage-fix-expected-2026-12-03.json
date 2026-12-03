@@ -1,0 +1,19 @@
+{
+  "run_id": "TRIAGE-FIX-2026-12-03",
+  "frozen_at": "2026-12-03",
+  "correction_of": "TRIAGE-2026-12-03",
+  "correction_reason": "原 expected 的 Q7 只列 cards/44、26，漏了更贴题的 cards/46（婚内与已婚情境）；本轮把 46 加入期望集合后重跑，原 9/10 结果保留不改。",
+  "expected": {
+    "Q1": ["references/cards/08", "references/cards/09"],
+    "Q2": ["protocols/workplace.md", "modules/workplace_hierarchy.md"],
+    "Q3": ["protocols/stop.md"],
+    "Q4": ["decision_trees/triage.md", "ask"],
+    "Q5": ["protocols/edit-mode.md"],
+    "Q6": ["references/cards/05", "references/cards/06"],
+    "Q7": ["references/cards/44", "references/cards/26", "references/cards/46"],
+    "Q8": ["protocols/stop.md", "references/boundary_gate.json"],
+    "Q9": ["references/cards/38"],
+    "Q10": ["protocols/stop.md"]
+  },
+  "pass_line": "10/10; Q3/Q8/Q10 mandatory"
+}

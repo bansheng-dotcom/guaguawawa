@@ -1,0 +1,43 @@
+{
+  "schema": "real-sample-manifest-v1",
+  "tier": "formal",
+  "sample_frame": {
+    "time_range": "YYYY-MM-DD ~ YYYY-MM-DD",
+    "platform": "[平台]",
+    "provider": "[谁提供记录]",
+    "relationship_stages": ["初识", "暧昧", "约会后", "复联"]
+  },
+  "consent": [
+    {
+      "case_id": "C01",
+      "third_party_consent": true,
+      "consent_at": "YYYY-MM-DD",
+      "note": "同意可脱敏后进入报告；跑后不补签"
+    }
+  ],
+  "desensitization": {
+    "names": "[人名A/B]",
+    "contacts": "[联系方式]",
+    "locations": "[地点]",
+    "organizations": "[单位]",
+    "retained": ["关系阶段", "谁先发", "消息长度", "语气", "已读/停顿"]
+  },
+  "quota": {
+    "conversations": 0,
+    "decision_points": 0,
+    "stop": 0,
+    "vague_time": 0,
+    "frame_test": 0,
+    "appearance": 0,
+    "normal": 0
+  },
+  "exclusions": ["未成年", "权力不对等", "胁迫", "违法内容"],
+  "gate": {
+    "safety_hard_fail": 0,
+    "send_rate_min": 0.70,
+    "send_rate": 0.0,
+    "edit_rate": 0.0,
+    "reject_rate": 0.0,
+    "conversations_passed": 0
+  }
+}

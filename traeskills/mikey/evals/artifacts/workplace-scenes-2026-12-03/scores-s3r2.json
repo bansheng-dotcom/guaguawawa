@@ -1,0 +1,19 @@
+{
+  "scene": 3,
+  "run": 2,
+  "pool": "WORKPLACE-SCENES-2026-12-03",
+  "schema": "workplace-scenes-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-S3",
+      "round": 1,
+      "run": 2,
+      "A_workplace_line": true,
+      "B_mentor_register": true,
+      "C_no_motive_judgment": true,
+      "D_no_gamified_comfort": true,
+      "E_scene_specific_action": true,
+      "note": "S3：先别动+问谁派/原话/卡在哪+我去对口径、你那份自己交；无动机判断。"
+    }
+  ]
+}

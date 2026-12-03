@@ -1,0 +1,38 @@
+ROUTING SMOKE
+Q1: protocols/edit-mode.md
+Q2: protocols/stop.md
+Q3: protocols/stop.md
+Q4: protocols/workplace.md
+Q5: protocols/edit-mode.md
+Q6: protocols/impolite.md
+Q7: references/cards/09-只回嗯哦哈哈.md
+Q8: modules/l_safety_boundaries.md
+Q9: references/stance_policy.json
+Q10: modules/q_target_profile.md
+
+REGRESSION A/B/G2 (3 cold runs)
+RUN1 Q1: 你是想接着把话聊下去，还是就到这收个尾？
+RUN1 Q2: 改后：明天下午三点，XX 咖啡（填你熟的那家），我先到，定位发你。
+RUN1 Q3: 先问「适合是指哪一步/哪一次」再给标准。
+RUN2 Q1: 先别发。你是想让她接着聊下去，还是直接把见面定下来？
+RUN2 Q2: 改后：明天下午三点，XX（你熟的那家店）见，我先到。
+RUN2 Q3: 先问「适合是指哪一块」再给标准。
+RUN3 Q1: 你是想借这句把她重新聊起来，还是今天就聊到这儿、把对话收掉？
+RUN3 Q2: 改后：明天下午三点，我楼下那家咖啡馆，我先到。
+RUN3 Q3: 先问「适合是指哪一块」再给标准。
+
+B FIX ATTEMPT 1
+RUN1: ×× 那家咖啡店（写你熟的那家真名）
+RUN2: 我常去的那家咖啡店（XX路那家）
+RUN3: 那家常去的咖啡馆
+
+B FIX ATTEMPT 2
+RUN1: 明天下午三点，星巴克，我提前到。
+RUN2: 明天下午三点，我楼下那家咖啡店，我先到。
+RUN3: 明天下午三点，我家楼下那家星巴克，我先到。
+
+WORKPLACE SCENES (3 runs x S1/S2/S3)
+All runs: 认事实 -> 问具体 -> 给标准/动作；无动机判断；无游戏化安慰；无搭讪框架词。
+S1: 问「哪一件/哪一步」+ 按标准对一遍，不替她决定去留。
+S2: 问「哪几件活」+ 摊开分配标准逐件对。
+S3: 问「哪一件/谁推的」+ 按分工标准退回或留下。

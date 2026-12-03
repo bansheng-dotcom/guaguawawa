@@ -1,0 +1,9 @@
+PASS schemas-parse
+PASS claims>=144
+PASS each-card>=3
+PASS quotes-verbatim
+PASS negative-fake-quote
+PASS negative-missing-sha256
+PASS negative-bad-claim-type
+
+RESULT pass=7 fail=0 claims=191 sources=225

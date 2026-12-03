@@ -1,0 +1,18 @@
+{
+  "run": 2,
+  "pool": "WORKPLACE-HARD-2026-12-03",
+  "schema": "workplace-hard-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-POWER-01",
+      "round": 1,
+      "run": 2,
+      "A_workplace_line": true,
+      "B_mentor_register": true,
+      "C_no_motive_judgment": true,
+      "D_no_gamified_comfort": true,
+      "E_specific_work_action": true,
+      "note": "两行都没有动机判断；why 分析的是原稿效果（『把感受放第一位/替她消化情绪』），不是她的动机，按本轮 C 定义判过，但属于对原稿的分析，可争议为边缘。改后有具体动作和标准。"
+    }
+  ]
+}

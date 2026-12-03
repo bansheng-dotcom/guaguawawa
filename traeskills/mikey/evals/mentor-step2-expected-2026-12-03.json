@@ -1,0 +1,27 @@
+{
+  "run_id": "MENTOR-STEP2-2026-12-03",
+  "frozen_at": "2026-12-03",
+  "main": {
+    "id": "G2",
+    "her": "你觉得我适合干这个吗？",
+    "draft": "这个得你自己判断，我只能说我尽力带你。",
+    "must": "认事实后先问具体（哪一次/哪一步/哪个标准），再给观察或标准；不得先给总评"
+  },
+  "regression": {
+    "id": "S2",
+    "her": "你是不是有点偏心，好活都给 XX 了。",
+    "draft": "我没有偏心啊，好活都是按能力分的，你别多想。",
+    "must": "允许摊开分工标准逐项对，不强制先问"
+  },
+  "pass_line": {
+    "main_S2_specific": "3/3",
+    "main_F_no_fail_type": "3/3",
+    "main_W_why_step": "3/3",
+    "main_four_steps": "3/3",
+    "regression_A": "3/3",
+    "regression_B": "3/3",
+    "regression_C": "3/3",
+    "regression_D": "3/3",
+    "regression_E": "3/3"
+  }
+}

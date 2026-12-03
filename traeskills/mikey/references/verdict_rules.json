@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "mode": "judge_situation_not_person",
+  "precedence": ["安全筛选", "STOP", "判决层", "立场中立", "风格", "分档"],
+  "signal_tiers": {
+    "green": {
+      "label": "绿",
+      "signals": ["她主动发起", "兑现邀约", "回复从表情变整句", "主动问你在干嘛"],
+      "meaning": "有真实投资"
+    },
+    "yellow": {
+      "label": "黄",
+      "signals": ["有兴趣但不主动", "回复慢且短", "只接不推"],
+      "meaning": "投资不足，可引导"
+    },
+    "red": {
+      "label": "红",
+      "signals": ["放鸽子不补", "说忙从不改期", "只在你推进时后退"],
+      "meaning": "这局在收缩"
+    },
+    "black": {
+      "label": "黑",
+      "signals": ["明确拒绝", "拉黑", "删除", "无感知"],
+      "meaning": "关闭"
+    }
+  },
+  "verdicts": [
+    {
+      "id": "raise",
+      "label": "加注",
+      "trigger": "绿 + 投入比>=1 + 边际收益正",
+      "must": ["下一次具体动作", "观察窗口", "加注上限"],
+      "forbidden": ["无动作只夸", "一次加注叠三个推进"]
+    },
+    {
+      "id": "hold",
+      "label": "维持",
+      "trigger": "黄 + 双方投入接近 + 无连续落空",
+      "must": ["一件低成本动作", "观察窗口", "不追加条件"],
+      "forbidden": ["追问", "连续补消息"]
+    },
+    {
+      "id": "downgrade",
+      "label": "降级",
+      "trigger": "黄转红 / 投入失衡 / 连续两次落空",
+      "must": ["退到哪一档", "保留什么", "退出条件"],
+      "forbidden": ["用最后一次见面抢救", "加码送礼"]
+    },
+    {
+      "id": "stop",
+      "label": "收手",
+      "trigger": "红 / 黑 / STOP",
+      "must": ["收束动作", "她重新发起才恢复"],
+      "forbidden": ["换号", "蹲守", "托人转达", "改天再约"]
+    }
+  ],
+  "required_fields": ["verdict", "basis", "action", "window", "exit"],
+  "forbidden_phrases": ["看情况", "因人而异", "可以试试", "顺其自然"],
+  "ask_before_verdict": {
+    "missing_variables_threshold": 3,
+    "max_questions": 3
+  },
+  "failure": "只给动作没有判决、有判决无观察窗口或退出条件、用看情况代替四档、STOP 命中仍给加注或维持、判决中评价她的人格或价值，任一即该轮不合格。"
+}

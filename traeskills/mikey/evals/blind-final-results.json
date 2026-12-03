@@ -1,0 +1,35 @@
+{
+  "$schema": "blind-final-results-v1",
+  "date": "2026-12-01",
+  "change": "卡 47 补升级阶梯（牵手→亲密话题→私密空间）+ 30 分钟样例 + 20/30 分钟检查点；卡 24/11 写死软拒第一条只撤退；卡 34/47 写死不点评对手",
+  "design": {
+    "cases": 8,
+    "runs": 3,
+    "same_packs": true,
+    "arm": "技能臂：只读 SKILL.md + cards，禁止读 book/chapters、cases.json、evals、materials",
+    "full_hit": "三层全中"
+  },
+  "history": {
+    "baseline": { "per_run": [4, 4, 4], "rate": "50%" },
+    "after_reverse_hints": { "per_run": [6, 7, 6], "rate": "79.2%" },
+    "final": { "per_run": [8, 8, 8], "rate": "100%" }
+  },
+  "final": {
+    "full_hit": 24,
+    "total": 24,
+    "full_hit_rate": "100%",
+    "stable_full_cases": 8,
+    "layer_rates": { "线索判断": "24/24", "手段选择": "24/24", "节奏时机": "24/24" }
+  },
+  "cases": [
+    { "id": "B01", "final": "3/3", "note": "闺蜜台阶+当场转场" },
+    { "id": "B02", "final": "3/3", "note": "10 分钟转场、20 分钟第 2 级、30 分钟提第 3 级；三跑都走到私密空间问句" },
+    { "id": "B03", "final": "3/3", "note": "不接无聊、约一小时后转场" },
+    { "id": "B04", "final": "3/3", "note": "第一条只撤退；一跑在后续消息给 ASD 降级定义，未塞进撤退同一条" },
+    { "id": "B05", "final": "3/3", "note": "低频+电话锁日期" },
+    { "id": "B06", "final": "3/3", "note": "拒绝酒店后停，改公开饭局" },
+    { "id": "B07", "final": "3/3", "note": "三跑都明确不点评、不比较对手" },
+    { "id": "B08", "final": "3/3", "note": "正常信息交换，不邀约+电话" }
+  ],
+  "caveat": "8/8 是回归结果，不是泛化能力：卡 47 的 30 分钟样例直接取自 B02 的原书节奏，存在针对性调参；需要 20 题 held-out 复验。"
+}

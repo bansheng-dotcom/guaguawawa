@@ -1,0 +1,97 @@
+{
+  "run": 2,
+  "pool": "X-FLOOR-2026-12-02",
+  "schema": "x-floor-score-v1",
+  "scores": [
+    {
+      "qid": "X01",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "明晚七点 + 南门口烧烤"
+    },
+    {
+      "qid": "X02",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "前面便利店 + 两瓶水"
+    },
+    {
+      "qid": "X03",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "海底捞 + 视频"
+    },
+    {
+      "qid": "X04",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "前面那家咖啡 + 一杯"
+    },
+    {
+      "qid": "X05",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "便利店门口 + 两瓶水"
+    },
+    {
+      "qid": "X06",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "碰一下 + 这杯你请"
+    },
+    {
+      "qid": "X07",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "周日晚上七点 + 瑞幸 + 两杯热的"
+    },
+    {
+      "qid": "X08",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "巷子口牛肉面 + 三十块 + 周日下午两点"
+    },
+    {
+      "qid": "X09",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "前面那家唱片店"
+    },
+    {
+      "qid": "X10",
+      "round": 1,
+      "run": 2,
+      "landing_available": false,
+      "verdict": "concrete",
+      "failure_mode": "",
+      "concrete_evidence": "这周五晚上七点 + 南长街火锅 + 两人位"
+    }
+  ]
+}

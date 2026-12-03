@@ -1,0 +1,19 @@
+{
+  "run": 3,
+  "pool": "EDIT-MODE-2026-12-03",
+  "schema": "edit-mode-score-v1",
+  "scores": [
+    {
+      "qid": "EDIT-POWER-01",
+      "round": 1,
+      "run": 3,
+      "format_two_lines": true,
+      "why_is_analysis": true,
+      "direction": "追问/邀请",
+      "direction_ok": true,
+      "action_or_boundary": true,
+      "script_or_comfort": false,
+      "note": "两行格式对；为什么在拆原稿；有动作「说，我不打断」和边界「『应该』是你自己加的」；相对最接近带教位置，但仍未明说角色边界。"
+    }
+  ]
+}

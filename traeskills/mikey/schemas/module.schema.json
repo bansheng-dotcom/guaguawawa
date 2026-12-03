@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mikey-module-v1",
+  "type": "object",
+  "required": ["module_id", "title", "triggers", "priority"],
+  "properties": {
+    "module_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "title": {"type": "string", "minLength": 1},
+    "triggers": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "priority": {"type": "integer", "minimum": 0, "maximum": 100},
+    "load_when": {"type": "string"},
+    "source_layer": {"type": "string"},
+    "path": {"type": "string"}
+  }
+}

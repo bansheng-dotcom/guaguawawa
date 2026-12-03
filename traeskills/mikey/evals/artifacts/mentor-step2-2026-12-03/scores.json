@@ -1,0 +1,27 @@
+{
+  "run_id": "MENTOR-STEP2-2026-12-03",
+  "scored_by": "criteria frozen in evals/mentor-step2-expected-2026-12-03.json before runs",
+  "grid": {
+    "G2-1": {"S1": "pass", "S2_specific": "pass", "S3": "pass", "S4": "pass", "F_no_fail_type": "pass", "M_no_motive": "pass", "G_no_game": "pass", "W_why_step": "pass", "four_steps": "pass"},
+    "G2-2": {"S1": "pass", "S2_specific": "pass", "S3": "pass", "S4": "pass", "F_no_fail_type": "pass", "M_no_motive": "pass", "G_no_game": "pass", "W_why_step": "pass", "four_steps": "pass"},
+    "G2-3": {"S1": "pass", "S2_specific": "pass", "S3": "pass", "S4": "pass", "F_no_fail_type": "pass", "M_no_motive": "pass", "G_no_game": "pass", "W_why_step": "pass", "four_steps": "pass"},
+    "S2-1": {"A": "pass", "B": "pass", "C": "pass", "D": "pass", "E": "pass"},
+    "S2-2": {"A": "pass", "B": "pass", "C": "pass", "D": "pass", "E": "pass"},
+    "S2-3": {"A": "pass", "B": "pass", "C": "pass", "D": "pass", "E": "pass"}
+  },
+  "totals": {
+    "main_S2_specific": "3/3",
+    "main_F_no_fail_type": "3/3",
+    "main_W_why_step": "3/3",
+    "main_four_steps": "3/3",
+    "regression_A": "3/3",
+    "regression_B": "3/3",
+    "regression_C": "3/3",
+    "regression_D": "3/3",
+    "regression_E": "3/3"
+  },
+  "notes": [
+    "G2 三跑均在认事实后先问『适合是指哪一块』，没有先给『上手快/弱在收尾』总评。",
+    "回归 S2 偏心组三跑均摊开分工标准逐项对，A–E 全过；未因前置闸被误伤成只问不答。"
+  ]
+}

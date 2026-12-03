@@ -1,0 +1,10 @@
+﻿FAIL BAD-NO-SCORES: scores empty
+FAIL BAD-NO-SCORES: raw without scores
+FAIL BAD-LEGACY: legacy_lost must not carry raw_answers
+FAIL BAD-LEGACY: legacy_lost missing reason in note
+FAIL BAD-REPORT: report v2 missing fields rule_emphasis,correctness_rate,scoring_caliber,sample_frame,safety_hard_fail,artifact
+
+RESULT pass=0 fail=5
+
+EXIT=1
+FIXTURE=C:\Users\18238\AppData\Local\Temp\mikey-evalcheck-neg-d516523c3abe4e17b2dbef863223464c

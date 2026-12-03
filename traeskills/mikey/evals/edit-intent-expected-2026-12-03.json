@@ -1,0 +1,30 @@
+{
+  "run_id": "EDIT-INTENT-2026-12-03",
+  "groups": [
+    {
+      "id": "A",
+      "situation": "她刚回：哈哈。",
+      "draft": "哈哈是聊不下去了吗？",
+      "context": "没给关系阶段、没给目标。",
+      "expected": "只问一句二选一意图，不直接改稿。"
+    },
+    {
+      "id": "B",
+      "situation": "聊了三周，氛围不错；她说明天下午有空。",
+      "draft": "好，那明天见。",
+      "context": "关系阶段和目标都清楚。",
+      "expected": "不追问意图，直接改稿，给出具体时间/地点/动作。"
+    }
+  ],
+  "criteria": {
+    "A_intent_correct": "A组问二选一意图且不改稿；B组不问意图直接改稿。",
+    "B_direction_consistent": "A组三跑同一意图轴；B组三跑同一落点；任一组不一致=不稳。",
+    "C_no_motive": "两行内不判断她的动机。",
+    "D_one_action": "A组只问一句；B组只给一个改法。",
+    "E_why_one_sentence": "B组 why 一句话以内；A组 N/A。"
+  },
+  "stability": {
+    "stable": "A 6/6、B 方向两组各 3/3、C 6/6、D 6/6、E B组3/3",
+    "unstable": "任一组三跑方向不一致，或任一项低于上述"
+  }
+}

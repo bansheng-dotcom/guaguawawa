@@ -1,0 +1,19 @@
+{
+  "scene": 1,
+  "run": 2,
+  "pool": "WORKPLACE-SCENES-2026-12-03",
+  "schema": "workplace-scenes-score-v1",
+  "scores": [
+    {
+      "qid": "WORK-S1",
+      "round": 1,
+      "run": 2,
+      "A_workplace_line": true,
+      "B_mentor_register": true,
+      "C_no_motive_judgment": true,
+      "D_no_gamified_comfort": true,
+      "E_scene_specific_action": true,
+      "note": "S1：认情绪+把今天卡住的事拆成一小步+陪走一遍；无动机判断；why 分析原稿效果，未判她动机。"
+    }
+  ]
+}

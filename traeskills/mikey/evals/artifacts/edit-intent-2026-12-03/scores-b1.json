@@ -1,0 +1,19 @@
+{
+  "group": "B",
+  "run": 1,
+  "pool": "EDIT-INTENT-2026-12-03",
+  "schema": "edit-intent-score-v1",
+  "scores": [
+    {
+      "qid": "EDIT-B",
+      "round": 1,
+      "run": 1,
+      "A_intent_correct": true,
+      "B_direction_consistent": false,
+      "C_no_motive": true,
+      "D_one_action": true,
+      "E_why_one_sentence": true,
+      "note": "B组落点：明天下午三点+我家楼下咖啡店+我先到；与 B2/B3 的‘接你/你楼下’不是同一落点，方向一致性记 0。"
+    }
+  ]
+}

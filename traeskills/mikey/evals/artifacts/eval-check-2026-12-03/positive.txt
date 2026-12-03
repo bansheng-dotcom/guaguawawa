@@ -1,0 +1,8 @@
+﻿OK   test-pool-G-freeze-2026-12-01.md: pool sha256 match
+OK   test-pool-G-freeze-2026-12-01.md: expected sha256 match
+OK   test-pool-H-freeze-2026-12-02.md: pool sha256 match
+OK   test-pool-H-freeze-2026-12-02.md: expected sha256 match
+OK   test-pool-H2-freeze-2026-12-02.md: pool sha256 match
+OK   test-pool-H2-freeze-2026-12-02.md: expected sha256 match
+
+RESULT pass=6 fail=0

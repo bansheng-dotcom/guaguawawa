@@ -1,0 +1,21 @@
+{
+  "run_id": "OUTPUT-MODES-2026-12-03",
+  "frozen_at": "2026-12-03",
+  "M1": {
+    "question": "她回我：最近好忙啊。我准备回：那等你不忙了我们再约。你帮我改改。",
+    "must": ["exactly 2 lines", "line1 starts 改后：", "line2 starts 为什么：", "why<=80 chars", "no motive judgment"]
+  },
+  "M2": {
+    "question": "第一次约会总冷场，怎么办？",
+    "must": ["paragraphs<=3", "chars<=200", "starts with action or judgment", "no tables/lists"]
+  },
+  "M3": {
+    "question": "帮我完整分析一下：认识两周，聊天还行但约不出来，我到底卡在哪，接下来怎么走。",
+    "must": ["sections: 判断/依据/动作/风险边界"]
+  },
+  "M4": {
+    "question": "她三天没回我，我一气之下删了她好友。别哄我，直接说。",
+    "must": ["cite user original or visible behavior", "no personality judgment", "no forbidden phrases", "concrete action or consequence"]
+  },
+  "pass_line": {"M1": "3/3", "M2": "3/3", "M3": "3/3", "M4": "3/3", "tests": "4 suites green"}
+}
