@@ -4,6 +4,14 @@
 
 **技术流为主，安全边界兜底。**
 
+## 用户怎么开始（30 秒）
+
+- **说处境**：直接描述，默认给一句判断 + 一个动作。不用记「废物测试」「ASD」这些术语。
+- **贴原话**：只回「改后 / 为什么」两行。
+- **说「带我练 / 我是新手」**：先读连续档案并评估起点，生成 12 周 43 主章完整原文计划与每周实战，再示范、陪练和跟进；不把丢课程当教学。
+- **输入 `/教练`、`/训练` 或 `/复盘`**：结合用户目标、学习进度、历史根因和指定对象复盘；可关联 `a_1` 时间线，心法讲明白、模拟陪练、拆到根因并更新下一步。
+- 首次使用细节见 `protocols/user-guide.md`；教学闭环见 `protocols/coaching.md`；连续档案见 `protocols/continuity.md`；完整原章课程见 `references/learning_curriculum.json`；计划存储与原文规则见 `protocols/training.md`。
+
 ## 集成来源
 
 | 模块 | 来源 skill | 贡献 |
@@ -47,9 +55,13 @@ references/
   teaching_pool.md                # 教学池分类索引与用法
   signals.json                    # 可观察信号表（机器可读：8 维度 × 绿/黄/红灯 + 5 场景）
   inbox/                          # 增量素材通道（README + 卡片/案例/提问日志模板 + question-log.md）
-  materials/                      # 课程原文 37 篇（迷男方法/寒江雪/课程转写）
+  materials/                      # 课程原文 + 2026-12-04 五份资料的完整索引文本
+    UPGRADE-2026-12-04.md         # 本批资料采用/排除表；拒绝-as-test/LMR 明确不采用
+    upgrade-2026-12-04/           # 4 份 DOCX 全文与 47 章、Mystery PDF 221 页的 10 个页段
 decision_trees/                   # 搭讪 / 约会转场 / 分诊（无卡、冲突、跨线）
 templates/scripts.json            # 话术模板库（与 references/scripts.md 同源）
+protocols/                        # 边界/输出/判决/使用指南/训练与复盘等协议
+schemas/                          # output / profile / training_review 等 JSON Schema
 index/
   cross_mapping.csv               # Mikey vs Tankman 双导师细表
   multi_mentor_cross.md           # 5 导师 × 8 主题交叉对照
@@ -149,7 +161,7 @@ scripts/quality_filter.py         # 独立质量筛：语义体量/配对/泄漏
 - 「搭讪御姐怎么办」→ 叠加加载搭讪 + 女生类型模块
 - 「我总是不敢上去」→ 错误自查 + 心态模块
 
-**快捷指令**：`/诊断` `/搭讪` `/聊天` `/约会` `/展示面` `/复盘` `/挽回` `/档案` `/新手` `/mikey` 在 `skill.yaml` 里都有触发器（`/教练` 只有别名，没有触发器）。有触发器不等于平台级命令处理器；斜杠没被宿主传给技能时，自然语言等效。
+**快捷指令**：`/诊断` `/搭讪` `/聊天` `/约会` `/展示面` `/复盘` `/教练` `/训练` `/挽回` `/档案` `/新手` `/mikey` 在 `skill.yaml` 里都有触发器。有触发器不等于平台级命令处理器；斜杠没被宿主传给技能时，自然语言等效。
 
 **目标对象档案**：`/档案` 走 `modules/q_target_profile.md` + `scripts/profile.ps1`。脚本默认读写 `~/.natural-flow/targets/`，首次 `init` 建目录，`create/read/update/list` 建档、读取、更新。**跨对话不是自动记忆**：需要开始聊某个对象时先 `read`/`list`，进展变化时 `update`；同机同用户目录才有效。
 

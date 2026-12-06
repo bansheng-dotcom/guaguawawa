@@ -7,7 +7,7 @@
 # 由 scripts/validate.ps1 校验；新增触发词请只改 description。
 # ============================================
 name: mikey
-version: "2.55.0"
+version: "2.64.0"
 description: >
   自然流·全体系 —— 以 Mikey 自然流为主线的完整恋爱/两性操作系统。
   融合 Mikey 自然流 + Tankman 两性博弈 + 兔导 10 公理 + 情场高手四层分析 +
@@ -82,6 +82,93 @@ trigger:
     - 怎么回
     - 这条要不要回
     - 怎么约她
+    - 怎么用
+    - 使用说明
+    - 怎么使用
+    - 怎么开始
+    - 我是新手
+    - 新手训练
+    - 从零开始
+    - 训练计划
+    - 训练规划
+    - 训练复盘
+    - 复盘记录
+    - 训练进度
+    - 每日任务
+    - 周计划
+    - 我该怎么跟她开口
+    - 第一句话说什么
+    - 我不敢搭讪
+    - 开不了口
+    - 她不回我消息
+    - 她只回嗯哦
+    - 聊着聊着没话题
+    - 帮我看看聊天
+    - 她总说忙
+    - 约了两次不出来
+    - 她不肯出来
+    - 见面不知道聊什么
+    - 约会不知道说什么
+    - 她一直玩手机
+    - 要不要转场
+    - 她是不是对我没意思
+    - 我还有没有戏
+    - 要不要表白
+    - 她拒绝我了
+    - 被拉黑了
+    - 她突然冷淡了
+    - 我是不是说错话了
+    - 给我训练计划
+    - 帮我复盘
+    - 我该怎么练
+    - 新人
+    - 第一次用
+    - 不知道怎么开始
+    - 你能做什么
+    - 给我原文
+    - 整章
+    - 那一章
+    - 完整原文
+    - 原文全文
+    - 别摘要
+    - 迷男方法
+    - 神秘方法
+    - Mystery Method
+    - 维纳斯艺术手册
+    - 聊天技巧
+    - 竞速聊X
+    - 内核构建
+    - 内在显化
+    - 吸引力课程
+    - 信念核对
+    - 行动阶梯
+    - 冲动缓冲
+    - 卡点复盘
+    - 带我练
+    - 教我
+    - 讲明白
+    - 学不会
+    - 陪我模拟
+    - 拆问题
+    - 教练
+    - 实战教练
+    - 能力评估
+    - 心法讲解
+    - 模拟陪练
+    - 接着上次
+    - 继续训练
+    - 我的档案
+    - 学习进度
+    - 读完
+    - 必修章节
+    - 完整学习计划
+    - a_1
+    - a_2
+    - 那个女生
+    - 她的进展
+    - 时间桥
+    - 多线程聊天
+    - Grounding
   exclude:
     - 怎么谈恋爱
     - 怎么追女生
@@ -96,6 +183,7 @@ input_gate:
     target_profile: [代号, 阶段, 最近一次互动]
     verdict: [她的可见行为, 你的投入, 最近一次结果]
     workplace_hierarchy: [关系类型, 她的原话, 你想达到什么]
+    training: [卡在哪一步, 每周能投入几小时, 有无实战或录像条件]
 
 # ---- Intent Routing Table ----
 intents:
@@ -104,7 +192,7 @@ intents:
     label: 自然流原书知识库（二层检索路由表）
     module: references/book/TOPICS.json
     module2: references/book/INDEX.md
-    triggers: [自然流, 神圣教学, 救赎之道, 三伪神, 行为线索, 奖品性, 不反应, 一致性, 情景价值, Mikey教材, 原书, 教材, 深度解析, 底层逻辑, 全书, 第几章]
+    triggers: [自然流, 神圣教学, 救赎之道, 三伪神, 行为线索, 奖品性, 不反应, 一致性, 情景价值, Mikey教材, 原书, 教材, 深度解析, 底层逻辑, 全书, 第几章, 给我原文, 整章, 那一章, 完整原文, 原文全文, 别摘要]
     priority: 11
 
   # === 案例库 / 课程原文（迷男方法、寒江雪邮件、技法库、课程转写） ===
@@ -112,8 +200,9 @@ intents:
     label: 案例库与课程原文
     module: references/cases/README.md
     module2: references/materials/README.md
-    triggers: [迷男方法, 寒江雪, 技法库, 打压, 推拉, 合理推诿, 进挪, 课程原文, 原始素材, 邮件, 案例库, 经典教材]
-    priority: 8
+    module3: references/materials/UPGRADE-2026-12-04.md
+    triggers: [迷男方法, 神秘方法, Mystery Method, 维纳斯艺术手册, 聊天技巧, 竞速聊X, 内核构建, 内在显化, 吸引力课程, 信念核对, 行动阶梯, 时间桥, 多线程聊天, Grounding, 寒江雪, 技法库, 打压, 推拉, 合理推诿, 进挪, 课程原文, 原始素材, 邮件, 案例库, 经典教材]
+    priority: 9
 
   # === 术与技术层（操作手册） ===
   - id: techniques
@@ -165,11 +254,43 @@ intents:
     triggers: [/诊断, 我追不到女生, 不知道哪里出了问题, 我该怎么做, 诊断一下, 帮我定位]
     priority: 10
 
+  # === 训练规划与复盘（新手默认入口） ===
+  - id: continuity
+    label: 用户—训练—对象连续档案
+    module: protocols/continuity.md
+    module2: modules/q_target_profile.md
+    triggers: [接着上次, 继续训练, 我的档案, 学习进度, a_1, a_2, 那个女生, 她的进展, 记住她的进展, 更新档案, 读取档案]
+    priority: 18
+
+  - id: coaching
+    label: Mikey 式实战教练
+    module: protocols/coaching.md
+    module2: protocols/continuity.md
+    module3: protocols/training.md
+    triggers: [/教练, 带我练, 教我, 讲明白, 学不会, 陪我模拟, 拆问题, 实战教练, 能力评估, 心法讲解, 模拟陪练, 帮我复盘, 我该怎么练, 卡点复盘]
+    priority: 16
+
+  - id: training
+    label: 完整原章学习与训练复盘
+    module: protocols/training.md
+    module2: protocols/coaching.md
+    module3: protocols/continuity.md
+    module4: references/learning_curriculum.json
+    triggers: [/训练, /训练计划, /训练复盘, 训练, 训练计划, 训练规划, 训练复盘, 复盘记录, 训练进度, 学习进度, 读完, 必修章节, 完整学习计划, 新手训练, 我是新手, 从零开始, 每日任务, 周计划, 给我训练计划, 帮我复盘, 我该怎么练, 新人, 第一次用, 不知道怎么开始, 信念核对, 行动阶梯, 冲动缓冲, 卡点复盘]
+    priority: 15
+
+  # === 首次使用与操作说明 ===
+  - id: quick_start
+    label: 首次使用与操作流程
+    module: protocols/user-guide.md
+    triggers: [怎么用, 使用说明, 怎么使用, 怎么开始, 你能做什么, 新手怎么开始, 新人, 第一次用, 不知道怎么开始]
+    priority: 14
+
   # === 判决层（先给结论：加注 / 维持 / 降级 / 收手） ===
   - id: verdict
     label: 判决层
     module: protocols/verdict.md
-    triggers: [/判决, 该不该追, 要不要止损, 还有没有戏, 值不值得继续, 该不该放手, 我该不该继续]
+    triggers: [/判决, 该不该追, 要不要止损, 还有没有戏, 值不值得继续, 该不该放手, 我该不该继续, 她是不是对我没意思, 我还有没有戏, 要不要表白, 该不该继续]
     priority: 12
 
   # === 会话开机（档案注入 + 事件流 + 关键词检索） ===
@@ -180,10 +301,12 @@ intents:
     priority: 9
 
   - id: quick_newbie
-    label: 新手学习路径
-    module: references/book/chapters/ch69.md
+    label: 新手完整原章学习路径
+    module: protocols/training.md
+    module2: references/learning_curriculum.json
+    module3: protocols/coaching.md
     triggers: [/新手, 从哪开始学, 学习路径, 系统学一遍, 怎么入门]
-    priority: 8
+    priority: 15
 
   # === 其余快捷指令（补触发器；实际执行仍由模型按模块回答） ===
   - id: quick_approach
@@ -212,9 +335,10 @@ intents:
 
   - id: quick_review
     label: 复盘
-    module: modules/g_analysis_framework.md
+    module: protocols/coaching.md
+    module2: modules/g_analysis_framework.md
     triggers: [/复盘, /复盘一下]
-    priority: 9
+    priority: 17
 
   - id: quick_recover
     label: 挽回
@@ -225,8 +349,8 @@ intents:
   - id: target_profile
     label: 目标对象档案
     module: modules/q_target_profile.md
-    triggers: [/档案, 建档, 目标档案, 记住她的进展, 更新档案, 读取档案]
-    priority: 9
+    triggers: [/档案, 建档, 目标档案, 记住她的进展, 更新档案, 读取档案, 她的特征, 她的资料, 自定义对象标签, 改对象标签, Richard_1, Richard_2, a_1_女生特征, a_2_女生特征, a_1_聊天记录, 用户档案]
+    priority: 18
 
   - id: teaching_pool
     label: 对照教学池
@@ -253,28 +377,28 @@ intents:
     label: 聊天记录分析
     module: modules/g_analysis_framework.md
     module2: modules/j_chat_analysis.md
-    triggers: [帮我看看, 分析一下, 聊天记录, 截图, 她这话什么意思, 我该怎么回, 这条什么意思, 她对我有意思吗, 帮我分析, ta什么意思, 帮我解读, 复盘聊天]
+    triggers: [帮我看看, 分析一下, 聊天记录, 截图, 她这话什么意思, 我该怎么回, 这条什么意思, 她对我有意思吗, 帮我分析, ta什么意思, 帮我解读, 复盘聊天, 她不回我消息, 她只回嗯哦, 聊着聊着没话题, 帮我看看聊天]
     priority: 9
 
   # === Mikey 自然流体系 ===
   - id: approach_technique
     label: 搭讪实战技术
     module: modules/a_mikey_system.md
-    triggers: [搭讪, 开场白, 3秒法则, 怎么认识, 怎么加微信, 街头搭讪, 眼神漂移, 松弛感, 坚定感, 私密距离, 亲和力, 怎么开场, 迈步]
+    triggers: [搭讪, 开场白, 3秒法则, 怎么认识, 怎么加微信, 街头搭讪, 眼神漂移, 松弛感, 坚定感, 私密距离, 亲和力, 怎么开场, 迈步, 我该怎么跟她开口, 第一句话说什么, 我不敢搭讪, 开不了口]
     context_section: A1
     priority: 10
 
   - id: date_process
     label: 约会全流程
     module: modules/a_mikey_system.md
-    triggers: [约会流程, 转场, 带回家, 私密空间, ASD, 隐形支配, 冷场, 冷读术, 声音调情, 前30分钟, 支配游戏, 怎么收尾, 转场技巧]
+    triggers: [约会流程, 转场, 带回家, 私密空间, ASD, 隐形支配, 冷场, 冷读术, 声音调情, 前30分钟, 支配游戏, 怎么收尾, 转场技巧, 见面不知道聊什么, 约会不知道说什么, 她一直玩手机, 要不要转场, 她总说忙, 约了两次不出来, 她不肯出来, 怎么约她]
     context_section: A2
     priority: 10
 
   - id: chat_skills
     label: 网聊技巧
     module: modules/a_mikey_system.md
-    triggers: [微信聊天, 不回消息, 电话邀约, 筛选聊天, 冷淡反制, 查户口, 秒回, 外卖聊天, 发照片筛选, 怎么聊, 她不回消息]
+    triggers: [微信聊天, 不回消息, 电话邀约, 筛选聊天, 冷淡反制, 查户口, 秒回, 外卖聊天, 发照片筛选, 怎么聊, 她不回消息, 她不回我消息, 她只回嗯哦, 聊着聊着没话题]
     context_section: A3
     priority: 10
 
@@ -366,7 +490,7 @@ intents:
   - id: crisis_handbook
     label: 危机处理
     module: modules/i_crisis_handbook.md
-    triggers: [被拒, 被冷落, 疏远, 友谊区, 竞争对手, 说错话, 翻车, 危机, 吵架, 分手, 挽回, 怎么破]
+    triggers: [被拒, 被冷落, 疏远, 友谊区, 竞争对手, 说错话, 翻车, 危机, 吵架, 分手, 挽回, 怎么破, 她拒绝我了, 被拉黑了, 她突然冷淡了, 我是不是说错话了]
     priority: 6
 
   # === 展示面 / 约会 SOP ===

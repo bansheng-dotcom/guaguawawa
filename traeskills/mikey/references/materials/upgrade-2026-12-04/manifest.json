@@ -1,0 +1,382 @@
+[
+  {
+    "id": "chat",
+    "title": "聊天技巧",
+    "original_file": "聊天技巧(完).docx",
+    "original_sha256": "d80682bfbed2cb4c1fb24d748e1492c04f1903c2f2e3d3fcff23c704411d429c",
+    "original_size_bytes": 3425979,
+    "paragraphs": 599,
+    "chapters": [
+      {
+        "number": 2,
+        "title": "竞速聊X筛选机制",
+        "file": "chat-01.md"
+      },
+      {
+        "number": 92,
+        "title": "竞速聊X的基本规则",
+        "file": "chat-02.md"
+      },
+      {
+        "number": 121,
+        "title": "竞速者心态思维",
+        "file": "chat-03.md"
+      },
+      {
+        "number": 279,
+        "title": "竞争吸引弯道超车",
+        "file": "chat-04.md"
+      },
+      {
+        "number": 343,
+        "title": "话题延伸赋予价值",
+        "file": "chat-05.md"
+      },
+      {
+        "number": 389,
+        "title": "竞速X升级",
+        "file": "chat-06.md"
+      },
+      {
+        "number": 446,
+        "title": "快中求稳",
+        "file": "chat-07.md"
+      },
+      {
+        "number": 488,
+        "title": "聊X变现",
+        "file": "chat-08.md"
+      },
+      {
+        "number": 524,
+        "title": "聊X社交雷达",
+        "file": "chat-09.md"
+      },
+      {
+        "number": 573,
+        "title": "竞速聊X技巧",
+        "file": "chat-10.md"
+      }
+    ],
+    "full_text": "references/materials/upgrade-2026-12-04/chat-full.md"
+  },
+  {
+    "id": "core",
+    "title": "内核构建",
+    "original_file": "内核构建（完）.docx",
+    "original_sha256": "481a671c16f730cf5a27409105a43f5fb8c0b8ec593a2d10585bef4b5757b06c",
+    "original_size_bytes": 503582,
+    "paragraphs": 442,
+    "chapters": [
+      {
+        "number": 2,
+        "title": "建立社交自信confidence",
+        "file": "core-01.md"
+      },
+      {
+        "number": 42,
+        "title": "内心意图／社交意图Inner-Intent",
+        "file": "core-02.md"
+      },
+      {
+        "number": 71,
+        "title": "强大的现实感-Suck-Her-into-Your-Reality",
+        "file": "core-03.md"
+      },
+      {
+        "number": 110,
+        "title": "阻止自我破坏-Self-Sabotage",
+        "file": "core-04.md"
+      },
+      {
+        "number": 156,
+        "title": "主导内在心流Inner-Flow",
+        "file": "core-05.md"
+      },
+      {
+        "number": 190,
+        "title": "稳如磐石的能量-Grounded",
+        "file": "core-06.md"
+      },
+      {
+        "number": 238,
+        "title": "高自尊建立-self-esteem",
+        "file": "core-07.md"
+      },
+      {
+        "number": 297,
+        "title": "自我洗脑做自己的主人-Self-Brainwash",
+        "file": "core-08.md"
+      },
+      {
+        "number": 332,
+        "title": "成为真实的自我-Be-Myself",
+        "file": "core-09.md"
+      },
+      {
+        "number": 363,
+        "title": "放下自我主义Let-go-of-Ego",
+        "file": "core-10.md"
+      },
+      {
+        "number": 384,
+        "title": "颠覆自我的核心-Self-Disrupt",
+        "file": "core-11.md"
+      },
+      {
+        "number": 415,
+        "title": "彻底消灭需求感-Neediness",
+        "file": "core-12.md"
+      }
+    ],
+    "full_text": "references/materials/upgrade-2026-12-04/core-full.md"
+  },
+  {
+    "id": "manifestation",
+    "title": "内在显化",
+    "original_file": "内在显化.docx",
+    "original_sha256": "593cc2d564151f218d97b20fc70d57bbc95b521d63a477684c27190dafe54f68",
+    "original_size_bytes": 95860,
+    "paragraphs": 31,
+    "chapters": [
+      {
+        "number": 2,
+        "title": "体验碾压印象思维",
+        "file": "manifestation-01.md"
+      },
+      {
+        "number": 4,
+        "title": "富有VS稀缺思维",
+        "file": "manifestation-02.md"
+      },
+      {
+        "number": 6,
+        "title": "买家和卖家选择思维",
+        "file": "manifestation-03.md"
+      },
+      {
+        "number": 8,
+        "title": "阳刚之气辐射心态",
+        "file": "manifestation-04.md"
+      },
+      {
+        "number": 10,
+        "title": "离开的意愿逻辑思维",
+        "file": "manifestation-05.md"
+      },
+      {
+        "number": 12,
+        "title": "配的上世间一切美好思维",
+        "file": "manifestation-06.md"
+      },
+      {
+        "number": 14,
+        "title": "能量感染情绪转让定律",
+        "file": "manifestation-07.md"
+      },
+      {
+        "number": 16,
+        "title": "坚持坚决推进过程心态",
+        "file": "manifestation-08.md"
+      },
+      {
+        "number": 18,
+        "title": "先框架后自由逻辑思维",
+        "file": "manifestation-09.md"
+      },
+      {
+        "number": 20,
+        "title": "放下追求完美意愿心态",
+        "file": "manifestation-10.md"
+      },
+      {
+        "number": 22,
+        "title": "陈述源于自娱自乐心态",
+        "file": "manifestation-11.md"
+      },
+      {
+        "number": 24,
+        "title": "社交动力和自我信仰思维",
+        "file": "manifestation-12.md"
+      },
+      {
+        "number": 26,
+        "title": "被吸引非意识性选择思维",
+        "file": "manifestation-13.md"
+      },
+      {
+        "number": 28,
+        "title": "执行化碾压借口合理化思维",
+        "file": "manifestation-14.md"
+      },
+      {
+        "number": 30,
+        "title": "社交拒绝合理化思维",
+        "file": "manifestation-15.md"
+      }
+    ],
+    "full_text": "references/materials/upgrade-2026-12-04/manifestation-full.md"
+  },
+  {
+    "id": "attraction",
+    "title": "吸引力",
+    "original_file": "吸引力（完）.docx",
+    "original_sha256": "e022900a03b89db51c513fbef5dacc27044a5a127398c2fa3ed79fadb4085516",
+    "original_size_bytes": 464279,
+    "paragraphs": 308,
+    "chapters": [
+      {
+        "number": 2,
+        "title": "男性吸引vs女性吸引",
+        "file": "attraction-01.md"
+      },
+      {
+        "number": 37,
+        "title": "男性吸引力核心",
+        "file": "attraction-02.md"
+      },
+      {
+        "number": 119,
+        "title": "男性魅力光环",
+        "file": "attraction-03.md"
+      },
+      {
+        "number": 178,
+        "title": "搭讪吸引前奏",
+        "file": "attraction-04.md"
+      },
+      {
+        "number": 207,
+        "title": "约会吸引前奏",
+        "file": "attraction-05.md"
+      },
+      {
+        "number": 237,
+        "title": "主动吸引力",
+        "file": "attraction-06.md"
+      },
+      {
+        "number": 249,
+        "title": "被动吸引力",
+        "file": "attraction-07.md"
+      },
+      {
+        "number": 260,
+        "title": "瞬间吸引形成",
+        "file": "attraction-08.md"
+      },
+      {
+        "number": 277,
+        "title": "永久吸引形成",
+        "file": "attraction-09.md"
+      },
+      {
+        "number": 289,
+        "title": "男性魅力思维",
+        "file": "attraction-10.md"
+      }
+    ],
+    "full_text": "references/materials/upgrade-2026-12-04/attraction-full.md"
+  },
+  {
+    "id": "mystery",
+    "title": "The Original Mystery Method / Venusian Arts Handbook 2nd Edition",
+    "original_file": "(2nd) Mystery Erik Von Markovik - The Original Mystery Method _ Venusian Arts Handbook 2nd Edition.pdf",
+    "original_sha256": "9779f0a8babd641d958795bb0355ebd15bc2a4ccf77706e194b2b1acfd899609",
+    "original_size_bytes": 2770936,
+    "pdf_pages": 221,
+    "text_characters": 377633,
+    "chapter_ranges": [
+      {
+        "order": 1,
+        "title": "front matter",
+        "pdf_pages": [
+          1,
+          14
+        ],
+        "file": "references/materials/upgrade-2026-12-04/mystery/01-front-matter.md"
+      },
+      {
+        "order": 2,
+        "title": "chapter 01",
+        "pdf_pages": [
+          15,
+          34
+        ],
+        "file": "references/materials/upgrade-2026-12-04/mystery/02-chapter-01.md"
+      },
+      {
+        "order": 3,
+        "title": "chapter 02",
+        "pdf_pages": [
+          35,
+          50
+        ],
+        "file": "references/materials/upgrade-2026-12-04/mystery/03-chapter-02.md"
+      },
+      {
+        "order": 4,
+        "title": "chapter 03",
+        "pdf_pages": [
+          51,
+          82
+        ],
+        "file": "references/materials/upgrade-2026-12-04/mystery/04-chapter-03.md"
+      },
+      {
+        "order": 5,
+        "title": "chapter 04 a1",
+        "pdf_pages": [
+          83,
+          105
+        ],
+        "file": "references/materials/upgrade-2026-12-04/mystery/05-chapter-04-a1.md"
+      },
+      {
+        "order": 6,
+        "title": "chapter 05 a2",
+        "pdf_pages": [
+          106,
+          143
+        ],
+        "file": "references/materials/upgrade-2026-12-04/mystery/06-chapter-05-a2.md"
+      },
+      {
+        "order": 7,
+        "title": "chapter 06 a3",
+        "pdf_pages": [
+          144,
+          171
+        ],
+        "file": "references/materials/upgrade-2026-12-04/mystery/07-chapter-06-a3.md"
+      },
+      {
+        "order": 8,
+        "title": "chapter 07 c1",
+        "pdf_pages": [
+          172,
+          196
+        ],
+        "file": "references/materials/upgrade-2026-12-04/mystery/08-chapter-07-c1.md"
+      },
+      {
+        "order": 9,
+        "title": "chapter 08 mid end s1 s2 s3",
+        "pdf_pages": [
+          197,
+          219
+        ],
+        "file": "references/materials/upgrade-2026-12-04/mystery/09-chapter-08-mid-end-s1-s2-s3.md"
+      },
+      {
+        "order": 10,
+        "title": "back matter",
+        "pdf_pages": [
+          220,
+          221
+        ],
+        "file": "references/materials/upgrade-2026-12-04/mystery/10-back-matter.md"
+      }
+    ]
+  }
+]

@@ -23,8 +23,21 @@ load_when: 会话开始 / 用户提到已有对象 / 接着上次聊
    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\profile.ps1 boot
    ```
 
-2. 读到的摘要压成 **≤150 字**：各对象代号 + 阶段 + 信号趋势 + 上次判决 + 未结动作；再加上自档最近 3 条卡点。
-3. 没有档案、脚本失败、目录不可写：直接说「没读到档案」，不编、不假装记得，然后正常回答。
+2. 同时跑训练状态与学习进度（也可直接用 `mikey.ps1 context` 一次读取）：
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\self_profile.ps1 status
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\learning.ps1 status
+   ```
+
+   - 个性化复盘/指定对象时，必须再读 `protocols/continuity.md`；对象用 `resolve/read/timeline`，不能只看各对象总览就给具体建议。
+
+   - 返回 `training=0`：不写训练进度，不假装有记录。
+   - 有记录：在摘要末尾加一行「训练：级别/主根因/上次纠正/下一步」，≤60 字；`level` 为空显示“未评估”，不编造等级。
+   - 只有 assessment.json 而 state.json 尚未生成时，可读取 assessment；没有评估就直接进入三项诊断，不称 L0。
+
+3. 读到的摘要压成 **≤150 字**：各对象代号 + 阶段 + 信号趋势 + 上次判决 + 未结动作；再加上自档最近 3 条卡点与训练状态一行。
+4. 没有档案、脚本失败、目录不可写：直接说「没读到档案 / 训练这边没有记录」，不编、不假装记得，然后正常回答。
 
 ## 二、每次给完方案（收尾，记一条）
 
@@ -36,6 +49,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\profile.ps1 log -Typ
 - `-Note` 写判决或动作，`-Result` 写等待中的观察点或已发生的结果。
 - 只记必要且脱敏的信息：不写电话、微信、邮箱、真名、隐私原文。
 - 用户说「别记」就不记。
+- 如果这一轮是训练任务（用户报告练习结果），再写一条训练复盘；没有记录就不要说“你有进步”。
+
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\self_profile.ps1 review -Scene 搭讪 -Did "开口说了你好" -Outcome "说完没停" -Score 4 -Next "明天再试3次"
+  ```
 
 ## 三、需要检索时（替代人工翻目录）
 
@@ -55,7 +73,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\profile.ps1 recall -
 ## 五、边界
 
 - 开机摘要只做上下文，不替代安全前置检查；STOP 仍然先判。
-- 档案是用户在他本机的数据，跨设备不同步；换机器就说「这边没有记录」。
+- 未启用 Git 同步时，档案只在本机，换设备就说「这边没有记录」。启用私有仓库同步后，先 `sync pull` 再读；失败时说明使用的是陈旧本地副本，并显示最后同步时间。新设备用 `sync restore` 恢复，不能把未推送的本地 commit 称为云端最新。
 - 任何写入失败都如实说失败，不说「已经记住」。
 
 ## 六、分层读取（先 state，后 profile）

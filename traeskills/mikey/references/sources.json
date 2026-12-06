@@ -1,6 +1,6 @@
 {
   "schema": "mikey-sources-v1",
-  "count": 225,
+  "count": 231,
   "sources": [
     {
       "source_id": "references/book/chapters/ch01",
@@ -2370,8 +2370,8 @@
     },
     {
       "source_id": "references/cards/07-加微信当天发不发",
-      "sha256": "d13e426608c0ce7947778db5b8ad607caf52fdb7d8847333aa9d4f0a861e2902",
-      "size_bytes": 1307,
+      "sha256": "68329531d1e8e0bac9418014f3774a8d22bf953bc7d29d7b3448daef7d3ca227",
+      "size_bytes": 1630,
       "status": "complete",
       "availability": "raw_present",
       "aliases": [
@@ -2383,8 +2383,8 @@
     },
     {
       "source_id": "references/cards/08-已读不回",
-      "sha256": "99f24b2189d8c726bc9a9511c617420415b3155e248a6bfe9cc89c684a823333",
-      "size_bytes": 1959,
+      "sha256": "1699bdfca4bd87e8aad1b3ed2674aac94a65563997f963243c9476ac06fa5aa3",
+      "size_bytes": 2271,
       "status": "complete",
       "availability": "raw_present",
       "aliases": [
@@ -2409,8 +2409,8 @@
     },
     {
       "source_id": "references/cards/10-聊得热约不出来",
-      "sha256": "05732485db8afc1fb02ad020702e68aa739bffc862cfe0912e6c4d96d66b232c",
-      "size_bytes": 2865,
+      "sha256": "50c59171004f2f682375f3e03992f14e54de86d3185576ee0fd0904c9ed350e6",
+      "size_bytes": 3562,
       "status": "complete",
       "availability": "raw_present",
       "aliases": [
@@ -2448,8 +2448,8 @@
     },
     {
       "source_id": "references/cards/13-聊天没话题",
-      "sha256": "915fcc050548ac68fa68f21704362f0cad3fb598f5994da7227bf8bbc8828ce7",
-      "size_bytes": 1218,
+      "sha256": "9b236a50617db200860e2493ba73a0fe43df4ae00da78e504ed15564a6ea8b9d",
+      "size_bytes": 1512,
       "status": "complete",
       "availability": "raw_present",
       "aliases": [
@@ -2513,8 +2513,8 @@
     },
     {
       "source_id": "references/cards/18-约会冷场",
-      "sha256": "502d47f8b923fc742565441191682dc7522fa218b0ced4f4ea7387a62802a9f7",
-      "size_bytes": 1023,
+      "sha256": "c4a9c890ba719e22bd524247083931668a648e50ec064f47fc13f1306d485361",
+      "size_bytes": 1376,
       "status": "complete",
       "availability": "raw_present",
       "aliases": [
@@ -2552,8 +2552,8 @@
     },
     {
       "source_id": "references/cards/21-转场她说要回去",
-      "sha256": "4e29b59356beed2ca58fbe095fd7ca5d29d000d826cf5a5eaf5375d47e2c1199",
-      "size_bytes": 1281,
+      "sha256": "fa610f324e55dc059025be0aab13f212c29ead89e1757c0cd35deb857ce996b8",
+      "size_bytes": 1859,
       "status": "complete",
       "availability": "raw_present",
       "aliases": [
@@ -2591,8 +2591,8 @@
     },
     {
       "source_id": "references/cards/24-太快了临门退缩",
-      "sha256": "21bc5f4d8037696573badb08759c7eb99eb27cad426e3859e77c1004c571bd5d",
-      "size_bytes": 2415,
+      "sha256": "c2810903328947e79008e14487aa163386ad8b800bbe86c3b7a5beac2b633305",
+      "size_bytes": 2791,
       "status": "complete",
       "availability": "raw_present",
       "aliases": [
@@ -2604,8 +2604,8 @@
     },
     {
       "source_id": "references/cards/25-私密空间想走",
-      "sha256": "2d1ce79aff2c51f252f00722e9f2ec2896e1d48c32cd0defe117abcf290b374c",
-      "size_bytes": 1101,
+      "sha256": "a6530213ecfc52a7b038043b6b0fdcf1cd4553f9db23e98ef7e4dde99ae0ddf3",
+      "size_bytes": 1532,
       "status": "complete",
       "availability": "raw_present",
       "aliases": [
@@ -2747,8 +2747,8 @@
     },
     {
       "source_id": "references/cards/36-短窗口约会",
-      "sha256": "7f7b4202d97b4becdb1415e9f08f402bb381366699e308979633812c4d9d8e1f",
-      "size_bytes": 2485,
+      "sha256": "f477d15051e4aea38af08611299ce3eb782941f51a04d91b61cafc9c43bef4d1",
+      "size_bytes": 2840,
       "status": "complete",
       "availability": "raw_present",
       "aliases": [
@@ -2799,8 +2799,8 @@
     },
     {
       "source_id": "references/cards/40-网聊系统",
-      "sha256": "06cc25f9736eaaec71c05a7b5df83f6a419470749cf7d953ca3af75b739427a9",
-      "size_bytes": 4723,
+      "sha256": "df28c572e88869a8770e8f9cc0a7736cb319566737c64085d05cc6cc93c4597c",
+      "size_bytes": 5649,
       "status": "complete",
       "availability": "raw_present",
       "aliases": [
@@ -2926,6 +2926,99 @@
         }
       ],
       "path": "references/cards/INDEX.md"
+    },
+    {
+      "source_id": "external/2026-12-04/chat",
+      "sha256": "d80682bfbed2cb4c1fb24d748e1492c04f1903c2f2e3d3fcff23c704411d429c",
+      "size_bytes": 3425979,
+      "status": "complete",
+      "availability": "embedded_text",
+      "aliases": [
+        {
+          "name": "聊天技巧(完).docx"
+        }
+      ],
+      "path": "references/materials/upgrade-2026-12-04/manifest.json",
+      "extracted_text": "references/materials/upgrade-2026-12-04/chat-full.md",
+      "locator": "Pxxxxx = non-empty DOCX paragraph; PDF page_NNNN = physical PDF page",
+      "note": "Original binary not vendored; complete extracted text and source SHA256 retained. Adoption/exclusions: references/materials/UPGRADE-2026-12-04.md"
+    },
+    {
+      "source_id": "external/2026-12-04/core",
+      "sha256": "481a671c16f730cf5a27409105a43f5fb8c0b8ec593a2d10585bef4b5757b06c",
+      "size_bytes": 503582,
+      "status": "complete",
+      "availability": "embedded_text",
+      "aliases": [
+        {
+          "name": "内核构建（完）.docx"
+        }
+      ],
+      "path": "references/materials/upgrade-2026-12-04/manifest.json",
+      "extracted_text": "references/materials/upgrade-2026-12-04/core-full.md",
+      "locator": "Pxxxxx = non-empty DOCX paragraph; PDF page_NNNN = physical PDF page",
+      "note": "Original binary not vendored; complete extracted text and source SHA256 retained. Adoption/exclusions: references/materials/UPGRADE-2026-12-04.md"
+    },
+    {
+      "source_id": "external/2026-12-04/manifestation",
+      "sha256": "593cc2d564151f218d97b20fc70d57bbc95b521d63a477684c27190dafe54f68",
+      "size_bytes": 95860,
+      "status": "complete",
+      "availability": "embedded_text",
+      "aliases": [
+        {
+          "name": "内在显化.docx"
+        }
+      ],
+      "path": "references/materials/upgrade-2026-12-04/manifest.json",
+      "extracted_text": "references/materials/upgrade-2026-12-04/manifestation-full.md",
+      "locator": "Pxxxxx = non-empty DOCX paragraph; PDF page_NNNN = physical PDF page",
+      "note": "Original binary not vendored; complete extracted text and source SHA256 retained. Adoption/exclusions: references/materials/UPGRADE-2026-12-04.md"
+    },
+    {
+      "source_id": "external/2026-12-04/attraction",
+      "sha256": "e022900a03b89db51c513fbef5dacc27044a5a127398c2fa3ed79fadb4085516",
+      "size_bytes": 464279,
+      "status": "complete",
+      "availability": "embedded_text",
+      "aliases": [
+        {
+          "name": "吸引力（完）.docx"
+        }
+      ],
+      "path": "references/materials/upgrade-2026-12-04/manifest.json",
+      "extracted_text": "references/materials/upgrade-2026-12-04/attraction-full.md",
+      "locator": "Pxxxxx = non-empty DOCX paragraph; PDF page_NNNN = physical PDF page",
+      "note": "Original binary not vendored; complete extracted text and source SHA256 retained. Adoption/exclusions: references/materials/UPGRADE-2026-12-04.md"
+    },
+    {
+      "source_id": "external/2026-12-04/mystery",
+      "sha256": "9779f0a8babd641d958795bb0355ebd15bc2a4ccf77706e194b2b1acfd899609",
+      "size_bytes": 2770936,
+      "status": "complete",
+      "availability": "embedded_text",
+      "aliases": [
+        {
+          "name": "(2nd) Mystery Erik Von Markovik - The Original Mystery Method _ Venusian Arts Handbook 2nd Edition.pdf"
+        }
+      ],
+      "path": "references/materials/upgrade-2026-12-04/manifest.json",
+      "extracted_text": "references/materials/upgrade-2026-12-04/mystery/",
+      "locator": "Pxxxxx = non-empty DOCX paragraph; PDF page_NNNN = physical PDF page",
+      "note": "Original binary not vendored; complete extracted text and source SHA256 retained. Adoption/exclusions: references/materials/UPGRADE-2026-12-04.md"
+    },
+    {
+      "source_id": "references/materials/UPGRADE-2026-12-04",
+      "sha256": "cb6232be861c1a30167b31238b1cb48dbf5497a35aec5e535537661b8335424a",
+      "size_bytes": 10930,
+      "status": "complete",
+      "availability": "raw_present",
+      "aliases": [
+        {
+          "name": "UPGRADE-2026-12-04.md"
+        }
+      ],
+      "path": "references/materials/UPGRADE-2026-12-04.md"
     }
   ]
 }

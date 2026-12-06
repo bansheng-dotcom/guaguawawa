@@ -9,8 +9,10 @@ source_layer: user_report
 
 # 目标对象档案（/档案，多对象 v2）
 
-> 用途：用户有**多个具体对象**、要「建档 / 读取 / 更新 / 看趋势 / 归档」时，用脚本真正读写 `%USERPROFILE%\.natural-flow\targets\`。
+> 用途：用户有**多个具体对象**、要「建档 / 读取 / 更新 / 看趋势 / 归档」时，用脚本真正读写 `%USERPROFILE%\.natural-flow\users\<user_id>\targets\`；未设置用户时兼容旧的 `targets\`。
+> 层级是 **用户 → 对象 → 信息**：`<用户名>_<序号>_<自定义标签>`，例如 `Richard_1_海城160`、`Richard_2_皮城黑丝`。`Richard_1` 是稳定 ID，标签可改；`女生特征/聊天记录` 是信息类别，不是固定标签。
 > 这不是自动记忆：需要模型在对话开始时读取、在进展变化时更新；没有后台钩子。
+> 启用 Git 同步后，私有仓库是权威版本，本地是工作副本；读前 pull、写后 push。网页可直接编辑，离线 pending 与冲突必须明确报告。完整规则见 `protocols/continuity.md` 和 `scripts/git_sync.ps1`。
 
 ## 什么时候用
 
@@ -18,23 +20,45 @@ source_layer: user_report
 - 用户给出一个**具体对象**的代号/化名，并提供了画像、阶段、信号、边界、上次互动、下一步中的至少两项；
 - 不要为抽象问题、书内案例、没有具体对象的问题建档。
 
-## 目录结构
+## 目录与命名
 
 ```
-%USERPROFILE%\.natural-flow\targets\
-  _index.md        # 全局总览：代号 / 阶段 / 兴趣 / 趋势 / 最近互动 / 下一步 / 更新
-  _template.md     # 新建时复制
-  <代号>.md        # 每个对象一份
-  _state\          # 动态层：<代号>.md + snapshots\YYYY-MM-DD-<代号>.json
-  _archive\        # 归档对象，不删除
+%USERPROFILE%\.natural-flow\
+  current-user.json                  # 当前用户代号，仅本机选择
+  users\Richard\
+    user.json                        # Richard 的匿名用户元数据
+    targets\
+      _index.md                      # 显示 Richard_1_海城160 等完整展示键
+      Richard_1.md                   # 稳定对象 ID，文件不随标签改变
+      Richard_2.md
+      _state\Richard_1.md            # 可重建的动态摘要
+      _archive\                      # 归档，不删除，序号不复用
+    training\                        # Richard 的评估、学习进度、复盘
+    self\self.md                     # Richard 自己的卡点
+  targets\                           # 旧版无用户目录，继续兼容读取
 ```
+
+展示键格式：`<用户名>_<序号>_<自定义标签>`；稳定 ID 是 `<用户名>_<序号>`。
+
+| 写法 | 含义 | 更新方式 |
+|---|---|---|
+| `Richard_1` | 1 号对象的稳定 ID、整份档案与关系字段 | `read` 或 `update -Stage/-Interest/-Next/-Label` |
+| `Richard_1_海城160` | 带自定义显示标签的同一对象 | 用于定位/展示；改名仍用稳定 ID + `-Label` |
+| `Richard_1 -Info 女生特征` | 她的画像、性格、偏好等特征区 | `update -Info 女生特征 -Value ...`，整区替换 |
+| `Richard_1 -Info 聊天记录` | 聊天事实与互动时间线 | `update -Info 聊天记录 -Note ...` 追加 |
+| `a_1_女生特征` | 旧版“对象_信息类别”兼容写法 | 等价于 `a_1 -Info 女生特征`，不是新的通用命名规则 |
+
+标签可自由修改，允许 `/` 等展示字符，但不参与文件路径；`\ : * ? " < > |` 不允许。改标签不改变 `Richard_1.md`，也不丢聊天、复盘和 Git 历史。序号由系统分配，归档后也不复用。关系阶段、兴趣、下一步不能通过信息类别键修改。
 
 ## 档案结构（frontmatter + 正文）
 
 ```yaml
 ---
-code: 小A
-aliases: [A, 奶茶店妹]
+code: Richard_1
+user_id: Richard
+target_seq: 1
+display_label: 海城160
+aliases: [奶茶店妹]
 stage: 邀约见面
 stage_since: 2026-11-28
 interest: 4
@@ -45,7 +69,7 @@ last_contact: 2026-12-02
 next_action: 周五下午三点，楼下咖啡
 updated: 2026-12-03 21:10
 ---
-## 画像
+## 女生特征
 25 岁设计师，偏内向；喜欢手冲和猫。
 ## 时间线
 - 2026-12-02 | 她主动问周末 | 阶段 关系升温→邀约见面 | 兴趣 3→4 | 动作：提议周五咖啡 | 结果：说看看
@@ -56,8 +80,11 @@ updated: 2026-12-03 21:10
 
 | 字段 | 含义 |
 |---|---|
-| code | 代号/化名，必填；不要用真名、手机号、微信号、邮箱 |
-| aliases | 别名数组，用于 `resolve` 匹配 |
+| code | 稳定对象 ID，例如 `Richard_1`；不要用真名、手机号、微信号、邮箱 |
+| user_id | 所属用户代号，例如 `Richard`；旧档可缺省 |
+| target_seq | 创建时分配的序号，例如 1；归档后不复用 |
+| display_label | 用户自定义显示标签，例如 `海城160/36d`；可修改且不影响稳定 ID |
+| aliases | 其他别名数组，用于 `resolve` 匹配 |
 | stage | 当前阶段，只能取下方 10 个枚举值 |
 | stage_since | 进入当前阶段的日期，阶段变化时自动更新 |
 | interest | 兴趣 1–5，由用户主观给，不自动推断；旧档迁移为 `unknown` |
@@ -84,22 +111,35 @@ updated: 2026-12-03 21:10
 
 ## 命令
 
-脚本：`scripts/profile.ps1`，默认根目录 `%USERPROFILE%\.natural-flow\targets\`。
+脚本：`scripts/profile.ps1`。设置当前用户后默认根目录为 `%USERPROFILE%\.natural-flow\users\<user_id>\targets\`；未设置时兼容旧的 `.natural-flow\targets\`。
 
 ```powershell
 # 初始化（建目录、_template、_index）
 powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" init
 
-# 建档
-powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" create -Code "小A" -Aliases "A,奶茶店妹" -Portrait "25岁设计师，偏内向" -Stage "开场破冰" -Boundary "不聊前任" -Last "昨天聊了20分钟" -Next "三天内约咖啡" -Interest 3
+# 选择当前用户（仅本机代号，不是登录；名字只是抽象示例）
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" use-user -UserId "Richard"
 
-# 读取 / 时间线 / 趋势
-powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" read -Code "小A"
-powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" timeline -Code "小A"
-powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" trend -Code "小A"
+# 自动分配 Richard_1、Richard_2；Label 是可修改的显示标签，不做文件名
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" create -UserId "Richard" -Label "海城160/36d" -Portrait "25岁设计师，偏内向" -Stage "开场破冰" -Boundary "不聊前任" -Last "昨天聊了20分钟" -Next "三天内约咖啡" -Interest 3
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" create -UserId "Richard" -Label "皮城黑丝"
 
-# 更新（只传要改的字段；阶段变化会自动改 stage_since）
-powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" update -Code "小A" -Stage "邀约见面" -interest 4 -Note "她主动问周末" -Result "说看看" -Next "周五下午三点，楼下咖啡"
+# 读取整份档案 / 只读特征 / 只看聊天互动 / 时间线 / 趋势
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" read -Code "Richard_1_海城160/36d"
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" read -Code "Richard_1" -Info "女生特征"
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" read -Code "Richard_1" -Info "聊天记录"
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" timeline -Code "Richard_1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" trend -Code "Richard_1"
+
+# 改显示标签：只改 display_label，Richard_1 与历史不变
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" update -Code "Richard_1" -Label "海城160"
+
+# 更新特征（整区替换）；聊天记录只追加
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" update -Code "Richard_1" -Info "女生特征" -Value "25岁设计师，偏内向；喜欢手冲、猫和展览"
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" update -Code "Richard_1" -Info "聊天记录" -Note "她主动分享展览照片，并问我周末做了什么"
+
+# 更新关系字段仍用稳定 ID（阶段变化会自动改 stage_since）
+powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" update -Code "Richard_1" -Stage "邀约见面" -Interest 4 -Note "她主动问周末" -Result "说看看" -Next "周五下午三点，楼下咖啡"
 
 # 列表（同时同步 _index.md）
 powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\profile.ps1" list
@@ -138,10 +178,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\mikey.ps1" 
 
 ## 多对象硬规则
 
-1. 分析 A 时不得引用 B 的任何信息；
-2. 用户提「她」且当前会话有 ≥2 个活跃对象 → 先问一句「你说的是小A还是小B」，不猜；
+1. 分析 a_1 时不得引用 a_2 的任何信息；a、b 两个用户的档案也不得混用；
+2. 用户提「她」且当前会话有 ≥2 个活跃对象 → 先问一句「你说的是 a_1 还是 a_2」，不猜；
 3. `_index.md` 每次 `create/update/list/archive` 后同步，不允许只有分档没有总览；
-4. 同一对象只保留一份档案；改名用 `aliases`，不新建重复档。
+4. 同一对象只保留一份档案；改名用 `aliases`，不新建重复档；`a_1_女生特征` 等信息键永远指向 `a_1.md`；
+5. 用户前缀与当前用户不一致时停止并报告，不自动改判归属。
 
 ## v1 旧档迁移
 
@@ -184,3 +225,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\mikey.ps1" 
 - **每条记**：日期；卡点（开场不敢开/聊热不敢约/约出不敢转场/临门退缩/其他）；当时的原话；后来怎么处理；结果。
 - **只记他的行为与原话**，不记她的隐私细节、真名、联系方式。
 - **重复模式**：同一卡点 ≥3 条，下一次相关回答先点模式，再给动作。
+
+### 训练复盘（另存，不混进自档）
+
+- **存储**：`%USERPROFILE%\.natural-flow\training\reviews.jsonl`（追加）+ `state.json` / `state.md`（状态）+ `plans\`（计划）。
+- **命令**：`scripts/self_profile.ps1 review|review-list|status`，或统一门面 `mikey.ps1 self ...`。
+- **记录维度**：时间、路径、周次、阶段、任务、场景、我做了什么、对方反应、结果、自评 1–5、状态 1–5、证据、下次动作。
+- **状态跟踪**：连续 3 次同场景 ≤3 分 → 卡点；连续 3 次 ≥4 分 → 可进阶；7 天无复盘 → 停滞。
+- **完整规则**：`protocols/training.md`；训练记录与目标档案、自档三者分开，不互相覆盖。

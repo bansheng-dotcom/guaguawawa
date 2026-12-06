@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "mikey training review v1",
+  "type": "object",
+  "required": ["ts", "scene", "did", "outcome", "score"],
+  "properties": {
+    "ts": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}"},
+    "user_id": {"type": "string", "pattern": "^$|^[A-Za-z0-9_-]{1,32}$"},
+    "track": {"type": "string"},
+    "week": {"type": "integer", "minimum": 0, "maximum": 12},
+    "phase": {"type": "string"},
+    "task": {"type": "string"},
+    "scene": {
+      "type": "string",
+      "enum": ["开场", "搭讪", "网聊", "邀约", "约会", "收尾", "关系", "心态", "其他"]
+    },
+    "did": {"type": "string"},
+    "reaction": {"type": "string"},
+    "outcome": {"type": "string"},
+    "score": {"type": "integer", "minimum": 1, "maximum": 5},
+    "mood": {"type": "integer", "minimum": 0, "maximum": 5},
+    "level": {"type": "string", "enum": ["", "L0", "L1", "L2", "L3", "L4", "L5"]},
+    "root_cause": {
+      "type": "string",
+      "enum": ["", "行动不足", "焦虑回避", "信息不足", "开场与浅沟通", "话题与接话", "需求感与过度投入", "框架与边界", "邀约与物流", "约会结构", "现场校准", "转场与亲密节奏", "拒绝识别与停止", "待定", "其他"]
+    },
+    "correction": {"type": "string"},
+    "drill": {"type": "string"},
+    "target_code": {"type": "string"},
+    "target_label": {"type": "string"},
+    "target_info": {"type": "string"},
+    "evidence": {"type": "string"},
+    "next": {"type": "string"},
+    "note": {"type": "string"}
+  },
+  "additionalProperties": false
+}

@@ -878,6 +878,235 @@ if (Test-Path $hy) {
     if ($LASTEXITCODE -eq 0) { Ok "hygiene gate pass" } else { Bad ("hygiene gate failed: " + $hyOut.Trim()) }
 } else { Bad "check_content_hygiene.ps1 missing" }
 
+# ---------- 25. user onboarding + training loop ----------
+Head "25. user onboarding + training loop"
+foreach ($f in @("protocols\user-guide.md", "protocols\training.md", "schemas\training_review.schema.json")) {
+    if (Test-Path (Join-Path $root $f)) { Ok ("present: " + $f) } else { Bad ("missing: " + $f) }
+}
+$ugPath = Join-Path $root "protocols\user-guide.md"
+if (Test-Path $ugPath) {
+    $ugT = Read-Text $ugPath
+    if ($ugT.IndexOf("30 秒上手") -ge 0 -and $ugT.IndexOf("说处境") -ge 0 -and $ugT.IndexOf("改稿") -ge 0 -and $ugT.IndexOf("新人入门引导话术") -ge 0) { Ok "user guide has 30s entry + routing + onboarding script" } else { Bad "user guide lacks 30s entry/routing/onboarding script" }
+}
+$trPath = Join-Path $root "protocols\training.md"
+if (Test-Path $trPath) {
+    $trT = Read-Text $trPath
+    if ($trT.IndexOf("原文摘录") -ge 0 -and $trT.IndexOf("整章") -ge 0 -and $trT.IndexOf("reviews.jsonl") -ge 0 -and $trT.IndexOf("state.json") -ge 0 -and $trT.IndexOf("连续 3 次") -ge 0) { Ok "training protocol has source quote + full chapter + storage + tracking" } else { Bad "training protocol missing source quote/full chapter/storage/tracking" }
+}
+$trSchemaP = Join-Path $root "schemas\training_review.schema.json"
+if (Test-Path $trSchemaP) {
+    try {
+        $trSchema = Read-Text $trSchemaP | ConvertFrom-Json
+        $req = @($trSchema.required)
+        $need = @("ts", "scene", "did", "outcome", "score")
+        $miss = @($need | Where-Object { $req -notcontains $_ })
+        if ($miss.Count -eq 0) { Ok "training review schema required fields present" } else { Bad ("training schema missing: " + ($miss -join ",")) }
+    } catch { Bad ("training_review.schema.json invalid: " + $_.Exception.Message) }
+}
+$spT = Read-Text (Join-Path $root "scripts\self_profile.ps1")
+if ($spT.IndexOf('"review"') -ge 0 -and $spT.IndexOf('"review-list"') -ge 0 -and $spT.IndexOf('"status"') -ge 0 -and $spT.IndexOf("reviews.jsonl") -ge 0) { Ok "self_profile review/status actions present" } else { Bad "self_profile review/status actions missing" }
+if ($skillText.IndexOf("首次使用（30 秒）") -ge 0 -and $skillText.IndexOf("训练规划：完整原章必修") -ge 0 -and $skillText.IndexOf("复盘记录：四个固定维度") -ge 0 -and $skillText.IndexOf("整章逐字输出") -ge 0) { Ok "SKILL.md onboarding + complete-reading + full-chapter rule present" } else { Bad "SKILL.md onboarding/training/full-chapter rule missing" }
+$yamlT2 = Read-Text (Join-Path $root "skill.yaml")
+if ($yamlT2.IndexOf("protocols/user-guide.md") -ge 0 -and $yamlT2.IndexOf("protocols/training.md") -ge 0) { Ok "skill.yaml routes user-guide/training" } else { Bad "skill.yaml missing user-guide/training routes" }
+
+# ---------- 26. 2026-12-04 external course supplement ----------
+Head "26. external course supplement"
+$upgradeDir = Join-Path $root "references\materials\upgrade-2026-12-04"
+$upgradeMapPath = Join-Path $root "references\materials\UPGRADE-2026-12-04.md"
+if ((Test-Path $upgradeDir) -and (Test-Path $upgradeMapPath)) {
+    try {
+        $upManifest = Read-Text (Join-Path $upgradeDir "manifest.json") | ConvertFrom-Json
+        $upDocs = @($upManifest | Where-Object { $_.id -ne "mystery" })
+        $upBad = @()
+        $upChapterCount = 0
+        foreach ($doc in $upDocs) {
+            $fullRel = [string]$doc.full_text
+            $fullPath = Join-Path $root ($fullRel -replace '/', '\')
+            if (-not (Test-Path $fullPath)) { $upBad += ($doc.id + ":full-missing"); continue }
+            $fullT = Read-Text $fullPath
+            $expectedParagraphs = [int]$doc.paragraphs
+            $actualMarkers = ([regex]::Matches($fullT, '<!-- P\d{5} -->')).Count
+            if ($actualMarkers -ne $expectedParagraphs) { $upBad += ($doc.id + ":P-markers=" + $actualMarkers + "/" + $expectedParagraphs) }
+            $docChapters = @($doc.chapters)
+            for ($ci = 0; $ci -lt $docChapters.Count; $ci++) {
+                $ch = $docChapters[$ci]
+                $chPath = Join-Path $upgradeDir ($doc.id + "\" + $ch.file)
+                $upChapterCount++
+                if (-not (Test-Path $chPath)) { $upBad += ($doc.id + "/" + $ch.file); continue }
+                $chT = Read-Text $chPath
+                if ($chT.IndexOf($ch.title) -lt 0 -or $chT.IndexOf("P" + ([int]$ch.number).ToString("00000")) -lt 0) { $upBad += ($doc.id + "/" + $ch.file + ":heading-or-P-missing") }
+                $rangeEnd = if ($ci + 1 -lt $docChapters.Count) { [int]$docChapters[$ci + 1].number - 1 } else { $expectedParagraphs }
+                $actualP = @([regex]::Matches($chT, '<!-- P(\d{5}) -->') | ForEach-Object { [int]$_.Groups[1].Value })
+                $expectedP = @(([int]$ch.number)..$rangeEnd)
+                if ($actualP.Count -ne $expectedP.Count) {
+                    $upBad += ($doc.id + "/" + $ch.file + ":P-range-count=" + $actualP.Count + "/" + $expectedP.Count)
+                } else {
+                    for ($pi = 0; $pi -lt $expectedP.Count; $pi++) {
+                        if ($actualP[$pi] -ne $expectedP[$pi]) { $upBad += ($doc.id + "/" + $ch.file + ":P-order-at-" + $expectedP[$pi]); break }
+                    }
+                }
+            }
+        }
+        $mystery = @($upManifest | Where-Object { $_.id -eq "mystery" }) | Select-Object -First 1
+        $mysteryCount = 0
+        if ($null -ne $mystery) {
+            if ([int]$mystery.pdf_pages -ne 221) { $upBad += "mystery:pages-not-221" }
+            foreach ($ch in @($mystery.chapter_ranges)) {
+                $chPath = Join-Path $root ([string]$ch.file -replace '/', '\')
+                if (-not (Test-Path $chPath)) { $upBad += ("mystery:" + $ch.file); continue }
+                $chT = Read-Text $chPath
+                $start = [int]$ch.pdf_pages[0]
+                $end = [int]$ch.pdf_pages[1]
+                for ($page = $start; $page -le $end; $page++) {
+                    if ($chT.IndexOf("## PDF page " + $page) -lt 0) { $upBad += ("mystery:missing-page-" + $page); break }
+                }
+                $mysteryCount++
+            }
+        } else { $upBad += "mystery:manifest-missing" }
+        if ($upBad.Count -eq 0) { Ok ("5 sources; DOCX chapters=" + $upChapterCount + "; PDF ranges=" + $mysteryCount + "; every DOCX paragraph and PDF page indexed") } else { $upBad | Select-Object -First 12 | ForEach-Object { Bad $_ } }
+
+        $upMap = Read-Text $upgradeMapPath
+        $needMap = @("采用的增量", "明确排除", "拒绝是测试", "P00089", "PDF 215–217", "manifest.json")
+        $missMap = @($needMap | Where-Object { $upMap.IndexOf($_) -lt 0 })
+        if ($missMap.Count -eq 0) { Ok "adoption/exclusion map includes evidence and consent exclusions" } else { Bad ("upgrade map missing: " + ($missMap -join ",")) }
+
+        if ($srcj.sources.Count -ne 231) { Bad ("sources count after external ingest = " + $srcj.sources.Count + ", expected 231") } else { Ok "sources count = 231" }
+        $external = @($srcj.sources | Where-Object { [string]$_.source_id -like "external/2026-12-04/*" })
+        if ($external.Count -eq 5 -and @($external | Where-Object { $_.availability -eq "embedded_text" }).Count -eq 5) { Ok "5 external source hashes + embedded-text availability recorded" } else { Bad ("external source records=" + $external.Count) }
+
+        $safetyCards = @("21-转场她说要回去.md", "24-太快了临门退缩.md", "25-私密空间想走.md")
+        foreach ($name in $safetyCards) {
+            $ct = Read-Text (Join-Path $cardDir $name)
+            if ($ct.IndexOf("测试") -ge 0 -and ($ct.IndexOf("不是测试") -ge 0 -or $ct.IndexOf("不把它解释成测试") -ge 0 -or $ct.IndexOf("不分析她是真走还是矜持") -ge 0)) { Ok ($name + " refusal-not-test rule present") } else { Bad ($name + " lacks explicit refusal-not-test rule") }
+        }
+    } catch { Bad ("supplement manifest invalid: " + $_.Exception.Message) }
+} else { Bad "2026-12-04 supplement directory/map missing" }
+
+# ---------- 27. Mikey-style coaching loop ----------
+Head "27. coaching loop"
+$coachingPath = Join-Path $root "protocols\coaching.md"
+if (Test-Path $coachingPath) {
+    $coach = Read-Text $coachingPath
+    $needCoach = @("能力评估", "L0", "L5", "六层拆因", "事实层", "阶段层", "动作层", "机制层", "替代层", "训练层", "心法怎么讲", "一句人话", "可练动作", "模拟陪练", "-RootCause", "-Correction", "-Drill", "连续 2 次", "失败条件")
+    $missingCoach = @($needCoach | Where-Object { $coach.IndexOf($_) -lt 0 })
+    if ($missingCoach.Count -eq 0) { Ok "assessment + 6-layer diagnosis + concept teaching + simulation + continuity documented" } else { Bad ("coaching missing: " + ($missingCoach -join ",")) }
+    $skillText = Read-Text (Join-Path $root "SKILL.md")
+    if ($skillText.IndexOf("protocols/coaching.md") -ge 0 -and $skillText.IndexOf("self assessment") -ge 0 -and $skillText.IndexOf("一句人话 → 生活例子") -ge 0) { Ok "SKILL routes teaching/coaching and assessment" } else { Bad "SKILL coaching entry or teaching method missing" }
+    $yamlText = Read-Text (Join-Path $root "skill.yaml")
+    if ($yamlText -match '(?s)- id: coaching.*?module: protocols/coaching\.md.*?priority: 16') { Ok "coaching intent priority 16 configured" } else { Bad "coaching intent route/priority missing" }
+    $selfText = Read-Text (Join-Path $root "scripts\self_profile.ps1")
+    if ($selfText.Contains('"assessment"') -and $selfText.Contains("AssessmentFile") -and $selfText.Contains("root_cause") -and $selfText.Contains("correction") -and $selfText.Contains("drill")) { Ok "assessment persistence + diagnosis fields implemented" } else { Bad "assessment persistence or coaching fields missing" }
+    $trainingSchemaPath = Join-Path $root "schemas\training_review.schema.json"
+    try {
+        $trainingSchema = Read-Text $trainingSchemaPath | ConvertFrom-Json
+        foreach ($field in @("level", "root_cause", "correction", "drill")) {
+            if ($null -ne $trainingSchema.properties.$field) { Ok ("training schema has " + $field) } else { Bad ("training schema missing " + $field) }
+        }
+        $roots = @($trainingSchema.properties.root_cause.enum)
+        foreach ($requiredRoot in @("行动不足", "焦虑回避", "话题与接话", "邀约与物流", "拒绝识别与停止", "待定")) {
+            if ($roots -notcontains $requiredRoot) { Bad ("root_cause enum missing " + $requiredRoot) }
+        }
+        Ok ("root_cause categories = " + $roots.Count)
+    } catch { Bad ("training schema invalid: " + $_.Exception.Message) }
+    $selfTests = Read-Text (Join-Path $root "tests\self_profile.Tests.ps1")
+    if ($selfTests.Contains("assessment-state") -and $selfTests.Contains("state-correction") -and $selfTests.Contains("status-coach-fields")) { Ok "coach assessment/state regression tests present" } else { Bad "coach regression tests missing" }
+} else { Bad "protocols/coaching.md missing" }
+
+# ---------- 28. complete curriculum + continuity ----------
+Head "28. complete curriculum + continuity"
+$curriculumPath = Join-Path $root "references\learning_curriculum.json"
+try {
+    $curriculum = Read-Text $curriculumPath | ConvertFrom-Json
+    $chapterCount = @($curriculum.chapters.PSObject.Properties).Count
+    $weekCount = @($curriculum.weeks).Count
+    if ($chapterCount -eq 43 -and $weekCount -eq 12) { Ok "curriculum: 12 weeks / 43 main chapters" } else { Bad "curriculum expected 12 weeks / 43 chapters, actual $weekCount / $chapterCount" }
+    $mapped = @()
+    foreach ($w in $curriculum.weeks) {
+        if (-not $w.goal -or -not $w.practice -or -not $w.output -or @($w.chapters).Count -eq 0) { Bad ("week incomplete: " + $w.week) }
+        foreach ($c in $w.chapters) {
+            $mapped += [string]$c
+            $chapterFile = Join-Path $root ("references\book\chapters\" + $c + ".md")
+            if (-not (Test-Path $chapterFile)) { Bad ("missing curriculum chapter: " + $c) }
+        }
+    }
+    if (@($mapped | Sort-Object -Unique).Count -eq 43) { Ok "every curriculum chapter mapped exactly once" } else { Bad ("chapter mappings unique=" + @($mapped | Sort-Object -Unique).Count + " total=" + $mapped.Count) }
+    $ch35 = @($curriculum.weeks | Where-Object { $_.week -eq 10 })[0].chapters -contains "ch35"
+    $ch41Safety = @($curriculum.weeks | Where-Object { $_.week -eq 12 })[0].safety
+    if ($ch35 -and $ch41Safety -and $ch41Safety.Contains("明确、自愿")) { Ok "big chapters and critical safety week mapped" } else { Bad "curriculum big-chapter or safety mapping missing" }
+} catch { Bad ("curriculum invalid: " + $_.Exception.Message) }
+$learningScript = Join-Path $root "scripts\learning.ps1"
+if ((Test-Path $learningScript) -and (Read-Text $learningScript).Contains("Get-ChapterFiles") -and (Read-Text $learningScript).Contains("Summary")) { Ok "learning plan/status/read script present" } else { Bad "learning script incomplete" }
+$continuityPath = Join-Path $root "protocols\continuity.md"
+if (Test-Path $continuityPath) {
+    $continuity = Read-Text $continuityPath
+    foreach ($need in @("assessment.json", "learning.json", "reviews.jsonl", "targets\", "TargetCode a_1", "不引用 a_2", "resolve", "OK target linked", "没有记录")) {
+        if ($continuity.Contains($need)) { Ok ("continuity documents " + $need) } else { Bad ("continuity missing: " + $need) }
+    }
+} else { Bad "protocols/continuity.md missing" }
+$selfText = Read-Text (Join-Path $root "scripts\self_profile.ps1")
+if ($selfText.Contains("target_code") -and $selfText.Contains("TargetStage") -and $selfText.Contains("TargetNext") -and $selfText.Contains("TargetsRoot")) { Ok "review-target linkage implemented" } else { Bad "target linkage fields missing" }
+$cliText = Read-Text (Join-Path $root "scripts\mikey.ps1")
+if ($cliText.Contains('"learn"') -and $cliText.Contains('"context"')) { Ok "CLI learn/context commands present" } else { Bad "CLI learn/context missing" }
+$skillNow = Read-Text $skillPath
+if ($skillNow.Contains("12 周、43 个主章") -and $skillNow.Contains("protocols/continuity.md") -and $skillNow.Contains("TargetCode a_1")) { Ok "SKILL full reading + continuity entry present" } else { Bad "SKILL curriculum/continuity entry missing" }
+$learningTests = Read-Text (Join-Path $root "tests\learning.Tests.ps1")
+$profileTests = Read-Text (Join-Path $root "tests\self_profile.Tests.ps1")
+if ($learningTests.Contains("big-chapter-sections-included") -and $profileTests.Contains("other-target-isolated") -and $profileTests.Contains("target-timeline-updated")) { Ok "full-packet and target-isolation tests present" } else { Bad "curriculum/target regression tests missing" }
+if (($yamlText -match '(?s)id: quick_newbie.*?module: protocols/training\.md.*?module2: references/learning_curriculum\.json') -and (-not $skillNow.Contains("任务带原文摘录")) -and (-not $skillNow.Contains("带原文摘录的周任务"))) { Ok "quick_newbie uses complete curriculum; stale excerpt routing removed" } else { Bad "quick_newbie still routes to ch69/excerpt-only entry" }
+
+# ---------- 29. user -> target -> info key ----------
+Head "29. user target info hierarchy"
+$profileScriptText = Read-Text (Join-Path $root "scripts\profile.ps1")
+foreach ($need in @("use-user", "UserId", "InfoCategory", "a_1_女生特征", "Get-InfoText", "Set-InfoValue", "user_id:")) {
+    if ($profileScriptText.Contains($need)) { Ok ("profile supports " + $need) } else { Bad ("profile missing " + $need) }
+}
+$continuityNow = Read-Text $continuityPath
+if ($continuityNow.Contains("用户 → 对象 → 信息") -and $continuityNow.Contains("不是第三段的固定含义") -and $continuityNow.Contains("users\<user_id>\") -and $continuityNow.Contains("targets\<a_1>.md")) { Ok "continuity documents user-target-info hierarchy" } else { Bad "continuity hierarchy missing" }
+$reviewSchema = Read-Text (Join-Path $root "schemas\training_review.schema.json")
+if ($reviewSchema.Contains('"user_id"') -and $reviewSchema.Contains('"target_info"')) { Ok "review schema stores user_id and target_info" } else { Bad "review schema user/target_info missing" }
+$profileSchema = Read-Text (Join-Path $root "schemas\profile.schema.json")
+if ($profileSchema.Contains('"user_id"')) { Ok "profile schema stores user_id" } else { Bad "profile schema user_id missing" }
+$profileScriptTests = Read-Text (Join-Path $root "tests\profile.Tests.ps1")
+if ($profileScriptTests.Contains("9a info-key-read") -and $profileScriptTests.Contains("9e a2-feature-isolated") -and $profileScriptTests.Contains("9g user-mismatch-rejected") -and $profileTests.Contains("review-full-info-key-fields")) { Ok "info-key and cross-user isolation regressions present" } else { Bad "info-key isolation tests incomplete" }
+
+# ---------- 30. Git profile sync ----------
+Head "30. private Git profile sync"
+$syncScriptText = Read-Text (Join-Path $root "scripts\git_sync.ps1")
+$syncBridgeText = Read-Text (Join-Path $root "scripts\sync_bridge.ps1")
+$syncPolicyPath = Join-Path $root "references\profile_sync_policy.json"
+foreach ($need in @("Assert-PrivateRemote", "privacy scan blocked", "PENDING SYNC", "CONFLICT", "push", "pull", "restore", "rebuild-derived", "public_remote_blocklist")) {
+    if ($syncScriptText.Contains($need)) { Ok ("git sync supports " + $need) } else { Bad ("git sync missing " + $need) }
+}
+if (Test-Path $syncPolicyPath) {
+    try {
+        $syncPolicy = Read-Text $syncPolicyPath | ConvertFrom-Json
+        if (@($syncPolicy.allowed_paths).Count -ge 8 -and @($syncPolicy.excluded_path_patterns).Count -ge 5) { Ok "sync allow/exclude policy present" } else { Bad "sync policy allow/exclude incomplete" }
+        if (@($syncPolicy.public_remote_blocklist) -contains "bansheng-dotcom/guaguawawa") { Ok "public skill repo blocked from profile sync" } else { Bad "public skill repo not blocked" }
+    } catch { Bad "sync policy invalid JSON" }
+} else { Bad "profile_sync_policy.json missing" }
+if ($syncBridgeText.Contains("MIKEY_DISABLE_GIT_SYNC") -and $syncBridgeText.Contains("before-write") -and $syncBridgeText.Contains("after-write")) { Ok "sync bridge has opt-out and read/write phases" } else { Bad "sync bridge incomplete" }
+$syncTests = Read-Text (Join-Path $root "tests\git_sync.Tests.ps1")
+foreach ($need in @("offline-pending-preserved", "conflict-stops-without-force", "privacy-blocks-commit", "restore-clones", "profile-auto-sync-pushed")) {
+    if ($syncTests.Contains($need)) { Ok ("sync regression " + $need) } else { Bad ("sync regression missing " + $need) }
+}
+
+# ---------- 31. generic user + editable target label ----------
+Head "31. user target label model"
+foreach ($need in @("display_label", "target_seq", "Get-NextTargetCode", "Get-TargetDisplay", "TargetLabel")) {
+    if ($profileScriptText.Contains($need)) { Ok ("profile supports " + $need) } else { Bad ("profile missing " + $need) }
+}
+$selfNow = Read-Text (Join-Path $root "scripts\self_profile.ps1")
+if ($selfNow.Contains("target_label") -and $selfNow.Contains("legacyTargetInfo")) { Ok "review preserves target_label and legacy info categories" } else { Bad "review label parsing incomplete" }
+$profileSchemaNow = Read-Text (Join-Path $root "schemas\profile.schema.json")
+$reviewSchemaNow = Read-Text (Join-Path $root "schemas\training_review.schema.json")
+if ($profileSchemaNow.Contains('"display_label"') -and $profileSchemaNow.Contains('"target_seq"')) { Ok "profile schema has label and sequence" } else { Bad "profile schema label/sequence missing" }
+if ($reviewSchemaNow.Contains('"target_label"')) { Ok "review schema has target_label" } else { Bad "review schema target_label missing" }
+$continuityLabel = Read-Text $continuityPath
+if ($continuityLabel.Contains("<用户名>_<序号>_<自定义显示标签>") -and $continuityLabel.Contains("稳定对象 ID")) { Ok "continuity documents generic user/label separation" } else { Bad "continuity label abstraction missing" }
+$profileTestNow = Read-Text (Join-Path $root "tests\profile.Tests.ps1")
+$selfTestNow = Read-Text (Join-Path $root "tests\self_profile.Tests.ps1")
+if ($profileTestNow.Contains("10e-rename-keeps-stable-id") -and $profileTestNow.Contains("10i-seq-not-reused-after-archive") -and $selfTestNow.Contains("review-richard-label-fields")) { Ok "label rename, sequence and review regressions present" } else { Bad "label regression coverage incomplete" }
+
 # ---------- summary ----------
 Write-Host ""
 if ($fail -eq 0) {

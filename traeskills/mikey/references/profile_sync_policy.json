@@ -1,0 +1,45 @@
+{
+  "schema": "profile-sync-policy-v1",
+  "pull_interval_seconds": 60,
+  "git_http_low_speed_limit": 1000,
+  "git_http_low_speed_time": 30,
+  "allowed_paths": [
+    "*/user.json",
+    "*/targets/*.md",
+    "*/training/assessment.json",
+    "*/training/learning.json",
+    "*/training/learning-plan.md",
+    "*/training/reviews.jsonl",
+    "*/training/plans/*.md",
+    "*/training/state.json",
+    "*/training/state.md",
+    "*/self/self.md",
+    "*/events.jsonl"
+  ],
+  "excluded_path_patterns": [
+    "*/training/weeks/*",
+    "*/targets/_state/*",
+    "*/targets/_index.md",
+    "*/targets/_template.md",
+    "*/snapshots/*",
+    "*/logs/*",
+    "*.tmp",
+    "*.lock",
+    "*current-user.json",
+    "*/.sync/*",
+    "*/training/sync-device-state.json",
+    "*sync-state.json",
+    "*sync-config.json"
+  ],
+  "public_remote_blocklist": [
+    "bansheng-dotcom/guaguawawa"
+  ],
+  "privacy_patterns": [
+    {"name": "mobile_phone", "regex": "1[3-9]\\d{9}"},
+    {"name": "email", "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"},
+    {"name": "wechat_id", "regex": "wxid_|微信号|微信[:：]"},
+    {"name": "github_token", "regex": "gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"},
+    {"name": "private_key", "regex": "-----BEGIN [A-Z ]*PRIVATE KEY-----"},
+    {"name": "real_name_marker", "regex": "真名|实名"}
+  ]
+}

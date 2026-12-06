@@ -1,5 +1,121 @@
 # 更新日志 (CHANGELOG)
 
+## [2.64.0] - 2026-12-04
+
+### 用户名、稳定对象 ID 与自由显示标签分离
+- 按最终澄清，`a` 只是用户名占位符，不是固定用户；通用展示键改为 `<用户名>_<序号>_<自定义标签>`，例如 `Richard_1_海城160/36d`、`Richard_2_皮城黑丝`。
+- 新增 `display_label` 与 `target_seq`：`Richard_1.md` 是稳定对象档案，标签只用于展示和 resolve；修改标签不换文件、不丢聊天、复盘或 Git 历史。序号自动分配，归档后不复用。
+- `create -UserId Richard -Label ...` 可省略 Code 自动编号；`update -Code Richard_1 -Label ...` 改名；`read -Code Richard_1 -Info 女生特征|聊天记录` 读取指定信息区。
+- 旧 `a_1_女生特征 / a_1_聊天记录` 保留为“对象_信息类别”兼容解析，不再作为第三段的通用语义。复盘新增 `target_label`，完整显示键会归一化到稳定 `target_code`。
+- 标签允许 `/` 等展示字符但不参与路径；禁止控制字符、路径危险字符和以 `[` 开头，创建与复盘时执行隐私扫描。
+- profile 测试新增 10 条 Richard 场景断言，self_profile 新增 3 条标签复盘断言；文档、schema 与 validate 第 31 节同步更新。
+
+## [2.63.0] - 2026-12-04
+
+### 档案 Git 私有仓库协同
+- 新增 `scripts/git_sync.ps1` 与 `references/profile_sync_policy.json`：支持 enable/restore/pull/push/now/status/off/rebuild-derived/scan；本地 bare remote 测试覆盖首次推送、远端修改、隐私拦截、公开仓库拒绝、恢复、离线 pending 和冲突停止。
+- 云端模式以独立私有仓库为权威版本、本地为工作副本；读取按 60 秒节流拉取，写入前同步，写入后按允许清单提交并推送。未配置同步时保持 no-op，显式 `-Root` 指向同步仓库外时不自动提交。
+- 默认只同步 `user.json`、对象 Markdown、assessment/learning/reviews/plans/state 和 self；排除完整原文周包、_state、快照、缓存、设备配置、凭据与媒体附件。
+- 推送前扫描手机号、邮箱、微信号、常见 token、私钥和真名标记；已知公开技能仓库默认拒绝，GitHub 远端需 API 验证私有或由用户明确确认。
+- 冲突时停止推送，禁止强推和自动覆盖；离线保留本地待同步 commit。新增 `self rebuild-state` 与 `sync rebuild-derived`，新设备可从事实文件重建训练状态和对象摘要。
+- `profile use-user` 同时维护脱敏的 `user.json`；`mikey.ps1 sync ...` 提供统一入口。真实 GitHub 仓库创建、首次迁移与多端验收需在用户完成私有仓库和认证后执行。
+
+## [2.62.0] - 2026-12-04
+
+### 用户 → 女生 → 信息类别三级档案
+- 按用户澄清，档案层级明确为：用户 `a` → 女生 `a_1/a_2` → 信息类别 `a_1_女生特征 / a_1_聊天记录 / a_2_女生特征`。信息键指向同一个对象档案，不是新女生或新文件。
+- `profile.ps1` 新增 `-UserId`、`use-user`、`-Info`、`-Value`；支持完整信息键读取、特征区整区更新、聊天/互动时间线追加。关系阶段、兴趣和下一步仍只能通过对象键 `a_1` 更新。
+- 默认用户目录为 `.natural-flow\users\<user_id>\`，其下分 `targets / training / self`；`current-user.json` 只保存本机当前用户代号，不是登录或鉴权。未设置用户及显式 `-Root` 的旧用法继续兼容。
+- 复盘支持 `a_1` 或 `a_1_聊天记录`，写入 `user_id / target_code / target_info`，并校验用户归属；不同用户、不同对象的信息不得串用。assessment 与 learning 默认目录同样支持当前用户隔离。
+- 新增 8 条 profile 信息键/隔离断言与 4 条完整键复盘断言；profile 18 条、self_profile 41 条通过。validate 新增第 29 节。
+- 修复 `$Files` 参数与 `$files` 列表变量在 PowerShell 中同名导致 list 报“空路径”的旧问题；对象正文标题统一为“女生特征”，旧“画像”内容仍可读取。
+
+## [2.61.2] - 2026-12-04
+
+- 修复未提供每周投入时间却默认写成 0 的问题：`weekly_hours=null` 与 `weekly_hours_known=false` 表示未知，显式传 `-WeeklyHours 0` 才记录为 0；旧档案中的正数继续保留，旧 0 不擅自解释为明确投入。
+- 重新评估时，未提供的下一步与目标、优势、限制、偏好一样保留旧值；当前 state 同步使用保留后的下一步，不再清空。
+- `self status` / `mikey context` 直接显示每周时间、实战条件、目标、优势、限制和偏好，跨会话指导能读到完整用户上下文。新增 6 条回归断言；当前 7 套共 90 条全部通过。
+- 更正 2.61.0 的断言总数：按各套件实际结果为 84 条，不是 85 条。
+
+## [2.61.1] - 2026-12-04
+
+- 清理 `/新手` 的旧入口：不再只加载 ch69 或“带原文摘录”的周任务，改为加载完整课程、训练协议和教练协议，与 12 周 43 主章计划保持一致。
+- 同步修正新手表里的学习收益描述；validate 增加旧路由回潮检查。
+
+## [2.61.0] - 2026-12-04
+
+### 完整原章学习 + 用户/训练/对象连续档案
+- 新增 `references/learning_curriculum.json`：新手 12 周、43 个主章（ch01–ch42 + ch59），每周有目标、必读章节、实战任务和输出；进阶内容不混入“已完成新手必修课”。
+- 新增 `scripts/learning.ps1` 与 `mikey.ps1 learn plan|status|read`：生成 `learning-plan.md`、`learning.json` 和 12 个 `weeks\week-XX-完整原文.md`。周包逐字包含全部主章，ch33/35/36/37/39/40 等大章自动并入所有节文件。
+- 阅读状态分 `todo / reading / read / mastered`；标记 read/mastered 必须有用户自己的复述或疑问，不能替用户声称读完或掌握。`learn status` 给出当前周、已读数和下一章。
+- 新增 `protocols/continuity.md` 与 `mikey.ps1 context`：个性化指导前读取 assessment、learning、reviews/state 和对象档案；指定 a_1 时再 resolve/read/timeline，多对象指代不清先问，禁止串用其他对象信息。
+- `self review` 新增 `-TargetCode / -TargetStage / -TargetInterest / -TargetNext`：训练复盘追加到个人 reviews 的同时，写入指定对象的时间线并更新下一步；阶段与兴趣不自动猜测，对象不存在且未给阶段会失败，不静默丢关联。
+- `assessment` 新增目标、优势、限制、偏好字段；重新评估保留未提供的旧值，不编造用户的每周小时、实战条件或优势。
+- 新手默认计划从“10 周路线 + 短摘录”改为“12 周完整原章精读 + 实战 + 复盘”；ch69 仍作为路径参考，短摘录只作辅助。用户要某章原文时仍按整章逐字输出，长章分批。
+- ch41–42 增加批判阅读与同意边界提醒：不把原文的坚持、绕过抵抗或“没走就是同意”用于现实；明确拒绝、犹豫收回、离开、醉酒或意识不清时停止。
+- 新增 `tests/learning.Tests.ps1` 11 条断言；self_profile 新增 5 条对象关联/隔离断言。7 套测试共 85 条全部通过；validate 新增第 28 节，28 节、0 warning、PASS。未做 LLM 端到端教学效果评测。
+
+## [2.60.0] - 2026-12-04
+
+### 从“训练记录”升级为“Mikey 式贴身教练”
+- 新增 `protocols/coaching.md`：先接眼前事，再做能力评估、一周一个主目标、示范、模拟陪练、实战、六层拆因和下一次跟进。
+- 能力评估按最近真实行为分 L0–L5 起点；不是永久标签，不以看完多少课或对方是否答应定级。同一级至少 2 次独立成功证据才视为稳定。
+- 复盘从“事实 + 分数”扩展为事实 / 阶段 / 动作 / 机制 / 替代 / 训练六层；默认只输出最关键的一个根因和一个纠正动作，完整复盘才展开六层。
+- 根因分类覆盖行动不足、焦虑回避、信息不足、开场浅沟通、话题接话、需求感、框架边界、邀约物流、约会结构、现场校准、转场节奏、拒绝识别等；无证据必须写“待定”，不能一律归因心态。
+- 心法教学固定五步：一句人话 → 生活例子 → 用户真实例子 → 可练动作 → 让用户复述/换位；禁止只说“自信点/有框架”或用术语解释术语。
+- 新增模拟陪练规则：一次一个场景，等用户回答，再按“有效点 / 一个问题 / 更短替代 / 再来一轮”反馈；模拟拒绝时考正确停止，不考强行推进。
+- `self_profile.ps1` 新增 `assessment`：保存 `assessment.json`（级别、证据、每周小时、实战条件、主卡点、下一步），并在尚无复盘时生成零条目的初始 state。
+- `review` 新增 `-Level / -RootCause / -Correction / -Drill`；`state.json/.md`、`review-list` 与 `status` 同步显示，下次先接上次纠正方向。schema 增加对应字段和枚举。
+- `/教练` 改为指向真实教练协议；原“切回默认教练”的文档别名改为 `/默认`，消除同词冲突。`skill.yaml` 新增 coaching 意图 priority 16，复盘 priority 17。
+- 新人引导明确：训练不是课程表和原文摘录，而是评估、示范、陪练、拆因和跟进；真实聊天问“怎么回”仍以短判/改稿优先。
+- `self_profile.Tests.ps1` 13 → 26 条断言（含重新评估刷新现有 state 的回归）；`validate.ps1` 新增第 27 节。`tests/run_tests.ps1` 6 套全部通过，共 68 条断言；`validate.ps1` 27 节、0 warning、PASS。未做 LLM 端到端教学效果评测。
+
+## [2.59.0] - 2026-12-04
+
+### 五份外部资料学习增量 + 同意口径一致性修复
+- 完整归档用户提供的 4 份 DOCX 与 Mystery Method 第二版：599 / 442 / 31 / 308 个非空段落，PDF 221 个物理页；保存全文、47 个 DOCX 分章、10 个 PDF 页段及原始文件 SHA256。原始二进制未复制进技能库。
+- 新增 `references/materials/UPGRADE-2026-12-04.md`：逐主题列出采用、重复、排除及 P 编号/PDF 页码证据；M3、场地移动、多线程、Grounding、卡点复盘只作补充，不作为进度条或同意阈值。
+- 决策卡 07/08/10/13/18/36/40 增加：加联系方式前说明来意、活跃时段与信息量自检、语境四问、克制误解、低压力邀约、多话题线程、共同体验、Bounce/Time Bridge 区分、冲动—行动缓冲。
+- `protocols/training.md` 新增第九节：信念核对五问、冲动缓冲、行为阶梯、约会共同体验观察、卡点复盘；仍沿用 `reviews.jsonl / state.json`，不另建记录系统。
+- 安全一致性修复：卡 21/24/25 删除“没起身/身体没动=拉扯或测试”的推断，明确说走、不想、停、下次吧时不得继续邀约或亲密推进；原书三级回弹、ASD、LMR 内容只能作为带风险的历史案例。
+- `skill.yaml` / SKILL frontmatter 增加本批资料与训练补充触发词；`sources.json` 增加 5 条外部来源并更新改动卡片哈希，总数 225 → 231（含升级说明）。
+- `validate.ps1` 新增第 26 节：核对所有 DOCX 段落标记、分章文件、PDF 页段、来源记录、采用/排除说明及三张安全卡。
+- 验证：`tests/run_tests.ps1` 6 套全部通过，共 55 条断言；`scripts/validate.ps1` 26 节、0 warning、PASS。第 26 节逐章核对 P 编号连续性和 PDF 页段完整性。未做 LLM 端到端行为评测；DOCX 内图片/聊天截图未 OCR，PDF 英文文本存在 OCR 错字。
+- 版本：2.58.0 → 2.59.0。
+
+## [2.58.0] - 2026-12-04
+
+### 新人引导话术 + 原文整章口径
+- `protocols/user-guide.md` 新增第七节「新人入门引导话术（可直接照说）」：第一次接触、不知道从哪开始、我要训练、给我原文四条可直接复制的消息。
+- `protocols/training.md` 新增 2.1「原文 = 整章，不是一句」：短引只能标「摘录」；用户说「原文 / 整章 / 那一章 / 完整原文 / 别摘要」时，输出整章逐字正文，不省略、不总结；大章按节文件顺序给全，太长分批。
+- `SKILL.md` 输出契约、引用规则、训练规则同步「原文 = 整章；短引 = 摘录」；训练任务卡改为「原文摘录（短引）+ 完整原文入口」。
+- `skill.yaml` 新增原文类触发词（给我原文 / 整章 / 那一章 / 完整原文 / 原文全文 / 别摘要），归到原书知识库意图。
+- `validate.ps1` 第 25 节增加新人引导话术、整章规则、SKILL 全文口径检查。
+- 版本：2.57.0 → 2.58.0。
+
+## [2.57.0] - 2026-12-04
+
+### 新人入口：不用记术语也能触发
+- SKILL.md frontmatter 增加「新人直接说，不用记术语」块：按“不知道怎么开口 / 聊天卡住 / 约不出来 / 约会现场 / 关系判断 / 出问题 / 想系统练”给 20+ 句日常说法；原触发词改标为「术语索引（不是必说词）」。
+- SKILL.md 正文新增「新人入口（不知道术语也能用）」7 行对照表：感觉 → 直接说 → 会得到什么。
+- `skill.yaml` 新增 27 个日常触发词（我该怎么跟她开口 / 她不回我消息 / 她总说忙 / 见面不知道聊什么 / 她是不是对我没意思 / 她拒绝我了 / 给我训练计划 等），并分配到搭讪、聊天、约会、判决、危机、训练、首次使用等意图。
+- `protocols/user-guide.md` 增加「新人入口句」表：用户不需要先判断是搭讪、网聊还是约会，直接说感觉即可。
+- `README` 与 `mikey-user-capabilities-2026-12-03.md` 明示“不用记术语”。
+- 版本：2.56.0 → 2.57.0。
+
+## [2.56.0] - 2026-12-04
+
+### 用户上手 + 训练闭环
+- 新增 `protocols/user-guide.md`：30 秒上手、三种开口方式、首次回答结构、意图分流；SKILL.md 顶部增加「首次使用（30 秒）」。
+- 新增 `protocols/training.md`：训练路径（ch69 六条）、计划五段结构、原文摘录硬规则、复盘 14 维、存储与状态跟踪算法。
+- 新增 `schemas/training_review.schema.json`：复盘记录必填 `ts/scene/did/outcome/score`。
+- `scripts/self_profile.ps1` 新增 `review / review-list / status`：写 `~/.natural-flow/training/reviews.jsonl`，计算 `avg_last5 / avg_prev5 / trend / top_blocked_scene / blocked / ready_advance / stale_days`，同步 `state.json` 与 `state.md`。
+- `skill.yaml` 新增 `training` 与 `quick_start` 两个意图（优先级 14），并补训练/使用说明触发词；`input_gate.training` 三变量。
+- `session-boot` 开机增加训练状态一行；用户报告练习结果时写 `review`，不再只记一句“有反馈”。
+- `q_target_profile`、`feedback`、`SKILL.en.md`、`README`、`mikey-user-capabilities-2026-12-03.md` 同步训练与复盘入口。
+- 测试：`tests/self_profile.Tests.ps1` 增加 7 条断言（review/status/review-list/隐私/blocked）；`validate.ps1` 新增第 25 节。
+- 版本：2.55.0 → 2.56.0。
+
 ## [2.55.0] - 2026-12-03
 
 ### 内核收尾：9 项遗留

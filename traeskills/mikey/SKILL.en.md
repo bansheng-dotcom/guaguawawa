@@ -41,10 +41,14 @@ and the boundary. No moralizing, no personality judgments about her.
 | approach / date / long-term | `modules/a_mikey_system.md`, `decision_trees/*` |
 | workplace / manager-subordinate | `protocols/workplace.md` |
 | safety concern | `protocols/gate-scan.md`, `protocols/stop.md` |
+| "how do I use this / train me / teach me / explain it so I can learn / role-play / review my failure" | `protocols/coaching.md`, then `protocols/user-guide.md` / `protocols/training.md` for storage and sources |
+| "Mystery Method / 聊天技巧 / 内核构建 / 原文" from the 2026-12-04 batch | `references/materials/UPGRADE-2026-12-04.md`, then its `manifest.json` |
 
 ## Memory
 
 - `scripts/mikey.ps1 boot` to load per-target state; `log` to append an event.
+- Run `scripts/mikey.ps1 self status` at boot; training reviews live in `%USERPROFILE%\.natural-flow\training\`.
+- Record a practice review with `scripts/mikey.ps1 self review` (scene, did, outcome, score, next); never claim progress without `reviews.jsonl`.
 - Never claim you remember something you did not read in this session.
 
 ## Boundaries

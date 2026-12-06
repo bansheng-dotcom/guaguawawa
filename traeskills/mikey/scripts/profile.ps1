@@ -1,10 +1,14 @@
 ﻿param(
     [Parameter(Position = 0)]
-    [ValidateSet("init", "create", "read", "update", "list", "timeline", "trend", "archive", "resolve", "boot", "log", "recall", "state", "snapshot", "runlog")]
+    [ValidateSet("init", "use-user", "create", "read", "update", "list", "timeline", "trend", "archive", "resolve", "boot", "log", "recall", "state", "snapshot", "runlog")]
     [string]$Action = "list",
     [string]$Code,
+    [ValidatePattern('^[A-Za-z0-9_-]{1,32}$')][string]$UserId = "",
+    [string]$Label,
     [string]$Aliases,
     [string]$Portrait,
+    [string]$Info,
+    [string]$Value,
     [string]$Stage,
     [string]$Signal,
     [string]$Boundary,
@@ -28,24 +32,86 @@
     [string]$Files,
     [string]$Root,
     [switch]$Force,
+    [switch]$Offline,
+    [switch]$NoSync,
     [switch]$Json
 )
 
 $ErrorActionPreference = "Stop"
 
+$naturalRoot = if ($env:MIKEY_FLOW_ROOT) { [string]$env:MIKEY_FLOW_ROOT } else { Join-Path $env:USERPROFILE ".natural-flow" }
+$userConfigPath = Join-Path $naturalRoot "current-user.json"
+$TargetKey = $Code
+$TargetLabel = $Label
+if (-not $Code -and $Mention) { $Code = $Mention; $TargetKey = $Mention }
+$InfoCategory = $Info
+$legacyInfoCategories = @("女生特征", "基本资料", "聊天记录", "互动记录", "关系进展", "边界", "偏好", "下一步")
+if ($Code -match '^(.+)_(\d{1,3})(?:_(.*))?$') {
+    $keyUser = $Matches[1]
+    $seq = [int]$Matches[2]
+    $suffix = $Matches[3]
+    if ($UserId -and $UserId -ne $keyUser) { Write-Output ("FAIL user mismatch: " + $Code + " belongs to " + $keyUser + ", current user is " + $UserId); exit 1 }
+    $UserId = $keyUser
+    $Code = $keyUser + "_" + $seq
+    if ($suffix) {
+        if ($legacyInfoCategories -contains $suffix) {
+            if ($InfoCategory -and $InfoCategory -ne $suffix) { Write-Output ("FAIL conflicting info category: " + $suffix + " vs " + $InfoCategory); exit 1 }
+            $InfoCategory = $suffix
+        } else {
+            if ($TargetLabel -and $TargetLabel -ne $suffix) { Write-Output ("FAIL conflicting label: " + $suffix + " vs " + $TargetLabel); exit 1 }
+            $TargetLabel = $suffix
+        }
+    }
+}
+if ($Info -and $InfoCategory -and $Info -ne $InfoCategory) { Write-Output ("FAIL conflicting -Info and info key: " + $Info + " vs " + $InfoCategory); exit 1 }
+if (-not $UserId -and -not $PSBoundParameters.ContainsKey('Root')) {
+    if (Test-Path $userConfigPath) {
+        try { $UserId = [string]([System.IO.File]::ReadAllText($userConfigPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json).current_user } catch { $UserId = "" }
+    }
+}
+$userRoot = ""
+if ($UserId) { $userRoot = Join-Path $naturalRoot "users\$UserId" }
 if (-not $Root -or $Root.Trim() -eq "") {
-    $Root = Join-Path $env:USERPROFILE ".natural-flow\targets"
+    if ($UserId) { $Root = Join-Path $userRoot "targets" }
+    else { $Root = Join-Path $naturalRoot "targets" }
 }
 $IndexPath = Join-Path $Root "_index.md"
 $TemplatePath = Join-Path $Root "_template.md"
-$EventPath = Join-Path (Split-Path $Root -Parent) "events.jsonl"
-$SelfPath = Join-Path (Split-Path $Root -Parent) "self\self.md"
 $StateDir = Join-Path $Root "_state"
+if ($UserId -and -not $PSBoundParameters.ContainsKey('Root')) {
+    $EventPath = Join-Path $userRoot "events.jsonl"
+    $SelfPath = Join-Path $userRoot "self\self.md"
+} else {
+    $EventPath = Join-Path (Split-Path $Root -Parent) "events.jsonl"
+    $SelfPath = Join-Path (Split-Path $Root -Parent) "self\self.md"
+}
 
 function Fail([string]$msg) {
     Write-Output ("FAIL " + $msg)
     exit 1
 }
+. (Join-Path $PSScriptRoot "sync_bridge.ps1")
+$writeActions = @("create", "update", "archive", "log", "state", "snapshot")
+if ($Action -ne "use-user") {
+    Invoke-ProfileSync -FlowRoot $naturalRoot -Phase $(if ($writeActions -contains $Action) { "before-write" } else { "read" }) -UserId $UserId -EffectiveRoot $Root -Offline:$Offline | Out-Null
+}
+function Complete-ProfileWrite {
+    if ($writeActions -contains $Action -or $Action -eq "use-user") {
+        Invoke-ProfileSync -FlowRoot $naturalRoot -Phase "after-write" -UserId $UserId -EffectiveRoot $Root -Offline:$Offline | Out-Null
+    }
+}
+
+if ($UserId -and $UserId -notmatch '^[A-Za-z0-9_-]{1,32}$') { Write-Output "FAIL invalid -UserId"; exit 1 }
+if ($InfoCategory -and $InfoCategory -notmatch '^[\p{L}\p{N}_-]{1,24}$') { Write-Output ("FAIL invalid info category: " + $InfoCategory); exit 1 }
+if ($TargetLabel) {
+    $TargetLabel = $TargetLabel.Trim()
+    if ($TargetLabel.Length -gt 80) { Write-Output "FAIL label too long (max 80 chars)"; exit 1 }
+    if ($TargetLabel -match '[\x00-\x1F\x7F]') { Write-Output "FAIL label must be one line without control characters"; exit 1 }
+    if ($TargetLabel -match '[\\:*?"<>|]') { Write-Output "FAIL label contains unsupported characters: \\ : * ? `" < > |"; exit 1 }
+    if ($TargetLabel.StartsWith("[")) { Write-Output "FAIL label cannot start with [; use aliases for list values"; exit 1 }
+}
+if ($UserId -and $Code -match '^(.+)_\d{1,3}$' -and $Matches[1] -ne $UserId) { Write-Output ("FAIL user mismatch: " + $Code + " cannot belong to " + $UserId); exit 1 }
+if ($UserId -and $Mention -and $Mention -ne $Code -and $Mention -match '^(.+)_\d{1,3}_.+$' -and $Matches[1] -ne $UserId) { Write-Output ("FAIL user mismatch: " + $Mention + " belongs to " + $Matches[1] + ", current user is " + $UserId); exit 1 }
 
 function Today() { return (Get-Date -Format "yyyy-MM-dd") }
 function NowStamp() { return (Get-Date -Format "yyyy-MM-dd HH:mm") }
@@ -62,7 +128,35 @@ function SafeCode([string]$c) {
     if (-not $c -or $c.Trim() -eq "") { Fail "missing -Code" }
     if ($c -match '[\\/:*?"<>|]' -or $c -match '\.\.') { Fail "invalid -Code: no path separators or .." }
     AssertPrivate $c "Code"
+    if ($c -notmatch '^[\p{L}\p{N}_-]{1,64}$') { Fail "invalid -Code: use 1-64 letters, digits, Chinese characters, underscores or hyphens" }
     return $c.Trim()
+}
+
+function Get-InfoHeading([string]$category) {
+    if (-not $category -or $category -eq "女生特征" -or $category -eq "基本资料") { return "女生特征" }
+    if ($category -eq "互动记录") { return "时间线" }
+    return $category
+}
+
+function Get-InfoText($rp, [string]$category) {
+    $heading = Get-InfoHeading $category
+    $lines = @()
+    $inSection = $false
+    foreach ($l in $rp.body) {
+        if ($l.StartsWith("## ")) {
+            if ($inSection) { break }
+            if ($l.Trim() -eq ("## " + $heading)) { $inSection = $true; continue }
+        }
+        if ($inSection) { $lines += $l }
+    }
+    return ($lines -join "`n").Trim()
+}
+
+function Set-InfoValue($rp, [string]$category, [string]$value) {
+    $heading = Get-InfoHeading $category
+    if ($heading -eq "时间线") { Fail "互动记录只能通过 -Note 追加，不能用 -Value 覆盖时间线" }
+    $body = Set-Section $rp.body $heading $value
+    return $body
 }
 
 function EnsureRoot {
@@ -146,6 +240,9 @@ function New-ProfileText([string]$c) {
     $t = @()
     $t += "---"
     $t += ("code: " + $c)
+    if ($UserId) { $t += ("user_id: " + $UserId) }
+    if ($UserId -and $c -match ('^' + [regex]::Escape($UserId) + '_(\d{1,3})$')) { $t += ("target_seq: " + [int]$Matches[1]) }
+    $t += ("display_label: " + $(if ($TargetLabel) { $TargetLabel } else { "" }))
     $t += ("aliases: " + $aliasVal)
     $t += ("stage: " + $stage)
     $t += ("stage_since: " + (Today))
@@ -157,16 +254,51 @@ function New-ProfileText([string]$c) {
     $t += ("next_action: " + $nextVal)
     $t += ("updated: " + (NowStamp))
     $t += "---"
-    $t += "## 画像"
+    $t += "## 女生特征"
     $t += $portrait
     $t += ""
     $t += "## 时间线"
     return (($t -join $nl) + $nl)
 }
 
+function Get-NextTargetCode {
+    if (-not $UserId) { Fail "auto target numbering needs -UserId, e.g. -UserId Richard" }
+    $max = 0
+    if (Test-Path -LiteralPath $Root) {
+        foreach ($f in @(Get-ChildItem -LiteralPath $Root -File -Filter *.md -ErrorAction SilentlyContinue)) {
+            if ($f.BaseName -match ('^' + [regex]::Escape($UserId) + '_(\d{1,3})$')) { $max = [Math]::Max($max, [int]$Matches[1]) }
+        }
+    }
+    $archiveRoot = Join-Path $Root "_archive"
+    if (Test-Path -LiteralPath $archiveRoot) {
+        foreach ($f in @(Get-ChildItem -LiteralPath $archiveRoot -File -Filter *.md -ErrorAction SilentlyContinue)) {
+            if ($f.BaseName -match ('^' + [regex]::Escape($UserId) + '_(\d{1,3})$')) { $max = [Math]::Max($max, [int]$Matches[1]) }
+        }
+    }
+    return ($UserId + "_" + ($max + 1))
+}
+function Get-TargetDisplay($c, $rp) {
+    $label = Get-Field $rp.fm "display_label"
+    if (-not $label) {
+        $aliases = @(Get-Field $rp.fm "aliases")
+        if ($aliases.Count -gt 0 -and $aliases[0]) { $label = $aliases[0] }
+    }
+    if (-not $label -or $label -eq $c) { return $c }
+    if ($label.StartsWith($c + "_")) { return $label }
+    return ($c + "_" + $label)
+}
+
 function Read-Profile([string]$path) {
+    if (-not $path) { throw "Read-Profile requires a non-empty path" }
     $text = [System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8)
     $sp = Split-Profile $text
+    if ($UserId -and $sp.hasFm) {
+        $ownerLine = @($sp.fm | Where-Object { $_.StartsWith("user_id:") } | Select-Object -First 1)
+        if ($ownerLine.Count -gt 0) {
+            $owner = ($ownerLine[0].Substring("user_id:".Length)).Trim()
+            if ($owner -and $owner -ne $UserId) { Fail ("user mismatch: " + $path + " belongs to " + $owner + ", current user is " + $UserId) }
+        }
+    }
     if (-not $sp.hasFm) {
         $text = Migrate-V1 $path $text
         $sp = Split-Profile $text
@@ -191,6 +323,7 @@ function Migrate-V1([string]$path, [string]$text) {
     $t = @()
     $t += "---"
     $t += ("code: " + $c)
+    if ($UserId) { $t += ("user_id: " + $UserId) }
     $t += "aliases: []"
     $t += ("stage: " + $stage)
     $t += ("stage_since: " + $updated)
@@ -202,7 +335,7 @@ function Migrate-V1([string]$path, [string]$text) {
     $t += ("next_action: " + $nextVal)
     $t += ("updated: " + $updated)
     $t += "---"
-    $t += "## 画像"
+    $t += "## 女生特征"
     $t += $portrait
     $t += ""
     $t += "## 时间线"
@@ -239,16 +372,17 @@ function Compute-Trend([string[]]$body) {
 
 function Sync-Index {
     EnsureRoot
-    $files = @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") } | Sort-Object LastWriteTime -Descending)
+    $profileFiles = @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") } | Sort-Object LastWriteTime -Descending)
     $nl = "`n"
     $lines = @()
     $lines += "# 目标对象总览"
     $lines += ""
-    $lines += "| 代号 | 阶段 | 兴趣 | 趋势 | 最近互动 | 下一步 | 更新 |"
+    $lines += "| 代号 / 信息键前缀 | 阶段 | 兴趣 | 趋势 | 最近互动 | 下一步 | 更新 |"
     $lines += "|---|---|---|---|---|---|---|"
-    foreach ($f in $files) {
+    foreach ($f in $profileFiles) {
         $rp = Read-Profile $f.FullName
         $c = Get-Field $rp.fm "code"
+        $c = Get-TargetDisplay $c $rp
         $st = Get-Field $rp.fm "stage"
         $it = Get-Field $rp.fm "interest"
         $tr = Get-Field $rp.fm "interest_trend"
@@ -258,7 +392,7 @@ function Sync-Index {
         $lines += ("| " + $c + " | " + $st + " | " + $it + " | " + $tr + " | " + $lc + " | " + $na + " | " + $up + " |")
     }
     [System.IO.File]::WriteAllText($IndexPath, (($lines -join $nl) + $nl), (New-Object System.Text.UTF8Encoding($false)))
-    return $files.Count
+    return $profileFiles.Count
 }
 
 function Write-Template {
@@ -266,6 +400,7 @@ function Write-Template {
     $t = @()
     $t += "---"
     $t += "code: <代号>"
+    $t += "user_id: <用户代号，可留空>"
     $t += "aliases: []"
     $t += "stage: 初识未联系"
     $t += ("stage_since: " + (Today))
@@ -277,7 +412,7 @@ function Write-Template {
     $t += "next_action: "
     $t += ("updated: " + (NowStamp))
     $t += "---"
-    $t += "## 画像"
+    $t += "## 女生特征"
     $t += "TBD"
     $t += ""
     $t += "## 时间线"
@@ -373,11 +508,13 @@ function Write-StateFile([string]$c, $rp) {
 
 function Show-Boot {
     EnsureRoot
-    $files = @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") } | Sort-Object LastWriteTime -Descending)
+    $bootFiles = @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") } | Sort-Object LastWriteTime -Descending)
     $items = @()
-    foreach ($f in $files) {
+    foreach ($f in $bootFiles) {
         $rp = Read-Profile $f.FullName
         $c = Get-Field $rp.fm "code"
+        $owner = Get-Field $rp.fm "user_id"
+        $displayCode = Get-TargetDisplay $c $rp
         $st = Get-Field $rp.fm "stage"
         $it = Get-Field $rp.fm "interest"
         $tr = Get-Field $rp.fm "interest_trend"
@@ -394,7 +531,7 @@ function Show-Boot {
                 $v = Get-Field $sf "next_action"; if ($v) { $na = $v }
             }
         }
-        $items += [ordered]@{ code = $c; stage = $st; interest = $it; trend = $tr; last_contact = $lc; next_action = $na }
+        $items += [ordered]@{ code = $displayCode; target_code = $c; user_id = $owner; stage = $st; interest = $it; trend = $tr; last_contact = $lc; next_action = $na }
     }
     $selfItems = @()
     $self = Read-Utf8 $SelfPath
@@ -614,8 +751,35 @@ switch ($Action) {
         Sync-Index | Out-Null
         Write-Output ("OK " + $Root)
     }
+    "use-user" {
+        if (-not $UserId) { Fail "missing -UserId" }
+        EnsureRoot
+        $config = [ordered]@{ current_user = $UserId; updated = (NowStamp) }
+        $configDir = Split-Path $userConfigPath -Parent
+        if (-not (Test-Path $configDir)) { New-Item -ItemType Directory -Path $configDir -Force | Out-Null }
+        [System.IO.File]::WriteAllText($userConfigPath, ($config | ConvertTo-Json -Depth 3), (New-Object System.Text.UTF8Encoding($false)))
+        $userFile = Join-Path (Split-Path $Root -Parent) "user.json"
+        $existingUser = $null
+        if (Test-Path -LiteralPath $userFile) {
+            try { $existingUser = [System.IO.File]::ReadAllText($userFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json } catch { }
+        }
+        $userObj = [ordered]@{
+            schema = "mikey-user-v1"
+            user_id = $UserId
+            display_alias = $(if ($existingUser -and $existingUser.display_alias) { $existingUser.display_alias } else { $null })
+            identity_source = "user_chosen_code"
+            memory_mode = $(if ($existingUser -and $existingUser.memory_mode) { $existingUser.memory_mode } else { "explicit_only" })
+            auto_extract = $(if ($existingUser) { $existingUser.auto_extract } else { $false })
+            updated = (NowStamp)
+        }
+        [System.IO.File]::WriteAllText($userFile, ($userObj | ConvertTo-Json -Depth 4), (New-Object System.Text.UTF8Encoding($false)))
+        Write-Output ("OK current user=" + $UserId + " targets=" + $Root)
+    }
     "create" {
+        if ($InfoCategory) { Fail "create uses a stable target code or no -Code for automatic numbering; add info separately with -Info" }
+        if (-not $Code) { $Code = Get-NextTargetCode; $TargetKey = $Code }
         $c = SafeCode $Code
+        if ($TargetLabel) { AssertPrivate $TargetLabel "Label" }
         if ($Aliases) { foreach ($a in @($Aliases -split ",")) { AssertPrivate $a.Trim() "Aliases" } }
         EnsureRoot
         if (-not (Test-Path $TemplatePath)) { Write-Template }
@@ -625,21 +789,31 @@ switch ($Action) {
         [System.IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding($false)))
         Sync-Index | Out-Null
         Write-StateFile $c (Read-Profile $path)
-        Write-Output ("OK created " + $path)
+        $createdRp = Read-Profile $path
+        Write-Output ("OK created " + (Get-TargetDisplay $c $createdRp) + " path=" + $path)
     }
     "read" {
         $c = SafeCode $Code
         $path = Join-Path $Root ($c + ".md")
         if (-not (Test-Path $path)) { Fail ("target not found: " + $path) }
         $rp = Read-Profile $path
-        Write-Output $rp.text
+        if ($InfoCategory) {
+            $infoText = Get-InfoText $rp $InfoCategory
+            if (-not $infoText) { Write-Output ("EMPTY " + $TargetKey) }
+            else { Write-Output ("KEY " + $TargetKey); Write-Output $infoText }
+        } else {
+            Write-Output $rp.text
+        }
     }
     "list" {
         EnsureRoot
         $n = Sync-Index
         Write-Output ("targets=" + $n + " root=" + $Root)
-        $files = @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") } | Sort-Object LastWriteTime -Descending)
-        foreach ($f in $files) { Write-Output ("  " + $f.BaseName) }
+        $listFiles = @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") } | Sort-Object LastWriteTime -Descending)
+        foreach ($f in $listFiles) {
+            $rp = Read-Profile $f.FullName
+            Write-Output ("  " + (Get-TargetDisplay $f.BaseName $rp) + " | file=" + $f.BaseName)
+        }
     }
     "timeline" {
         $c = SafeCode $Code
@@ -662,6 +836,17 @@ switch ($Action) {
     }
     "resolve" {
         if (-not $Mention -or $Mention.Trim() -eq "") { Fail "missing -Mention" }
+        if ($Mention -match '^.+_\d{1,3}_.+$') {
+            $c = SafeCode $Code
+            $path = Join-Path $Root ($c + ".md")
+            if (-not (Test-Path $path)) { Write-Output "NONE"; exit 0 }
+            $rp = Read-Profile $path
+            $owner = Get-Field $rp.fm "user_id"
+            if ($UserId -and $owner -and $owner -ne $UserId) { Fail ("user mismatch: " + $Mention + " belongs to " + $owner) }
+            Write-Output ("OK " + $TargetKey + " target=" + $c + " info=" + $InfoCategory + " path=" + $path)
+            if ($InfoCategory) { Write-Output (Get-InfoText $rp $InfoCategory) } else { Write-Output $rp.text }
+            exit 0
+        }
         EnsureRoot
         $hits = @()
         foreach ($f in @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") })) {
@@ -670,11 +855,20 @@ switch ($Action) {
             $al = @(Get-Field $rp.fm "aliases")
             if ($c -eq $Mention.Trim() -or $al -contains $Mention.Trim()) { $hits += $f.BaseName }
         }
+        $mentionText = $Mention.Trim()
+        foreach ($f in @(Get-ChildItem $Root -File -Filter *.md | Where-Object { $_.Name -notin @("_index.md", "_template.md") })) {
+            $rpCandidate = Read-Profile $f.FullName
+            $label = Get-Field $rpCandidate.fm "display_label"
+            $aliasList = @(Get-Field $rpCandidate.fm "aliases")
+            if ($label -eq $mentionText -or ($aliasList -contains $mentionText)) {
+                if ($hits -notcontains $f.BaseName) { $hits += $f.BaseName }
+            }
+        }
         if ($hits.Count -eq 0) { Write-Output "NONE"; exit 0 }
         if ($hits.Count -gt 1) { Write-Output ("MULTI " + ($hits -join ",")); exit 0 }
         $path = Join-Path $Root ($hits[0] + ".md")
         $rp = Read-Profile $path
-        Write-Output ("OK " + $hits[0] + " " + $path)
+        Write-Output ("OK " + (Get-TargetDisplay $hits[0] $rp) + " " + $path)
         Write-Output $rp.text
     }
     "archive" {
@@ -690,20 +884,55 @@ switch ($Action) {
     }
     "update" {
         $c = SafeCode $Code
+        if (-not $Label) { $TargetLabel = "" }
         AssertStage $Stage
         $path = Join-Path $Root ($c + ".md")
         if (-not (Test-Path $path)) { Fail ("target not found: " + $path) }
         $rp = Read-Profile $path
         $fm = @($rp.fm)
         $body = @($rp.body)
+        $owner = Get-Field $fm "user_id"
+        if ($UserId -and $owner -and $owner -ne $UserId) { Fail ("user mismatch: " + $c + " belongs to " + $owner) }
+        if ($InfoCategory) {
+            if ($Stage -or $Interest -ge 1 -or $Next -or $Aliases -or $Label) { Fail "relation/display fields stage/interest/next/aliases/label must be updated with stable target code, not an info category key" }
+            if ($InfoCategory -eq "女生特征" -or $InfoCategory -eq "基本资料") {
+                if (-not $Value) { Fail "a_1_女生特征 update needs -Value" }
+                AssertPrivate $Value "Value"
+                $body = Set-InfoValue $rp $InfoCategory $Value
+                $fm = Set-Field $fm "interest_trend" (Compute-Trend $body)
+                Write-Profile $path $fm $body
+                Sync-Index | Out-Null
+                Write-StateFile $c (Read-Profile $path)
+                Write-Output ("OK updated " + $TargetKey + " path=" + $path)
+                break
+            }
+            if ($InfoCategory -eq "互动记录" -or $InfoCategory -eq "聊天记录") {
+                if (-not $Note) { Fail "interaction/chat info-key update needs -Note; timeline is append-only" }
+                AssertPrivate $Note "Note"
+                $body = Add-Timeline $body ("- " + (Today) + " | " + $Note)
+                $fm = Set-Field $fm "interest_trend" (Compute-Trend $body)
+                Write-Profile $path $fm $body
+                Sync-Index | Out-Null
+                Write-StateFile $c (Read-Profile $path)
+                Write-Output ("OK updated " + $TargetKey + " path=" + $path)
+                break
+            }
+            Fail ("unsupported structured info key for update: " + $InfoCategory + "; use 女生特征 or 聊天记录/互动记录, or update a_1 with -Note")
+        }
         $updated = 0
         $oldStage = Get-Field $fm "stage"
         $oldInterest = Get-Field $fm "interest"
+        if ($TargetLabel) {
+            AssertPrivate $TargetLabel "Label"
+            $fm = Set-Field $fm "display_label" $TargetLabel
+            $updated++
+        }
         if ($Aliases) {
             foreach ($a in @($Aliases -split ",")) { AssertPrivate $a.Trim() "Aliases" }
             $fm = Set-Field $fm "aliases" ("[" + $Aliases + "]"); $updated++
         }
-        if ($Portrait) { $body = Set-Section $body "画像" $Portrait; $updated++ }
+        if ($Portrait) { $body = Set-Section $body "女生特征" $Portrait; $updated++ }
+        if ($Value) { $body = Set-InfoValue $rp $InfoCategory $Value; $updated++ }
         if ($Stage) {
             $fm = Set-Field $fm "stage" $Stage
             if ($oldStage -ne $Stage) { $fm = Set-Field $fm "stage_since" (Today) }
@@ -793,3 +1022,4 @@ switch ($Action) {
     }
     default { Fail "unknown action" }
 }
+Complete-ProfileWrite

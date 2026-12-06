@@ -1,7 +1,7 @@
 {
     "schema":  "recall-index-v1",
-    "generated":  "2026-12-03 22:53:48",
-    "file_count":  221,
+    "generated":  "2026-12-04 13:57:38",
+    "file_count":  224,
     "files":  [
                   "references/cards/01-开场卡壳.md",
                   "references/cards/02-犹豫错过时机.md",
@@ -210,6 +210,7 @@
                   "modules/q_teaching_pool.md",
                   "modules/workplace_hierarchy.md",
                   "protocols/anti-decay.md",
+                  "protocols/coaching.md",
                   "protocols/edit-mode.md",
                   "protocols/feedback.md",
                   "protocols/gate-scan.md",
@@ -222,6 +223,8 @@
                   "protocols/session-state.md",
                   "protocols/step2.md",
                   "protocols/stop.md",
+                  "protocols/training.md",
+                  "protocols/user-guide.md",
                   "protocols/verdict.md",
                   "protocols/workplace.md"
               ],
@@ -1169,6 +1172,7 @@
                               "protocols/session-state.md",
                               "protocols/step2.md",
                               "protocols/stop.md",
+                              "protocols/user-guide.md",
                               "protocols/verdict.md",
                               "protocols/workplace.md"
                           ],
@@ -1349,7 +1353,8 @@
                               "references/cards/41-搭讪前准备与心态.md",
                               "references/cards/43-信息不足先反问.md",
                               "references/book/chapters/ch28.md",
-                              "references/book/chapters/ch31.md"
+                              "references/book/chapters/ch31.md",
+                              "protocols/user-guide.md"
                           ],
                    "口后":  [
                               "references/cards/01-开场卡壳.md"
@@ -1393,6 +1398,7 @@
                    "身体":  [
                               "references/cards/01-开场卡壳.md",
                               "references/cards/03-被当销售.md",
+                              "references/cards/21-转场她说要回去.md",
                               "references/cards/41-搭讪前准备与心态.md",
                               "references/cards/42-五项社交基础.md",
                               "references/book/chapters/ch32.md",
@@ -1471,7 +1477,8 @@
                               "references/book/chapters/ch68.md",
                               "modules/c_girl_types.md",
                               "modules/j_chat_analysis.md",
-                              "protocols/edit-mode.md"
+                              "protocols/edit-mode.md",
+                              "protocols/user-guide.md"
                           ],
                    "么判":  [
                               "references/cards/01-开场卡壳.md",
@@ -1558,11 +1565,13 @@
                               "references/book/chapters/ch49-03-跨省外卖.md",
                               "references/book/chapters/ch52.md",
                               "references/book/chapters/ch57.md",
-                              "modules/h_signal_system.md"
+                              "modules/h_signal_system.md",
+                              "protocols/coaching.md"
                           ],
                    "紧张":  [
                               "references/cards/01-开场卡壳.md",
                               "references/cards/17-第一次约会紧张.md",
+                              "references/cards/24-太快了临门退缩.md",
                               "references/cards/25-私密空间想走.md",
                               "references/book/chapters/ch29.md",
                               "references/book/chapters/ch33-01-松弛感原理.md",
@@ -1586,7 +1595,7 @@
                               "references/cards/16-网聊废测.md",
                               "references/cards/17-第一次约会紧张.md",
                               "references/cards/20-牵手被甩开.md",
-                              "references/cards/24-太快了临门退缩.md",
+                              "references/cards/21-转场她说要回去.md",
                               "references/cards/32-展示面.md",
                               "references/cards/34-框架与废测.md",
                               "references/cards/35-次日消息.md",
@@ -1631,7 +1640,8 @@
                               "references/book/chapters/ch66-01-总览.md",
                               "references/book/chapters/ch67.md",
                               "references/book/chapters/ch69.md",
-                              "modules/workplace_hierarchy.md"
+                              "modules/workplace_hierarchy.md",
+                              "protocols/coaching.md"
                           ],
                    "是不":  [
                               "references/cards/01-开场卡壳.md",
@@ -1644,7 +1654,6 @@
                               "references/cards/16-网聊废测.md",
                               "references/cards/20-牵手被甩开.md",
                               "references/cards/23-朋友卡.md",
-                              "references/cards/24-太快了临门退缩.md",
                               "references/cards/34-框架与废测.md",
                               "references/cards/35-次日消息.md",
                               "references/book/chapters/ch09.md",
@@ -1672,14 +1681,14 @@
                               "references/book/chapters/ch49-04-邻居外卖.md",
                               "references/book/chapters/ch57.md",
                               "references/book/chapters/ch61-05-对视博弈与交叉.md",
-                              "references/book/chapters/ch66-07-40岁老板.md"
+                              "references/book/chapters/ch66-07-40岁老板.md",
+                              "protocols/coaching.md"
                           ],
                    "会说":  [
                               "references/cards/01-开场卡壳.md"
                           ],
                    "是怕":  [
-                              "references/cards/01-开场卡壳.md",
-                              "references/cards/24-太快了临门退缩.md"
+                              "references/cards/01-开场卡壳.md"
                           ],
                    "怕被":  [
                               "references/cards/01-开场卡壳.md",
@@ -1746,10 +1755,8 @@
                                 "references/cards/18-约会冷场.md",
                                 "references/cards/19-她一直玩手机.md",
                                 "references/cards/20-牵手被甩开.md",
-                                "references/cards/21-转场她说要回去.md",
                                 "references/cards/22-转场后变冷.md",
                                 "references/cards/23-朋友卡.md",
-                                "references/cards/25-私密空间想走.md",
                                 "references/cards/27-养鱼投资失衡.md",
                                 "references/cards/28-买单.md",
                                 "references/cards/30-她提前任.md",
@@ -1972,7 +1979,6 @@
                               "references/cards/02-犹豫错过时机.md",
                               "references/cards/12-慢热型.md",
                               "references/cards/15-朋友圈横线.md",
-                              "references/cards/21-转场她说要回去.md",
                               "references/cards/23-朋友卡.md",
                               "modules/h_signal_system.md"
                           ],
@@ -1989,8 +1995,7 @@
                               "references/cards/02-犹豫错过时机.md"
                           ],
                    "立刻":  [
-                              "references/cards/02-犹豫错过时机.md",
-                              "references/cards/25-私密空间想走.md"
+                              "references/cards/02-犹豫错过时机.md"
                           ],
                    "刻开":  [
                               "references/cards/02-犹豫错过时机.md"
@@ -2013,6 +2018,7 @@
                    "还在":  [
                               "references/cards/02-犹豫错过时机.md",
                               "references/cards/07-加微信当天发不发.md",
+                              "references/cards/21-转场她说要回去.md",
                               "references/cards/30-她提前任.md"
                           ],
                    "在原":  [
@@ -2069,7 +2075,6 @@
                           ],
                    "她没":  [
                               "references/cards/02-犹豫错过时机.md",
-                              "references/cards/25-私密空间想走.md",
                               "references/book/chapters/ch62-01-保守女案例.md"
                           ],
                    "没走":  [
@@ -2114,6 +2119,7 @@
                               "references/cards/02-犹豫错过时机.md",
                               "references/cards/05-她说有男朋友.md",
                               "references/cards/09-只回嗯哦哈哈.md",
+                              "references/cards/25-私密空间想走.md",
                               "references/cards/28-买单.md",
                               "references/book/chapters/ch18.md",
                               "references/book/chapters/ch33-01-松弛感原理.md",
@@ -2213,13 +2219,13 @@
                               "references/cards/02-犹豫错过时机.md",
                               "references/cards/21-转场她说要回去.md",
                               "references/book/chapters/ch56.md",
-                              "protocols/feedback.md"
+                              "protocols/feedback.md",
+                              "protocols/user-guide.md"
                           ],
                    "一个":  [
                               "references/cards/02-犹豫错过时机.md",
                               "references/cards/21-转场她说要回去.md",
                               "references/cards/22-转场后变冷.md",
-                              "references/cards/24-太快了临门退缩.md",
                               "references/cards/32-展示面.md",
                               "references/cards/36-短窗口约会.md",
                               "references/cards/37-交通工具场景.md",
@@ -2374,6 +2380,7 @@
                               "references/cards/12-慢热型.md",
                               "references/cards/14-被删.md",
                               "references/cards/20-牵手被甩开.md",
+                              "references/cards/24-太快了临门退缩.md",
                               "references/book/chapters/ch11.md",
                               "references/book/chapters/ch13.md",
                               "references/book/chapters/ch40-03-案例-社交圈基础.md",
@@ -2523,7 +2530,6 @@
                    "防御":  [
                               "references/cards/03-被当销售.md",
                               "references/cards/11-不随便见网友.md",
-                              "references/cards/24-太快了临门退缩.md",
                               "references/cards/37-交通工具场景.md",
                               "references/book/chapters/ch44-07-少妇离异.md",
                               "references/book/chapters/ch62-01-保守女案例.md"
@@ -2629,7 +2635,6 @@
                    "自己":  [
                               "references/cards/04-被拒绝丢脸.md",
                               "references/cards/11-不随便见网友.md",
-                              "references/cards/24-太快了临门退缩.md",
                               "references/cards/27-养鱼投资失衡.md",
                               "references/cards/33-外卖异地.md",
                               "references/cards/36-短窗口约会.md",
@@ -2654,7 +2659,8 @@
                               "references/book/chapters/ch64-06-艺术留学生实录.md",
                               "references/book/chapters/ch64.md",
                               "references/book/chapters/ch65.md",
-                              "references/book/chapters/ch70.md"
+                              "references/book/chapters/ch70.md",
+                              "protocols/training.md"
                           ],
                    "己很":  [
                               "references/cards/04-被拒绝丢脸.md"
@@ -2790,6 +2796,7 @@
                               "references/book/chapters/ch63-01-引言与主线.md",
                               "references/book/chapters/ch68.md",
                               "references/book/chapters/ch69.md",
+                              "protocols/coaching.md",
                               "protocols/routing-table.md"
                           ],
                    "一天":  [
@@ -2984,7 +2991,6 @@
                               "references/cards/05-她说有男朋友.md",
                               "references/cards/07-加微信当天发不发.md",
                               "references/cards/20-牵手被甩开.md",
-                              "references/cards/21-转场她说要回去.md",
                               "references/cards/23-朋友卡.md",
                               "references/cards/32-展示面.md",
                               "references/cards/36-短窗口约会.md",
@@ -3048,7 +3054,6 @@
                    "尊重":  [
                               "references/cards/05-她说有男朋友.md",
                               "references/cards/19-她一直玩手机.md",
-                              "references/cards/25-私密空间想走.md",
                               "references/book/chapters/ch13.md"
                           ],
                    "走人":  [
@@ -3067,7 +3072,6 @@
                               "references/cards/16-网聊废测.md",
                               "references/cards/19-她一直玩手机.md",
                               "references/cards/21-转场她说要回去.md",
-                              "references/cards/25-私密空间想走.md",
                               "references/cards/28-买单.md",
                               "references/cards/30-她提前任.md",
                               "references/cards/34-框架与废测.md",
@@ -3107,7 +3111,6 @@
                               "references/cards/12-慢热型.md",
                               "references/cards/19-她一直玩手机.md",
                               "references/cards/23-朋友卡.md",
-                              "references/cards/25-私密空间想走.md",
                               "references/cards/28-买单.md",
                               "references/cards/30-她提前任.md",
                               "references/cards/39-渠道与资源.md",
@@ -3346,7 +3349,8 @@
                               "references/book/chapters/ch52.md"
                           ],
                    "是真":  [
-                              "references/cards/06-闺蜜在场.md"
+                              "references/cards/06-闺蜜在场.md",
+                              "references/cards/25-私密空间想走.md"
                           ],
                    "真拒":  [
                               "references/cards/06-闺蜜在场.md",
@@ -3437,6 +3441,7 @@
                    "还是":  [
                               "references/cards/07-加微信当天发不发.md",
                               "references/cards/23-朋友卡.md",
+                              "references/cards/25-私密空间想走.md",
                               "references/cards/39-渠道与资源.md",
                               "references/cards/46-婚内与已婚情境.md",
                               "references/cards/47-节奏校准.md",
@@ -3473,7 +3478,6 @@
                    "显得":  [
                               "references/cards/07-加微信当天发不发.md",
                               "references/cards/11-不随便见网友.md",
-                              "references/cards/24-太快了临门退缩.md",
                               "references/book/chapters/ch35-04-遂宁妹自然搭讪.md"
                           ],
                    "得急":  [
@@ -3622,20 +3626,19 @@
                               "references/book/chapters/ch56.md",
                               "references/book/chapters/ch60.md",
                               "references/book/chapters/ch62-02-闺蜜双人game.md",
-                              "modules/p_techniques.md"
+                              "modules/p_techniques.md",
+                              "protocols/user-guide.md"
                           ],
                    "对你":  [
                               "references/cards/07-加微信当天发不发.md",
                               "references/cards/12-慢热型.md",
                               "references/cards/15-朋友圈横线.md",
-                              "references/cards/21-转场她说要回去.md",
                               "references/cards/23-朋友卡.md",
                               "references/book/chapters/ch27.md",
                               "references/book/chapters/ch37-01-舒适感vs吸引力.md"
                           ],
                    "你没":  [
                               "references/cards/07-加微信当天发不发.md",
-                              "references/cards/21-转场她说要回去.md",
                               "references/cards/23-朋友卡.md",
                               "references/book/chapters/ch05.md"
                           ],
@@ -3698,6 +3701,7 @@
                           ],
                    "处理":  [
                               "references/cards/07-加微信当天发不发.md",
+                              "references/cards/24-太快了临门退缩.md",
                               "references/cards/41-搭讪前准备与心态.md",
                               "references/cards/46-婚内与已婚情境.md",
                               "references/book/chapters/ch29.md",
@@ -3742,7 +3746,8 @@
                               "references/cards/08-已读不回.md"
                           ],
                    "没动":  [
-                              "references/cards/08-已读不回.md"
+                              "references/cards/08-已读不回.md",
+                              "references/cards/21-转场她说要回去.md"
                           ],
                    "动静":  [
                               "references/cards/08-已读不回.md"
@@ -3797,6 +3802,7 @@
                               "references/cards/14-被删.md",
                               "references/cards/15-朋友圈横线.md",
                               "references/cards/16-网聊废测.md",
+                              "references/cards/21-转场她说要回去.md",
                               "references/cards/36-短窗口约会.md",
                               "references/book/chapters/ch21.md",
                               "references/book/chapters/ch40-03-案例-社交圈基础.md",
@@ -3810,6 +3816,7 @@
                               "references/cards/14-被删.md",
                               "references/cards/15-朋友圈横线.md",
                               "references/cards/19-她一直玩手机.md",
+                              "references/cards/21-转场她说要回去.md",
                               "references/cards/35-次日消息.md",
                               "references/cards/41-搭讪前准备与心态.md",
                               "references/book/chapters/ch20.md",
@@ -3857,7 +3864,9 @@
                               "references/book/chapters/ch62-03-问答与收尾.md",
                               "references/book/chapters/ch63-02-月入4000捞女.md",
                               "references/book/chapters/ch66-02-49岁大叔.md",
-                              "protocols/session-boot.md"
+                              "protocols/session-boot.md",
+                              "protocols/training.md",
+                              "protocols/user-guide.md"
                           ],
                    "始想":  [
                               "references/cards/08-已读不回.md"
@@ -4078,7 +4087,8 @@
                               "references/book/chapters/ch69.md",
                               "references/book/chapters/ch70.md",
                               "modules/j_chat_analysis.md",
-                              "protocols/edit-mode.md"
+                              "protocols/edit-mode.md",
+                              "protocols/user-guide.md"
                           ],
                    "么都":  [
                               "references/cards/08-已读不回.md",
@@ -4149,6 +4159,7 @@
                           ],
                    "但不":  [
                               "references/cards/08-已读不回.md",
+                              "references/cards/25-私密空间想走.md",
                               "references/cards/47-节奏校准.md",
                               "references/book/chapters/ch66-07-40岁老板.md"
                           ],
@@ -4397,7 +4408,8 @@
                               "references/book/chapters/ch57.md",
                               "references/book/chapters/ch58.md",
                               "references/book/chapters/ch64-01-总览.md",
-                              "references/book/chapters/ch69.md"
+                              "references/book/chapters/ch69.md",
+                              "protocols/user-guide.md"
                           ],
                    "道聊":  [
                               "references/cards/09-只回嗯哦哈哈.md"
@@ -4682,6 +4694,7 @@
                           ],
                    "按":  [
                              "references/cards/10-聊得热约不出来.md",
+                             "references/cards/21-转场她说要回去.md",
                              "references/book/chapters/ch43.md"
                          ],
                    "人是":  [
@@ -4773,7 +4786,6 @@
                           ],
                    "随便":  [
                               "references/cards/11-不随便见网友.md",
-                              "references/cards/24-太快了临门退缩.md",
                               "references/cards/35-次日消息.md",
                               "references/book/chapters/ch33-01-松弛感原理.md",
                               "references/book/chapters/ch44-05-装逼高冷与长沙富家女.md",
@@ -4846,7 +4858,6 @@
                               "references/cards/11-不随便见网友.md",
                               "references/cards/14-被删.md",
                               "references/cards/20-牵手被甩开.md",
-                              "references/cards/24-太快了临门退缩.md",
                               "references/cards/41-搭讪前准备与心态.md",
                               "references/cards/43-信息不足先反问.md",
                               "references/book/chapters/ch26.md",
@@ -4858,7 +4869,6 @@
                    "不想":  [
                               "references/cards/11-不随便见网友.md",
                               "references/cards/20-牵手被甩开.md",
-                              "references/cards/21-转场她说要回去.md",
                               "references/cards/23-朋友卡.md",
                               "references/cards/24-太快了临门退缩.md",
                               "references/cards/25-私密空间想走.md",
@@ -4882,7 +4892,6 @@
                               "references/cards/16-网聊废测.md",
                               "references/cards/22-转场后变冷.md",
                               "references/cards/24-太快了临门退缩.md",
-                              "references/cards/25-私密空间想走.md",
                               "references/cards/31-女生类型怎么追.md"
                           ],
                    "感不":  [
@@ -4943,31 +4952,29 @@
                                 "references/cards/11-不随便见网友.md",
                                 "references/cards/14-被删.md",
                                 "references/cards/22-转场后变冷.md",
-                                "references/cards/24-太快了临门退缩.md",
                                 "references/book/chapters/ch65.md"
                             ],
                    "模式":  [
                               "references/cards/11-不随便见网友.md",
                               "references/cards/22-转场后变冷.md",
-                              "references/cards/24-太快了临门退缩.md",
                               "references/book/chapters/ch66-01-总览.md",
                               "modules/n_mikey_persona.md"
                           ],
                    "式四":  [
                               "references/cards/11-不随便见网友.md",
-                              "references/cards/22-转场后变冷.md",
-                              "references/cards/24-太快了临门退缩.md"
+                              "references/cards/22-转场后变冷.md"
                           ],
                    "明确":  [
                               "references/cards/11-不随便见网友.md",
                               "references/cards/20-牵手被甩开.md",
-                              "references/cards/24-太快了临门退缩.md",
+                              "references/cards/21-转场她说要回去.md",
                               "references/cards/36-短窗口约会.md",
                               "references/book/chapters/ch40-03-案例-社交圈基础.md",
                               "protocols/impolite.md"
                           ],
                    "确说":  [
-                              "references/cards/11-不随便见网友.md"
+                              "references/cards/11-不随便见网友.md",
+                              "references/cards/21-转场她说要回去.md"
                           ],
                    "不见":  [
                               "references/cards/11-不随便见网友.md",
@@ -5007,6 +5014,7 @@
                    "推进":  [
                               "references/cards/12-慢热型.md",
                               "references/cards/15-朋友圈横线.md",
+                              "references/cards/25-私密空间想走.md",
                               "references/cards/27-养鱼投资失衡.md",
                               "references/cards/28-买单.md",
                               "references/cards/42-五项社交基础.md",
@@ -5103,7 +5111,6 @@
                               "references/cards/12-慢热型.md",
                               "references/cards/19-她一直玩手机.md",
                               "references/cards/23-朋友卡.md",
-                              "references/cards/25-私密空间想走.md",
                               "references/book/chapters/ch11.md",
                               "references/book/chapters/ch21.md",
                               "references/book/chapters/ch38.md",
@@ -5332,7 +5339,8 @@
                           ],
                    "做什":  [
                               "references/cards/13-聊天没话题.md",
-                              "references/cards/17-第一次约会紧张.md"
+                              "references/cards/17-第一次约会紧张.md",
+                              "protocols/user-guide.md"
                           ],
                    "么的":  [
                               "references/cards/13-聊天没话题.md"
@@ -5570,6 +5578,7 @@
                           ],
                    "可能":  [
                               "references/cards/14-被删.md",
+                              "references/cards/24-太快了临门退缩.md",
                               "references/book/chapters/ch16.md",
                               "references/book/chapters/ch55.md"
                           ],
@@ -5669,8 +5678,7 @@
                               "references/cards/14-被删.md"
                           ],
                    "你越":  [
-                              "references/cards/14-被删.md",
-                              "references/cards/25-私密空间想走.md"
+                              "references/cards/14-被删.md"
                           ],
                    "越界":  [
                               "references/cards/14-被删.md"
@@ -5685,7 +5693,8 @@
                               "references/book/chapters/ch43.md"
                           ],
                    "先停":  [
-                              "references/cards/14-被删.md"
+                              "references/cards/14-被删.md",
+                              "references/cards/24-太快了临门退缩.md"
                           ],
                    "要再":  [
                               "references/cards/14-被删.md"
@@ -5748,7 +5757,6 @@
                           ],
                    "有一":  [
                               "references/cards/15-朋友圈横线.md",
-                              "references/cards/24-太快了临门退缩.md",
                               "references/cards/33-外卖异地.md",
                               "references/cards/36-短窗口约会.md",
                               "references/cards/43-信息不足先反问.md",
@@ -5813,7 +5821,8 @@
                               "references/cards/15-朋友圈横线.md"
                           ],
                    "针对":  [
-                              "references/cards/15-朋友圈横线.md"
+                              "references/cards/15-朋友圈横线.md",
+                              "protocols/coaching.md"
                           ],
                    "刚加":  [
                               "references/cards/15-朋友圈横线.md",
@@ -6011,6 +6020,7 @@
                           ],
                    "不需":  [
                               "references/cards/16-网聊废测.md",
+                              "references/cards/25-私密空间想走.md",
                               "references/book/chapters/ch02.md",
                               "references/book/chapters/ch07.md",
                               "references/book/chapters/ch18.md",
@@ -6026,6 +6036,7 @@
                    "解释":  [
                               "references/cards/16-网聊废测.md",
                               "references/cards/19-她一直玩手机.md",
+                              "references/cards/21-转场她说要回去.md",
                               "references/cards/34-框架与废测.md",
                               "references/book/chapters/ch08.md"
                           ],
@@ -6060,6 +6071,7 @@
                           ],
                    "确认":  [
                               "references/cards/16-网聊废测.md",
+                              "references/cards/24-太快了临门退缩.md",
                               "references/cards/25-私密空间想走.md"
                           ],
                    "认你":  [
@@ -6090,7 +6102,8 @@
                               "references/book/chapters/ch53.md",
                               "references/book/chapters/ch60-02-假兴趣女案例.md",
                               "references/book/chapters/ch62-01-保守女案例.md",
-                              "modules/n_mikey_persona.md"
+                              "modules/n_mikey_persona.md",
+                              "protocols/user-guide.md"
                           ],
                    "一次":  [
                               "references/cards/17-第一次约会紧张.md",
@@ -6105,7 +6118,8 @@
                               "references/book/chapters/ch52.md",
                               "references/book/chapters/ch65.md",
                               "protocols/feedback.md",
-                              "protocols/gate-scan.md"
+                              "protocols/gate-scan.md",
+                              "protocols/user-guide.md"
                           ],
                    "次约":  [
                               "references/cards/17-第一次约会紧张.md",
@@ -6380,6 +6394,7 @@
                           ],
                    "都不":  [
                               "references/cards/18-约会冷场.md",
+                              "references/cards/21-转场她说要回去.md",
                               "references/cards/31-女生类型怎么追.md",
                               "references/book/chapters/ch61-05-对视博弈与交叉.md"
                           ],
@@ -6555,7 +6570,8 @@
                               "references/cards/19-她一直玩手机.md"
                           ],
                    "回消":  [
-                              "references/cards/19-她一直玩手机.md"
+                              "references/cards/19-她一直玩手机.md",
+                              "references/cards/21-转场她说要回去.md"
                           ],
                    "你晾":  [
                               "references/cards/19-她一直玩手机.md"
@@ -6577,7 +6593,6 @@
                           ],
                    "不尊":  [
                               "references/cards/19-她一直玩手机.md",
-                              "references/cards/25-私密空间想走.md",
                               "references/book/chapters/ch13.md"
                           ],
                    "续玩":  [
@@ -7061,8 +7076,7 @@
                               "references/cards/20-牵手被甩开.md"
                           ],
                    "确拒":  [
-                              "references/cards/20-牵手被甩开.md",
-                              "references/cards/24-太快了临门退缩.md"
+                              "references/cards/20-牵手被甩开.md"
                           ],
                    "她退":  [
                               "references/cards/20-牵手被甩开.md"
@@ -7148,6 +7162,85 @@
                    "次吧":  [
                               "references/cards/21-转场她说要回去.md"
                           ],
+                   "她明":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "要走":  [
+                              "references/cards/21-转场她说要回去.md",
+                              "references/book/chapters/ch62-03-问答与收尾.md"
+                          ],
+                   "不方":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "方便":  [
+                              "references/cards/21-转场她说要回去.md",
+                              "references/book/chapters/ch68.md"
+                          ],
+                   "stop":  [
+                                "references/cards/21-转场她说要回去.md",
+                                "protocols/gate-scan.md",
+                                "protocols/stop.md"
+                            ],
+                   "收束":  [
+                              "references/cards/21-转场她说要回去.md",
+                              "references/book/chapters/ch33-03-核心技法与收束.md",
+                              "references/book/chapters/ch66-09-学员故事八与七条金线.md",
+                              "references/book/chapters/ch70.md",
+                              "protocols/stop.md"
+                          ],
+                   "不把":  [
+                              "references/cards/21-转场她说要回去.md",
+                              "references/cards/44-长期关系经营.md",
+                              "references/book/chapters/ch55.md"
+                          ],
+                   "把它":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "它解":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "释成":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "成测":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "试或":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "或拉":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "拉扯":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "体没":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "在回":  [
+                              "references/cards/21-转场她说要回去.md",
+                              "references/cards/26-关系降温.md",
+                              "references/book/chapters/ch46.md"
+                          ],
+                   "息都":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "是继":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "续邀":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "约的":  [
+                              "references/cards/21-转场她说要回去.md",
+                              "references/cards/28-买单.md"
+                          ],
+                   "的许":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
+                   "许可":  [
+                              "references/cards/21-转场她说要回去.md"
+                          ],
                    "有事":  [
                               "references/cards/21-转场她说要回去.md",
                               "references/cards/29-被放鸽子.md",
@@ -7198,63 +7291,6 @@
                    "到点":  [
                               "references/cards/21-转场她说要回去.md"
                           ],
-                   "q43":  [
-                               "references/cards/21-转场她说要回去.md"
-                           ],
-                   "想继":  [
-                              "references/cards/21-转场她说要回去.md"
-                          ],
-                   "前面":  [
-                              "references/cards/21-转场她说要回去.md",
-                              "references/book/chapters/ch65.md"
-                          ],
-                   "面氛":  [
-                              "references/cards/21-转场她说要回去.md"
-                          ],
-                   "氛围":  [
-                              "references/cards/21-转场她说要回去.md",
-                              "references/cards/22-转场后变冷.md",
-                              "references/book/chapters/ch16.md",
-                              "references/book/chapters/ch41.md",
-                              "references/book/chapters/ch44-03-保守女.md"
-                          ],
-                   "围没":  [
-                              "references/cards/21-转场她说要回去.md"
-                          ],
-                   "没做":  [
-                              "references/cards/21-转场她说要回去.md"
-                          ],
-                   "做够":  [
-                              "references/cards/21-转场她说要回去.md"
-                          ],
-                   "想多":  [
-                              "references/cards/21-转场她说要回去.md"
-                          ],
-                   "多待":  [
-                              "references/cards/21-转场她说要回去.md"
-                          ],
-                   "待一":  [
-                              "references/cards/21-转场她说要回去.md"
-                          ],
-                   "一会":  [
-                              "references/cards/21-转场她说要回去.md"
-                          ],
-                   "会儿":  [
-                              "references/cards/21-转场她说要回去.md"
-                          ],
-                   "的感":  [
-                              "references/cards/21-转场她说要回去.md"
-                          ],
-                   "感觉":  [
-                              "references/cards/21-转场她说要回去.md",
-                              "references/book/chapters/ch13.md",
-                              "references/book/chapters/ch16.md",
-                              "references/book/chapters/ch32.md",
-                              "references/book/chapters/ch36.md"
-                          ],
-                   "拉扯":  [
-                              "references/cards/21-转场她说要回去.md"
-                          ],
                    "22":  [
                               "references/cards/22-转场后变冷.md"
                           ],
@@ -7284,6 +7320,12 @@
                           ],
                    "后氛":  [
                               "references/cards/22-转场后变冷.md"
+                          ],
+                   "氛围":  [
+                              "references/cards/22-转场后变冷.md",
+                              "references/book/chapters/ch16.md",
+                              "references/book/chapters/ch41.md",
+                              "references/book/chapters/ch44-03-保守女.md"
                           ],
                    "围突":  [
                               "references/cards/22-转场后变冷.md"
@@ -7409,8 +7451,7 @@
                               "references/cards/22-转场后变冷.md"
                           ],
                    "环境":  [
-                              "references/cards/22-转场后变冷.md",
-                              "references/cards/24-太快了临门退缩.md"
+                              "references/cards/22-转场后变冷.md"
                           ],
                    "境让":  [
                               "references/cards/22-转场后变冷.md"
@@ -7682,7 +7723,8 @@
                               "references/book/chapters/ch27.md",
                               "references/book/chapters/ch30.md",
                               "references/book/chapters/ch43.md",
-                              "references/book/chapters/ch54.md"
+                              "references/book/chapters/ch54.md",
+                              "protocols/user-guide.md"
                           ],
                    "然说":  [
                               "references/cards/24-太快了临门退缩.md",
@@ -7699,55 +7741,139 @@
                               "references/cards/24-太快了临门退缩.md",
                               "references/cards/27-养鱼投资失衡.md"
                           ],
+                   "按暂":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "暂停":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "停处":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "停当":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "当前":  [
+                              "references/cards/24-太快了临门退缩.md",
+                              "references/cards/25-私密空间想走.md",
+                              "references/book/chapters/ch39-02-马术富家女.md",
+                              "references/book/chapters/ch40-03-案例-社交圈基础.md",
+                              "references/book/chapters/ch40-04-案例-街头即时约会.md",
+                              "references/book/chapters/ch40-05-案例-街头拦停收尾.md",
+                              "references/book/chapters/ch61-04-深圳街头男女框架.md",
+                              "references/book/chapters/ch66-09-学员故事八与七条金线.md",
+                              "protocols/anti-decay.md",
+                              "protocols/precheck.md",
+                              "protocols/session-state.md"
+                          ],
+                   "前亲":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "亲密":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "密升":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "升级":  [
+                              "references/cards/24-太快了临门退缩.md",
+                              "references/cards/27-养鱼投资失衡.md",
+                              "references/book/chapters/ch21.md",
+                              "references/book/chapters/ch41.md",
+                              "references/book/chapters/ch62-03-问答与收尾.md"
+                          ],
+                   "不替":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "替她":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "她断":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "断定":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "其实":  [
+                              "references/cards/24-太快了临门退缩.md",
+                              "references/book/chapters/ch26.md"
+                          ],
+                   "实想":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
                    "想要":  [
                               "references/cards/24-太快了临门退缩.md",
                               "references/book/chapters/ch24.md",
                               "references/book/chapters/ch30.md",
                               "references/book/chapters/ch60-01-总览.md"
                           ],
-                   "怕自":  [
+                   "它可":  [
                               "references/cards/24-太快了临门退缩.md"
                           ],
-                   "己显":  [
+                   "能包":  [
                               "references/cards/24-太快了临门退缩.md"
                           ],
-                   "得随":  [
-                              "references/cards/24-太快了临门退缩.md"
-                          ],
-                   "ch45":  [
-                                "references/cards/24-太快了临门退缩.md",
-                                "references/book/chapters/ch45.md"
-                            ],
-                   "ch46":  [
-                                "references/cards/24-太快了临门退缩.md",
-                                "references/book/chapters/ch46.md"
-                            ],
-                   "信任":  [
-                              "references/cards/24-太快了临门退缩.md"
-                          ],
-                   "控制":  [
+                   "包含":  [
                               "references/cards/24-太快了临门退缩.md",
-                              "references/book/chapters/ch23.md",
-                              "references/book/chapters/ch24.md",
-                              "references/book/chapters/ch36-01-强行为线索总论.md",
-                              "references/book/chapters/ch49-05-夜店外卖.md"
+                              "references/book/chapters/ch67.md"
                           ],
-                   "制感":  [
+                   "含紧":  [
                               "references/cards/24-太快了临门退缩.md"
                           ],
-                   "感有":  [
+                   "足或":  [
                               "references/cards/24-太快了临门退缩.md"
                           ],
-                   "个没":  [
+                   "或拒":  [
                               "references/cards/24-太快了临门退缩.md"
                           ],
-                   "没到":  [
+                   "无法":  [
                               "references/cards/24-太快了临门退缩.md",
-                              "references/book/chapters/ch61-01-总览.md"
+                              "references/book/chapters/ch09.md",
+                              "references/book/chapters/ch16.md",
+                              "references/book/chapters/ch40-01-阴阳理论.md"
                           ],
-                   "到位":  [
+                   "法确":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "认时":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "时不":  [
                               "references/cards/24-太快了临门退缩.md",
-                              "references/book/chapters/ch59.md"
+                              "references/cards/29-被放鸽子.md"
+                          ],
+                   "不升":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "只作":  [
+                              "references/cards/24-太快了临门退缩.md",
+                              "references/book/chapters/ch33.md",
+                              "references/book/chapters/ch35.md",
+                              "references/book/chapters/ch36.md",
+                              "references/book/chapters/ch37.md",
+                              "references/book/chapters/ch39.md",
+                              "references/book/chapters/ch40.md",
+                              "references/book/chapters/ch44.md",
+                              "references/book/chapters/ch49.md",
+                              "references/book/chapters/ch60.md",
+                              "references/book/chapters/ch61.md",
+                              "references/book/chapters/ch62.md",
+                              "references/book/chapters/ch63.md",
+                              "references/book/chapters/ch64.md",
+                              "references/book/chapters/ch66.md"
+                          ],
+                   "作历":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "历史":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "史概":  [
+                              "references/cards/24-太快了临门退缩.md"
+                          ],
+                   "概念":  [
+                              "references/cards/24-太快了临门退缩.md",
+                              "references/book/chapters/ch67.md"
                           ],
                    "25":  [
                               "references/cards/25-私密空间想走.md",
@@ -7785,16 +7911,62 @@
                    "家里":  [
                               "references/cards/25-私密空间想走.md"
                           ],
-                   "真不":  [
+                   "说想":  [
                               "references/cards/25-私密空间想走.md"
                           ],
-                   "不舒":  [
+                   "停":  [
+                             "references/cards/25-私密空间想走.md"
+                         ],
+                   "立即":  [
                               "references/cards/25-私密空间想走.md"
                           ],
-                   "舒服":  [
+                   "即停":  [
+                              "references/cards/25-私密空间想走.md"
+                          ],
+                   "停止":  [
                               "references/cards/25-私密空间想走.md",
-                              "references/book/chapters/ch37-01-舒适感vs吸引力.md",
-                              "references/book/chapters/ch37.md"
+                              "references/book/chapters/ch43.md",
+                              "protocols/stop.md"
+                          ],
+                   "止当":  [
+                              "references/cards/25-私密空间想走.md"
+                          ],
+                   "前推":  [
+                              "references/cards/25-私密空间想走.md",
+                              "references/book/chapters/ch54.md"
+                          ],
+                   "不分":  [
+                              "references/cards/25-私密空间想走.md"
+                          ],
+                   "分析":  [
+                              "references/cards/25-私密空间想走.md",
+                              "modules/g_analysis_framework.md",
+                              "modules/j_chat_analysis.md",
+                              "protocols/output-modes.md",
+                              "protocols/verdict.md"
+                          ],
+                   "析她":  [
+                              "references/cards/25-私密空间想走.md"
+                          ],
+                   "她是":  [
+                              "references/cards/25-私密空间想走.md",
+                              "references/book/chapters/ch03.md",
+                              "references/book/chapters/ch45.md"
+                          ],
+                   "真走":  [
+                              "references/cards/25-私密空间想走.md"
+                          ],
+                   "走还":  [
+                              "references/cards/25-私密空间想走.md"
+                          ],
+                   "是矜":  [
+                              "references/cards/25-私密空间想走.md"
+                          ],
+                   "矜持":  [
+                              "references/cards/25-私密空间想走.md"
+                          ],
+                   "要她":  [
+                              "references/cards/25-私密空间想走.md"
                           ],
                    "她起":  [
                               "references/cards/25-私密空间想走.md"
@@ -7805,53 +7977,85 @@
                    "拿包":  [
                               "references/cards/25-私密空间想走.md"
                           ],
+                   "包或":  [
+                              "references/cards/25-私密空间想走.md",
+                              "references/cards/28-买单.md"
+                          ],
+                   "或语":  [
+                              "references/cards/25-私密空间想走.md"
+                          ],
                    "气严":  [
                               "references/cards/25-私密空间想走.md"
                           ],
-                   "刻停":  [
+                   "肃才":  [
                               "references/cards/25-私密空间想走.md"
                           ],
-                   "q48":  [
-                               "references/cards/25-私密空间想走.md"
-                           ],
+                   "才算":  [
+                              "references/cards/25-私密空间想走.md"
+                          ],
+                   "算数":  [
+                              "references/cards/25-私密空间想走.md"
+                          ],
                    "要确":  [
                               "references/cards/25-私密空间想走.md"
                           ],
                    "认安":  [
                               "references/cards/25-私密空间想走.md"
                           ],
-                   "没起":  [
+                   "以询":  [
                               "references/cards/25-私密空间想走.md"
                           ],
-                   "是嘴":  [
+                   "询问":  [
                               "references/cards/25-私密空间想走.md"
                           ],
-                   "嘴上":  [
+                   "问并":  [
                               "references/cards/25-私密空间想走.md"
                           ],
-                   "上退":  [
+                   "并提":  [
                               "references/cards/25-私密空间想走.md"
                           ],
-                   "给安":  [
+                   "提供":  [
+                              "references/cards/25-私密空间想走.md",
+                              "references/cards/46-婚内与已婚情境.md",
+                              "references/book/chapters/ch20.md",
+                              "references/book/chapters/ch44-04-A9富婆.md",
+                              "protocols/coaching.md"
+                          ],
+                   "供离":  [
+                              "references/cards/25-私密空间想走.md"
+                          ],
+                   "离开":  [
+                              "references/cards/25-私密空间想走.md",
+                              "references/book/chapters/ch13.md"
+                          ],
+                   "开选":  [
+                              "references/cards/25-私密空间想走.md"
+                          ],
+                   "选项":  [
                               "references/cards/25-私密空间想走.md"
                           ],
                    "不逼":  [
                               "references/cards/25-私密空间想走.md"
                           ],
-                   "试边":  [
+                   "逼近":  [
                               "references/cards/25-私密空间想走.md"
                           ],
-                   "你尊":  [
+                   "不追":  [
+                              "references/cards/25-私密空间想走.md",
+                              "references/book/chapters/ch24.md",
+                              "references/book/chapters/ch44-06-富家女放鸽子与破防.md"
+                          ],
+                   "追问":  [
+                              "references/cards/25-私密空间想走.md",
+                              "references/cards/30-她提前任.md"
+                          ],
+                   "问理":  [
                               "references/cards/25-私密空间想走.md"
                           ],
-                   "尊不":  [
-                              "references/cards/25-私密空间想走.md"
-                          ],
-                   "重她":  [
-                              "references/cards/25-私密空间想走.md"
-                          ],
-                   "越尊":  [
-                              "references/cards/25-私密空间想走.md"
+                   "理由":  [
+                              "references/cards/25-私密空间想走.md",
+                              "references/book/chapters/ch42.md",
+                              "references/book/chapters/ch46.md"
                           ],
                    "26":  [
                               "references/cards/26-关系降温.md"
@@ -7888,7 +8092,8 @@
                               "references/cards/44-长期关系经营.md",
                               "references/cards/45-异地关系维持.md",
                               "references/cards/46-婚内与已婚情境.md",
-                              "references/book/chapters/ch39-03-核心技法与小结.md"
+                              "references/book/chapters/ch39-03-核心技法与小结.md",
+                              "protocols/training.md"
                           ],
                    "复盘":  [
                               "references/cards/26-关系降温.md",
@@ -7907,15 +8112,13 @@
                               "references/book/chapters/ch65.md",
                               "references/book/chapters/ch66-09-学员故事八与七条金线.md",
                               "references/book/chapters/ch70.md",
-                              "modules/g_analysis_framework.md"
+                              "modules/g_analysis_framework.md",
+                              "protocols/coaching.md",
+                              "protocols/training.md"
                           ],
                    "前热":  [
                               "references/cards/26-关系降温.md",
                               "references/book/chapters/ch48.md"
-                          ],
-                   "在回":  [
-                              "references/cards/26-关系降温.md",
-                              "references/book/chapters/ch46.md"
                           ],
                    "复慢":  [
                               "references/cards/26-关系降温.md"
@@ -8224,12 +8427,6 @@
                    "好升":  [
                               "references/cards/27-养鱼投资失衡.md"
                           ],
-                   "升级":  [
-                              "references/cards/27-养鱼投资失衡.md",
-                              "references/book/chapters/ch21.md",
-                              "references/book/chapters/ch41.md",
-                              "references/book/chapters/ch62-03-问答与收尾.md"
-                          ],
                    "级关":  [
                               "references/cards/27-养鱼投资失衡.md"
                           ],
@@ -8307,9 +8504,6 @@
                               "references/cards/28-买单.md",
                               "references/book/chapters/ch38.md"
                           ],
-                   "约的":  [
-                              "references/cards/28-买单.md"
-                          ],
                    "你买":  [
                               "references/cards/28-买单.md"
                           ],
@@ -8383,9 +8577,6 @@
                    "钱包":  [
                               "references/cards/28-买单.md"
                           ],
-                   "包或":  [
-                              "references/cards/28-买单.md"
-                          ],
                    "或手":  [
                               "references/cards/28-买单.md"
                           ],
@@ -8404,9 +8595,6 @@
                               "references/cards/29-被放鸽子.md"
                           ],
                    "临时":  [
-                              "references/cards/29-被放鸽子.md"
-                          ],
-                   "时不":  [
                               "references/cards/29-被放鸽子.md"
                           ],
                    "不来":  [
@@ -8536,7 +8724,8 @@
                               "modules/b_tankman_system.md",
                               "modules/n_mikey_persona.md",
                               "protocols/feedback.md",
-                              "protocols/module-map.md"
+                              "protocols/module-map.md",
+                              "protocols/user-guide.md"
                           ],
                    "前任":  [
                               "references/cards/30-她提前任.md",
@@ -8646,9 +8835,6 @@
                               "references/cards/30-她提前任.md"
                           ],
                    "否追":  [
-                              "references/cards/30-她提前任.md"
-                          ],
-                   "追问":  [
                               "references/cards/30-她提前任.md"
                           ],
                    "装逼":  [
@@ -10208,7 +10394,8 @@
                               "references/cards/36-短窗口约会.md",
                               "references/cards/47-节奏校准.md",
                               "references/book/chapters/ch69.md",
-                              "protocols/feedback.md"
+                              "protocols/feedback.md",
+                              "protocols/training.md"
                           ],
                    "60":  [
                               "references/cards/36-短窗口约会.md",
@@ -11364,7 +11551,8 @@
                               "references/book/chapters/ch49-05-夜店外卖.md",
                               "references/book/chapters/ch57.md",
                               "references/book/chapters/ch69.md",
-                              "modules/h_signal_system.md"
+                              "modules/h_signal_system.md",
+                              "protocols/training.md"
                           ],
                    "人设":  [
                               "references/cards/40-网聊系统.md",
@@ -12394,10 +12582,6 @@
                               "references/cards/44-长期关系经营.md",
                               "references/cards/45-异地关系维持.md"
                           ],
-                   "不把":  [
-                              "references/cards/44-长期关系经营.md",
-                              "references/book/chapters/ch55.md"
-                          ],
                    "把关":  [
                               "references/cards/44-长期关系经营.md"
                           ],
@@ -12445,7 +12629,8 @@
                               "references/book/chapters/ch10.md",
                               "references/book/chapters/ch37-02-太古里十连搭.md",
                               "references/book/chapters/ch55.md",
-                              "references/book/chapters/ch58.md"
+                              "references/book/chapters/ch58.md",
+                              "protocols/coaching.md"
                           ],
                    "定约":  [
                               "references/cards/44-长期关系经营.md"
@@ -12834,11 +13019,6 @@
                    "不提":  [
                               "references/cards/46-婚内与已婚情境.md"
                           ],
-                   "提供":  [
-                              "references/cards/46-婚内与已婚情境.md",
-                              "references/book/chapters/ch20.md",
-                              "references/book/chapters/ch44-04-A9富婆.md"
-                          ],
                    "供介":  [
                               "references/cards/46-婚内与已婚情境.md"
                           ],
@@ -12965,6 +13145,7 @@
                               "modules/q_target_profile.md",
                               "modules/q_teaching_pool.md",
                               "protocols/anti-decay.md",
+                              "protocols/coaching.md",
                               "protocols/edit-mode.md",
                               "protocols/feedback.md",
                               "protocols/gate-scan.md",
@@ -12977,6 +13158,8 @@
                               "protocols/session-state.md",
                               "protocols/step2.md",
                               "protocols/stop.md",
+                              "protocols/training.md",
+                              "protocols/user-guide.md",
                               "protocols/verdict.md",
                               "protocols/workplace.md"
                           ],
@@ -13140,6 +13323,7 @@
                                  "modules/o_mikey_theory.md",
                                  "modules/p_techniques.md",
                                  "modules/workplace_hierarchy.md",
+                                 "protocols/coaching.md",
                                  "protocols/precheck.md"
                              ],
                    "别用":  [
@@ -13592,7 +13776,8 @@
                               "references/book/chapters/ch20.md",
                               "references/book/chapters/ch24.md",
                               "references/book/chapters/ch31.md",
-                              "references/book/chapters/ch44-01-总览速查.md"
+                              "references/book/chapters/ch44-01-总览速查.md",
+                              "protocols/coaching.md"
                           ],
                    "是外":  [
                               "references/book/chapters/ch01.md"
@@ -14745,10 +14930,6 @@
                               "references/book/chapters/ch03.md",
                               "references/book/chapters/ch31.md"
                           ],
-                   "她是":  [
-                              "references/book/chapters/ch03.md",
-                              "references/book/chapters/ch45.md"
-                          ],
                    "否愿":  [
                               "references/book/chapters/ch03.md"
                           ],
@@ -15182,7 +15363,8 @@
                           ],
                    "真实":  [
                               "references/book/chapters/ch05.md",
-                              "references/book/chapters/ch69.md"
+                              "references/book/chapters/ch69.md",
+                              "protocols/coaching.md"
                           ],
                    "实反":  [
                               "references/book/chapters/ch05.md"
@@ -15291,7 +15473,8 @@
                               "references/book/chapters/ch18.md"
                           ],
                    "我学":  [
-                              "references/book/chapters/ch05.md"
+                              "references/book/chapters/ch05.md",
+                              "protocols/coaching.md"
                           ],
                    "game":  [
                                 "references/book/chapters/ch05.md",
@@ -15510,7 +15693,8 @@
                               "references/book/chapters/ch07.md"
                           ],
                    "说明":  [
-                              "references/book/chapters/ch07.md"
+                              "references/book/chapters/ch07.md",
+                              "protocols/user-guide.md"
                           ],
                    "明你":  [
                               "references/book/chapters/ch07.md"
@@ -16032,11 +16216,6 @@
                               "references/book/chapters/ch09.md"
                           ],
                    "外的":  [
-                              "references/book/chapters/ch09.md",
-                              "references/book/chapters/ch16.md",
-                              "references/book/chapters/ch40-01-阴阳理论.md"
-                          ],
-                   "无法":  [
                               "references/book/chapters/ch09.md",
                               "references/book/chapters/ch16.md",
                               "references/book/chapters/ch40-01-阴阳理论.md"
@@ -16600,7 +16779,8 @@
                               "references/book/chapters/ch64-06-艺术留学生实录.md",
                               "references/book/chapters/ch64.md",
                               "references/book/chapters/ch66-06-程序员转型.md",
-                              "modules/k_display_date_sop.md"
+                              "modules/k_display_date_sop.md",
+                              "protocols/user-guide.md"
                           ],
                    "程重":  [
                               "references/book/chapters/ch12.md"
@@ -16808,9 +16988,6 @@
                    "敢离":  [
                               "references/book/chapters/ch13.md"
                           ],
-                   "离开":  [
-                              "references/book/chapters/ch13.md"
-                          ],
                    "开才":  [
                               "references/book/chapters/ch13.md"
                           ],
@@ -16844,6 +17021,7 @@
                    "要求":  [
                               "references/book/chapters/ch13.md",
                               "modules/n_mikey_persona.md",
+                              "protocols/coaching.md",
                               "protocols/edit-mode.md",
                               "protocols/impolite.md"
                           ],
@@ -16934,6 +17112,12 @@
                           ],
                    "种感":  [
                               "references/book/chapters/ch13.md"
+                          ],
+                   "感觉":  [
+                              "references/book/chapters/ch13.md",
+                              "references/book/chapters/ch16.md",
+                              "references/book/chapters/ch32.md",
+                              "references/book/chapters/ch36.md"
                           ],
                    "在关":  [
                               "references/book/chapters/ch13.md"
@@ -17083,7 +17267,8 @@
                               "references/book/chapters/ch14.md"
                           ],
                    "己是":  [
-                              "references/book/chapters/ch14.md"
+                              "references/book/chapters/ch14.md",
+                              "protocols/training.md"
                           ],
                    "知道什么是ok的":  [
                                     "references/book/chapters/ch14.md"
@@ -17896,7 +18081,8 @@
                               "references/book/chapters/ch37-02-太古里十连搭.md",
                               "references/book/chapters/ch66-03-160cm学员.md",
                               "modules/j_chat_analysis.md",
-                              "protocols/feedback.md"
+                              "protocols/feedback.md",
+                              "protocols/training.md"
                           ],
                    "录曾":  [
                               "references/book/chapters/ch19.md"
@@ -18535,6 +18721,12 @@
                               "references/book/chapters/ch23.md",
                               "references/book/chapters/ch49-05-夜店外卖.md"
                           ],
+                   "控制":  [
+                              "references/book/chapters/ch23.md",
+                              "references/book/chapters/ch24.md",
+                              "references/book/chapters/ch36-01-强行为线索总论.md",
+                              "references/book/chapters/ch49-05-夜店外卖.md"
+                          ],
                    "制聊":  [
                               "references/book/chapters/ch23.md"
                           ],
@@ -18720,10 +18912,6 @@
                    "给情":  [
                               "references/book/chapters/ch24.md"
                           ],
-                   "不追":  [
-                              "references/book/chapters/ch24.md",
-                              "references/book/chapters/ch44-06-富家女放鸽子与破防.md"
-                          ],
                    "追结":  [
                               "references/book/chapters/ch24.md"
                           ],
@@ -18830,7 +19018,8 @@
                               "references/book/chapters/ch37-02-太古里十连搭.md",
                               "references/book/chapters/ch44.md",
                               "references/book/chapters/ch64-04-街边到酒店.md",
-                              "references/book/chapters/ch66-05-温森蜕变.md"
+                              "references/book/chapters/ch66-05-温森蜕变.md",
+                              "protocols/coaching.md"
                           ],
                    "各类":  [
                               "references/book/chapters/ch25.md"
@@ -18928,7 +19117,8 @@
                               "references/book/chapters/ch25.md"
                           ],
                    "你能":  [
-                              "references/book/chapters/ch25.md"
+                              "references/book/chapters/ch25.md",
+                              "protocols/user-guide.md"
                           ],
                    "能走":  [
                               "references/book/chapters/ch25.md"
@@ -19090,9 +19280,6 @@
                               "references/book/chapters/ch26.md"
                           ],
                    "话其":  [
-                              "references/book/chapters/ch26.md"
-                          ],
-                   "其实":  [
                               "references/book/chapters/ch26.md"
                           ],
                    "实很":  [
@@ -19275,6 +19462,7 @@
                               "references/book/chapters/ch65.md",
                               "references/book/chapters/ch66-01-总览.md",
                               "protocols/anti-decay.md",
+                              "protocols/coaching.md",
                               "protocols/edit-mode.md",
                               "protocols/feedback.md",
                               "protocols/impolite.md",
@@ -19423,7 +19611,8 @@
                           ],
                    "秒内":  [
                               "references/book/chapters/ch28.md",
-                              "references/book/chapters/ch31.md"
+                              "references/book/chapters/ch31.md",
+                              "protocols/user-guide.md"
                           ],
                    "内启":  [
                               "references/book/chapters/ch28.md"
@@ -19731,7 +19920,9 @@
                    "新手":  [
                               "references/book/chapters/ch30.md",
                               "references/book/chapters/ch33.md",
-                              "references/book/chapters/ch69.md"
+                              "references/book/chapters/ch69.md",
+                              "protocols/training.md",
+                              "protocols/user-guide.md"
                           ],
                    "手无":  [
                               "references/book/chapters/ch30.md"
@@ -19747,6 +19938,7 @@
                               "references/book/chapters/ch33-03-核心技法与收束.md",
                               "references/book/chapters/ch48.md",
                               "protocols/anti-decay.md",
+                              "protocols/coaching.md",
                               "protocols/edit-mode.md",
                               "protocols/feedback.md",
                               "protocols/impolite.md",
@@ -19756,6 +19948,7 @@
                               "protocols/routing-table.md",
                               "protocols/step2.md",
                               "protocols/stop.md",
+                              "protocols/training.md",
                               "protocols/workplace.md"
                           ],
                    "行手":  [
@@ -20974,12 +21167,6 @@
                               "references/book/chapters/ch62-03-问答与收尾.md",
                               "references/book/chapters/ch66-09-学员故事八与七条金线.md"
                           ],
-                   "收束":  [
-                              "references/book/chapters/ch33-03-核心技法与收束.md",
-                              "references/book/chapters/ch66-09-学员故事八与七条金线.md",
-                              "references/book/chapters/ch70.md",
-                              "protocols/stop.md"
-                          ],
                    "法逐":  [
                               "references/book/chapters/ch33-03-核心技法与收束.md",
                               "references/book/chapters/ch39-03-核心技法与小结.md"
@@ -21021,7 +21208,8 @@
                               "references/book/chapters/ch66-05-温森蜕变.md",
                               "references/book/chapters/ch66-06-程序员转型.md",
                               "references/book/chapters/ch66-07-40岁老板.md",
-                              "references/book/chapters/ch66-08-学员故事七.md"
+                              "references/book/chapters/ch66-08-学员故事七.md",
+                              "protocols/coaching.md"
                           ],
                    "解与":  [
                               "references/book/chapters/ch33-03-核心技法与收束.md",
@@ -21068,7 +21256,8 @@
                               "references/book/chapters/ch33-03-核心技法与收束.md"
                           ],
                    "可执":  [
-                              "references/book/chapters/ch33-03-核心技法与收束.md"
+                              "references/book/chapters/ch33-03-核心技法与收束.md",
+                              "protocols/training.md"
                           ],
                    "行清":  [
                               "references/book/chapters/ch33-03-核心技法与收束.md"
@@ -21149,7 +21338,8 @@
                               "references/book/chapters/ch64-06-艺术留学生实录.md",
                               "references/book/chapters/ch64.md",
                               "references/book/chapters/ch69.md",
-                              "protocols/routing-table.md"
+                              "protocols/routing-table.md",
+                              "protocols/training.md"
                           ],
                    "mike说":  [
                                  "references/book/chapters/ch33-03-核心技法与收束.md"
@@ -21217,7 +21407,9 @@
                    "训练":  [
                               "references/book/chapters/ch33.md",
                               "references/book/chapters/ch35-06-三天松弛感.md",
-                              "references/book/chapters/ch55.md"
+                              "references/book/chapters/ch55.md",
+                              "protocols/coaching.md",
+                              "protocols/training.md"
                           ],
                    "是高":  [
                               "references/book/chapters/ch33.md"
@@ -21573,22 +21765,6 @@
                               "references/book/chapters/ch66.md"
                           ],
                    "件只":  [
-                              "references/book/chapters/ch33.md",
-                              "references/book/chapters/ch35.md",
-                              "references/book/chapters/ch36.md",
-                              "references/book/chapters/ch37.md",
-                              "references/book/chapters/ch39.md",
-                              "references/book/chapters/ch40.md",
-                              "references/book/chapters/ch44.md",
-                              "references/book/chapters/ch49.md",
-                              "references/book/chapters/ch60.md",
-                              "references/book/chapters/ch61.md",
-                              "references/book/chapters/ch62.md",
-                              "references/book/chapters/ch63.md",
-                              "references/book/chapters/ch64.md",
-                              "references/book/chapters/ch66.md"
-                          ],
-                   "只作":  [
                               "references/book/chapters/ch33.md",
                               "references/book/chapters/ch35.md",
                               "references/book/chapters/ch36.md",
@@ -23130,6 +23306,10 @@
                    "越舒":  [
                               "references/book/chapters/ch37-01-舒适感vs吸引力.md"
                           ],
+                   "舒服":  [
+                              "references/book/chapters/ch37-01-舒适感vs吸引力.md",
+                              "references/book/chapters/ch37.md"
+                          ],
                    "服越":  [
                               "references/book/chapters/ch37-01-舒适感vs吸引力.md"
                           ],
@@ -23235,7 +23415,8 @@
                    "每次":  [
                               "references/book/chapters/ch37-01-舒适感vs吸引力.md",
                               "protocols/gate-scan.md",
-                              "protocols/precheck.md"
+                              "protocols/precheck.md",
+                              "protocols/training.md"
                           ],
                    "次你":  [
                               "references/book/chapters/ch37-01-舒适感vs吸引力.md"
@@ -23992,17 +24173,6 @@
                               "references/book/chapters/ch39-02-马术富家女.md",
                               "references/book/chapters/ch52.md"
                           ],
-                   "当前":  [
-                              "references/book/chapters/ch39-02-马术富家女.md",
-                              "references/book/chapters/ch40-03-案例-社交圈基础.md",
-                              "references/book/chapters/ch40-04-案例-街头即时约会.md",
-                              "references/book/chapters/ch40-05-案例-街头拦停收尾.md",
-                              "references/book/chapters/ch61-04-深圳街头男女框架.md",
-                              "references/book/chapters/ch66-09-学员故事八与七条金线.md",
-                              "protocols/anti-decay.md",
-                              "protocols/precheck.md",
-                              "protocols/session-state.md"
-                          ],
                    "前所":  [
                               "references/book/chapters/ch39-02-马术富家女.md",
                               "references/book/chapters/ch40-03-案例-社交圈基础.md",
@@ -24406,7 +24576,8 @@
                               "references/book/chapters/ch40-02-阳属性操作.md"
                           ],
                    "与操":  [
-                              "references/book/chapters/ch40-02-阳属性操作.md"
+                              "references/book/chapters/ch40-02-阳属性操作.md",
+                              "protocols/user-guide.md"
                           ],
                    "作要":  [
                               "references/book/chapters/ch40-02-阳属性操作.md"
@@ -24465,6 +24636,7 @@
                    "独立":  [
                               "references/book/chapters/ch40-02-阳属性操作.md",
                               "modules/workplace_hierarchy.md",
+                              "protocols/coaching.md",
                               "protocols/workplace.md"
                           ],
                    "立案":  [
@@ -25015,10 +25187,6 @@
                    "间到":  [
                               "references/book/chapters/ch42.md"
                           ],
-                   "理由":  [
-                              "references/book/chapters/ch42.md",
-                              "references/book/chapters/ch46.md"
-                          ],
                    "由与":  [
                               "references/book/chapters/ch42.md"
                           ],
@@ -25293,10 +25461,6 @@
                           ],
                    "不停":  [
                               "references/book/chapters/ch43.md"
-                          ],
-                   "停止":  [
-                              "references/book/chapters/ch43.md",
-                              "protocols/stop.md"
                           ],
                    "等施":  [
                               "references/book/chapters/ch43.md"
@@ -25717,7 +25881,8 @@
                           ],
                    "进度":  [
                               "references/book/chapters/ch44-03-保守女.md",
-                              "references/book/chapters/ch57.md"
+                              "references/book/chapters/ch57.md",
+                              "protocols/training.md"
                           ],
                    "度推":  [
                               "references/book/chapters/ch44-03-保守女.md"
@@ -25859,7 +26024,8 @@
                               "references/book/chapters/ch44-04-A9富婆.md"
                           ],
                    "得到":  [
-                              "references/book/chapters/ch44-04-A9富婆.md"
+                              "references/book/chapters/ch44-04-A9富婆.md",
+                              "protocols/user-guide.md"
                           ],
                    "的任":  [
                               "references/book/chapters/ch44-04-A9富婆.md"
@@ -26510,6 +26676,9 @@
                              "references/book/chapters/ch44.md",
                              "references/book/chapters/ch66.md"
                          ],
+                   "ch45":  [
+                                "references/book/chapters/ch45.md"
+                            ],
                    "第45章":  [
                                 "references/book/chapters/ch45.md"
                             ],
@@ -26679,6 +26848,9 @@
                    "洗澡":  [
                               "references/book/chapters/ch45.md"
                           ],
+                   "ch46":  [
+                                "references/book/chapters/ch46.md"
+                            ],
                    "第46章":  [
                                 "references/book/chapters/ch46.md"
                             ],
@@ -26985,7 +27157,8 @@
                               "references/book/chapters/ch48.md"
                           ],
                    "行的":  [
-                              "references/book/chapters/ch48.md"
+                              "references/book/chapters/ch48.md",
+                              "protocols/training.md"
                           ],
                    "整步":  [
                               "references/book/chapters/ch48.md"
@@ -27835,7 +28008,8 @@
                               "references/book/chapters/ch50.md"
                           ],
                    "到什":  [
-                              "references/book/chapters/ch50.md"
+                              "references/book/chapters/ch50.md",
+                              "protocols/user-guide.md"
                           ],
                    "家门":  [
                               "references/book/chapters/ch50.md"
@@ -28279,7 +28453,8 @@
                               "references/book/chapters/ch54.md"
                           ],
                    "使用":  [
-                              "references/book/chapters/ch54.md"
+                              "references/book/chapters/ch54.md",
+                              "protocols/user-guide.md"
                           ],
                    "方价":  [
                               "references/book/chapters/ch54.md"
@@ -28376,9 +28551,6 @@
                               "references/book/chapters/ch54.md"
                           ],
                    "往前":  [
-                              "references/book/chapters/ch54.md"
-                          ],
-                   "前推":  [
                               "references/book/chapters/ch54.md"
                           ],
                    "推一":  [
@@ -28961,6 +29133,9 @@
                    "节不":  [
                               "references/book/chapters/ch59.md"
                           ],
+                   "到位":  [
+                              "references/book/chapters/ch59.md"
+                          ],
                    "项基":  [
                               "references/book/chapters/ch59.md"
                           ],
@@ -29154,7 +29329,8 @@
                               "references/book/chapters/ch60-01-总览.md"
                           ],
                    "到能":  [
-                              "references/book/chapters/ch60-01-总览.md"
+                              "references/book/chapters/ch60-01-总览.md",
+                              "protocols/coaching.md"
                           ],
                    "能让":  [
                               "references/book/chapters/ch60-01-总览.md",
@@ -29639,6 +29815,9 @@
                               "references/book/chapters/ch61-01-总览.md"
                           ],
                    "生还":  [
+                              "references/book/chapters/ch61-01-总览.md"
+                          ],
+                   "没到":  [
                               "references/book/chapters/ch61-01-总览.md"
                           ],
                    "手一":  [
@@ -30257,9 +30436,6 @@
                               "references/book/chapters/ch62-03-问答与收尾.md"
                           ],
                    "躁会":  [
-                              "references/book/chapters/ch62-03-问答与收尾.md"
-                          ],
-                   "要走":  [
                               "references/book/chapters/ch62-03-问答与收尾.md"
                           ],
                    "走了":  [
@@ -31169,6 +31345,9 @@
                    "败里":  [
                               "references/book/chapters/ch65.md"
                           ],
+                   "前面":  [
+                              "references/book/chapters/ch65.md"
+                          ],
                    "面六":  [
                               "references/book/chapters/ch65.md"
                           ],
@@ -31462,7 +31641,8 @@
                               "references/book/chapters/ch66-03-160cm学员.md"
                           ],
                    "的记":  [
-                              "references/book/chapters/ch66-03-160cm学员.md"
+                              "references/book/chapters/ch66-03-160cm学员.md",
+                              "protocols/training.md"
                           ],
                    "高焦":  [
                               "references/book/chapters/ch66-03-160cm学员.md"
@@ -31513,7 +31693,8 @@
                               "references/book/chapters/ch66-04-老汉背心与香港学员.md"
                           ],
                    "从零":  [
-                              "references/book/chapters/ch66-04-老汉背心与香港学员.md"
+                              "references/book/chapters/ch66-04-老汉背心与香港学员.md",
+                              "protocols/training.md"
                           ],
                    "零到":  [
                               "references/book/chapters/ch66-04-老汉背心与香港学员.md"
@@ -31847,7 +32028,8 @@
                               "references/book/chapters/ch66-09-学员故事八与七条金线.md"
                           ],
                    "练习":  [
-                              "references/book/chapters/ch66-09-学员故事八与七条金线.md"
+                              "references/book/chapters/ch66-09-学员故事八与七条金线.md",
+                              "protocols/training.md"
                           ],
                    "习交":  [
                               "references/book/chapters/ch66-09-学员故事八与七条金线.md"
@@ -31973,9 +32155,6 @@
                    "个概":  [
                               "references/book/chapters/ch67.md"
                           ],
-                   "概念":  [
-                              "references/book/chapters/ch67.md"
-                          ],
                    "你脑子里想的和mike讲的是一个东西":  [
                                               "references/book/chapters/ch67.md"
                                           ],
@@ -31997,9 +32176,6 @@
                    "语包":  [
                               "references/book/chapters/ch67.md"
                           ],
-                   "包含":  [
-                              "references/book/chapters/ch67.md"
-                          ],
                    "准术":  [
                               "references/book/chapters/ch67.md"
                           ],
@@ -32016,7 +32192,8 @@
                               "references/book/chapters/ch67.md"
                           ],
                    "首次":  [
-                              "references/book/chapters/ch67.md"
+                              "references/book/chapters/ch67.md",
+                              "protocols/user-guide.md"
                           ],
                    "次出":  [
                               "references/book/chapters/ch67.md"
@@ -32108,9 +32285,6 @@
                    "更方":  [
                               "references/book/chapters/ch68.md"
                           ],
-                   "方便":  [
-                              "references/book/chapters/ch68.md"
-                          ],
                    "学把":  [
                               "references/book/chapters/ch68.md"
                           ],
@@ -32196,7 +32370,9 @@
                               "references/book/chapters/ch69.md"
                           ],
                    "规划":  [
-                              "references/book/chapters/ch69.md"
+                              "references/book/chapters/ch69.md",
+                              "protocols/coaching.md",
+                              "protocols/training.md"
                           ],
                    "一回":  [
                               "references/book/chapters/ch69.md"
@@ -32530,6 +32706,7 @@
                               "modules/q_teaching_pool.md",
                               "modules/workplace_hierarchy.md",
                               "protocols/anti-decay.md",
+                              "protocols/coaching.md",
                               "protocols/edit-mode.md",
                               "protocols/feedback.md",
                               "protocols/gate-scan.md",
@@ -32542,6 +32719,8 @@
                               "protocols/session-state.md",
                               "protocols/step2.md",
                               "protocols/stop.md",
+                              "protocols/training.md",
+                              "protocols/user-guide.md",
                               "protocols/verdict.md",
                               "protocols/workplace.md"
                           ],
@@ -32566,6 +32745,7 @@
                                  "modules/q_teaching_pool.md",
                                  "modules/workplace_hierarchy.md",
                                  "protocols/anti-decay.md",
+                                 "protocols/coaching.md",
                                  "protocols/edit-mode.md",
                                  "protocols/feedback.md",
                                  "protocols/gate-scan.md",
@@ -32578,6 +32758,8 @@
                                  "protocols/session-state.md",
                                  "protocols/step2.md",
                                  "protocols/stop.md",
+                                 "protocols/training.md",
+                                 "protocols/user-guide.md",
                                  "protocols/verdict.md",
                                  "protocols/workplace.md"
                              ],
@@ -32621,6 +32803,7 @@
                                     "modules/q_teaching_pool.md",
                                     "modules/workplace_hierarchy.md",
                                     "protocols/anti-decay.md",
+                                    "protocols/coaching.md",
                                     "protocols/edit-mode.md",
                                     "protocols/feedback.md",
                                     "protocols/gate-scan.md",
@@ -32633,6 +32816,8 @@
                                     "protocols/session-state.md",
                                     "protocols/step2.md",
                                     "protocols/stop.md",
+                                    "protocols/training.md",
+                                    "protocols/user-guide.md",
                                     "protocols/verdict.md",
                                     "protocols/workplace.md"
                                 ],
@@ -32660,6 +32845,7 @@
                                     "modules/q_teaching_pool.md",
                                     "modules/workplace_hierarchy.md",
                                     "protocols/anti-decay.md",
+                                    "protocols/coaching.md",
                                     "protocols/edit-mode.md",
                                     "protocols/feedback.md",
                                     "protocols/gate-scan.md",
@@ -32672,6 +32858,8 @@
                                     "protocols/session-state.md",
                                     "protocols/step2.md",
                                     "protocols/stop.md",
+                                    "protocols/training.md",
+                                    "protocols/user-guide.md",
                                     "protocols/verdict.md",
                                     "protocols/workplace.md"
                                 ],
@@ -32696,6 +32884,7 @@
                                 "modules/q_teaching_pool.md",
                                 "modules/workplace_hierarchy.md",
                                 "protocols/anti-decay.md",
+                                "protocols/coaching.md",
                                 "protocols/edit-mode.md",
                                 "protocols/feedback.md",
                                 "protocols/gate-scan.md",
@@ -32708,6 +32897,8 @@
                                 "protocols/session-state.md",
                                 "protocols/step2.md",
                                 "protocols/stop.md",
+                                "protocols/training.md",
+                                "protocols/user-guide.md",
                                 "protocols/verdict.md",
                                 "protocols/workplace.md"
                             ],
@@ -32732,6 +32923,7 @@
                                 "modules/q_teaching_pool.md",
                                 "modules/workplace_hierarchy.md",
                                 "protocols/anti-decay.md",
+                                "protocols/coaching.md",
                                 "protocols/edit-mode.md",
                                 "protocols/feedback.md",
                                 "protocols/gate-scan.md",
@@ -32744,6 +32936,8 @@
                                 "protocols/session-state.md",
                                 "protocols/step2.md",
                                 "protocols/stop.md",
+                                "protocols/training.md",
+                                "protocols/user-guide.md",
                                 "protocols/verdict.md",
                                 "protocols/workplace.md"
                             ],
@@ -32764,11 +32958,14 @@
                               "modules/o_mikey_theory.md",
                               "modules/p_techniques.md",
                               "modules/q_target_profile.md",
+                              "protocols/coaching.md",
                               "protocols/edit-mode.md",
                               "protocols/feedback.md",
                               "protocols/impolite.md",
                               "protocols/output-modes.md",
                               "protocols/session-boot.md",
+                              "protocols/training.md",
+                              "protocols/user-guide.md",
                               "protocols/verdict.md"
                           ],
                    "户问":  [
@@ -33077,8 +33274,10 @@
                               "modules/g_analysis_framework.md",
                               "modules/n_mikey_persona.md",
                               "modules/q_target_profile.md",
+                              "protocols/coaching.md",
                               "protocols/edit-mode.md",
                               "protocols/impolite.md",
+                              "protocols/training.md",
                               "protocols/verdict.md"
                           ],
                    "要原":  [
@@ -33163,12 +33362,6 @@
                    "层分":  [
                               "modules/g_analysis_framework.md"
                           ],
-                   "分析":  [
-                              "modules/g_analysis_framework.md",
-                              "modules/j_chat_analysis.md",
-                              "protocols/output-modes.md",
-                              "protocols/verdict.md"
-                          ],
                    "析框":  [
                               "modules/g_analysis_framework.md"
                           ],
@@ -33178,7 +33371,8 @@
                               "modules/q_target_profile.md"
                           ],
                    "要复":  [
-                              "modules/g_analysis_framework.md"
+                              "modules/g_analysis_framework.md",
+                              "protocols/training.md"
                           ],
                    "盘或":  [
                               "modules/g_analysis_framework.md"
@@ -33525,7 +33719,8 @@
                               "modules/m_expression_style.md"
                           ],
                    "心法":  [
-                              "modules/m_expression_style.md"
+                              "modules/m_expression_style.md",
+                              "protocols/coaching.md"
                           ],
                    "话生":  [
                               "modules/m_expression_style.md"
@@ -33664,6 +33859,7 @@
                    "90":  [
                               "modules/p_techniques.md",
                               "modules/workplace_hierarchy.md",
+                              "protocols/coaching.md",
                               "protocols/workplace.md"
                           ],
                    "问具":  [
@@ -33721,7 +33917,8 @@
                               "modules/q_target_profile.md"
                           ],
                    "user":  [
-                                "modules/q_target_profile.md"
+                                "modules/q_target_profile.md",
+                                "protocols/user-guide.md"
                             ],
                    "report":  [
                                   "modules/q_target_profile.md"
@@ -33893,6 +34090,7 @@
                              ],
                    "protocol":  [
                                     "protocols/anti-decay.md",
+                                    "protocols/coaching.md",
                                     "protocols/edit-mode.md",
                                     "protocols/feedback.md",
                                     "protocols/gate-scan.md",
@@ -33905,6 +34103,8 @@
                                     "protocols/session-state.md",
                                     "protocols/step2.md",
                                     "protocols/stop.md",
+                                    "protocols/training.md",
+                                    "protocols/user-guide.md",
                                     "protocols/verdict.md",
                                     "protocols/workplace.md"
                                 ],
@@ -33934,6 +34134,7 @@
                          ],
                    "契约":  [
                               "protocols/anti-decay.md",
+                              "protocols/coaching.md",
                               "protocols/edit-mode.md",
                               "protocols/feedback.md",
                               "protocols/gate-scan.md",
@@ -33946,6 +34147,8 @@
                               "protocols/session-state.md",
                               "protocols/step2.md",
                               "protocols/stop.md",
+                              "protocols/training.md",
+                              "protocols/user-guide.md",
                               "protocols/verdict.md",
                               "protocols/workplace.md"
                           ],
@@ -33978,6 +34181,7 @@
                              "protocols/session-state.md",
                              "protocols/step2.md",
                              "protocols/stop.md",
+                             "protocols/user-guide.md",
                              "protocols/verdict.md",
                              "protocols/workplace.md"
                          ],
@@ -34117,6 +34321,129 @@
                               "protocols/step2.md",
                               "protocols/stop.md"
                           ],
+                   "coaching":  [
+                                    "protocols/coaching.md"
+                                ],
+                   "式实":  [
+                              "protocols/coaching.md"
+                          ],
+                   "战教":  [
+                              "protocols/coaching.md"
+                          ],
+                   "教练":  [
+                              "protocols/coaching.md"
+                          ],
+                   "带我":  [
+                              "protocols/coaching.md"
+                          ],
+                   "我练":  [
+                              "protocols/coaching.md"
+                          ],
+                   "教我":  [
+                              "protocols/coaching.md"
+                          ],
+                   "讲明":  [
+                              "protocols/coaching.md"
+                          ],
+                   "明白":  [
+                              "protocols/coaching.md"
+                          ],
+                   "学不":  [
+                              "protocols/coaching.md"
+                          ],
+                   "会复":  [
+                              "protocols/coaching.md"
+                          ],
+                   "拆问":  [
+                              "protocols/coaching.md"
+                          ],
+                   "练家":  [
+                              "protocols/coaching.md"
+                          ],
+                   "陪练":  [
+                              "protocols/coaching.md"
+                          ],
+                   "要被":  [
+                              "protocols/coaching.md"
+                          ],
+                   "被教":  [
+                              "protocols/coaching.md"
+                          ],
+                   "教会":  [
+                              "protocols/coaching.md"
+                          ],
+                   "要拆":  [
+                              "protocols/coaching.md"
+                          ],
+                   "解失":  [
+                              "protocols/coaching.md"
+                          ],
+                   "要陪":  [
+                              "protocols/coaching.md"
+                          ],
+                   "练或":  [
+                              "protocols/coaching.md"
+                          ],
+                   "或要":  [
+                              "protocols/coaching.md"
+                          ],
+                   "求针":  [
+                              "protocols/coaching.md"
+                          ],
+                   "对真":  [
+                              "protocols/coaching.md"
+                          ],
+                   "实水":  [
+                              "protocols/coaching.md"
+                          ],
+                   "水平":  [
+                              "protocols/coaching.md"
+                          ],
+                   "平规":  [
+                              "protocols/coaching.md"
+                          ],
+                   "把小":  [
+                              "protocols/coaching.md"
+                          ],
+                   "小白":  [
+                              "protocols/coaching.md"
+                          ],
+                   "白带":  [
+                              "protocols/coaching.md"
+                          ],
+                   "带到":  [
+                              "protocols/coaching.md"
+                          ],
+                   "能独":  [
+                              "protocols/coaching.md"
+                          ],
+                   "立判":  [
+                              "protocols/coaching.md"
+                          ],
+                   "定执":  [
+                              "protocols/coaching.md"
+                          ],
+                   "是只":  [
+                              "protocols/coaching.md"
+                          ],
+                   "只提":  [
+                              "protocols/coaching.md"
+                          ],
+                   "供资":  [
+                              "protocols/coaching.md"
+                          ],
+                   "资料":  [
+                              "protocols/coaching.md"
+                          ],
+                   "料或":  [
+                              "protocols/coaching.md"
+                          ],
+                   "或打":  [
+                              "protocols/coaching.md"
+                          ],
+                   "打分":  [
+                              "protocols/coaching.md"
+                          ],
                    "edit":  [
                                 "protocols/edit-mode.md"
                             ],
@@ -34192,7 +34519,8 @@
                               "protocols/feedback.md"
                           ],
                    "回填":  [
-                              "protocols/feedback.md"
+                              "protocols/feedback.md",
+                              "protocols/training.md"
                           ],
                    "填为":  [
                               "protocols/feedback.md"
@@ -34238,10 +34566,6 @@
                             ],
                    "soft":  [
                                 "protocols/gate-scan.md"
-                            ],
-                   "stop":  [
-                                "protocols/gate-scan.md",
-                                "protocols/stop.md"
                             ],
                    "界扫":  [
                               "protocols/gate-scan.md"
@@ -34722,6 +35046,154 @@
                    "的收":  [
                               "protocols/stop.md"
                           ],
+                   "training":  [
+                                    "protocols/training.md"
+                                ],
+                   "练规":  [
+                              "protocols/training.md"
+                          ],
+                   "划与":  [
+                              "protocols/training.md"
+                          ],
+                   "盘记":  [
+                              "protocols/training.md"
+                          ],
+                   "练计":  [
+                              "protocols/training.md"
+                          ],
+                   "计划":  [
+                              "protocols/training.md"
+                          ],
+                   "练复":  [
+                              "protocols/training.md"
+                          ],
+                   "练进":  [
+                              "protocols/training.md"
+                          ],
+                   "手训":  [
+                              "protocols/training.md"
+                          ],
+                   "零开":  [
+                              "protocols/training.md"
+                          ],
+                   "85":  [
+                              "protocols/training.md",
+                              "protocols/user-guide.md"
+                          ],
+                   "要系":  [
+                              "protocols/training.md"
+                          ],
+                   "统练":  [
+                              "protocols/training.md"
+                          ],
+                   "说自":  [
+                              "protocols/training.md"
+                          ],
+                   "是新":  [
+                              "protocols/training.md"
+                          ],
+                   "问训":  [
+                              "protocols/training.md"
+                          ],
+                   "出可":  [
+                              "protocols/training.md"
+                          ],
+                   "的训":  [
+                              "protocols/training.md"
+                          ],
+                   "练路":  [
+                              "protocols/training.md"
+                          ],
+                   "并把":  [
+                              "protocols/training.md"
+                          ],
+                   "把每":  [
+                              "protocols/training.md"
+                          ],
+                   "次练":  [
+                              "protocols/training.md"
+                          ],
+                   "习回":  [
+                              "protocols/training.md"
+                          ],
+                   "填成":  [
+                              "protocols/training.md"
+                          ],
+                   "成可":  [
+                              "protocols/training.md"
+                          ],
+                   "可追":  [
+                              "protocols/training.md"
+                          ],
+                   "追踪":  [
+                              "protocols/training.md"
+                          ],
+                   "踪的":  [
+                              "protocols/training.md"
+                          ],
+                   "触":  [
+                             "protocols/training.md"
+                         ],
+                   "guide":  [
+                                 "protocols/user-guide.md"
+                             ],
+                   "次使":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "用与":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "作流":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "么用":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "用说":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "么使":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "么开":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "能做":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "手怎":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "户第":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "问怎":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "问能":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "让用":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "户在":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "内知":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "道怎":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "能得":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "步做":  [
+                              "protocols/user-guide.md"
+                          ],
+                   "frontm":  [
+                                  "protocols/user-guide.md"
+                              ],
                    "verdict":  [
                                    "protocols/verdict.md"
                                ],

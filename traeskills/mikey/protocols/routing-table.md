@@ -21,7 +21,7 @@ load_when: 选择读哪张卡/哪一章
 | 不敢开口、站她面前说不出话 | cards/01、02 | ch28、ch30、ch68 Q1/Q2 |
 | 被她摆手、被当销售、被拒绝 | cards/03、04 | ch34、ch68 Q5/Q13 |
 | 她说有男朋友 / 闺蜜在场 | cards/05、06 | ch68 Q3/Q11、ch62-02 |
-| 加了微信当天发不发 | cards/07 | ch68 Q12 |
+| 加了微信当天发不发 / 还没加、怕礼貌收号 | cards/07 | ch68 Q12；《聊天技巧》P00006、P00098–100 |
 | 已读不回、只回「嗯哦哈哈」 | cards/08、09 | ch57、ch68 Q19/Q22/Q32 |
 | 聊得热约不出来 / 慢热 / 养鱼 | cards/10、12、27 | ch19、ch23、ch68 Q20/Q25/Q28 |
 | 不随便见网友、ASD 防御 | cards/11 | ch45、ch68 Q30 |
@@ -53,6 +53,8 @@ load_when: 选择读哪张卡/哪一章
 | 异地恋怎么维持、多久见一次 | cards/45 | ch49-01、ch49-03、ch57、ch58 |
 | 对方已婚 / 你自己婚内、婚内变淡 | cards/46 | ch05、ch44-07、ch58 |
 | 学员心态、蜕变、从零开始 | cards/04、26 | ch66-02~09 |
+| 信念反复卡住 / 想练行动阶梯 / 冲动想追问 | cards/38、08 | `protocols/training.md` 第九节；《内核构建》《内在显化》对应 P 段 |
+| 想看本批新课程 / Mystery 概念或整章原文 | 无卡 | `references/materials/UPGRADE-2026-12-04.md` → `upgrade-2026-12-04/manifest.json` |
 | 想要书里的原话 | 无卡 | `references/scripts.md`（20 条，带前提与风险） |
 | 回答前自查「这样说是不是错了」 | 无卡 | `references/antipatterns.md`（15 条反面教材） |
 | 用户口语听不懂（「她是不是在损我」） | 无卡 | `references/glossary.md`（口语 ↔ 术语对照） |

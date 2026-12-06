@@ -1,9 +1,12 @@
 ﻿$ErrorActionPreference = "Stop"
+$env:MIKEY_DISABLE_GIT_SYNC = "1"
 $tests = @(
     "profile.Tests.ps1",
     "schema.Tests.ps1",
     "output_contract.Tests.ps1",
     "self_profile.Tests.ps1",
+    "learning.Tests.ps1",
+    "git_sync.Tests.ps1",
     "hygiene.Tests.ps1",
     "upgrade.Tests.ps1"
 )
