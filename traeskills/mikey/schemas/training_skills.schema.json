@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "mikey training skills v1",
+  "type": "object",
+  "required": ["schema", "skills", "coverage", "overall", "updated"],
+  "properties": {
+    "schema": {"type": "string", "enum": ["training-skills-v1"]},
+    "user_id": {"type": "string", "pattern": "^$|^[A-Za-z0-9_-]{1,32}$"},
+    "skills": {
+      "type": "object",
+      "required": ["open", "conversation", "invite", "date", "transition", "boundary", "relationship", "mindset"],
+      "properties": {
+        "open": {"$ref": "#/definitions/skillState"},
+        "conversation": {"$ref": "#/definitions/skillState"},
+        "invite": {"$ref": "#/definitions/skillState"},
+        "date": {"$ref": "#/definitions/skillState"},
+        "transition": {"$ref": "#/definitions/skillState"},
+        "boundary": {"$ref": "#/definitions/skillState"},
+        "relationship": {"$ref": "#/definitions/skillState"},
+        "mindset": {"$ref": "#/definitions/skillState"}
+      },
+      "additionalProperties": false
+    },
+    "coverage": {"type": "number", "minimum": 0, "maximum": 1},
+    "overall": {"type": "number", "minimum": 0, "maximum": 1},
+    "updated": {"type": "string"}
+  },
+  "definitions": {
+    "skillState": {
+      "type": "object",
+      "required": ["level", "known", "source", "evidence_count", "last_evidence", "last_review", "next_review", "review_stage"],
+      "properties": {
+        "level": {"type": "integer", "minimum": 0, "maximum": 5},
+        "known": {"type": "boolean"},
+        "source": {"type": "string", "enum": ["none", "seed", "evidence"]},
+        "evidence_count": {"type": "integer", "minimum": 0},
+        "last_evidence": {"type": "string"},
+        "last_review": {"type": "string"},
+        "next_review": {"type": "string"},
+        "review_stage": {"type": "integer", "minimum": 0, "maximum": 5}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

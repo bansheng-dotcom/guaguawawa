@@ -67,6 +67,8 @@ load_when: 用户第一次使用 / 问怎么用 / 问能做什么
 | 说「我是新手 / 从零开始 / 训练 / 复盘 / 带我练 / 教我 / 讲明白 / 陪我模拟」 | `protocols/coaching.md` + `protocols/continuity.md`；完整原章课程与存储再读 `protocols/training.md` |
 | 说「接着上次 / 我的档案 / a_1 / a_1_女生特征 / a_2_聊天记录 / 她的进展 / 学习进度」 | 先读 `protocols/continuity.md`，按用户 → 女生 → 信息类别解析，再读对应 assessment / learning / reviews / target 档案 |
 | 提到具体对象、要建档 / 开机 | `protocols/session-boot.md` + `modules/q_target_profile.md` |
+| 说「我的能力 / 技能地图 / 这周复习什么 / 上次承诺」 | `self skillmap` / `learn status` / `self commitment list` |
+| 说「我想快速变强 / 每天练什么 / 给我实战任务」 | `field plan` + `field status`；心法见 `protocols/mindset.md` |
 | 模糊大问题「我追不到女生」 | 主动诊断 + 只问一个关键问题 |
 
 ## 四、第一次回答的结构

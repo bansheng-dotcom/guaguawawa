@@ -33,7 +33,7 @@ description: |
   迷男方法、神秘方法、Mystery Method、维纳斯艺术手册、聊天技巧、竞速聊X、内核构建、
   内在显化、吸引力课程、信念核对、行动阶梯、冲动缓冲、卡点复盘、时间桥、多线程聊天、Grounding
   带我练、教我、讲明白、学不会、陪我模拟、拆问题、教练、实战教练、能力评估、心法讲解、模拟陪练
-  接着上次、继续训练、我的档案、学习进度、读完、必修章节、完整学习计划、a_1、a_2、Richard_1、Richard_2、自定义对象标签、改对象标签、a_1_女生特征、a_1_聊天记录、那个女生、她的特征、她的资料、她的进展
+  接着上次、继续训练、我的档案、学习进度、读完、必修章节、完整学习计划、a_1、a_2、Richard_1、Richard_2、自定义对象标签、改对象标签、a_1_女生特征、a_1_聊天记录、那个女生、她的特征、她的资料、她的进展、技能地图、能力地图、到期复习、复习队列、承诺台账、八周实战、每日任务、drill、心法训练
 
   这些词只是索引，你不用记；直接用上面的大白话描述你遇到的事就行。
 
@@ -144,8 +144,8 @@ description: |
 | 教材 | `references/book/`（70 章）、`references/cards/`（48 卡）、`cases.json`、`materials/` |
 | 路由 | `index/module_catalog.json`、`skill.yaml`、`references/book/TOPICS.json` |
 | 决策树 | `decision_trees/approach_flow.md`、`date_flow.md`、`triage.md` |
-| 协议 | `protocols/`（含 `user-guide.md` 使用指南、`training.md` 训练与复盘） |
-| 训练记录 | `%USERPROFILE%\.natural-flow\training\`（`reviews.jsonl` / `state.json` / `state.md` / `plans\`） |
+| 协议 | `protocols/`（含 `user-guide.md` 使用指南、`training.md` 训练与复盘、`mindset.md` 心法） |
+| 训练记录 | `%USERPROFILE%\.natural-flow\training\`（`reviews.jsonl` / `state.json` / `state.md` / `field.json` / `field-plan.md` / `field-weeks\` / `plans\`） |
 | 评测 | `evals/`、`tests/`、`scripts/validate.ps1` |
 
 ## 立场中立（判局，不判人）
@@ -253,6 +253,20 @@ B1–B8 的逐条识别信号与输出方式见 `protocols/gate-scan.md` 的映�
 
 > **系统学习/教学/陪练/拆因先走 `protocols/coaching.md`**；个性化上下文与 a_1 关联见 `protocols/continuity.md`；完整原章课程见 `references/learning_curriculum.json` 和 `learn plan`；计划存储、原文规则与状态算法见 `protocols/training.md`。
 > 目标是把用户教会并能独立执行，不是丢课程、堆术语或只记录分数。真实聊天问“怎么回”时仍以短判/改稿优先，用户追问“为什么/怎么练”再展开教学。
+
+### 能力地图、间隔复习与承诺（2.65.0）
+
+- **8 维能力地图**：开场 / 接话 / 邀约 / 约会 / 转场 / 边界 / 关系维护 / 心态，各自 0–5。`self skillmap` 或 `self status` 查看；升级必须 **2 条独立有效证据 + 1 次无提示回忆**，低分或复习失败可降级。
+- **间隔复习**：章节和技能都有 `review_stage / next_review`，按 1/3/7/14/30/60 天安排；`learn status` 显示今天到期和逾期，失败回到上一阶段。
+- **承诺台账**：每次 `self review` 带 `-Next` 会自动生成承诺（默认 7 天到期）；下次开机第一句先问上次承诺是否兑现，不假装有进度。
+
+### 8 周实战强化线（行为剂量）
+
+- `mikey.ps1 field plan` 生成 **8 周、24 个 drill**：每周 1 个目标，A→B→C 递进，每天 5 组，做满 7 天。
+- 每个 drill 带**目的五件套**：训练什么 / 为什么现在练 / 成功信号 / 失败信号 / 迁移到哪。
+- 心法训练见 `protocols/mindset.md`：信念核对五问、行动前 30 秒校准、行动后证据记录、不反应 10 分钟、身份证据账。
+- 第 8 周是**同意版收尾**：先确认意愿，任何拒绝、犹豫后收回、要离开、醉酒或意识不清立即停止；不施压、不绕过、不换渠道追。
+- 12 周精读线管“懂”，8 周实战线管“做”；两条线并行，不是二选一。
 
 ### 教练闭环（每次教学至少完成一环）
 
@@ -396,6 +410,9 @@ B1–B8 的逐条识别信号与输出方式见 `protocols/gate-scan.md` 的映�
 | `/挽回` | 冷激活 / 分手挽回 | **有触发器**（`quick_recover` → `i_crisis_handbook`） |
 | `/档案` | 查看/更新目标对象档案（支持多对象、阶段、趋势、时间线、归档） | **有触发器**（`target_profile`）+ 可执行脚本 `scripts/profile.ps1` |
 | `/判决` | 先给结论：加注 / 维持 / 降级 / 收手，再给动作 | **有触发器**（`verdict` → `protocols/verdict.md`） |
+| `/技能` | 查看 8 维能力地图、到期复习与当前重点 | 可执行 `scripts/self_profile.ps1 skillmap` |
+| `/承诺` | 查看 / 关闭承诺，追踪上次动作是否兑现 | 可执行 `scripts/self_profile.ps1 commitment` |
+| `/实战` | 8 周行为强化：每日 drill、目的、验收与录音记录 | 可执行 `scripts/field_training.ps1 plan/status/read/drill` |
 | `/开机` | 读取档案摘要 + 最近事件 + 关键词检索 + 训练进度 | **有触发器**（`session_boot`）+ `scripts/mikey.ps1 boot/log/recall` |
 | `/状态` | 刷新某对象的动态层 `state.md`、写快照，或查看训练状态 | 可执行 `scripts/mikey.ps1 state/snapshot` + `scripts/self_profile.ps1 status` |
 | `/自档` | 记录/查看使用者自己的卡点（他），或写一条训练复盘 | 可执行脚本 `scripts/self_profile.ps1 add/review/review-list/status` |
@@ -440,8 +457,8 @@ B1–B8 的逐条识别信号与输出方式见 `protocols/gate-scan.md` 的映�
 
 自档记“卡点”，训练记录记“每次练了什么、结果如何”，两者分开。
 
-- **存储**：当前用户为 `%USERPROFILE%\.natural-flow\users\<user_id>\training\`；未设置用户时兼容旧的 `%USERPROFILE%\.natural-flow\training\`。内含 `assessment.json`（当前用户评估）+ `learning.json`（章节进度）+ `learning-plan.md` 与 `weeks\`（完整原文）+ `reviews.jsonl`（追加）+ `state.json/.md` + `plans\`。
-- **命令**：`mikey.ps1 self assessment|review|review-list|status`、`mikey.ps1 learn plan|status|read`、`mikey.ps1 context`。
+- **存储**：当前用户为 `%USERPROFILE%\.natural-flow\users\<user_id>\training\`；未设置用户时兼容旧的 `%USERPROFILE%\.natural-flow\training\`。内含 `assessment.json`（当前用户评估）+ `learning.json`（章节进度与复习队列）+ `learning-plan.md` 与 `weeks\`（完整原文）+ `reviews.jsonl`（追加）+ `state.json/.md` + `skills.json`（8 维能力缓存，派生）+ `commitment_events.jsonl`（承诺事件，追加）+ `field.json` / `field-plan.md` / `field-weeks\`（8 周实战进度与实战包）+ `plans\`。
+- **命令**：`mikey.ps1 self assessment|review|review-list|status|skillmap|commitment`、`mikey.ps1 learn plan|status|read|review`、`mikey.ps1 field plan|status|read|drill|list`、`mikey.ps1 context`。
 - **维度**：目标/优势/限制/偏好、级别、时间、路径、周次、阶段、任务、场景、我做了什么、对方反应、结果、自评 1–5、状态 1–5、根因、纠正、练习、关联对象、证据、下次动作。
 - **状态跟踪**：连续 3 次同场景 ≤3 分 → 卡点；连续 3 次 ≥4 分 → 可进阶；7 天无复盘 → 停滞。完整算法见 `protocols/training.md`。
 - **边界**：不存真名、电话、微信、邮箱、住址、隐私原文；用户说“别记”就不记。训练记录不改变 `boundary_gate` 的结论。

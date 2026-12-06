@@ -1,12 +1,16 @@
 ﻿param(
     [Parameter(Position = 0)]
-    [ValidateSet("plan", "status", "read")]
+    [ValidateSet("plan", "status", "read", "review")]
     [string]$Action = "status",
     [string]$Chapter,
     [ValidateSet("", "todo", "reading", "read", "mastered")]
     [string]$Status,
     [string]$Summary,
     [string]$Question,
+    [ValidateRange(0, 5)][int]$Score = 0,
+    [ValidateSet("", "unprompted", "prompted", "none")]
+    [string]$Recall = "",
+    [string]$Note,
     [ValidateRange(1, 12)][int]$Week = 0,
     [string]$UserId = "",
     [string]$TrainingRoot,
@@ -36,8 +40,9 @@ if (-not $CurriculumPath -or $CurriculumPath.Trim() -eq "") {
 $ProgressFile = Join-Path $TrainingRoot "learning.json"
 $PlanFile = Join-Path $TrainingRoot "learning-plan.md"
 $WeekDir = Join-Path $TrainingRoot "weeks"
+$reviewIntervals = @(1, 3, 7, 14, 30, 60)
 . (Join-Path $PSScriptRoot "sync_bridge.ps1")
-$learningWriteActions = @("plan", "read")
+$learningWriteActions = @("plan", "read", "review")
 Invoke-ProfileSync -FlowRoot $flowRoot -Phase $(if ($learningWriteActions -contains $Action) { "before-write" } else { "read" }) -UserId $UserId -EffectiveRoot $TrainingRoot -Offline:$Offline | Out-Null
 
 function Fail([string]$msg) {
@@ -45,6 +50,36 @@ function Fail([string]$msg) {
     exit 1
 }
 function NowStamp() { return (Get-Date -Format "yyyy-MM-dd HH:mm") }
+function Get-TodayText { return (Get-Date).ToString("yyyy-MM-dd") }
+function Add-Days([string]$dateText, [int]$days) {
+    try {
+        $d = [datetime]::ParseExact($dateText.Substring(0, 10), "yyyy-MM-dd", [System.Globalization.CultureInfo]::InvariantCulture)
+        return $d.AddDays($days).ToString("yyyy-MM-dd")
+    } catch {
+        return (Get-Date).AddDays($days).ToString("yyyy-MM-dd")
+    }
+}
+function Ensure-ReviewFields($entry) {
+    if ($null -eq $entry) { return }
+    if ($entry -is [System.Collections.IDictionary]) {
+        if (-not $entry.Contains("review_stage")) { $entry["review_stage"] = 0 }
+        if (-not $entry.Contains("last_review")) { $entry["last_review"] = "" }
+        if (-not $entry.Contains("next_review")) { $entry["next_review"] = "" }
+    } else {
+        if (-not ($entry.PSObject.Properties.Name -contains "review_stage")) { $entry | Add-Member -NotePropertyName review_stage -NotePropertyValue 0 }
+        if (-not ($entry.PSObject.Properties.Name -contains "last_review")) { $entry | Add-Member -NotePropertyName last_review -NotePropertyValue "" }
+        if (-not ($entry.PSObject.Properties.Name -contains "next_review")) { $entry | Add-Member -NotePropertyName next_review -NotePropertyValue "" }
+    }
+}
+function Get-ChapterEntry($progress, [string]$chapter) {
+    if ($progress.chapters -is [System.Collections.IDictionary]) {
+        if ($progress.chapters.Contains($chapter)) { return $progress.chapters[$chapter] }
+        return $null
+    }
+    $p = $progress.chapters.PSObject.Properties[$chapter]
+    if ($p) { return $p.Value }
+    return $null
+}
 function EnsureTrainingRoot {
     if (-not (Test-Path $TrainingRoot)) { New-Item -ItemType Directory -Path $TrainingRoot -Force | Out-Null }
 }
@@ -83,7 +118,7 @@ function Get-Progress($curriculum) {
     if ($null -eq $progress) {
         $chapters = [ordered]@{}
         foreach ($p in $curriculum.chapters.PSObject.Properties) {
-            $chapters[$p.Name] = [ordered]@{ status = "todo"; summary = ""; question = ""; updated = "" }
+            $chapters[$p.Name] = [ordered]@{ status = "todo"; summary = ""; question = ""; updated = ""; review_stage = 0; last_review = ""; next_review = "" }
         }
         $progress = [pscustomobject]@{
             schema = "learning-progress-v1"
@@ -91,6 +126,9 @@ function Get-Progress($curriculum) {
             chapters = $chapters
             updated = (NowStamp)
         }
+    }
+    foreach ($cp in $curriculum.chapters.PSObject.Properties) {
+        Ensure-ReviewFields (Get-ChapterEntry $progress $cp.Name)
     }
     return $progress
 }
@@ -175,7 +213,7 @@ function Build-Plan($curriculum) {
                 $packet += (Read-Utf8 $filePath).TrimEnd()
             }
             if (-not $progress.chapters.PSObject.Properties[$chapter]) {
-                $progress.chapters | Add-Member -NotePropertyName $chapter -NotePropertyValue ([ordered]@{ status = "todo"; summary = ""; question = ""; updated = "" })
+                $progress.chapters | Add-Member -NotePropertyName $chapter -NotePropertyValue ([ordered]@{ status = "todo"; summary = ""; question = ""; updated = ""; review_stage = 0; last_review = ""; next_review = "" })
             }
         }
         Write-Utf8 (Join-Path $WeekDir $file) (($packet -join "`n") + "`n")
@@ -216,17 +254,55 @@ if ($Action -eq "read") {
     if (@("read", "mastered") -contains $Status -and -not $Summary -and -not $Question) {
         Fail "marking read/mastered requires -Summary (your own explanation) or -Question; opening the chapter is not enough"
     }
-    $entry = $progress.chapters.$chapter
+    $entry = Get-ChapterEntry $progress $chapter
     if (-not $entry) {
-        $entry = [pscustomobject]@{ status = "todo"; summary = ""; question = ""; updated = "" }
-        $progress.chapters | Add-Member -NotePropertyName $chapter -NotePropertyValue $entry
+        $entry = [pscustomobject]@{ status = "todo"; summary = ""; question = ""; updated = ""; review_stage = 0; last_review = ""; next_review = "" }
+        if ($progress.chapters -is [System.Collections.IDictionary]) { $progress.chapters[$chapter] = $entry }
+        else { $progress.chapters | Add-Member -NotePropertyName $chapter -NotePropertyValue $entry }
     }
+    Ensure-ReviewFields $entry
     $entry.status = $Status
     if ($Summary) { $entry.summary = $Summary }
     if ($Question) { $entry.question = $Question }
     $entry.updated = NowStamp
+    if (@("read", "mastered") -contains $Status) {
+        $entry.review_stage = 0
+        $entry.last_review = ""
+        $entry.next_review = Add-Days (Get-TodayText) $reviewIntervals[0]
+    }
     Save-Progress $progress
-    Write-Output ("OK learn " + $chapter + " status=" + $Status + " plan=" + $PlanFile)
+    Write-Output ("OK learn " + $chapter + " status=" + $Status + " review=" + $entry.next_review + " plan=" + $PlanFile)
+    Invoke-ProfileSync -FlowRoot $flowRoot -Phase "after-write" -UserId $UserId -EffectiveRoot $TrainingRoot -Offline:$Offline | Out-Null
+    exit 0
+}
+
+if ($Action -eq "review") {
+    $chapter = Normalize-Chapter $Chapter
+    if (-not $chapter) { Fail "missing -Chapter ch01..ch59" }
+    if (-not $curriculum.chapters.PSObject.Properties[$chapter]) { Fail ("chapter is not in the 43-chapter beginner curriculum: " + $chapter) }
+    if ($Score -lt 1 -or $Score -gt 5) { Fail "missing or invalid -Score (1-5)" }
+    Assert-Private $Note "Note"
+    $entry = Get-ChapterEntry $progress $chapter
+    if (-not $entry) { Fail ("chapter not started: " + $chapter + "; mark it read first") }
+    Ensure-ReviewFields $entry
+    if (@("read", "mastered") -notcontains [string]$entry.status) { Fail ("chapter is not read/mastered yet: " + $chapter) }
+    $today = Get-TodayText
+    $stage = 0
+    try { $stage = [int]$entry.review_stage } catch { $stage = 0 }
+    if ($Score -ge 4) {
+        $stage = [Math]::Min(5, $stage + 1)
+        $next = Add-Days $today $reviewIntervals[$stage]
+    } else {
+        $stage = [Math]::Max(0, $stage - 1)
+        $next = Add-Days $today 1
+    }
+    $entry.review_stage = $stage
+    $entry.last_review = $today
+    $entry.next_review = $next
+    $entry.updated = NowStamp
+    if ($Note) { $entry.question = $Note }
+    Save-Progress $progress
+    Write-Output ("OK learn review " + $chapter + " score=" + $Score + " stage=" + $stage + " next=" + $next)
     Invoke-ProfileSync -FlowRoot $flowRoot -Phase "after-write" -UserId $UserId -EffectiveRoot $TrainingRoot -Offline:$Offline | Out-Null
     exit 0
 }
@@ -241,19 +317,35 @@ for ($wn = 1; $wn -le @($curriculum.weeks).Count; $wn++) {
 $nextChapter = ""
 $w = Get-WeekChapters $curriculum $currentWeek
 foreach ($c in $w.chapters) {
-    $e = $progress.chapters.$c
+    $e = Get-ChapterEntry $progress $c
+    Ensure-ReviewFields $e
     if (-not $e -or [string]$e.status -eq "todo" -or [string]$e.status -eq "reading") { $nextChapter = $c; break }
 }
 if (-not $nextChapter) { $nextChapter = @($w.chapters)[0] }
 $readCount = 0
 $masteredCount = 0
-foreach ($p in $progress.chapters.PSObject.Properties) {
-    if (@("read", "mastered") -contains [string]$p.Value.status) { $readCount++ }
-    if ([string]$p.Value.status -eq "mastered") { $masteredCount++ }
+$dueToday = 0
+$overdue = 0
+$nextReview = ""
+$nextReviewChapter = ""
+$today = Get-TodayText
+foreach ($cp in $curriculum.chapters.PSObject.Properties) {
+    $e = Get-ChapterEntry $progress $cp.Name
+    Ensure-ReviewFields $e
+    if ($e -and (@("read", "mastered") -contains [string]$e.status)) {
+        $readCount++
+        if ([string]$e.status -eq "mastered") { $masteredCount++ }
+        if ($e.next_review) {
+            if ([string]$e.next_review -lt $today) { $overdue++ }
+            elseif ([string]$e.next_review -eq $today) { $dueToday++ }
+            if (-not $nextReview -or ([string]$e.next_review -lt $nextReview)) { $nextReview = [string]$e.next_review; $nextReviewChapter = [string]$cp.Name }
+        }
+    }
 }
 $total = @($curriculum.chapters.PSObject.Properties).Count
 $ws = Get-WeekStatus $progress $curriculum $currentWeek
 if ($Week -gt 0) { $ws = Get-WeekStatus $progress $curriculum $Week; $currentWeek = $Week }
+$nextEntry = Get-ChapterEntry $progress $nextChapter
 $obj = [ordered]@{
     schema = "learning-status-v1"
     plan = $PlanFile
@@ -265,9 +357,14 @@ $obj = [ordered]@{
     week_read = $ws.read
     week_total = $ws.total
     next_chapter = $nextChapter
-    next_status = $(if ($progress.chapters.$nextChapter) { [string]$progress.chapters.$nextChapter.status } else { "todo" })
+    next_status = $(if ($nextEntry) { [string]$nextEntry.status } else { "todo" })
+    review_due_today = $dueToday
+    review_overdue = $overdue
+    next_review_chapter = $nextReviewChapter
+    next_review_date = $nextReview
     updated = [string]$progress.updated
 }
 Write-Output ("learning=" + $readCount + "/" + $total + " mastered=" + $masteredCount + " week=" + $currentWeek + " week_read=" + $ws.read + "/" + $ws.total + " next=" + $nextChapter + ":" + $obj.next_status)
 Write-Output ("  plan=" + $PlanFile)
+Write-Output ("  review_due_today=" + $dueToday + " overdue=" + $overdue + " next_review=" + $(if ($nextReviewChapter) { $nextReviewChapter + "@" + $nextReview } else { "none" }))
 if ($Json) { Write-Output ($obj | ConvertTo-Json -Depth 4 -Compress) }

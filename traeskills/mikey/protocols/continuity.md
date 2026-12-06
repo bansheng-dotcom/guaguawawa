@@ -12,8 +12,11 @@ load_when: 给个性化建议、复盘、指定对象、继续训练或跨会话
 - 层级固定为 **用户 → 对象 → 信息**：抽象格式为 `<用户名>_<序号>_<自定义显示标签>`。`a / a_1 / a_2` 只是示例；实际可为 `Richard_1_海城160`、`Richard_2_皮城黑丝`。稳定对象 ID 是 `Richard_1`，显示标签可改且不影响历史。`女生特征 / 聊天记录` 是信息类别，通过 `-Info` 或旧兼容写法 `a_1_女生特征` 使用，不是第三段的固定含义。
 - 数据源（当前用户根为 `%USERPROFILE%\.natural-flow\users\<user_id>\`）：
   - `training\assessment.json`：当前用户评估、目标、优势、限制、偏好；
-  - `training\learning.json` + `training\learning-plan.md`：43 章新手必修课、阅读/掌握状态、完整原文周包；
+  - `training\learning.json` + `training\learning-plan.md`：43 章新手必修课、阅读/掌握状态、完整原文周包、`review_stage / next_review` 复习队列；
   - `training\reviews.jsonl` + `training\state.json/.md`：历次训练复盘、根因、纠正、下一步；
+  - `training\skills.json`：8 维能力地图缓存（派生，可删、可重建，不同步）；
+  - `training\commitment_events.jsonl`：承诺事件（追加写，随 Git 同步）；当前承诺由事件派生，不直接改 JSON；
+  - `training\field.json` + `training\field-plan.md` + `training\field-weeks\`：8 周实战强化线进度、计划与每周实战包；
   - `targets\<a_1>.md` + `targets\_state\<a_1>.md`：具体对象的女生特征、聊天/互动时间线、阶段、边界与下一步；
   - `self\self.md`：用户自己的卡点。
 - 未设置当前用户时，旧的 `%USERPROFILE%\.natural-flow\training\` 与 `targets\` 继续兼容；一旦设置用户，默认读写该用户目录。显式 `-Root/-TrainingRoot` 仍优先，用于旧档、迁移和测试。

@@ -49,6 +49,27 @@ Check "status-counts-and-next" ($status.Contains("learning=1/43") -and $status.C
 $invalid = RunL @("read", "-TrainingRoot", $root, "-Chapter", "ch70", "-Status", "read", "-Summary", "不在新手必修清单")
 Check "outside-curriculum-rejected" ($invalid.Contains("not in the 43-chapter")) $invalid
 
+# Spaced review: interval expands on pass, resets on fail, and status reports due/overdue.
+$reviewPass = RunL @("review", "-TrainingRoot", $root, "-Chapter", "ch01", "-Score", "4", "-Recall", "prompted")
+Check "review-interval-expands" ($reviewPass.Contains("stage=1") -and $reviewPass.Contains("next=")) $reviewPass
+$reviewPass2 = RunL @("review", "-TrainingRoot", $root, "-Chapter", "ch01", "-Score", "4", "-Recall", "prompted")
+Check "review-second-stage" ($reviewPass2.Contains("stage=2")) $reviewPass2
+$reviewFail = RunL @("review", "-TrainingRoot", $root, "-Chapter", "ch01", "-Score", "2", "-Recall", "unprompted")
+Check "review-fail-resets" ($reviewFail.Contains("stage=1") -and $reviewFail.Contains("next=")) $reviewFail
+$notRead = RunL @("review", "-TrainingRoot", $root, "-Chapter", "ch03", "-Score", "4")
+Check "review-requires-read" ($notRead.Contains("not read/mastered")) $notRead
+
+$progressPath = Join-Path $root "learning.json"
+$progressObj = Get-Content $progressPath -Raw -Encoding UTF8 | ConvertFrom-Json
+$todayText = (Get-Date).ToString("yyyy-MM-dd")
+$progressObj.chapters.ch01.next_review = $todayText
+$progressObj.chapters.ch02.status = "read"
+$progressObj.chapters.ch02.summary = "测试复习"
+$progressObj.chapters.ch02.next_review = (Get-Date).AddDays(-1).ToString("yyyy-MM-dd")
+$progressObj | ConvertTo-Json -Depth 8 | Set-Content $progressPath -Encoding UTF8
+$statusDue = RunL @("status", "-TrainingRoot", $root)
+Check "status-due-today" ($statusDue.Contains("review_due_today=1") -and $statusDue.Contains("overdue=1")) $statusDue
+
 Write-Output ""
 Write-Output ("RESULT pass=" + $pass + " fail=" + $fail + " root=" + $root)
 if ($fail -gt 0) { exit 1 } else { exit 0 }

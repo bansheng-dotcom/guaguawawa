@@ -1107,6 +1107,115 @@ $profileTestNow = Read-Text (Join-Path $root "tests\profile.Tests.ps1")
 $selfTestNow = Read-Text (Join-Path $root "tests\self_profile.Tests.ps1")
 if ($profileTestNow.Contains("10e-rename-keeps-stable-id") -and $profileTestNow.Contains("10i-seq-not-reused-after-archive") -and $selfTestNow.Contains("review-richard-label-fields")) { Ok "label rename, sequence and review regressions present" } else { Bad "label regression coverage incomplete" }
 
+# ---------- 32. skill map ----------
+Head "32. skill map and evidence-based levels"
+$selfText = Read-Text (Join-Path $root "scripts\self_profile.ps1")
+foreach ($need in @("skillmap", "relationship", "Get-SkillState", "skills.json", "unprompted", "evidence_type", "recall")) {
+    if ($selfText.Contains($need)) { Ok ("self_profile supports " + $need) } else { Bad ("self_profile missing " + $need) }
+}
+if (Test-Path (Join-Path $root "schemas\training_skills.schema.json")) { Ok "training_skills.schema.json present" } else { Bad "training_skills.schema.json missing" }
+$selfTestsNow = Read-Text (Join-Path $root "tests\self_profile.Tests.ps1")
+foreach ($need in @("skill-no-raise-single-evidence", "skill-raise-two-evidence-one-recall", "skill-demote-on-low-score", "skillmap-render")) {
+    if ($selfTestsNow.Contains($need)) { Ok ("skill regression " + $need) } else { Bad ("skill regression missing " + $need) }
+}
+
+# ---------- 33. spaced review ----------
+Head "33. spaced review queue"
+$learningText = Read-Text (Join-Path $root "scripts\learning.ps1")
+foreach ($need in @("review_stage", "next_review", "reviewIntervals", "learn review")) {
+    if ($learningText.Contains($need)) { Ok ("learning supports " + $need) } else { Bad ("learning missing " + $need) }
+}
+if (Test-Path (Join-Path $root "schemas\learning_progress.schema.json")) { Ok "learning_progress.schema.json present" } else { Bad "learning_progress.schema.json missing" }
+$learnTestsNow = Read-Text (Join-Path $root "tests\learning.Tests.ps1")
+foreach ($need in @("review-interval-expands", "review-fail-resets", "status-due-today")) {
+    if ($learnTestsNow.Contains($need)) { Ok ("review regression " + $need) } else { Bad ("review regression missing " + $need) }
+}
+
+# ---------- 34. evidence rules ----------
+Head "34. evidence rules for level changes"
+$coachText = Read-Text (Join-Path $root "protocols\coaching.md")
+foreach ($need in @("2 条独立", "无提示回忆", "模糊")) {
+    if ($coachText.Contains($need)) { Ok ("coaching documents " + $need) } else { Bad ("coaching missing " + $need) }
+}
+$reviewSchemaNow = Read-Text (Join-Path $root "schemas\training_review.schema.json")
+if ($reviewSchemaNow.Contains('"recall"') -and $reviewSchemaNow.Contains('"evidence_type"') -and $reviewSchemaNow.Contains('"skill"')) { Ok "review schema stores skill/evidence_type/recall" } else { Bad "review schema evidence fields missing" }
+
+# ---------- 35. commitment ledger ----------
+Head "35. commitment ledger"
+foreach ($need in @("commitment_events.jsonl", "commitment", "overdue", "Add-Commitment", "Close-Commitment")) {
+    if ($selfText.Contains($need)) { Ok ("self_profile supports " + $need) } else { Bad ("self_profile missing " + $need) }
+}
+$syncPolicyNow = Read-Text (Join-Path $root "references\profile_sync_policy.json")
+if ($syncPolicyNow.Contains("*/training/commitment_events.jsonl")) { Ok "commitment events allowed in sync" } else { Bad "commitment events not allowed in sync" }
+if ($syncPolicyNow.Contains("*/training/skills.json")) { Ok "derived skills cache excluded from sync" } else { Bad "skills cache not excluded" }
+foreach ($need in @("commitment-add-close-overdue", "rebuild-state-rebuilds-skills")) {
+    if ($selfTestsNow.Contains($need)) { Ok ("commitment regression " + $need) } else { Bad ("commitment regression missing " + $need) }
+}
+
+# ---------- 36. 8-week field training line ----------
+Head "36. 8-week field training line"
+$fieldCurPath = Join-Path $root "references\field_curriculum.json"
+if (Test-Path $fieldCurPath) {
+    try {
+        $fieldCur = Read-Text $fieldCurPath | ConvertFrom-Json
+        if (@($fieldCur.weeks).Count -eq 8) { Ok "field curriculum has 8 weeks" } else { Bad ("field weeks = " + @($fieldCur.weeks).Count) }
+        $fieldDrillCount = 0
+        $missingPurpose = @()
+        foreach ($fw in @($fieldCur.weeks)) {
+            $fieldDrillCount += @($fw.drills).Count
+            foreach ($need in @("goal", "purpose", "daily", "acceptance", "safety")) {
+                if (-not $fw.$need) { $missingPurpose += ("week " + $fw.week + " missing " + $need) }
+            }
+        }
+        if ($fieldDrillCount -ge 24) { Ok ("field drills = " + $fieldDrillCount) } else { Bad ("field drills = " + $fieldDrillCount) }
+        if ($missingPurpose.Count -eq 0) { Ok "every field week has goal/purpose/daily/acceptance/safety" } else { $missingPurpose | ForEach-Object { Bad ("field week: " + $_) } }
+        $week8 = @($fieldCur.weeks | Where-Object { [int]$_.week -eq 8 })[0]
+        if ($week8.safety -match "立即停止" -and $week8.safety -notmatch "继续坚持|施压三步骤") { Ok "week 8 uses consent rewrite" } else { Bad "week 8 safety rewrite missing" }
+    } catch { Bad "field_curriculum.json invalid" }
+} else { Bad "field_curriculum.json missing" }
+$fieldScriptText = Read-Text (Join-Path $root "scripts\field_training.ps1")
+foreach ($need in @("field plan", "Format-Drill", "purpose", "drill", "field-weeks")) {
+    if ($fieldScriptText.Contains($need)) { Ok ("field script supports " + $need) } else { Bad ("field script missing " + $need) }
+}
+$fieldTestsNow = Read-Text (Join-Path $root "tests\field_training.Tests.ps1")
+foreach ($need in @("field-plan-8-weeks", "week8-consent-rewrite", "field-read-done", "field-drill-purpose-five")) {
+    if ($fieldTestsNow.Contains($need)) { Ok ("field regression " + $need) } else { Bad ("field regression missing " + $need) }
+}
+
+# ---------- 37. drill library ----------
+Head "37. drill library and purpose five-piece"
+$drillLibPath = Join-Path $root "references\drill_library.json"
+if (Test-Path $drillLibPath) {
+    try {
+        $drillLib = Read-Text $drillLibPath | ConvertFrom-Json
+        $drills = @($drillLib.drills)
+        if ($drills.Count -ge 30) { Ok ("drill library count = " + $drills.Count) } else { Bad ("drill library count = " + $drills.Count) }
+        $skillsPresent = @($drills | ForEach-Object { [string]$_.skill } | Sort-Object -Unique)
+        foreach ($sk in @("open", "conversation", "invite", "date", "transition", "boundary", "relationship", "mindset")) {
+            if ($skillsPresent -contains $sk) { Ok ("drill covers " + $sk) } else { Bad ("drill missing skill " + $sk) }
+        }
+        $missingFive = @()
+        foreach ($d in $drills) {
+            foreach ($pk in @("capability", "why_now", "success", "failure", "transfer")) {
+                if (-not $d.purpose.$pk) { $missingFive += ($d.id + " missing purpose." + $pk) }
+            }
+        }
+        if ($missingFive.Count -eq 0) { Ok "every drill has purpose five-piece" } else { $missingFive | Select-Object -First 10 | ForEach-Object { Bad ("drill: " + $_) } }
+    } catch { Bad "drill_library.json invalid" }
+} else { Bad "drill_library.json missing" }
+
+# ---------- 38. mindset training ----------
+Head "38. mindset training"
+$mindPath = Join-Path $root "protocols\mindset.md"
+if (Test-Path $mindPath) {
+    $mindText = Read-Text $mindPath
+    foreach ($need in @("信念核对五问", "行动前 30 秒校准", "行动后证据记录", "不反应 10 分钟", "身份证据账", "D-M01", "D-M04")) {
+        if ($mindText.Contains($need)) { Ok ("mindset documents " + $need) } else { Bad ("mindset missing " + $need) }
+    }
+} else { Bad "protocols/mindset.md missing" }
+$skillNow = Read-Text (Join-Path $root "SKILL.md")
+if ($skillNow.Contains("protocols/mindset.md") -and $skillNow.Contains("field plan")) { Ok "SKILL.md links field line and mindset" } else { Bad "SKILL.md field/mindset links missing" }
+
 # ---------- summary ----------
 Write-Host ""
 if ($fail -eq 0) {

@@ -10,6 +10,7 @@ $here = $PSScriptRoot
 $profileScript = Join-Path $here "profile.ps1"
 $selfScript = Join-Path $here "self_profile.ps1"
 $learningScript = Join-Path $here "learning.ps1"
+$fieldScript = Join-Path $here "field_training.ps1"
 $syncScript = Join-Path $here "git_sync.ps1"
 $validateScript = Join-Path $here "validate.ps1"
 $evalScript = Join-Path $here "eval_check.ps1"
@@ -35,13 +36,18 @@ switch ($Command) {
         exit $script:LastCode
     }
     "self" {
-        if ($Rest.Count -eq 0) { Write-Output "usage: mikey.ps1 self <add|list|read|pattern|review|review-list|status|assessment> ..."; exit 2 }
+        if ($Rest.Count -eq 0) { Write-Output "usage: mikey.ps1 self <add|list|read|pattern|review|review-list|status|assessment|skillmap|commitment> ..."; exit 2 }
         Run $selfScript $Rest
         exit $script:LastCode
     }
     "learn" {
         if ($Rest.Count -eq 0) { $Rest = @("status") }
         Run $learningScript $Rest
+        exit $script:LastCode
+    }
+    "field" {
+        if ($Rest.Count -eq 0) { $Rest = @("status") }
+        Run $fieldScript $Rest
         exit $script:LastCode
     }
     "sync" {
@@ -76,8 +82,9 @@ switch ($Command) {
         Write-Output "  snapshot -Code X"
         Write-Output "  profile use-user -UserId a"
         Write-Output "  profile read -Code a_1_<info> | update -Code a_1_<info> -Value ... | update -Code a_1_chat -Note ..."
-        Write-Output "  self <add|list|read|pattern|review|review-list|status|assessment> ..."
-        Write-Output "  learn <plan|status|read> [-Chapter ch01] [-Summary ...] [-Question ...]"
+        Write-Output "  self <add|list|read|pattern|review|review-list|status|assessment|skillmap|commitment> ..."
+        Write-Output "  learn <plan|status|read|review> [-Chapter ch01] [-Summary ...] [-Question ...] [-Score 1-5] [-Recall unprompted|prompted|none]"
+        Write-Output "  field <plan|status|read|drill|list> [-Week 1] [-DrillId w1-a] [-Status done] [-Summary ...]"
         Write-Output "  sync <enable|restore|pull|push|now|status|off|rebuild-derived> [-Repo ...] [-UserId a]"
         Write-Output "  context [-Root <targets-dir>] [-TrainingRoot <dir>] [-Json]"
         Write-Output "  validate"

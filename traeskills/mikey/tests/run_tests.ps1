@@ -6,6 +6,7 @@ $tests = @(
     "output_contract.Tests.ps1",
     "self_profile.Tests.ps1",
     "learning.Tests.ps1",
+    "field_training.Tests.ps1",
     "git_sync.Tests.ps1",
     "hygiene.Tests.ps1",
     "upgrade.Tests.ps1"

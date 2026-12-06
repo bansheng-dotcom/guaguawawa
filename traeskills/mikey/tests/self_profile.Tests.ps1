@@ -164,6 +164,47 @@ $richardLine = @(Get-Content (Join-Path $richardRoot "training\reviews.jsonl") -
 Check "review-richard-label-fields" ($richardLine.user_id -eq "Richard" -and $richardLine.target_code -eq "Richard_1" -and $richardLine.target_label -eq "海城160/36d" -and $richardLine.target_info -eq "") $richardLine
 Check "review-richard-no-pseudo-file" (-not (Test-Path (Join-Path $richardTargets "Richard_1_海城160_36d.md"))) "label became file"
 
+# Skill map, evidence-gated level changes and commitment ledger.
+$skillRoot = Join-Path $env:TEMP ("mikey-skill-" + [guid]::NewGuid().ToString("N"))
+$skillTr = Join-Path $skillRoot "training"
+$skillSelf = Join-Path $skillRoot "self"
+$sa = RunS @("assessment", "-Root", $skillSelf, "-TrainingRoot", $skillTr, "-Level", "L2", "-Evidence", "自述：能聊十分钟", "-SkillLevels", "conversation=1")
+Check "assessment-skill-seed" ($sa.Contains("OK assessment") -and $sa.Contains("conversation")) $sa
+$r1 = RunS @("review", "-Root", $skillSelf, "-TrainingRoot", $skillTr, "-Scene", "网聊", "-Did", "先分享周末再提问", "-Outcome", "聊了十分钟", "-Score", "4", "-Evidence", "原话", "-EvidenceType", "原话", "-Recall", "unprompted", "-Next", "明天提咖啡邀约")
+$sm1 = (RunS @("skillmap", "-Root", $skillSelf, "-TrainingRoot", $skillTr, "-Json")).Trim()
+$j1 = $sm1 | ConvertFrom-Json
+Check "skill-no-raise-single-evidence" ([int]$j1.skills.conversation.level -eq 1) $sm1
+$reviewPath = Join-Path $skillTr "reviews.jsonl"
+$reviewLines = @(Get-Content $reviewPath -Encoding UTF8 | Where-Object { $_.Trim() })
+$firstReview = $reviewLines[0] | ConvertFrom-Json
+$firstReview.ts = (Get-Date).AddDays(-1).ToString("yyyy-MM-dd") + " 10:00"
+$reviewLines[0] = ($firstReview | ConvertTo-Json -Compress)
+[System.IO.File]::WriteAllLines($reviewPath, $reviewLines, (New-Object System.Text.UTF8Encoding($false)))
+$r2 = RunS @("review", "-Root", $skillSelf, "-TrainingRoot", $skillTr, "-Scene", "网聊", "-Did", "继续聊她的展览", "-Outcome", "聊了十五分钟", "-Score", "4", "-Evidence", "原话", "-EvidenceType", "原话", "-Recall", "prompted", "-Next", "明天提具体时间地点")
+$sm2 = (RunS @("skillmap", "-Root", $skillSelf, "-TrainingRoot", $skillTr, "-Json")).Trim()
+$j2 = $sm2 | ConvertFrom-Json
+Check "skill-raise-two-evidence-one-recall" ([int]$j2.skills.conversation.level -eq 2) $sm2
+$mapText = RunS @("skillmap", "-Root", $skillSelf, "-TrainingRoot", $skillTr)
+Check "skillmap-render" ($mapText.Contains("技能地图") -and $mapText.Contains("relationship") -and $mapText.Contains("conversation")) $mapText
+$r3 = RunS @("review", "-Root", $skillSelf, "-TrainingRoot", $skillTr, "-Scene", "网聊", "-Did", "连续提问", "-Outcome", "对方不回", "-Score", "2", "-Evidence", "转述", "-EvidenceType", "转述", "-Recall", "none", "-Next", "停一天")
+$sm3 = (RunS @("skillmap", "-Root", $skillSelf, "-TrainingRoot", $skillTr, "-Json")).Trim()
+$j3 = $sm3 | ConvertFrom-Json
+Check "skill-demote-on-low-score" ([int]$j3.skills.conversation.level -eq 1) $sm3
+
+$cl1 = RunS @("commitment", "list", "-Root", $skillSelf, "-TrainingRoot", $skillTr)
+Check "commitment-auto-created" ($cl1.Contains("pending=") -and $cl1.Contains("明天提咖啡邀约")) $cl1
+$commitEvents = @(Get-Content (Join-Path $skillTr "commitment_events.jsonl") -Encoding UTF8 | Where-Object { $_.Trim() })
+$firstEvent = $commitEvents[0] | ConvertFrom-Json
+$closed = RunS @("commitment", "close", "-Root", $skillSelf, "-TrainingRoot", $skillTr, "-CommitId", $firstEvent.id, "-CommitStatus", "done", "-Note", "完成")
+Check "commitment-close" ($closed.Contains("OK commitment close")) $closed
+$added = RunS @("commitment", "add", "-Root", $skillSelf, "-TrainingRoot", $skillTr, "-ActionText", "逾期测试", "-Due", "2020-01-01")
+$cl2 = RunS @("commitment", "list", "-Root", $skillSelf, "-TrainingRoot", $skillTr)
+Check "commitment-add-close-overdue" ($added.Contains("OK commitment add") -and $cl2.Contains("overdue=1") -and $cl2.Contains("逾期测试")) $cl2
+
+Remove-Item -LiteralPath (Join-Path $skillTr "skills.json") -Force
+$rb2 = RunS @("rebuild-state", "-Root", $skillSelf, "-TrainingRoot", $skillTr)
+Check "rebuild-state-rebuilds-skills" ($rb2.Contains("OK rebuild-state") -and (Test-Path (Join-Path $skillTr "skills.json"))) $rb2
+
 Write-Output ""
 Write-Output ("RESULT pass=" + $pass + " fail=" + $fail)
 if ($fail -gt 0) { exit 1 } else { exit 0 }

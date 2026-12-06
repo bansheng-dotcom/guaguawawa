@@ -1,7 +1,9 @@
 ﻿param(
     [Parameter(Position = 0)]
-    [ValidateSet("add", "list", "read", "pattern", "review", "review-list", "status", "assessment", "rebuild-state")]
+    [ValidateSet("add", "list", "read", "pattern", "review", "review-list", "status", "assessment", "rebuild-state", "skillmap", "commitment")]
     [string]$Action = "list",
+    [Parameter(Position = 1)]
+    [string]$CommitAction = "",
     [ValidateSet("开场不敢开", "聊热不敢约", "约出不敢转场", "临门退缩", "其他")]
     [string]$Stuck,
     [string]$Quote,
@@ -35,6 +37,19 @@
     [string]$Preference,
     [string]$Phase,
     [string]$Note,
+    [ValidateSet("", "open", "conversation", "invite", "date", "transition", "boundary", "relationship", "mindset")]
+    [string]$Skill = "",
+    [ValidateSet("", "原话", "转述", "录像", "无", "未标注")]
+    [string]$EvidenceType = "",
+    [ValidateSet("", "unprompted", "prompted", "none")]
+    [string]$Recall = "",
+    [string]$SkillLevels,
+    [string]$ActionText,
+    [string]$Due,
+    [string]$CommitId,
+    [ValidateSet("", "pending", "done", "missed", "partial", "cancelled")]
+    [string]$CommitStatus = "",
+    [switch]$Json,
     [int]$Top = 10,
     [string]$TrainingRoot,
     [string]$Root,
@@ -107,8 +122,44 @@ $ReviewFile = Join-Path $TrainingRoot "reviews.jsonl"
 $StateFile = Join-Path $TrainingRoot "state.json"
 $StateMdFile = Join-Path $TrainingRoot "state.md"
 $AssessmentFile = Join-Path $TrainingRoot "assessment.json"
+$SkillsFile = Join-Path $TrainingRoot "skills.json"
+$CommitmentEventsFile = Join-Path $TrainingRoot "commitment_events.jsonl"
+$skillKeys = @("open", "conversation", "invite", "date", "transition", "boundary", "relationship", "mindset")
+$skillNames = @{
+    open = "开场"
+    conversation = "接话与话题"
+    invite = "邀约与物流"
+    date = "约会结构"
+    transition = "转场与收尾"
+    boundary = "边界与拒绝识别"
+    relationship = "关系维护"
+    mindset = "心态与行动稳定"
+}
+$sceneSkillMap = @{
+    "开场" = "open"
+    "搭讪" = "open"
+    "网聊" = "conversation"
+    "邀约" = "invite"
+    "约会" = "date"
+    "收尾" = "transition"
+    "关系" = "relationship"
+    "心态" = "mindset"
+}
+$rootSkillMap = @{
+    "开场与浅沟通" = "open"
+    "话题与接话" = "conversation"
+    "邀约与物流" = "invite"
+    "约会结构" = "date"
+    "转场与亲密节奏" = "transition"
+    "框架与边界" = "boundary"
+    "拒绝识别与停止" = "boundary"
+    "行动不足" = "mindset"
+    "焦虑回避" = "mindset"
+    "需求感与过度投入" = "mindset"
+}
+$reviewIntervals = @(1, 3, 7, 14, 30, 60)
 . (Join-Path $PSScriptRoot "sync_bridge.ps1")
-$selfWriteActions = @("add", "review", "assessment")
+$selfWriteActions = @("add", "review", "assessment", "commitment")
 if ($Action -ne "rebuild-state") {
     Invoke-ProfileSync -FlowRoot $flowRoot -Phase $(if ($selfWriteActions -contains $Action) { "before-write" } else { "read" }) -UserId $UserId -EffectiveRoot $TrainingRoot -Offline:$Offline | Out-Null
 }
@@ -141,6 +192,273 @@ function Get-AvgScore($items) {
     $sum = 0.0
     foreach ($v in $vals) { $sum += $v }
     return [math]::Round($sum / $vals.Count, 2)
+}
+
+function Get-DateOnly([string]$stamp) {
+    if ($stamp -and $stamp.Length -ge 10) { return $stamp.Substring(0, 10) }
+    return ""
+}
+
+function Get-TodayText { return (Get-Date).ToString("yyyy-MM-dd") }
+
+function Add-Days([string]$dateText, [int]$days) {
+    try {
+        $d = [datetime]::ParseExact($dateText.Substring(0, 10), "yyyy-MM-dd", [System.Globalization.CultureInfo]::InvariantCulture)
+        return $d.AddDays($days).ToString("yyyy-MM-dd")
+    } catch {
+        return (Get-Date).AddDays($days).ToString("yyyy-MM-dd")
+    }
+}
+
+function Test-DateText([string]$value) {
+    return ($value -match '^\d{4}-\d{2}-\d{2}$')
+}
+
+function Get-ReviewSkill($review) {
+    if ($null -eq $review) { return "" }
+    if ($review.skill -and ($skillKeys -contains [string]$review.skill)) { return [string]$review.skill }
+    if ($review.scene -and $sceneSkillMap.ContainsKey([string]$review.scene)) { return $sceneSkillMap[[string]$review.scene] }
+    if ($review.root_cause -and $rootSkillMap.ContainsKey([string]$review.root_cause)) { return $rootSkillMap[[string]$review.root_cause] }
+    return ""
+}
+
+function Get-SkillState($reviews, $assessment) {
+    $state = [ordered]@{}
+    $levelDates = @{}
+    $levelStrong = @{}
+    $levelEvidence = @{}
+    foreach ($k in $skillKeys) {
+        $state[$k] = [ordered]@{
+            level = 0
+            known = $false
+            source = "none"
+            evidence_count = 0
+            last_evidence = ""
+            last_review = ""
+            next_review = ""
+            review_stage = 0
+        }
+        $levelDates[$k] = New-Object System.Collections.ArrayList
+        $levelStrong[$k] = 0
+        $levelEvidence[$k] = 0
+    }
+    if ($assessment -and $assessment.skill_levels) {
+        $levels = $assessment.skill_levels
+        foreach ($k in $skillKeys) {
+            $v = $null
+            try { $v = $levels.$k } catch { $v = $null }
+            if ($null -eq $v -and ($levels -is [System.Collections.IDictionary]) -and $levels.Contains($k)) { $v = $levels[$k] }
+            if ($null -ne $v -and ([string]$v) -match '^\d$') {
+                $state[$k].level = [int]$v
+                $state[$k].known = $true
+                $state[$k].source = "seed"
+            }
+        }
+    }
+    foreach ($r in @($reviews)) {
+        if ($null -eq $r) { continue }
+        $k = Get-ReviewSkill $r
+        if (-not $k) { continue }
+        $score = 0
+        try { $score = [int]$r.score } catch { $score = 0 }
+        if ($score -lt 1) { continue }
+        $etype = if ($r.evidence_type) { [string]$r.evidence_type } else { "未标注" }
+        $recall = if ($r.recall) { [string]$r.recall } else { "none" }
+        $qualifying = (@("原话", "转述", "录像") -contains $etype) -and ($score -ge 3)
+        $strong = ($score -ge 4) -and ($recall -eq "unprompted")
+        $date = Get-DateOnly ([string]$r.ts)
+        if (-not $date) { $date = Get-TodayText }
+        $s = $state[$k]
+        if (-not $s.known) {
+            if ($qualifying) {
+                $s.known = $true
+                $s.source = "evidence"
+                $s.level = 2
+                $s.evidence_count = 1
+                $s.last_evidence = $date
+                $s.last_review = $date
+                $s.review_stage = 1
+                $s.next_review = Add-Days $date $reviewIntervals[1]
+            }
+            continue
+        }
+        $s.last_review = $date
+        $s.source = "evidence"
+        if ($score -le 2) {
+            $s.level = [Math]::Max(0, [int]$s.level - 1)
+            $s.review_stage = [Math]::Max(0, [int]$s.review_stage - 1)
+            $s.next_review = Add-Days $date 1
+            $levelDates[$k] = New-Object System.Collections.ArrayList
+            $levelStrong[$k] = 0
+            $levelEvidence[$k] = 0
+            continue
+        }
+        if ($qualifying) {
+            $s.evidence_count = [int]$s.evidence_count + 1
+            $s.last_evidence = $date
+            if (-not $levelDates[$k].Contains($date)) { [void]$levelDates[$k].Add($date) }
+            $levelEvidence[$k] = [int]$levelEvidence[$k] + 1
+            if ($strong) { $levelStrong[$k] = [int]$levelStrong[$k] + 1 }
+            if ($levelDates[$k].Count -ge 2 -and $levelEvidence[$k] -ge 2 -and $levelStrong[$k] -ge 1) {
+                $s.level = [Math]::Min(5, [int]$s.level + 1)
+                $levelDates[$k] = New-Object System.Collections.ArrayList
+                $levelStrong[$k] = 0
+                $levelEvidence[$k] = 0
+            }
+            if ($score -ge 4) {
+                $s.review_stage = [Math]::Min(5, [int]$s.review_stage + 1)
+            }
+            $s.next_review = Add-Days $date $reviewIntervals[[int]$s.review_stage]
+        }
+    }
+    $known = 0
+    $sum = 0
+    foreach ($k in $skillKeys) {
+        if ($state[$k].known) { $known++; $sum += [int]$state[$k].level }
+    }
+    $coverage = 0
+    if ($skillKeys.Count -gt 0) { $coverage = [Math]::Round($known / $skillKeys.Count, 2) }
+    $overall = 0
+    if ($known -gt 0) { $overall = [Math]::Round($sum / ($known * 5), 2) }
+    return [ordered]@{
+        schema = "training-skills-v1"
+        user_id = $UserId
+        skills = $state
+        coverage = $coverage
+        overall = $overall
+        updated = (NowStamp)
+    }
+}
+
+function Write-SkillCache($skillState) {
+    EnsureTrainingRoot
+    [System.IO.File]::WriteAllText($SkillsFile, ($skillState | ConvertTo-Json -Depth 6), (New-Object System.Text.UTF8Encoding($false)))
+}
+
+function Get-SkillDue($skillState) {
+    $today = Get-TodayText
+    $due = @()
+    foreach ($k in $skillKeys) {
+        $s = $skillState.skills.$k
+        if ($s -and $s.known -and $s.next_review -and ([string]$s.next_review -le $today)) { $due += $k }
+    }
+    return $due
+}
+
+function Render-SkillMap($skillState) {
+    $lines = @()
+    $pct = [Math]::Round([double]$skillState.overall * 100)
+    $knownCount = 0
+    foreach ($k in $skillKeys) { if ($skillState.skills.$k.known) { $knownCount++ } }
+    $lines += ("技能地图  overall " + $pct + "%  coverage " + $knownCount + "/" + $skillKeys.Count)
+    $lines += "-------------------------------------------------"
+    $focus = ""
+    $focusLevel = 99
+    foreach ($k in $skillKeys) {
+        $s = $skillState.skills.$k
+        if ($s.known -and [int]$s.level -lt $focusLevel) { $focusLevel = [int]$s.level; $focus = $k }
+    }
+    foreach ($k in $skillKeys) {
+        $s = $skillState.skills.$k
+        if ($s.known) {
+            $lv = [int]$s.level
+            $filled = [Math]::Min(10, [int]([Math]::Floor($lv * 2)))
+            $bar = ("#" * $filled) + ("." * (10 - $filled))
+            $mark = if ($s.source -eq "seed") { "  ~" } else { "" }
+            $line = ("{0,-12} [{1}] {2}/5{3}" -f $k, $bar, $lv, $mark)
+            if ($s.next_review) { $line += ("  下次复习 " + $s.next_review) }
+        } else {
+            $line = ("{0,-12} [??????????] ?/5  未评估" -f $k)
+        }
+        if ($k -eq $focus) { $line += "  <- 当前重点" }
+        $lines += $line
+    }
+    $lines += "-------------------------------------------------"
+    return ($lines -join [Environment]::NewLine)
+}
+
+function Read-CommitmentEvents {
+    if (-not (Test-Path $CommitmentEventsFile)) { return @() }
+    $out = @()
+    foreach ($l in [System.IO.File]::ReadAllLines($CommitmentEventsFile, [System.Text.Encoding]::UTF8)) {
+        if ($l.Trim() -eq "") { continue }
+        try { $out += ($l | ConvertFrom-Json) } catch { }
+    }
+    return $out
+}
+
+function Get-CommitmentList {
+    $items = [ordered]@{}
+    foreach ($e in @(Read-CommitmentEvents)) {
+        $id = [string]$e.id
+        if (-not $id) { continue }
+        if ([string]$e.type -eq "add") {
+            $items[$id] = [ordered]@{
+                id = $id
+                action = [string]$e.action
+                due = [string]$e.due
+                skill = [string]$e.skill
+                target_code = [string]$e.target_code
+                status = "pending"
+                created = [string]$e.ts
+                note = [string]$e.note
+            }
+        } elseif ($items.Contains($id)) {
+            $status = [string]$e.status
+            if (-not $status) { $status = if ([string]$e.type -eq "cancel") { "cancelled" } else { "done" } }
+            $items[$id].status = $status
+            if ($e.note) { $items[$id].note = [string]$e.note }
+        }
+    }
+    $today = Get-TodayText
+    $out = @()
+    foreach ($k in $items.Keys) {
+        $it = $items[$k]
+        if ($it.status -eq "pending" -and $it.due -and ([string]$it.due -lt $today)) { $it.status = "overdue" }
+        $out += [pscustomobject]$it
+    }
+    return $out
+}
+
+function Add-Commitment([string]$text, [string]$dueDate, [string]$skillKey, [string]$target, [string]$note) {
+    if (-not $text) { return "" }
+    EnsureTrainingRoot
+    if (-not $dueDate) { $dueDate = (Get-Date).AddDays(7).ToString("yyyy-MM-dd") }
+    $id = "c_" + (Get-Date -Format "yyyyMMddHHmmssfff") + "_" + ([guid]::NewGuid().ToString("N").Substring(0, 4))
+    $obj = [ordered]@{
+        ts = (NowStamp)
+        type = "add"
+        id = $id
+        action = $text
+        due = $dueDate
+        skill = $skillKey
+        target_code = $target
+        status = "pending"
+        note = $note
+    }
+    [System.IO.File]::AppendAllText($CommitmentEventsFile, (($obj | ConvertTo-Json -Compress) + "`n"), (New-Object System.Text.UTF8Encoding($false)))
+    return $id
+}
+
+function Close-Commitment([string]$id, [string]$status, [string]$note) {
+    if (-not $id) { return }
+    if (-not $status) { $status = "done" }
+    EnsureTrainingRoot
+    $obj = [ordered]@{
+        ts = (NowStamp)
+        type = "close"
+        id = $id
+        status = $status
+        note = $note
+    }
+    [System.IO.File]::AppendAllText($CommitmentEventsFile, (($obj | ConvertTo-Json -Compress) + "`n"), (New-Object System.Text.UTF8Encoding($false)))
+}
+
+function Get-CommitmentSummary {
+    $list = @(Get-CommitmentList)
+    $pending = @($list | Where-Object { $_.status -eq "pending" })
+    $overdue = @($list | Where-Object { $_.status -eq "overdue" })
+    return [pscustomobject]@{ pending = $pending.Count; overdue = $overdue.Count; items = @($list) }
 }
 
 function Update-TrainingState($review, $AssessmentOverride = $null, [string]$NextOverride = "") {
@@ -227,6 +545,15 @@ function Update-TrainingState($review, $AssessmentOverride = $null, [string]$Nex
         next_action = $nextVal
         updated = (NowStamp)
     }
+    $skillState = Get-SkillState $reviews $assessment
+    Write-SkillCache $skillState
+    $skillDue = @(Get-SkillDue $skillState)
+    $commitSummary = Get-CommitmentSummary
+    $state.skill_overall = $skillState.overall
+    $state.skill_coverage = $skillState.coverage
+    $state.skill_due = @($skillDue)
+    $state.commitments_pending = $commitSummary.pending
+    $state.commitments_overdue = $commitSummary.overdue
     $enc = New-Object System.Text.UTF8Encoding($false)
     [System.IO.File]::WriteAllText($StateFile, ($state | ConvertTo-Json -Depth 4), $enc)
     $topText = if ($topScene) { $topScene } else { "无" }
@@ -243,6 +570,9 @@ function Update-TrainingState($review, $AssessmentOverride = $null, [string]$Nex
     $md += "- 自评：最近5次 " + $state.avg_last5 + "，前5次 " + $state.avg_prev5 + "，趋势 " + $state.trend + $nl
     $md += "- 高频卡点：" + $topText + "；blocked=" + $state.blocked + "；ready_advance=" + $state.ready_advance + $nl
     $md += "- 停滞天数：" + $state.stale_days + $nl
+    $dueText = if ($skillDue.Count -gt 0) { $skillDue -join "," } else { "无" }
+    $md += "- 技能：overall " + [Math]::Round([double]$state.skill_overall * 100) + "% coverage " + $state.skill_coverage + "；到期复习：" + $dueText + $nl
+    $md += "- 承诺：进行中 " + $state.commitments_pending + "；逾期 " + $state.commitments_overdue + $nl
     $md += "- 下一步：" + $nextText + $nl
     [System.IO.File]::WriteAllText($StateMdFile, $md, $enc)
     return $state
@@ -307,6 +637,7 @@ switch ($Action) {
         if (-not $Did) { Fail "missing -Did" }
         if (-not $Outcome) { Fail "missing -Outcome" }
         if ($Score -lt 1 -or $Score -gt 5) { Fail "missing or invalid -Score (1-5)" }
+        if ($Due -and -not (Test-DateText $Due)) { Fail "invalid -Due (yyyy-MM-dd)" }
         AssertPrivate $Did "Did"
         AssertPrivate $Reaction "Reaction"
         AssertPrivate $Outcome "Outcome"
@@ -333,6 +664,13 @@ switch ($Action) {
             }
         }
         EnsureTrainingRoot
+        $reviewSkill = $Skill
+        if (-not $reviewSkill) {
+            if ($sceneSkillMap.ContainsKey($Scene)) { $reviewSkill = $sceneSkillMap[$Scene] }
+            elseif ($RootCause -and $rootSkillMap.ContainsKey($RootCause)) { $reviewSkill = $rootSkillMap[$RootCause] }
+        }
+        $evidenceTypeVal = if ($EvidenceType) { $EvidenceType } else { "未标注" }
+        $recallVal = if ($Recall) { $Recall } else { "none" }
         $obj = [ordered]@{
             ts = (NowStamp)
             user_id = $UserId
@@ -350,6 +688,9 @@ switch ($Action) {
             root_cause = $RootCause
             correction = $Correction
             drill = $Drill
+            skill = $reviewSkill
+            evidence_type = $evidenceTypeVal
+            recall = $recallVal
             target_code = $TargetCode
             target_label = $TargetLabel
             target_info = $TargetInfo
@@ -359,6 +700,8 @@ switch ($Action) {
         }
         $line = ($obj | ConvertTo-Json -Compress) + "`n"
         [System.IO.File]::AppendAllText($ReviewFile, $line, (New-Object System.Text.UTF8Encoding($false)))
+        if ($CommitId) { Close-Commitment $CommitId $CommitStatus $Note }
+        if ($Next) { $null = Add-Commitment $Next $Due $reviewSkill $TargetCode "" }
         $st = Update-TrainingState ([pscustomobject]$obj)
         if ($TargetCode) {
             $noteParts = @("训练复盘", $Scene, $Did, "结果：" + $Outcome, "自评 " + $Score + "/5")
@@ -376,7 +719,7 @@ switch ($Action) {
                 Write-Output ("OK target linked " + $TargetCode)
             }
         }
-        Write-Output ("OK review " + $ReviewFile + " count=" + $st.review_count + " trend=" + $st.trend)
+        Write-Output ("OK review " + $ReviewFile + " count=" + $st.review_count + " trend=" + $st.trend + " skill=" + $(if ($reviewSkill) { $reviewSkill } else { "none" }))
     }
     "review-list" {
         $reviews = @(Read-Reviews)
@@ -396,27 +739,48 @@ switch ($Action) {
         }
     }
     "status" {
-        if (-not (Test-Path $StateFile)) { Write-Output "training=0"; break }
-        try { $s = [System.IO.File]::ReadAllText($StateFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json }
-        catch { Fail "training state invalid" }
-        Write-Output ("training=" + $s.review_count + " track=" + $s.track + " week=" + $s.week + " phase=" + $s.phase)
-        Write-Output ("  last=" + $s.last_review + " scene=" + $s.last_scene + " score=" + $s.last_score)
-        Write-Output ("  avg_last5=" + $s.avg_last5 + " avg_prev5=" + $s.avg_prev5 + " trend=" + $s.trend)
-        Write-Output ("  blocked=" + $s.blocked + " top=" + $s.top_blocked_scene + " ready_advance=" + $s.ready_advance + " stale_days=" + $s.stale_days)
-        Write-Output ("  level=" + $s.level + " root=" + $s.root_cause + " drill=" + $s.drill)
-        Write-Output ("  correction=" + $s.correction)
-        if (Test-Path $AssessmentFile) {
-            try {
-                $a = [System.IO.File]::ReadAllText($AssessmentFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
-                $hours = if ($null -ne $a.weekly_hours) { [string]$a.weekly_hours } else { "未知" }
-                Write-Output ("  weekly_hours=" + $hours + " field=" + $a.field_conditions)
-                Write-Output ("  goal=" + $a.goal)
-                Write-Output ("  strengths=" + $a.strengths)
-                Write-Output ("  constraints=" + $a.constraints)
-                Write-Output ("  preference=" + $a.preference)
-            } catch { Write-Output "  assessment=invalid" }
+        $s = $null
+        if (Test-Path $StateFile) {
+            try { $s = [System.IO.File]::ReadAllText($StateFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json }
+            catch { Fail "training state invalid" }
         }
-        Write-Output ("  next=" + $s.next_action)
+        if ($null -eq $s) {
+            Write-Output "training=0"
+        } else {
+            Write-Output ("training=" + $s.review_count + " track=" + $s.track + " week=" + $s.week + " phase=" + $s.phase)
+            Write-Output ("  last=" + $s.last_review + " scene=" + $s.last_scene + " score=" + $s.last_score)
+            Write-Output ("  avg_last5=" + $s.avg_last5 + " avg_prev5=" + $s.avg_prev5 + " trend=" + $s.trend)
+            Write-Output ("  blocked=" + $s.blocked + " top=" + $s.top_blocked_scene + " ready_advance=" + $s.ready_advance + " stale_days=" + $s.stale_days)
+            Write-Output ("  level=" + $s.level + " root=" + $s.root_cause + " drill=" + $s.drill)
+            Write-Output ("  correction=" + $s.correction)
+            if (Test-Path $AssessmentFile) {
+                try {
+                    $a = [System.IO.File]::ReadAllText($AssessmentFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+                    $hours = if ($null -ne $a.weekly_hours) { [string]$a.weekly_hours } else { "未知" }
+                    Write-Output ("  weekly_hours=" + $hours + " field=" + $a.field_conditions)
+                    Write-Output ("  goal=" + $a.goal)
+                    Write-Output ("  strengths=" + $a.strengths)
+                    Write-Output ("  constraints=" + $a.constraints)
+                    Write-Output ("  preference=" + $a.preference)
+                } catch { Write-Output "  assessment=invalid" }
+            }
+            Write-Output ("  next=" + $s.next_action)
+        }
+        $reviews = @(Read-Reviews)
+        $assessment = $null
+        if (Test-Path $AssessmentFile) {
+            try { $assessment = [System.IO.File]::ReadAllText($AssessmentFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json } catch { $assessment = $null }
+        }
+        $skillState = Get-SkillState $reviews $assessment
+        Write-SkillCache $skillState
+        Write-Output (Render-SkillMap $skillState)
+        $skillDue = @(Get-SkillDue $skillState)
+        if ($skillDue.Count -gt 0) { Write-Output ("  skill_review_due=" + ($skillDue -join ",")) }
+        $cs = Get-CommitmentSummary
+        Write-Output ("  commitments pending=" + $cs.pending + " overdue=" + $cs.overdue)
+        foreach ($it in @($cs.items | Where-Object { $_.status -in @("pending", "overdue") } | Select-Object -First 3)) {
+            Write-Output ("  - " + $it.id + " | " + $it.status + " | due " + $it.due + " | " + $it.action)
+        }
     }
     "assessment" {
         if ($Level -eq "") { Fail "missing -Level L0-L5" }
@@ -445,10 +809,29 @@ switch ($Action) {
             $hoursValue = [int]$old.weekly_hours
             $hoursKnown = $true
         }
+        $skillLevelObj = [ordered]@{}
+        if ($SkillLevels) {
+            foreach ($part in ($SkillLevels -split ",")) {
+                if ($part -match '^\s*([a-z]+)\s*=\s*([0-5])\s*$') {
+                    $sk = $Matches[1]
+                    $sv = [int]$Matches[2]
+                    if ($skillKeys -contains $sk) { $skillLevelObj[$sk] = $sv }
+                }
+            }
+        } elseif ($old -and $old.skill_levels) {
+            $oldLevels = $old.skill_levels
+            foreach ($sk in $skillKeys) {
+                $v = $null
+                try { $v = $oldLevels.$sk } catch { $v = $null }
+                if ($null -eq $v -and ($oldLevels -is [System.Collections.IDictionary]) -and $oldLevels.Contains($sk)) { $v = $oldLevels[$sk] }
+                if ($null -ne $v -and ([string]$v) -match '^\d$') { $skillLevelObj[$sk] = [int]$v }
+            }
+        }
         $obj = [ordered]@{
-            schema = "training-assessment-v1"
+            schema = "training-assessment-v2"
             user_id = $UserId
             level = $Level
+            skill_levels = $skillLevelObj
             evidence = $Evidence
             weekly_hours = $hoursValue
             weekly_hours_known = $hoursKnown
@@ -507,6 +890,9 @@ switch ($Action) {
             [System.IO.File]::WriteAllText($StateMdFile, $md, $enc)
         }
         Write-Output ("OK assessment level=" + $Level + " file=" + $AssessmentFile)
+        $freshSkillState = Get-SkillState $reviews $obj
+        Write-SkillCache $freshSkillState
+        Write-Output (Render-SkillMap $freshSkillState)
     }
     "rebuild-state" {
         $reviews = @(Read-Reviews)
@@ -518,7 +904,53 @@ switch ($Action) {
             $last = $reviews[-1]
             $null = Update-TrainingState $last
         }
-        Write-Output ("OK rebuild-state reviews=" + $reviews.Count + " file=" + $StateFile)
+        Write-Output ("OK rebuild-state reviews=" + $reviews.Count + " file=" + $StateFile + " skills=" + $skillKeys.Count)
+    }
+    "skillmap" {
+        $reviews = @(Read-Reviews)
+        $assessment = $null
+        if (Test-Path $AssessmentFile) {
+            try { $assessment = [System.IO.File]::ReadAllText($AssessmentFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json } catch { $assessment = $null }
+        }
+        $skillState = Get-SkillState $reviews $assessment
+        Write-SkillCache $skillState
+        if ($Json) { Write-Output ($skillState | ConvertTo-Json -Depth 6 -Compress) }
+        else { Write-Output (Render-SkillMap $skillState) }
+    }
+    "commitment" {
+        $sub = $CommitAction
+        if (-not $sub) { $sub = "list" }
+        switch ($sub) {
+            "add" {
+                if (-not $ActionText) { Fail "missing -ActionText" }
+                AssertPrivate $ActionText "ActionText"
+                if ($Due -and -not (Test-DateText $Due)) { Fail "invalid -Due (yyyy-MM-dd)" }
+                $newId = Add-Commitment $ActionText $Due $Skill $TargetCode $Note
+                $dueText = if ($Due) { $Due } else { (Get-Date).AddDays(7).ToString("yyyy-MM-dd") }
+                Write-Output ("OK commitment add " + $newId + " due=" + $dueText)
+            }
+            "list" {
+                $cs = Get-CommitmentSummary
+                $all = @($cs.items)
+                Write-Output ("commitments total=" + $all.Count + " pending=" + $cs.pending + " overdue=" + $cs.overdue)
+                foreach ($it in $all) {
+                    Write-Output ("  " + $it.id + " | " + $it.status + " | due " + $it.due + " | " + $it.action)
+                }
+            }
+            "close" {
+                if (-not $CommitId) { Fail "missing -CommitId" }
+                $status = if ($CommitStatus) { $CommitStatus } else { "done" }
+                if ($status -eq "pending") { Fail "close status cannot be pending" }
+                Close-Commitment $CommitId $status $Note
+                Write-Output ("OK commitment close " + $CommitId + " status=" + $status)
+            }
+            "cancel" {
+                if (-not $CommitId) { Fail "missing -CommitId" }
+                Close-Commitment $CommitId "cancelled" $Note
+                Write-Output ("OK commitment cancel " + $CommitId)
+            }
+            default { Fail ("unknown commitment action: " + $sub) }
+        }
     }
     default { Fail "unknown action" }
 }

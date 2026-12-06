@@ -108,6 +108,52 @@ load_when: 用户要系统练 / 说自己是新手 / 要复盘 / 问训练进度
 
 把摘录标成“原文”，或用户要整章却只给一句，都算失败。
 
+## 二·二、间隔复习与证据等级
+
+读完不等于记住。每章标记 `read/mastered` 后进入复习队列，字段存在 `learning.json`：
+
+- `review_stage`：0–5，对应间隔 `[1, 3, 7, 14, 30, 60]` 天。
+- `last_review` / `next_review`：上次复习与下次到期日期。
+
+规则：
+
+- 标记 `read/mastered`：`review_stage=0`，`next_review=今天+1`。
+- 复习通过（`score >= 4`）：`review_stage+1`，按新阶段间隔安排。
+- 复习失败（`score <= 3`）：`review_stage-1`，1 天后再复习。
+- 过期未复习只标 `overdue`，不自动扣掌握度；下次开机先提醒。
+
+```powershell
+mikey.ps1 learn review -Chapter ch01 -Score 4 -Recall prompted
+mikey.ps1 learn status
+```
+
+`learn status` 会输出 `review_due_today`、`overdue` 和 `next_review`。技能侧用同一套间隔，见 `protocols/coaching.md` 的能力地图。
+
+复盘证据字段：
+
+- `evidence_type`：`原话 / 转述 / 录像 / 无 / 未标注`。
+- `recall`：`unprompted / prompted / none`。
+- 升级必须 **2 条独立有效证据 + 1 次无提示回忆**；模糊、部分正确、提示后答对都不算掌握。
+
+## 二·三、8 周实战强化线（行为剂量）
+
+12 周精读线解决“懂”，8 周实战线解决“做”。两条线并行，不是二选一。
+
+```powershell
+mikey.ps1 field plan
+mikey.ps1 field status
+mikey.ps1 field drill -DrillId w1-a
+mikey.ps1 field read -DrillId w1-a -Status done -Summary "对视5组，3组对方先移开"
+```
+
+规则：
+
+- 每周 1 个目标，A→B→C 三个 drill，每天只做一个，做满 7 天。
+- 每个 drill 必带目的五件套：训练什么 / 为什么现在练 / 成功信号 / 失败信号 / 迁移到哪。
+- 每周至少 1 段录音（录自己，不偷录对方）；没有录音就写 3 行事实记录。
+- 第 8 周是**同意版收尾**：先确认意愿；任何拒绝、犹豫后收回、要离开、醉酒或意识不清立即停止；不施压、不绕过、不换渠道追。
+- 心法训练见 `protocols/mindset.md`：信念核对、行动前校准、证据记录、不反应、身份证据账。
+
 ## 三、复盘记录维度（固定 14 项）
 
 | 维度 | 字段 | 取值 / 说明 |

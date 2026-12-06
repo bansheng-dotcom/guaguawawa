@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "mikey learning progress v1",
+  "type": "object",
+  "required": ["schema", "track", "chapters", "updated"],
+  "properties": {
+    "schema": {"type": "string", "enum": ["learning-progress-v1"]},
+    "track": {"type": "string"},
+    "chapters": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/definitions/chapterProgress"}
+    },
+    "updated": {"type": "string"}
+  },
+  "definitions": {
+    "chapterProgress": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"type": "string", "enum": ["todo", "reading", "read", "mastered"]},
+        "summary": {"type": "string"},
+        "question": {"type": "string"},
+        "updated": {"type": "string"},
+        "review_stage": {"type": "integer", "minimum": 0, "maximum": 5},
+        "last_review": {"type": "string"},
+        "next_review": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

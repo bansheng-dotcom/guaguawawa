@@ -1,5 +1,25 @@
 # 更新日志 (CHANGELOG)
 
+## [2.66.0] - 2026-12-06
+
+### 8 周实战强化线、drill 库与心法训练
+- 新增 `references/field_curriculum.json`：8 周、24 个 drill 的行为强化线；每周一个目标，A→B→C 递进，每天 5 组，做满 7 天，带验收标准和安全边界。
+- 第 8 周改写为**同意版收尾**：先确认意愿，任何拒绝、犹豫后收回、要离开、醉酒或意识不清立即停止；不施压、不绕过、不换渠道追。
+- 新增 `references/drill_library.json`：38 个 drill 覆盖 8 个能力维度，每个 drill 带目的五件套（训练什么 / 为什么现在练 / 成功信号 / 失败信号 / 迁移到哪）、步骤、剂量、记录和安全边界。
+- 新增 `protocols/mindset.md`：信念核对五问、行动前 30 秒校准、行动后证据记录、不反应 10 分钟、身份证据账；把“心法”变成每天可执行的动作。
+- 新增 `scripts/field_training.ps1` 与 `mikey.ps1 field plan|status|read|drill|list`：生成 `field-plan.md`、`field-weeks\week-XX-实战.md`、`field.json` 进度；支持 `-DrillId` 标记完成并自动推进下周。
+- 同步策略新增 `field.json` / `field-plan.md`，排除可重建的 `field-weeks\`；新增 `tests/field_training.Tests.ps1` 与 validate 第 36–38 节。
+
+## [2.65.0] - 2026-12-06
+
+### 教练线闭环：能力地图、间隔复习、证据升级与承诺台账
+- 新增 8 维能力地图：开场 / 接话 / 邀约 / 约会 / 转场 / 边界 / 关系维护 / 心态，各自 0–5；`self skillmap` 与 `self status` 渲染 ASCII 地图，评估可用 `-SkillLevels "open=2,conversation=1"` 写入起点。
+- 升级改为证据驱动：必须 2 条独立有效证据（`evidence_type` 原话/转述/录像，`score >= 3`）加至少 1 次无提示回忆（`recall=unprompted`，`score >= 4`）；模糊、部分正确、提示后答对不升级；低分或复习失败降一级。
+- 学习进度新增间隔复习：`review_stage / last_review / next_review`，按 1/3/7/14/30/60 天安排；`learn review -Chapter chXX -Score 1-5`，`learn status` 输出今天到期与逾期。
+- 新增承诺台账 `training/commitment_events.jsonl`（append-only）；每次 `self review` 带 `-Next` 自动建承诺，默认 7 天到期；`self commitment add|list|close|cancel` 可手动管理；开机先追问逾期承诺。
+- 新增 `schemas/training_skills.schema.json`、`schemas/learning_progress.schema.json`；`training_review` 增加 `skill / evidence_type / recall`。
+- 同步策略放行 `commitment_events.jsonl`，排除派生缓存 `skills.json`；新增 validate 第 32–35 节与技能升降级、复习间隔、承诺状态回归测试。
+
 ## [2.64.0] - 2026-12-04
 
 ### 用户名、稳定对象 ID 与自由显示标签分离
