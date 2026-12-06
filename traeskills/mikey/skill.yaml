@@ -7,7 +7,7 @@
 # 由 scripts/validate.ps1 校验；新增触发词请只改 description。
 # ============================================
 name: mikey
-version: "2.66.0"
+version: "2.67.0"
 description: >
   自然流·全体系 —— 以 Mikey 自然流为主线的完整恋爱/两性操作系统。
   融合 Mikey 自然流 + Tankman 两性博弈 + 兔导 10 公理 + 情场高手四层分析 +

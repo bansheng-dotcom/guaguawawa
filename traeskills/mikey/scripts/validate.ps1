@@ -1214,7 +1214,56 @@ if (Test-Path $mindPath) {
     }
 } else { Bad "protocols/mindset.md missing" }
 $skillNow = Read-Text (Join-Path $root "SKILL.md")
-if ($skillNow.Contains("protocols/mindset.md") -and $skillNow.Contains("field plan")) { Ok "SKILL.md links field line and mindset" } else { Bad "SKILL.md field/mindset links missing" }
+if ($skillNow.Contains("protocols/mindset.md") -and $skillNow.Contains("train plan")) { Ok "SKILL.md links main line and mindset" } else { Bad "SKILL.md main line/mindset links missing" }
+
+# ---------- 39. unified 12-week training line ----------
+Head "39. unified 12-week training line"
+$trainCurPath = Join-Path $root "references\training_curriculum.json"
+if (Test-Path $trainCurPath) {
+    try {
+        $trainCur = Read-Text $trainCurPath | ConvertFrom-Json
+        if (@($trainCur.weeks).Count -eq 12) { Ok "training curriculum has 12 weeks" } else { Bad ("training weeks = " + @($trainCur.weeks).Count) }
+        $trainChapters = @($trainCur.weeks | ForEach-Object { $_.reading.chapters }) | Sort-Object -Unique
+        if ($trainChapters.Count -eq 43) { Ok "training covers 43 reading chapters" } else { Bad ("training reading = " + $trainChapters.Count) }
+        $trainSlots = 0
+        $trainMissing = @()
+        foreach ($tw in @($trainCur.weeks)) {
+            $trainSlots += @($tw.drills).Count
+            foreach ($need in @("reading", "drills", "mindset", "daily", "acceptance", "review", "safety")) {
+                if (-not $tw.$need) { $trainMissing += ("week " + $tw.week + " missing " + $need) }
+            }
+        }
+        if ($trainSlots -eq 38) { Ok "training has 38 drill slots" } else { Bad ("training drill slots = " + $trainSlots) }
+        if ($trainMissing.Count -eq 0) { Ok "every training week has four modules" } else { $trainMissing | Select-Object -First 10 | ForEach-Object { Bad ("training week: " + $_) } }
+        $trainW8 = @($trainCur.weeks | Where-Object { [int]$_.week -eq 8 })[0]
+        $w8Chapters = @($trainW8.reading.chapters)
+        if (($w8Chapters -contains "ch41") -and ($w8Chapters -contains "ch42") -and ($trainW8.safety -match "立即停止")) { Ok "week 8 reads consent chapters before close practice" } else { Bad "week 8 consent alignment missing" }
+    } catch { Bad "training_curriculum.json invalid" }
+} else { Bad "training_curriculum.json missing" }
+$trainScriptText = Read-Text (Join-Path $root "scripts\training.ps1")
+foreach ($need in @("training.json", "training-weeks", "OK training plan", "Format-Drill", "mindset", "done")) {
+    if ($trainScriptText.Contains($need)) { Ok ("training script supports " + $need) } else { Bad ("training script missing " + $need) }
+}
+$trainTestsNow = Read-Text (Join-Path $root "tests\training.Tests.ps1")
+foreach ($need in @("training-plan-four-modules", "week8-consent-rewrite", "training-status-advances", "curriculum-covers-43-chapters")) {
+    if ($trainTestsNow.Contains($need)) { Ok ("training regression " + $need) } else { Bad ("training regression missing " + $need) }
+}
+
+# ---------- 40. one main line presentation ----------
+Head "40. one main line presentation"
+$skillMain = Read-Text (Join-Path $root "SKILL.md")
+if ($skillMain.Contains("一条线，四个模块") -and $skillMain.Contains("不是三条可选线") -and $skillMain.Contains("train plan") -and $skillMain.Contains("兼容别名")) { Ok "SKILL.md presents one main line" } else { Bad "SKILL.md still presents multiple lines" }
+$trainingDocNow = Read-Text (Join-Path $root "protocols\training.md")
+if ($trainingDocNow.Contains("12 周主线") -and $trainingDocNow.Contains("不是三条可选线") -and $trainingDocNow.Contains("train plan")) { Ok "training.md presents one main line" } else { Bad "training.md main line missing" }
+$mikeyTextNow = Read-Text (Join-Path $root "scripts\mikey.ps1")
+if ($mikeyTextNow.Contains('"train"') -and $mikeyTextNow.Contains('"learn"') -and $mikeyTextNow.Contains('"field"')) { Ok "CLI exposes train with legacy learn/field aliases" } else { Bad "CLI train/legacy aliases missing" }
+
+# ---------- 41. mindset and drill integration ----------
+Head "41. mindset and drill integration"
+$drillLibNow = Read-Text (Join-Path $root "references\drill_library.json")
+if ($drillLibNow.Contains('"D-P01"') -and $drillLibNow.Contains('"D-P02"')) { Ok "display drills present" } else { Bad "display drills missing" }
+$mindNow = Read-Text (Join-Path $root "protocols\mindset.md")
+if ($mindNow.Contains("信念核对五问") -and $mindNow.Contains("不反应 10 分钟") -and $mindNow.Contains("身份证据账")) { Ok "mindset protocol complete" } else { Bad "mindset protocol incomplete" }
 
 # ---------- summary ----------
 Write-Host ""

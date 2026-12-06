@@ -135,24 +135,32 @@ mikey.ps1 learn status
 - `recall`：`unprompted / prompted / none`。
 - 升级必须 **2 条独立有效证据 + 1 次无提示回忆**；模糊、部分正确、提示后答对都不算掌握。
 
-## 二·三、8 周实战强化线（行为剂量）
+## 二·三、12 周主线：原理 + 行为 + 心法 + 复盘
 
-12 周精读线解决“懂”，8 周实战线解决“做”。两条线并行，不是二选一。
+不是三条可选线，而是同一条主线的四个模块，每周同时发生：
+
+1. **原理（读）**：每周 1–2 章，用自己的话写 3 行；
+2. **行为（练）**：1 个目标，A/B/C drill，每天 5 组，做满 7 天；
+3. **心法（稳）**：每天 1 个 5 分钟动作；
+4. **复盘（改）**：周末 1 次 + 一条承诺。
 
 ```powershell
-mikey.ps1 field plan
-mikey.ps1 field status
-mikey.ps1 field drill -DrillId w1-a
-mikey.ps1 field read -DrillId w1-a -Status done -Summary "对视5组，3组对方先移开"
+mikey.ps1 train plan
+mikey.ps1 train status
+mikey.ps1 train read -Chapter ch29 -Status read -Summary "焚决是行动优先于情绪"
+mikey.ps1 train drill -DrillId w3-a
+mikey.ps1 train done -DrillId w3-a -Summary "3秒出手5组，2组聊过30秒"
+mikey.ps1 train done -DrillId D-M02
 ```
 
 规则：
 
-- 每周 1 个目标，A→B→C 三个 drill，每天只做一个，做满 7 天。
+- 12 周主线：前 8 周嵌入 8 周实战阶梯，后 4 周整合进阶；阅读与 drill 按周对齐。
 - 每个 drill 必带目的五件套：训练什么 / 为什么现在练 / 成功信号 / 失败信号 / 迁移到哪。
 - 每周至少 1 段录音（录自己，不偷录对方）；没有录音就写 3 行事实记录。
-- 第 8 周是**同意版收尾**：先确认意愿；任何拒绝、犹豫后收回、要离开、醉酒或意识不清立即停止；不施压、不绕过、不换渠道追。
+- 第 8 周**先读 ch41–42 的同意与边界，再做同意版收尾**：先确认意愿；任何拒绝、犹豫后收回、要离开、醉酒或意识不清立即停止；不施压、不绕过、不换渠道追。
 - 心法训练见 `protocols/mindset.md`：信念核对、行动前校准、证据记录、不反应、身份证据账。
+- `learn` / `field` 只保留为兼容别名，不再作为独立路线对外呈现。
 
 ## 三、复盘记录维度（固定 14 项）
 

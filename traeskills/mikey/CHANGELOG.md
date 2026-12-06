@@ -1,5 +1,15 @@
 # 更新日志 (CHANGELOG)
 
+## [2.67.0] - 2026-12-06
+
+### 三条线合并为一条 12 周主线
+- 按用户反馈，“12 周精读 / 8 周实战 / 心法”不是三条可选线，而是同一条主线的四个模块：每周同时做原理（读）、行为（练）、心法（稳）、复盘（改）。
+- 新增 `references/training_curriculum.json`：12 周主线，覆盖 43 个阅读章节（ch01–ch42 + ch59）和 38 个 drill 槽位；每周都有目标、原理、行为、心法、每日安排、验收、复盘和安全边界。
+- 8 周实战阶梯嵌入第 1–8 周；第 8 周先读 ch41–ch42 的同意与边界，再做同意版收尾；第 9–12 周整合展示面、网聊邀约、约会转场、长期关系。
+- 新增 `scripts/training.ps1` 和 `mikey.ps1 train plan|status|read|drill|done|list`：一个 `training.json` 进度、一份 `training-plan.md`、一套 `training-weeks\` 主线包，`train status` 一次显示读/练/心法/复盘。
+- `learn` / `field` 保留为兼容别名，不再作为独立路线对外呈现；`mikey.ps1 context` 改用 `train status`。
+- 新增 `tests/training.Tests.ps1`（15 条断言）与 validate 第 39–41 节；drill 库补充 D-P01/D-P02 展示面 drill。
+
 ## [2.66.0] - 2026-12-06
 
 ### 8 周实战强化线、drill 库与心法训练

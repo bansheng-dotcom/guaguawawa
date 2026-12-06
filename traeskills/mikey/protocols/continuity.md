@@ -16,7 +16,8 @@ load_when: 给个性化建议、复盘、指定对象、继续训练或跨会话
   - `training\reviews.jsonl` + `training\state.json/.md`：历次训练复盘、根因、纠正、下一步；
   - `training\skills.json`：8 维能力地图缓存（派生，可删、可重建，不同步）；
   - `training\commitment_events.jsonl`：承诺事件（追加写，随 Git 同步）；当前承诺由事件派生，不直接改 JSON；
-  - `training\field.json` + `training\field-plan.md` + `training\field-weeks\`：8 周实战强化线进度、计划与每周实战包；
+  - `training\training.json` + `training\training-plan.md` + `training\training-weeks\`：12 周主线（原理 + 行为 + 心法 + 复盘）；
+  - `training\learning.json` / `training\field.json`：旧版兼容数据，不再作为独立路线呈现；
   - `targets\<a_1>.md` + `targets\_state\<a_1>.md`：具体对象的女生特征、聊天/互动时间线、阶段、边界与下一步；
   - `self\self.md`：用户自己的卡点。
 - 未设置当前用户时，旧的 `%USERPROFILE%\.natural-flow\training\` 与 `targets\` 继续兼容；一旦设置用户，默认读写该用户目录。显式 `-Root/-TrainingRoot` 仍优先，用于旧档、迁移和测试。
@@ -40,7 +41,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<skill>\scripts\mikey.ps1" 
 ### 用户指定 a_1、a_1_女生特征、别名，或明显在说某个具体对象
 
 1. 完整信息键先拆成 `user_id=a / target_code=a_1 / info=女生特征`，或直接交给脚本解析。`profile resolve -Mention "a_1_女生特征"` 只返回该信息区；`profile read -Code a_1` 返回整份对象档案。
-2. 同时 `self status` 和 `learn status`；这次是训练复盘时再读最近 3 条 `review-list -Top 3`。
+2. 同时 `self status` 和 `train status`；这次是训练复盘时再读最近 3 条 `review-list -Top 3`。
 3. 回答必须明确基于：对象当前阶段/边界、指定的特征或聊天事实、最近一次互动、用户自己的旧卡点与本次新事实。
 4. 多个活跃对象且“她”指代不清：先问“你说的是 a_1 还是 a_2”，不得猜。用户、对象或信息类别不明确时先问，不把 `a_1_女生特征` 当成新女生。
 5. 只讨论 a_1 时，不引用 a_2 的任何信息做对比或建议；b 用户的资料也不得进入 a 的建议。

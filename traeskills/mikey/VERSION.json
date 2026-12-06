@@ -1,9 +1,9 @@
 {
   "schema": "version-manifest-v1",
   "name": "mikey",
-  "version": "2.66.0",
+  "version": "2.67.0",
   "generated": "2026-12-06",
-  "baseline": "2.65.0",
+  "baseline": "2.66.0",
   "changes": [
     "U65 add 12-week / 43-main-chapter beginner curriculum with complete original-text weekly packets including all sections",
     "U66 add learning.ps1 plan/status/read with todo-reading-read-mastered progress and summary requirement",
@@ -24,7 +24,10 @@
     "U81 add 8-week field curriculum with 24 drills, daily doses, weekly acceptance and a consent-rewritten week 8",
     "U82 add drill library covering all 8 skills with purpose five-piece, steps, dose, record and safety boundaries",
     "U83 add field_training.ps1 plan/status/read/drill/list and mikey.ps1 field command",
-    "U84 add mindset protocol with belief check, pre-action calibration, evidence log, non-reaction and identity evidence ledger; validate sections 36-38"
+    "U84 add mindset protocol with belief check, pre-action calibration, evidence log, non-reaction and identity evidence ledger; validate sections 36-38",
+    "U85 merge reading, drills and mindset into one 12-week main line with four weekly modules and a single training.json progress",
+    "U86 add training_curriculum.json covering 43 chapters and 38 drill slots, with week 8 consent reading before close practice",
+    "U87 add training.ps1 plan/status/read/drill/done/list; train becomes the only entry, learn/field stay as legacy aliases; validate 39-41 and 15 training tests"
   ],
   "key_files": [
     "SKILL.md",
@@ -35,10 +38,12 @@
     "protocols/user-guide.md",
     "protocols/session-boot.md",
     "references/learning_curriculum.json",
+    "references/training_curriculum.json",
     "references/field_curriculum.json",
     "references/drill_library.json",
     "protocols/mindset.md",
     "scripts/learning.ps1",
+    "scripts/training.ps1",
     "scripts/field_training.ps1",
     "scripts/self_profile.ps1",
     "scripts/mikey.ps1",
@@ -46,6 +51,7 @@
     "schemas/training_skills.schema.json",
     "schemas/learning_progress.schema.json",
     "tests/learning.Tests.ps1",
+    "tests/training.Tests.ps1",
     "tests/field_training.Tests.ps1",
     "tests/self_profile.Tests.ps1",
     "scripts/validate.ps1",
