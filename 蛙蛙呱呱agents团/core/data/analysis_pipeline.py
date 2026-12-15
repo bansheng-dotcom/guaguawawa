@@ -9,6 +9,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict
@@ -17,7 +18,8 @@ AGENTS_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _run_skill(step: Dict[str, Any]) -> Dict[str, Any]:
-    args = [str(x).replace("{AGENTS}", str(AGENTS_ROOT)) for x in step.get("args", [])]
+    args = [str(x).replace("{AGENTS}", str(AGENTS_ROOT)).replace("{TMP}", tempfile.gettempdir())
+            for x in step.get("args", [])]
     argv = [sys.executable, "guagua.py", "call", "r06", step["skill"], *args]
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
     p = subprocess.run(argv, cwd=str(AGENTS_ROOT), capture_output=True, text=True,

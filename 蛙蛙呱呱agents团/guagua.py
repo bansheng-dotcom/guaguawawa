@@ -513,6 +513,11 @@ AUDIT_FULL = [
 ]
 
 
+#: 需要先在本地跑一次生成（setup）才有东西可校验的项：未生成时记 SETUP，不算失败。
+#: `dsh-sync` 把技能镜像写到 projectRoot/.dsh/skills（仓外、不入库），fresh clone 必然为空。
+SETUP_CHECKS = {"dsh-sync"}
+
+
 def cmd_audit(args: argparse.Namespace) -> int:
     """一键体检：默认跑快检；--full 追加报告线/升级线 CI 与全量单测。"""
     checks = list(AUDIT_FAST) + (list(AUDIT_FULL) if getattr(args, "full", False) else [])
@@ -529,12 +534,16 @@ def cmd_audit(args: argparse.Namespace) -> int:
             ok = False
             detail = "TIMEOUT"
         ms = int((time.time() - t0) * 1000)
-        rows.append([name, "PASS" if ok else "FAIL", f"{ms}ms", detail])
-        if not ok:
+        status = "PASS" if ok else ("SETUP" if name in SETUP_CHECKS else "FAIL")
+        rows.append([name, status, f"{ms}ms", detail])
+        if status == "FAIL":
             failed.append(name)
+    set_up = [r[0] for r in rows if r[1] == "SETUP"]
+    passed = sum(1 for r in rows if r[1] == "PASS")
     print(f"蛙蛙呱呱 · 一键体检（{len(checks)} 项）\n")
     _print_table(["检查", "结果", "耗时", "错误摘要"], rows)
-    print(f"\n总耗时 {time.time() - started:.1f}s；通过 {len(checks) - len(failed)}/{len(checks)}")
+    print(f"\n总耗时 {time.time() - started:.1f}s；通过 {passed}/{len(checks)}"
+          + (f"；待 setup: {', '.join(set_up)}" if set_up else ""))
     if failed:
         print(f"失败项: {', '.join(failed)}")
         return 1
@@ -747,7 +756,7 @@ def cmd_doctor(_: argparse.Namespace) -> int:
     print(f"项目根  : {ROOT}")
     print(f"角色数  : {len(ROLES)}")
     print(f"chat.py : {'OK' if (ROOT / 'chat.py').exists() else 'MISSING'}")
-    print(f"registry: {'OK' if (ROOT / 'core' / 'registry.py').exists() else 'MISSING'}")
+    print(f"registry: {'OK' if (ROOT / 'core' / 'base' / 'registry.py').exists() else 'MISSING'}")
     if (ROOT / 'core' / 'memory_guard.py').exists():
         mem = _memory_summary()
         print(f"记忆池  : {len(mem['files'])} 个文件，合计 {mem['total'] / 1024:.1f} KB")

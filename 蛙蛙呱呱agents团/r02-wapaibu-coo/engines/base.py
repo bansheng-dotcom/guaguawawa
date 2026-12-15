@@ -1,42 +1,19 @@
 # -*- coding: utf-8 -*-
 """R02 蛙排布 COO 引擎底层接口规范与数据契约。
 
-对标 GitHub 开源标杆:
-- Celery / Temporal / OpenTelemetry / Airflow
-- 提供标准 probe / execute / degrade 机制。
+实现已收口到 `shared/engines/base.py`（2026-12-15）：本文件只保留
+「本角色的类名 → 公共 BaseEngine」的别名，避免五份复制的契约漂移。
 """
 from __future__ import annotations
-from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
-import time
 
-@dataclass
-class EngineProbeResult:
-    engine_name: str
-    available: bool
-    status_code: int = 200
-    latency_ms: float = 0.0
-    details: Dict[str, Any] = field(default_factory=dict)
+import sys
+from pathlib import Path
 
-@dataclass
-class ExecutionResult:
-    ok: bool
-    data: Dict[str, Any] = field(default_factory=dict)
-    errors: List[str] = field(default_factory=list)
-    latency_ms: float = 0.0
-    engine: str = "base"
+_ROOT = Path(__file__).resolve().parents[2]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
 
-class BaseOperationsEngine(ABC):
-    def __init__(self, name: str):
-        self.name = name
+from shared.engines.base import (BaseEngine, EngineProbeResult,  # noqa: E402,F401
+                                 ExecutionResult)
 
-    @abstractmethod
-    def probe(self) -> EngineProbeResult:
-        """检查引擎及后端依赖健康状态。"""
-        pass
-
-    @abstractmethod
-    def execute(self, action: str, payload: Dict[str, Any]) -> ExecutionResult:
-        """执行运营编排/计算动作。"""
-        pass
+BaseOperationsEngine = BaseEngine

@@ -44,3 +44,6 @@ claims_*.json
 
 # handover baseline（PR0）：记录冻结时的提交，不入库
 .baseline_commit
+
+# 评测产出按日期生成，结果随时间变化（已入库的历史快照仍保留）
+evals/results/

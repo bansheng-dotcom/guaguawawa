@@ -651,7 +651,8 @@ RENDERERS = {"line": line_chart, "waterfall": waterfall_chart,
 
 # 第八轮扩容：38 型扩展渲染器（references/chart_prompts_48.json 的渲染纪律逐条落码），
 # 并入后 RENDERERS 覆盖 48/48（vbar/hbar 为通用版，report_renderer 保留报告专用版）。
-import chart_renderers_ext as _chart_renderers_ext  # noqa: E402
+# 包内相对导入：chart_lib 只允许以 core.charts.chart_lib 这一个身份存在。
+from . import chart_renderers_ext as _chart_renderers_ext  # noqa: E402
 
 RENDERERS.update(_chart_renderers_ext.RENDERERS)
 assert len(RENDERERS) == 48 and {c["key"] for c in CHART_INDEX} == set(RENDERERS), \

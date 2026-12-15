@@ -5,10 +5,12 @@
 `README.md` 写着「v13（拆卡线唯一）」——两处更新时间相同、版本与步骤却不同，
 读者按哪份做都可能是错的。
 
-检查三件事：
+检查五件事：
     D1 版本号：所有提到「报告产线 vN」的文档，N 必须相同
     D2 步骤齐：SKILL / README 必须都出现 probe / --issue / plan/supply.json / collect / run-line
     D3 无废弃词：不许再出现「面板优先」（v5 的旧模型）
+    D4 CORE-MAP 路径存在：表里写的 `子包/文件.py` 必须真的在 core/ 下
+    D5 CORE-MAP 行数不漂移：与实测行数偏差超过 20% 即失败
 
 用法：
     python scripts/check_doc_consistency.py          # 不过返回 1
@@ -25,6 +27,13 @@ DOCS = ("SKILL.md", "README.md", "docs/_entry/REPORT-BRIDGE-GUIDE.md",
 REQUIRED_STEPS = ("report probe", "--issue", "plan/supply.json",
                   "report collect", "report run-line")
 BANNED = ("面板优先",)
+CORE_MAP = "docs/CORE-MAP.md"
+#: 只认表格行：| `子包/文件.py` | 行数 | …… |
+CORE_MAP_ROW = re.compile(r"^\| `([^`]+\.py)` \|(?: *(\d+|—) *\|)?")
+#: 行数偏差容忍度（文档自称按实测抽取，超过就说明没跟上代码）
+LINE_DRIFT = 0.20
+#: CORE-MAP 至少覆盖的文件数；低于此值说明表格格式被改坏、校验在空转
+CORE_MAP_MIN_ROWS = 100
 
 VER_RE = re.compile(r"报告产线 v(\d+)")
 
@@ -64,6 +73,27 @@ def main() -> int:
         for w in BANNED:
             if w in s:
                 problems.append("D3 %s 仍含废弃词「%s」" % (rel, w))
+
+    # D4/D5 CORE-MAP 与 core/ 实况一致
+    rows = 0
+    for line in _txt(CORE_MAP).splitlines():
+        m = CORE_MAP_ROW.match(line)
+        if not m:
+            continue
+        rel, num = m.group(1), m.group(2) or ""
+        p = ROOT / "core" / rel
+        if not p.is_file():
+            problems.append("D4 CORE-MAP 指向不存在的文件：core/%s" % rel)
+            continue
+        rows += 1
+        if num.isdigit():
+            actual = len(p.read_text(encoding="utf-8", errors="ignore").splitlines())
+            if actual and abs(actual - int(num)) / actual > LINE_DRIFT:
+                problems.append("D5 CORE-MAP 行数漂移：core/%s 写 %s 实际 %d"
+                                % (rel, num, actual))
+    if rows < CORE_MAP_MIN_ROWS:
+        problems.append("D4 CORE-MAP 只校验到 %d 行（<%d），表格格式可能已失效"
+                        % (rows, CORE_MAP_MIN_ROWS))
 
     ver = sorted(versions)[-1] if versions else "?"
     if problems:

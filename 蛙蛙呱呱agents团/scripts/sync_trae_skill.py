@@ -52,10 +52,7 @@ EXCLUDE_DIR_PATHS = {
     # 管线测试产物（.gitignore 已排除，每次跑测试都会重写）
     os.path.join("pipelines", "out"),
 }
-EXCLUDE_FILES = {
-    # 规范化测试会重写这个夹具，内容随时间变化，不属于技能本体
-    os.path.join("tests", "fixtures", "_norm_tmp.json"),
-}
+EXCLUDE_FILES = set()
 EXCLUDE_SUFFIXES = (".pyc", ".pyo")
 
 

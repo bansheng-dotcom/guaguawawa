@@ -90,8 +90,7 @@ def test_bh_adjust_monotone():
 
 
 def test_chart_number_format():
-    sys.path.insert(0, str(AGENTS / "core" / "charts"))
-    import chart_lib as L
+    from core.charts import chart_lib as L
     assert L._fmt_num(0.022) == "0.022"
     assert L._fmt_num(0.148) == "0.148"
     assert L._fmt_num(646.32) == "646.32"

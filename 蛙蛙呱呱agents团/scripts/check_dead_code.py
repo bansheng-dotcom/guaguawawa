@@ -67,7 +67,8 @@ def _iter_py():
         if not base.is_dir():
             continue
         for p in base.rglob("*.py"):
-            if any(s in p.parts for s in SKIP_PARTS):
+            # 按仓库内相对路径过滤：绝对路径里的 /workspace 不该命中 SKIP_PARTS
+            if any(s in p.relative_to(ROOT).parts for s in SKIP_PARTS):
                 continue
             yield p
 

@@ -1,4 +1,4 @@
-﻿order_id,order_date,channel,category,sku_id,unit_price,qty,revenue,discount,is_new,city_tier,city,coupon,returned,customer_id,order_month,title
+order_id,order_date,channel,category,sku_id,unit_price,qty,revenue,discount,is_new,city_tier,city,coupon,returned,customer_id,order_month,title
 O005479,2026-07-06,抖音,婴童护理,SKU-婴童-03,65.13,1,60.2,1.4,0,4,贵阳,无,0,U0177,2026-07,婴儿 洗发沐浴 二合一 500ml
 O014616,2026-03-06,淘宝,口腔护理,SKU-口腔-28,56.18,1,49.13,-0.2,0,3,合肥,无,0,U0033,2026-03,漱口水 清新 口气 500ml
 O003568,2026-05-30,淘宝,口腔护理,SKU-口腔-21,57.66,-3,45.69,0.208,0,2,南京,无,0,U0097,2026-05,牙刷 软毛 护龈 4支装

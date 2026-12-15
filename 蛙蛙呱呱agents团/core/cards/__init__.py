@@ -13,7 +13,7 @@ from __future__ import annotations
 import importlib
 
 __all__ = [
-    "pipeline", "card_upgrade",
+    "pipeline", "card_upgrade", "cluster",
 ]
 
 #: 拆卡线里仍平铺在 core/ 的成员：保持 `core.cards.X` 与 `core.X` 同一对象。

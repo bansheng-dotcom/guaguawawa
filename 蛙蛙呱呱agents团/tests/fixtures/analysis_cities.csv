@@ -1,4 +1,4 @@
-﻿city_id,city,treat,gmv_growth,population,income_index,douyin_penetration,ecommerce_index,tier
+city_id,city,treat,gmv_growth,population,income_index,douyin_penetration,ecommerce_index,tier
 C01,北京,1,7.66,10755975.0,4.09,0.359,0.767,1
 C02,上海,0,5.23,3585058.0,6.31,0.377,0.304,1
 C03,广州,1,9.74,7061646.0,3.96,0.411,0.474,1

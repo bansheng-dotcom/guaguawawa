@@ -1,4 +1,4 @@
-﻿user_id,group,device,city_tier,click,convert,revenue,date
+user_id,group,device,city_tier,click,convert,revenue,date
 B095545,B,Android,4,0,0,0.0,2026-10-10
 A093912,A,iOS,1,0,0,0.0,2026-10-01
 A031264,A,Android,3,0,0,0.0,2026-10-17

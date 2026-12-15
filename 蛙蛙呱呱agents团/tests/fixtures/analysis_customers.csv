@@ -1,4 +1,4 @@
-﻿customer_id,orders,revenue,recency_days,aov,discount_share,returned_orders
+customer_id,orders,revenue,recency_days,aov,discount_share,returned_orders
 U0001,201,19222.15,2,95.63,0.11,16
 U4953,3,250.87,59,83.62,0.141,0
 U2781,2,78.03,188,39.02,0.095,0

@@ -1,4 +1,4 @@
-﻿order_id,order_date,channel,category,sku_id,unit_price,qty,revenue,discount,is_new,city_tier,city,coupon,returned,customer_id,order_month,title
+order_id,order_date,channel,category,sku_id,unit_price,qty,revenue,discount,is_new,city_tier,city,coupon,returned,customer_id,order_month,title
 O000013,2026-01-05,抖音,口腔护理,SKU-口腔-03,53.6,1,41.9,0.218,1,2,成都,无,1,U0001,2026-01,牙膏 抗敏感 护龈 110g
 O000123,2026-01-05,线下,洗护发,SKU-洗护-16,47.71,4,140.6,0.263,1,4,贵阳,无,0,U4953,2026-01,头皮护理 精华 舒缓 100ml
 O000558,2026-01-05,天猫,女性护理,SKU-女性-28,38.79,1,35.66,0.08,1,2,重庆,无,0,U2781,2026-01,私处护理 洗液 200ml

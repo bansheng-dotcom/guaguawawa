@@ -15,7 +15,7 @@
 
 纪律：
 1. **三层全过才 ok**；任何一层 fail 都 block（不是 warn）。
-2. 复用已有实现，不重写判据：evidence 用 `report_flow.check_sections` 的结果，
+2. 复用已有实现，不重写判据：evidence 用 `report_kernel.sections.check_sections` 的结果，
    editorial 用 `report_quality.audit`，presentation 用 `check_report_presentation`。
 3. 本模块只做「聚合 + 解释」，不新增阈值。阈值仍在上游各自的 PROFILES 里。
 
@@ -45,10 +45,10 @@ def _evidence(draft: Dict[str, Any], pack: Dict[str, Any],
     `section_check` 是 R01 s09 的逐节过账结果（report_flow 已跑过就传进来，避免跑两遍）；
     没传就现跑一次。
     """
-    from core.report import report_flow
+    from core.report_kernel.sections import check_sections
     if section_check is None:
         try:
-            section_check = report_flow.check_sections(draft, pack)
+            section_check = check_sections(draft, pack)
         except Exception as exc:  # noqa: BLE001
             return {"layer": "evidence", "ok": False,
                     "detail": {"error": f"{type(exc).__name__}: {exc}"}}
@@ -87,8 +87,7 @@ def _editorial(html_path: str) -> Dict[str, Any]:
 
 def _presentation(html_path: str) -> Dict[str, Any]:
     """呈现层：斜体 / 打印 / 对比度 / 字阶 / 图四件套 / 主题串色。"""
-    sys.path.insert(0, str(ROOT / "scripts"))
-    from check_report_presentation import check_html
+    from scripts.check_report_presentation import check_html
     pres = check_html(Path(html_path))
     return {
         "layer": "presentation",

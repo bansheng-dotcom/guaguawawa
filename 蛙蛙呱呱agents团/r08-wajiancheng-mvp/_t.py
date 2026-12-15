@@ -1,4 +1,4 @@
-﻿import sys, json
+import sys, json
 sys.path.insert(0,'.')
 import agent
 print('skills', sorted(agent.SKILL_BY_NAME)[:20] if hasattr(agent,'SKILL_BY_NAME') else 'n/a')

@@ -33,6 +33,7 @@ TERMS = [
 ALLOW_FILES = {
     "domain_pack.py",              # 行业包关键词表（合法）
     "chart_renderers_ext.py",      # 中国地图坐标（地图数据）
+    "renderers_geo.py",            # 同上（2026-12-15 空间图族拆分后的落点）
     "dataset.py",                  # 图表示例数据（待迁出 core，另案处理）
 }
 

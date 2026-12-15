@@ -33,7 +33,6 @@ import json
 import os
 import re
 import sys
-import tempfile
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -43,7 +42,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from core.report import report_bridge, report_renderer
-from core import runner  # noqa: E402
+from core.report.report_gate import run_flow_gate  # noqa: F401  门禁职责（含 G0_gate_lock）
+from core.report_kernel.sections import FlowError, check_sections  # noqa: E402
 from core.report_kernel.structure import layout_errors  # noqa: E402
 from core.sources.source_verify import normalize_url  # noqa: E402
 
@@ -52,10 +52,6 @@ PRODUCER_NAME = "蛙全局"
 # 主题只认渲染器那份，避免两处常量漂移
 THEMES = report_renderer.THEMES
 DEFAULT_THEME = "paper"
-
-
-class FlowError(RuntimeError):
-    """产线级失败：不渲染、不留半份报告。"""
 
 
 # 指标带的人话名（未登记的 path 原样显示，不编造语义）
@@ -81,14 +77,6 @@ def _write_json(path: str, obj: Any) -> None:
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(obj, f, ensure_ascii=False, indent=2)
-
-
-def _call_r01(argv: List[str], timeout: int = 180) -> Dict[str, Any]:
-    r = runner.invoke(PRODUCER, argv, timeout=timeout)
-    if not isinstance(r.get("json"), dict):
-        raise FlowError(f"R01 {argv[0]} 没有返回 JSON: "
-                        f"{(r.get('stderr') or r.get('stdout') or '')[:300]}")
-    return r["json"]
 
 
 # --------------------------------------------------------------------------- #
@@ -308,52 +296,6 @@ def render(contract: Dict[str, Any], out_dir: str, md_name: str = "report",
     return out
 
 
-def _gate_sha() -> str:
-    p = ROOT / "scripts" / "check_report_flow.py"
-    return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else ""
-
-
-def _gate_lock() -> str:
-    p = ROOT / "configs" / "report_gate.lock.json"
-    try:
-        d = json.loads(p.read_text(encoding="utf-8"))
-        return str(d.get("check_report_flow.py") or "")
-    except Exception:  # noqa: BLE001
-        return ""
-
-
-def run_flow_gate(html_path: str) -> Dict[str, Any]:
-    """产线自己过门禁：结论进 manifest，不再由执行者口头宣布。"""
-    scripts = ROOT / "scripts"
-    if str(scripts) not in sys.path:
-        sys.path.insert(0, str(scripts))
-    from check_report_flow import check_html  # noqa: PLC0415
-    r = check_html(html_path)
-    sha, pinned = _gate_sha(), _gate_lock()
-    violations = list(r.get("violations") or [])
-    if pinned and sha and pinned != sha:
-        violations.append({
-            "id": "G0_gate_lock",
-            "msg": "门禁脚本与 configs/report_gate.lock.json 不一致："
-                   "改门禁必须单独提交并更新锁文件（scripts/check_gate_lock.py --write）"})
-    return {"ok": (not violations), "verdict": "PASS" if not violations else "FAIL",
-            "violations": violations, "stats": r.get("stats") or {},
-            "depth": r.get("depth"), "gate_script": "scripts/check_report_flow.py",
-            "gate_sha256": sha, "gate_pinned": (not pinned) or pinned == sha,
-            "checked_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S")}
-
-
-def _fill_reading_refs(draft: Dict[str, Any]) -> None:
-    """合并稿常丢 per-item refs：校验前用本节 refs 兜底（不改变事实，只恢复可追溯性）。"""
-    for s in draft.get("sections") or []:
-        sec_refs = [str(x) for x in (s.get("refs") or [])]
-        if not sec_refs:
-            continue
-        for r in (s.get("reading") or []):
-            if isinstance(r, dict) and not r.get("refs"):
-                r["refs"] = list(sec_refs)
-
-
 def _cap_text(draft: Dict[str, Any]) -> str:
     """口径节用的一句话：「计划 Lx / 实际 Ly（…）」。没有能力级别时返回空串。"""
     cap = (draft or {}).get("capability") or {}
@@ -370,74 +312,8 @@ def _cap_text(draft: Dict[str, Any]) -> str:
     return txt
 
 
-def check_sections(draft: Dict[str, Any], pack: Dict[str, Any],
-                   out_dir: Optional[str] = None) -> Dict[str, Any]:
-    """章节级校验：每节标题带数字、refs 可解释、图带来源与数据。
-
-    降级节（unavailable）**不参与数字校验**——它本来就没有数字；
-    但它必须带 `why`（缺口原因），否则读者不知道缺什么。
-    """
-    _fill_reading_refs(draft)
-    all_secs = list(draft.get("sections") or [])
-    normal = [s for s in all_secs if not s.get("unavailable")]
-    unavail = [s for s in all_secs if s.get("unavailable")]
-    payload = {"draft": {**draft, "sections": normal}, "pack": pack}
-    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False,
-                                     encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False)
-        tmp = f.name
-    try:
-        out = _call_r01(["interpret", "sections", "--input", tmp])
-    finally:
-        try:
-            os.unlink(tmp)
-        except OSError:
-            pass
-    if unavail:
-        # r01 的逐节结果在 checks[sections_valid].sections 里（顶层 sections 是计数）
-        rows: List[Dict[str, Any]] = []
-        for c in (out.get("checks") or []):
-            if c.get("id") == "sections_valid":
-                rows = c.setdefault("sections", [])
-                break
-        bad = 0
-        for s in unavail:
-            _why = str(s.get("why") or "").strip()
-            ok = bool(_why)
-            if not ok:
-                bad += 1
-            rows.append({
-                "index": 0,
-                "title": str(s.get("title") or ""),
-                "ok": ok,
-                "unavailable": True,
-                "why": _why,
-                "errors": ([] if ok else ["降级节缺 why（必须写缺口原因）"]),
-            })
-        out = {**out, "unavailable_sections": len(unavail),
-               "unavailable_without_why": bad}
-        # 节数要连降级节一起算：它们确实是报告里的节，只是没数字
-        _total = len(normal) + len(unavail)
-        _fixed = False
-        for c in (out.get("checks") or []):
-            if c.get("id") == "has_sections" and _total >= 3:
-                c["ok"] = True
-                c["msg"] = ("至少 3 节（含 %d 个降级节）" % len(unavail))
-                _fixed = True
-        if _fixed:
-            # 旧错误消息要一起清掉，否则 ok 永远翻不过来
-            out["errors"] = [e for e in (out.get("errors") or [])
-                             if not str(e).startswith("has_sections")]
-        if bad:
-            out.setdefault("errors", []).append(
-                "降级节缺 why：%d 节（必须写缺口原因）" % bad)
-        out["ok"] = (all(c.get("ok") for c in (out.get("checks") or []))
-                     and not (out.get("errors") or []))
-    if out_dir:
-        _write_json(os.path.join(out_dir, "section_check.json"), out)
-    if not out.get("ok"):
-        raise FlowError("章节校验未过，不渲染：" + "；".join((out.get("errors") or [])[:8]))
-    return out
+# 章节级判据已下沉到 core/report_kernel/sections.py（打破 quality_gate ↔ report_flow 循环）；
+# `check_sections` / `FlowError` 在文件头部 re-export，调用方写法不变。
 
 
 _IDLIKE = re.compile(r"^[A-Za-z]{0,4}\d{1,3}$")

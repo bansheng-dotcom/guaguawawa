@@ -14,16 +14,11 @@
 from __future__ import annotations
 
 import json
-import sys
-from pathlib import Path
 from typing import Any, Dict, List
 
-CHART_DIR = Path(__file__).resolve().parent
-if str(CHART_DIR) not in sys.path:
-    sys.path.insert(0, str(CHART_DIR))
-
-import chart_lib  # noqa: E402
+# 包内相对导入：不插 sys.path，避免出现第二份 chart_lib 模块身份。
 from . import audit as chart_audit  # noqa: E402
+from . import chart_lib  # noqa: E402
 
 #: T10：目录增 level（quick/guided），生产默认 guided。
 CATALOG: List[Dict[str, Any]] = [

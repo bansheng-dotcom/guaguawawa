@@ -7,21 +7,21 @@
 
 | 指标 | 数量 |
 |---|---:|
-| core 模块 | 165 |
-| 内部 import 边 | 398 |
-| 跨包边 | 276 |
-| 循环（SCC>1） | 4 |
+| core 模块 | 170 |
+| 内部 import 边 | 420 |
+| 跨包边 | 286 |
+| 循环（SCC>1） | 3 |
 
 ## 包间耦合
 
 | 从 | 到 | 边数 | 代表 |
 |---|---|---:|---|
+| `core.report` | `core.charts` | 13 | core.report.report_cli → core.charts.chart_capabilities |
 | `core.cards` | `core.sources` | 12 | core.cards.card_upgrade → core.sources |
-| `core.report` | `core.charts` | 11 | core.report.report_cli → core.charts.chart_capabilities |
 | `core.report` | `core.report_theme` | 11 | core.report.flow_report → core.report_theme |
 | `core.report` | `core.sources` | 9 | core.report.report_cli → core.sources |
+| `core.report` | `core` | 7 | core.report.flow_report → core |
 | `core.cards` | `core.data` | 6 | core.cards.card_upgrade → core.data |
-| `core.report` | `core` | 6 | core.report.flow_report → core |
 | `core.cards` | `core.report` | 5 | core.cards.pipeline → core.report |
 | `core.report` | `core.prose` | 5 | core.report.flow_report → core.prose |
 | `core.charts` | `core.report_theme` | 4 | core.charts.chart_candidates → core.report_theme.charts_pro.spec |
@@ -29,10 +29,10 @@
 | `core.data` | `core.base` | 4 | core.data.analysis_pipeline → core.base |
 | `core.decision_report` | `core.report` | 4 | core.decision_report → core.report |
 | `core.ingest` | `core.base` | 4 | core.ingest.runner → core.base |
-| `core.quality_gate` | `core.report` | 4 | core.quality_gate → core.report |
 | `core.report` | `core.base` | 4 | core.report.report_cli → core.base |
 | `core.report` | `core.claims` | 4 | core.report.report_assembly → core.claims |
 | `core.report` | `core.data` | 4 | core.report.report_cli → core.data |
+| `core.report` | `core.report_kernel` | 4 | core.report.report_flow → core.report_kernel |
 | `core.report_theme` | `core.report` | 4 | core.report_theme.kit → core.report.report_marks |
 | `core.cards` | `core.base` | 3 | core.cards.pipeline → core.base |
 | `core.cards` | `core.claims` | 3 | core.cards.pipeline → core.claims |
@@ -41,8 +41,9 @@
 | `core.decision` | `core.charts` | 3 | core.decision → core.charts |
 | `core.decision_report` | `core.data` | 3 | core.decision_report → core.data |
 | `core.methods` | `core.analysis_methods` | 3 | core.methods → core.analysis_methods |
+| `core.quality_gate` | `core.report` | 3 | core.quality_gate → core.report |
 | `core.report` | `core.cards` | 3 | core.report.report_cli → core.cards |
-| `core.report` | `core.report_kernel` | 3 | core.report.report_flow → core.report_kernel |
+| `core.report_kernel` | `core` | 3 | core.report_kernel → core |
 | `core.report_theme` | `core.charts` | 3 | core.report_theme.pages → core.charts |
 | `core.cards` | `core.charts` | 2 | core.cards.card_upgrade → core.charts |
 | `core.claims` | `core.report` | 2 | core.claims.claims → core.report |
@@ -67,10 +68,11 @@
 | `core.orchestrator` | `core.data` | 2 | core.orchestrator → core.data |
 | `core.r04_audit` | `core.prose` | 2 | core.r04_audit → core.prose |
 | `core.r04_audit` | `core.sources` | 2 | core.r04_audit → core.sources |
-| `core.report_kernel` | `core` | 2 | core.report_kernel → core |
+| `core.report` | `core.methods` | 2 | core.report.report_cli → core.methods |
 | `core.runner` | `core.base` | 2 | core.runner → core.base |
 | `core.semantic_pipeline` | `core.charts` | 2 | core.semantic_pipeline → core.charts |
 | `core.semantic_pipeline` | `core.report` | 2 | core.semantic_pipeline → core.report |
+| `core.sources` | `core` | 2 | core.sources.collection_spec → core |
 | `core.sources` | `core.base` | 2 | core.sources.collection_spec → core.base |
 | `core.sources` | `core.ingest` | 2 | core.sources.collection_spec → core.ingest |
 | `core.synthesis` | `core.charts` | 2 | core.synthesis → core.charts |
@@ -128,40 +130,42 @@
 | `core.prose` | `core.report` | 1 | core.prose.prose_contract → core.report.report_contract |
 | `core.quality_gate` | `core` | 1 | core.quality_gate → core |
 | `core.quality_gate` | `core.r04_audit` | 1 | core.quality_gate → core.r04_audit |
+| `core.quality_gate` | `core.report_kernel` | 1 | core.quality_gate → core.report_kernel.sections |
 | `core.r04_audit` | `core.data` | 1 | core.r04_audit → core.data.data_shape |
 | `core.report` | `core.analysis_methods` | 1 | core.report.report_cli → core.analysis_methods |
+| `core.report` | `core.decision` | 1 | core.report.report_model → core.decision |
 | `core.report` | `core.decision_report` | 1 | core.report.report_line → core.decision_report |
 | `core.report` | `core.grid_attach` | 1 | core.report.report_cli → core.grid_attach |
 | `core.report` | `core.intake` | 1 | core.report.report_cli → core.intake |
 | `core.report` | `core.ir_adapters` | 1 | core.report.report_flow → core.ir_adapters |
 | `core.report` | `core.method_params` | 1 | core.report.report_assembly → core.method_params |
-| `core.report` | `core.methods` | 1 | core.report.report_cli → core.methods |
 | `core.report` | `core.parallel_research` | 1 | core.report.report_cli → core.parallel_research |
 | `core.report` | `core.quality_gate` | 1 | core.report.report_flow → core.quality_gate |
 | `core.report` | `core.r04_audit` | 1 | core.report.flow_report → core.r04_audit |
 | `core.report` | `core.r04_derive` | 1 | core.report.report_flow → core.r04_derive |
 | `core.report` | `core.review` | 1 | core.report.report_cli → core.review |
-| `core.report` | `core.runner` | 1 | core.report.report_flow → core.runner |
 | `core.report` | `core.semantic_pipeline` | 1 | core.report.report_flow → core.semantic_pipeline |
 | `core.report` | `core.skill_graph` | 1 | core.report.report_roles → core.skill_graph |
 | `core.report_kernel` | `core.report` | 1 | core.report_kernel.gate → core.report.report_quality |
+| `core.report_kernel` | `core.runner` | 1 | core.report_kernel.sections → core.runner |
 | `core.report_theme` | `core` | 1 | core.report_theme → core |
 | `core.report_theme` | `core.data` | 1 | core.report_theme.pages → core.data.data_shape |
 | `core.review` | `core` | 1 | core.review → core |
 | `core.roster` | `core.base` | 1 | core.roster → core.base.registry |
 | `core.skill_bridge` | `core` | 1 | core.skill_bridge → core |
 | `core.skill_bridge` | `core.runner` | 1 | core.skill_bridge → core.runner |
-| `core.sources` | `core` | 1 | core.sources.collection_spec → core |
 | `core.sources` | `core.collectors` | 1 | core.sources.collection_spec → core.collectors |
 | `core.sources` | `core.data` | 1 | core.sources.coverage_plan → core.data.data_shape |
 | `core.sources` | `core.grain` | 1 | core.sources.collection_spec → core.grain |
+| `core.sources` | `core.report_kernel` | 1 | core.sources.research_intake → core.report_kernel.sections |
+| `core.sources` | `core.runner` | 1 | core.sources.research_intake → core.runner |
 
 ## 扇出 Top 20（这个模块 import 了多少 core 模块）
 
 | 模块 | 扇出 |
 |---|---:|
-| `core.cards.pipeline` | 38 |
-| `core.report.report_flow` | 37 |
+| `core.cards.pipeline` | 39 |
+| `core.report.report_flow` | 38 |
 | `core.report.report_cli` | 26 |
 | `core.decision_report` | 16 |
 | `core.ingest.runner` | 11 |
@@ -185,30 +189,29 @@
 
 | 模块 | 扇入 |
 |---|---:|
-| `core` | 28 |
-| `core.sources` | 19 |
+| `core` | 31 |
+| `core.sources` | 20 |
 | `core.data` | 16 |
 | `core.base` | 12 |
+| `core.charts` | 12 |
 | `core.report` | 12 |
 | `core.base.paths` | 10 |
-| `core.charts` | 10 |
 | `core.claims` | 9 |
 | `core.report_theme.charts_pro` | 9 |
 | `core.report_theme.charts_pro.prokit_helpers` | 9 |
 | `core.analysis_methods` | 7 |
 | `core.report_theme.charts_pro.spec` | 7 |
 | `core.sources.source_profile` | 7 |
-| `core.cards` | 5 |
+| `core.cards` | 6 |
+| `core.methods` | 5 |
+| `core.runner` | 5 |
+| `core.charts.chart_capabilities` | 4 |
 | `core.claims.contract` | 4 |
 | `core.collectors` | 4 |
 | `core.collectors.base` | 4 |
-| `core.data.analysis_desk` | 4 |
-| `core.data.data_model` | 4 |
-| `core.data.dataset` | 4 |
 
 ## 循环依赖（SCC > 1）
 
 - `core.cards.execution` ↔ `core.cards.pipeline`
 - `core.collectors` ↔ `core.collectors.csv_manual` ↔ `core.collectors.openfoodfacts` ↔ `core.collectors.web_search`
-- `core.quality_gate` ↔ `core.report.report_flow`
 - `core.report_theme.charts_pro.layout` ↔ `core.report_theme.charts_pro.spec`

@@ -66,10 +66,19 @@ RESPONSIBILITY: Dict[str, str] = {
 }
 
 
+def _skip(p: Path) -> bool:
+    """按「仓库内相对路径」判断目录，而不是绝对路径。
+
+    绝对路径过滤会被仓库所在位置带偏：仓库放在 /workspace/... 时，
+    p.parts 里必然有 "workspace"，整仓文件会被当成跳过目录，门禁空转。
+    """
+    return any(s in p.relative_to(ROOT).parts for s in SKIP_PARTS)
+
+
 def _py_files() -> List[Path]:
     out = []
     for p in ROOT.rglob("*.py"):
-        if any(s in p.parts for s in SKIP_PARTS):
+        if _skip(p):
             continue
         out.append(p)
     return out
@@ -79,7 +88,7 @@ def _core_files() -> Dict[str, Path]:
     """core 下全部实现文件：键是 rel 路径，值为文件（含子包）。"""
     out = {}
     for p in CORE.rglob("*.py"):
-        if any(s in p.parts for s in SKIP_PARTS):
+        if _skip(p):
             continue
         out[_rel(p)] = p
     return out
@@ -145,7 +154,7 @@ def build() -> Dict[str, object]:
     for p in ROOT.rglob("*"):
         if not p.is_file():
             continue
-        if any(s in p.parts for s in SKIP_PARTS):
+        if _skip(p):
             continue
         suf = p.suffix.lower()
         if suf not in {".py", ".json", ".yaml", ".yml", ".sh", ".ps1", ".toml"}:

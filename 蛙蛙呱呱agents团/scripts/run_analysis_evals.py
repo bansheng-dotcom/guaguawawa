@@ -15,6 +15,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 AGENTS = Path(__file__).resolve().parents[1]
@@ -22,7 +23,9 @@ EVALS = AGENTS / "evals" / "analysis"
 
 
 def _run(skill: str, args: list) -> dict:
-    argv = [sys.executable, "guagua.py", "call", "r06", skill, *[str(a).replace("{AGENTS}", str(AGENTS)) for a in args]]
+    argv = [sys.executable, "guagua.py", "call", "r06", skill,
+            *[str(a).replace("{AGENTS}", str(AGENTS)).replace("{TMP}", tempfile.gettempdir())
+              for a in args]]
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
     p = subprocess.run(argv, cwd=str(AGENTS), capture_output=True, text=True,
                        encoding="utf-8", errors="replace", env=env)

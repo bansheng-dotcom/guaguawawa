@@ -1,4 +1,4 @@
-﻿{
+{
   "sources": {
     "ods_orders": {
       "type": "hive",

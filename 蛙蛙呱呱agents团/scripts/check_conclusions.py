@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 AGENTS = Path(__file__).resolve().parents[1]
@@ -16,7 +17,8 @@ EVALS = AGENTS / "evals" / "analysis"
 
 def _run(skill, args):
     argv = [sys.executable, "guagua.py", "call", "r06", skill,
-            *[str(a).replace("{AGENTS}", str(AGENTS)) for a in args]]
+            *[str(a).replace("{AGENTS}", str(AGENTS)).replace("{TMP}", tempfile.gettempdir())
+              for a in args]]
     p = subprocess.run(argv, cwd=str(AGENTS), capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     out = (p.stdout or "") + (p.stderr or "")

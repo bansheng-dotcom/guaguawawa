@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """core/research_intake —— 新业务研究的「采集 → 校验 → 台账 → 成稿」入口。
 
 它把「新业务研究报告」的前三步产品化（v6）：
@@ -22,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from core.report import report_flow
+from core.report_kernel.sections import FlowError
 from core import runner
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -297,7 +297,7 @@ def quote_gate(project: str, refs: Optional[List[str]] = None,
         "items": rows,
     }
     if mode == "strict" and not ok:
-        raise report_flow.FlowError(
+        raise FlowError(
             "quote 门禁未过：被引用的来源未核验 " + ", ".join(used_unverified) +
             "；先补 quote 或改引已核验来源")
     return res
@@ -349,7 +349,7 @@ def run(topic: str, project: str, out_dir: str, thesis: str = "market_entry",
     `report run-line --research`。采集/校验/台账三件事保留为独立子命令，
     供 P3 的采集型专家复用。
     """
-    raise report_flow.FlowError(
+    raise FlowError(
         "research_intake.run 已下线（成稿阶段归唯一入口）。\n"
         "请用: python guagua.py report run-line --intent \"…\" --research --dir <项目> --out <目录>\n"
         "quote 校验/台账仍可单独跑: python -m core.sources.research_intake verify|ledger")

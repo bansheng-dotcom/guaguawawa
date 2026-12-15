@@ -10,14 +10,13 @@
 
 与 R06 专用版的关键差异：**图表渲染可插拔**。
 - 内建支持 hbar / vbar 两种基础图（任何角色都可用，无需额外依赖）；
-- 其余 46 型图表通过 `--chart-dir` 指向某角色的目录（内含 chart_lib.py），
-  运行时动态加载 `chart_lib.RENDERERS` 路由。非数据角色（如 R03/R16）不传该参数，
-  纯文字报告照常可渲染。
+- 其余 46 型图表由 `core.charts.chart_lib` 统一提供（包导入，全仓唯一身份）；
+  `--chart-dir` 只作为显式覆盖口，指向任何含 chart_lib.py 的外部目录。
 
 用法：
     python core/report/report_renderer.py --contract report.json --output out.html
     python core/report/report_renderer.py --contract r.json --output o.html \
-        --chart-dir agents/r06-wadeqing-analyst
+        --chart-dir /path/to/chart_dir
 """
 from __future__ import annotations
 
@@ -29,12 +28,11 @@ import os
 import sys
 from typing import Any, Dict, List, Optional
 
-# 图表解析目录。
-# 当前：默认指向仓内 core/charts（48 型 RENDERERS 都在这里）。
-# 之前默认 None，只有旧 report_bridge 会传 --chart-dir，
-# 于是新产线出报告时 48 型全部不可用、退回内建 hbar/vbar —— 这就是「图表系统没接入」。
-_CHART_DIR: Optional[str] = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "charts")
+# 图表库：唯一的图表身份是 core.charts.chart_lib（包导入）。
+# 历史实现按文件路径 spec_from_file_location 另起一个 `_shared_chart_lib`，
+# 结果是同一份代码在进程里存在两个模块对象（RENDERERS 三份、静态缓存互不可见）。
+# 现在默认走包导入；`set_chart_dir()` 仅保留为「显式指向外部目录」的覆盖口。
+_CHART_DIR: Optional[str] = None  # 只有显式 set_chart_dir 才非空
 _CHART_MOD = None  # 缓存已加载的 chart_lib 模块
 
 
@@ -45,22 +43,26 @@ def set_chart_dir(path: Optional[str]) -> None:
 
 
 def _load_chart_lib():
-    """动态加载 _CHART_DIR 下的 chart_lib 模块（含 48 型 RENDERERS 路由）。"""
+    """加载 chart_lib（含 48 型 RENDERERS 路由）：默认 core.charts.chart_lib。"""
     global _CHART_MOD
     if _CHART_MOD is not None:
         return _CHART_MOD
-    if not _CHART_DIR:
+    if _CHART_DIR:
+        lib_path = os.path.join(_CHART_DIR, "chart_lib.py")
+        if not os.path.exists(lib_path):
+            return None
+        if _CHART_DIR not in sys.path:
+            sys.path.insert(0, _CHART_DIR)
+        spec = importlib.util.spec_from_file_location("_chart_lib_override", lib_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _CHART_MOD = mod
+        return mod
+    try:
+        _CHART_MOD = importlib.import_module("core.charts.chart_lib")
+    except ImportError:
         return None
-    lib_path = os.path.join(_CHART_DIR, "chart_lib.py")
-    if not os.path.exists(lib_path):
-        return None
-    if _CHART_DIR not in sys.path:
-        sys.path.insert(0, _CHART_DIR)
-    spec = importlib.util.spec_from_file_location("_shared_chart_lib", lib_path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    _CHART_MOD = mod
-    return mod
+    return _CHART_MOD
 
 
 
@@ -1496,7 +1498,7 @@ def render_chart(chart: Dict[str, Any], theme: str = "sticker", engine: str = ""
     if lib is not None and chart["type"] in getattr(lib, "RENDERERS", {}):
         return lib.RENDERERS[chart["type"]](chart)
     raise ValueError(
-        f"未知图表类型: {chart['type']}（该型需 --chart-dir 指向含 chart_lib 的角色目录）")
+        f"未知图表类型: {chart['type']}（48 型见 core.charts.chart_lib.RENDERERS）")
 
 
 # --------------------------------------------------------------------------- #

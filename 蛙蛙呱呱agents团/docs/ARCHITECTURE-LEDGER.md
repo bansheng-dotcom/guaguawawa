@@ -25,6 +25,30 @@
 | 文档入口 | `AGENTS.md` / `REPORT-LINES.md` / `CORE-MAP.md` | 6 份 `status: ARCHIVED` 的历史 SOP | 归档保留，不再作为接入依据 |
 | 包导出 | `core/__init__`：8 个真子包 + runner（分组入口已删，P5-6） | 旧的 100+ 平铺导出（2026-11-26 随 shim 删除）；8 个懒加载分组（2026-11-27 删除） | 保持 ≤20 个常用入口 |
 
+## 分层边界与依赖方向（core/ ↔ shared/）
+
+```
+r01…r20 角色工作台      （只能向下依赖，不许被 core/shared 反向导入）
+        │
+        ▼
+shared/                 （跨角色共享运行时：role_runtime / governance / knowledge_pack …）
+        │  只允许依赖 core.base，不得依赖 core 的产线子包
+        ▼
+core/base               （paths / workspace / project / protocol / registry）
+        │
+        ▼
+core/<其余子包>          （data / sources / charts / claims / cards / report /
+                          report_kernel / report_theme / prose / review / ingest / collectors）
+```
+
+- **core 内部**：`data/sources → claims/cards → report` 单向；`core.base` 不导入任何其它 core 子包。
+- **shared → core.base 是唯一允许的跨层引用**（`shared/role_runtime.py`、`shared/governance.py`）；
+  `core → shared` 禁止，否则基座等于被业务运行时绑架。
+- **core → scripts 只允许「门禁复用」一种形态**，且必须写成 `from scripts.check_report_flow import …`；
+  禁止 `sys.path.insert` 后裸导入（`scripts/__init__.py` 使绝对导入可用）。
+- **scripts → core 单向**；`scripts/` 是门禁与生成器，不进产线运行路径。
+- **业务词只活在项目/行业配置**：`shared/` 与 `core/` 不得出现行业线词（`scripts/check_business_terms.py` 是机器版本）。
+
 ## 使用规则
 
 1. 新层合并前，先在表里把旧层改成 LEGACY，并写删除条件；空着不许合并。

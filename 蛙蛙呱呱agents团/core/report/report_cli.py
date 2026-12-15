@@ -716,8 +716,7 @@ def cmd_flow(args) -> int:
 
 
 def cmd_check(args) -> int:
-    sys.path.insert(0, str(ROOT / "scripts"))
-    from check_report_flow import check_html
+    from scripts.check_report_flow import check_html
     r = check_html(args.html)
     print(json.dumps(r, ensure_ascii=False, indent=2))
     return 0 if r["ok"] else 1

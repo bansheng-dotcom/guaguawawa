@@ -1,4 +1,4 @@
-﻿cart_id,cart_value,discount_applied,paid_value,is_new,douyin,city_tier
+cart_id,cart_value,discount_applied,paid_value,is_new,douyin,city_tier
 R000001,89.21,0,100.29,0,1,4
 R000002,155.44,1,161.64,1,1,3
 R000003,103.77,1,113.78,0,0,3
